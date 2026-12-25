@@ -40,3 +40,9 @@ export type SpeechLimits = { attempts: number; budgetMicroInr: number };
 export function timeInIst(ms: number): string {
   return new Date(ms + 5.5 * 3_600_000).toISOString().replace("Z", "+05:30");
 }
+
+export const isPastDate = (text: string, now: number) => {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(text)) return false;
+  const day = Date.parse(`${text}T00:00:00+05:30`);
+  return Number.isFinite(day) && new Date(day + 5.5 * 3_600_000).toISOString().startsWith(text) && day <= now;
+};

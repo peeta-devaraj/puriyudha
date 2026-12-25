@@ -11,7 +11,7 @@ import type { Chained, ChainRules } from "../runner/chain.ts";
 import { takeLock } from "../runner/ledger.ts";
 import { costMicroInr, reservationMicroInr, speechAmount } from "../runner/limits.ts";
 import type { SpeechCall, SpeechLimits } from "../runner/limits.ts";
-import { MAX_BODY_BYTES } from "../settings.ts";
+import { LONGEST_ATTEMPT_MS, MAX_BODY_BYTES } from "../settings.ts";
 import { BudgetUnavailable, KEPT, refusal, TooBusy, Unreconciled } from "./spending.ts";
 import type { Budget, KeptBecause } from "./spending.ts";
 
@@ -92,7 +92,6 @@ export function summarisePlay(path: string, now: number): PlaySpent {
 
 const LOCK_TRIES = 200;
 const LOCK_WAIT_MS = 10;
-const LONGEST_ATTEMPT_MS = 30_000; // far beyond any timeout: an attempt this old has lost its outcome
 export type BudgetOptions = { root: string; limits: SpeechLimits; now: () => number; sleep: (ms: number) => Promise<void> };
 
 export function fileBudget({ root, limits, now, sleep }: BudgetOptions): Budget & { open: (opening: Omit<Opening, "attempts_allowed" | "budget_micro_inr">) => Promise<PlaySpent> } {

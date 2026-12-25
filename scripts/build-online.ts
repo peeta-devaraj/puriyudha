@@ -1,0 +1,46 @@
+// Writes the files the host serves for the online game into dist/online:
+//   node scripts/build-online.ts
+// The same page as on this computer, as plain JavaScript. Nothing is sent anywhere.
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { stripTypeScriptTypes } from "node:module";
+import { dirname, join, resolve } from "node:path";
+import { parseDeck } from "../src/core/deck.ts";
+import { toCandidates } from "../src/sarvam/prism.ts";
+import { headersFor } from "../src/web/answers.ts";
+import { CLIENT_FILES } from "../src/web/handler.ts";
+import { loadReplay } from "../src/web/replay.ts";
+
+// A host picks the type of a file by its ending, and .ts often means a video.
+const asJavaScript = (code: string) => stripTypeScriptTypes(code).replace(/(\bfrom\s*|\bimport\s*)"(\.{1,2}\/[^"]+)\.ts"/g, '$1"$2.js"');
+
+export function onlineFiles(root: string): Map<string, string> {
+  const read = (path: string) => readFileSync(join(root, ...path.split("/")), "utf8");
+  const deck = parseDeck(JSON.parse(read("src/decks/cs-ml.json")));
+  const { "cache-control": _, ...headers } = headersFor(false); // the host lets a browser keep a file, but ask each time whether it changed
+  const start = '<script type="module" src="/src/client/app.ts"></script>';
+  const page = read("public/index.html");
+  if (!page.includes(start)) throw new Error("The page starts another script than expected");
+  return new Map([
+    ["index.html", page.replace(start, start.replace(".ts", ".js"))],
+    ["icon.svg", read("public/icon.svg")],
+    ["style.css", read("public/style.css")],
+    // "ask" means that the page asks the server whether a round can be played.
+    ["game.json", JSON.stringify({ source: "live", microphone: false, open: "ask", deck, replay: loadReplay(root, toCandidates(deck)) })],
+    ...CLIENT_FILES.map((path): [string, string] => [path.replace(/\.ts$/, ".js"), asJavaScript(read(path))]),
+    ["_headers", `/*\n${Object.entries(headers).map(([name, value]) => `  ${name}: ${value}\n`).join("")}`],
+  ]);
+}
+
+export function buildOnline(root: string): string[] {
+  const out = join(root, "dist", "online");
+  const files = onlineFiles(root);
+  rmSync(out, { recursive: true, force: true }); // only ever written by this script
+  for (const [path, content] of files) {
+    const target = join(out, ...path.split("/"));
+    mkdirSync(dirname(target), { recursive: true });
+    writeFileSync(target, content);
+  }
+  return [...files.keys()];
+}
+
+if (import.meta.main) console.log(`dist/online: ${buildOnline(resolve(import.meta.dirname, "..")).length} files`);

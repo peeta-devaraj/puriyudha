@@ -2,17 +2,14 @@
 import { MICRO_INR, SPOKEN_WORDS_NOTES } from "../settings.ts";
 import type { Provenance } from "../core/types.ts";
 import type { Environment } from "../runner/gate.ts";
+import { isPastDate } from "../runner/limits.ts";
 import type { SpeechLimits, Stage } from "./ledger.ts";
 import { limitsFor, VOICES } from "./voices.ts";
 import type { Voices } from "./voices.ts";
 
-export type SpeechApproval = { stage: Stage; key: string; limits: SpeechLimits; words: Provenance; data_settings_checked: string };
+export { isPastDate } from "../runner/limits.ts";
 
-export const isPastDate = (text: string, now: number) => {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(text)) return false;
-  const day = Date.parse(`${text}T00:00:00+05:30`);
-  return Number.isFinite(day) && new Date(day + 5.5 * 3_600_000).toISOString().startsWith(text) && day <= now;
-};
+export type SpeechApproval = { stage: Stage; key: string; limits: SpeechLimits; words: Provenance; data_settings_checked: string };
 
 export function checkSpeech(stage: string | undefined, env: Environment, now: number, voices: Voices = "human"): { approval: SpeechApproval | null; problems: string[] } {
   const problems: string[] = [];

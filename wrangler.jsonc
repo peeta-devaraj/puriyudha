@@ -1,0 +1,25 @@
+// The online game on Cloudflare. See docs/ONLINE.md.
+{
+  "name": "puriyudha",
+  "main": "src/online/worker.ts",
+  // Late enough for `redirect: "error"`, so the key can't follow a redirect.
+  "compatibility_date": "2026-12-24",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  // The page and the recorded round come straight from the host. Only /api/ runs code.
+  "assets": { "directory": "dist/online", "run_worker_first": ["/api/*"] },
+  "durable_objects": { "bindings": [{ "name": "COUNTER", "class_name": "SpendingCounter" }] },
+  // Never rename or delete this class: that would start the count again at zero.
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["SpendingCounter"] }],
+  "observability": { "enabled": false },
+  // Live play stays closed until the owner fills these in and stores the key as a secret
+  // called SARVAM_API_KEY. The key never goes into this file.
+  "vars": {
+    "ONLINE_OPENING": "",
+    "APPROVED_ONLINE_ATTEMPTS": "",
+    "APPROVED_ONLINE_ATTEMPTS_PER_DAY": "",
+    "APPROVED_ONLINE_BUDGET_INR": "",
+    "ONLINE_DATA_SETTINGS_CHECKED": ""
+  }
+}

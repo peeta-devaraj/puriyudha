@@ -10,7 +10,7 @@ import { askToSpeak, microphoneIsOn, recordingEnded, SILENT, stopSpeaking, voice
 import type { Voice } from "../core/voice.ts";
 import type { Comparison } from "../learn/comparisons.ts";
 import { BEATS, DECOY, THINKING_BEAT_MS } from "../learn/tutorial.ts";
-import { CLIP_MAX_SECONDS, MODEL, NOT_ENOUGH_ID, PROVENANCE_NOTES } from "../settings.ts";
+import { CLIP_MAX_SECONDS, MODEL, NOT_ENOUGH_ID, OPEN_CHECK_MS, PROVENANCE_NOTES } from "../settings.ts";
 import { buildComparison } from "./compare.ts";
 import { $, make, say, wantsStillness } from "./dom.ts";
 import { canRecord, problemOf, startRecording } from "./microphone.ts";
@@ -21,10 +21,21 @@ import { buildStage, pose } from "./stage.ts";
 import { drawRound, drawVoice, isOver } from "./view.ts";
 
 type Replay = { card_id: string; recorded_at: string; commit: string; model: string; provenance: Provenance; steps: { line: string; probabilities: Probabilities }[] };
-type Game = { source: "test_data" | "live"; microphone: boolean; open: boolean; deck: Card[]; replay: Replay };
+type Game = { source: "test_data" | "live"; microphone: boolean; open: boolean | "ask"; deck: Card[]; replay: Replay };
 
 const WAIT_MS = 25_000; // longer than the server's own limit, for when the server itself is gone
-const game: Game = await (await fetch("/game.json")).json();
+const loaded: Game = await (await fetch("/game.json")).json();
+const isOnline = loaded.open === "ask";
+// Online, the page doesn't need the server. If that is slow or down, live play counts as
+// closed, and the recorded round is still there.
+async function askIfOpen(): Promise<boolean> {
+  try {
+    return (await (await fetch("/api/open", { signal: AbortSignal.timeout(OPEN_CHECK_MS) })).json()).open === true;
+  } catch {
+    return false;
+  }
+}
+const game = { ...loaded, open: loaded.open === "ask" ? await askIfOpen() : loaded.open };
 const ids = [...game.deck.map((card) => card.id), NOT_ENOUGH_ID];
 const isLive = game.source === "live";
 const nameOf = (id: string) => game.deck.find((card) => card.id === id)?.name_en ?? "not enough yet";
@@ -41,15 +52,18 @@ let card: Card | null = null; // the one being read, before a round starts
 let tries: Tries = {}; // the player's own marks, while the page is open
 let lastCheck: SelfCheck | null = null;
 let pair: Comparison | null = null; // the difference on offer in this round
+let hasAgreed = !isLive; // that lines may go to Sarvam. Asked once, and forgotten when the page closes
 
 // ---- What is on screen ----
 
-type View = "home" | "learn" | "round" | "reflect";
+type View = "home" | "learn" | "consent" | "round" | "reflect";
 function show(view: View): void {
   document.body.dataset.view = view;
   document.body.classList.toggle("cinema", isReplay && view === "round");
   for (const id of ["intro", "shelf"]) $(id).hidden = view !== "home";
   $("learn").hidden = view !== "learn";
+  $("consent").hidden = view !== "consent";
+  $("consent-host").hidden = !isOnline;
   $("card").hidden = view !== "round" && view !== "reflect";
   $("round").hidden = view !== "round";
   $("film").hidden = !isReplay;
@@ -370,7 +384,19 @@ const watch = () => begin(game.deck.find((card) => card.id === game.replay.card_
 $("take-card").addEventListener("click", () => showCard(drawCard()));
 $("your-turn").addEventListener("click", () => showCard(drawCard()));
 $("other-card").addEventListener("click", () => showCard(drawCard(card?.id)));
-$("explain").addEventListener("click", () => card && begin(card, false));
+$("explain").addEventListener("click", () => {
+  if (!card) return;
+  if (hasAgreed) return begin(card, false);
+  pose("listening", "One question first.");
+  show("consent");
+  scrollTo(0, 0);
+  $("consent-title").focus({ preventScroll: true });
+});
+$("agree").addEventListener("click", () => {
+  hasAgreed = true;
+  if (card) begin(card, false);
+});
+$("decline").addEventListener("click", watch);
 $("remind").addEventListener("click", () => remind($("points").hidden));
 $("watch").addEventListener("click", watch);
 $("watch-instead").addEventListener("click", watch);
@@ -403,7 +429,7 @@ $("hint").addEventListener("click", () => {
   $("hint").setAttribute("aria-expanded", "true");
 });
 $("finish").addEventListener("click", end);
-for (const id of ["reset", "home", "card-home"]) {
+for (const id of ["reset", "home", "card-home", "consent-home"]) {
   $(id).addEventListener("click", () => {
     goHome();
     say("live", "Back at the start.");

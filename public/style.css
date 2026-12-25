@@ -141,8 +141,8 @@ textarea { flex: 1; min-width: 0; padding: .6rem .8rem; border-radius: .5rem; bo
 .sign { display: block; font: 800 clamp(3.4rem, 8.6vw, 6.8rem)/1.2 "Nirmala UI", "Noto Sans Tamil", sans-serif; color: var(--turmeric); text-shadow: 0 .045em 0 var(--maroon), 0 .09em 0 #4A0B17; letter-spacing: -.01em; }
 .sound { display: block; font: 400 1.35rem/1.3 var(--serif); color: var(--soft); margin-top: .5rem; }
 .lead { font-size: 1.3rem; font-weight: 600; line-height: 1.35; max-width: 34rem; text-wrap: pretty; }
-[data-view="home"] .words, [data-view="home"] .not-enough, [data-view="learn"] .words, [data-view="learn"] .not-enough, [data-view="reflect"] .words, [data-view="reflect"] .not-enough, [data-view="reflect"] .glow { display: none; }
-[data-view="home"] .stage, [data-view="learn"] .stage, [data-view="reflect"] .stage { grid-template-columns: 1fr; }
+[data-view="home"] .words, [data-view="home"] .not-enough, [data-view="learn"] .words, [data-view="learn"] .not-enough, [data-view="consent"] .words, [data-view="consent"] .not-enough, [data-view="reflect"] .words, [data-view="reflect"] .not-enough, [data-view="reflect"] .glow { display: none; }
+[data-view="home"] .stage, [data-view="learn"] .stage, [data-view="consent"] .stage, [data-view="reflect"] .stage { grid-template-columns: 1fr; }
 [data-view="home"] .doll { width: 17rem; }
 
 /* ---- The floor ---- */
@@ -170,9 +170,9 @@ textarea { flex: 1; min-width: 0; padding: .6rem .8rem; border-radius: .5rem; bo
 .kolam.big { height: 4.6rem; justify-self: center; }
 
 /* ---- The card, printed like a wedding invitation ---- */
-[data-view="learn"] .scene { padding-bottom: 1.3rem; }
-[data-view="learn"] .doll { width: 9.500rem; }
-[data-view="learn"] .bubble { min-height: 0; }
+[data-view="learn"] .scene, [data-view="consent"] .scene { padding-bottom: 1.3rem; }
+[data-view="learn"] .doll, [data-view="consent"] .doll { width: 9.500rem; }
+[data-view="learn"] .bubble, [data-view="consent"] .bubble { min-height: 0; }
 .learn { display: grid; gap: 1.1rem; justify-items: center; }
 .invitation { width: min(100%, 38rem); display: grid; gap: .35rem; justify-items: center; text-align: center; padding: 1.5rem 1.6rem 1.3rem; background: linear-gradient(165deg, #FFD75E, var(--turmeric) 55%, #E3A600); color: var(--maroon); border-radius: .3rem; outline: 2px solid var(--maroon); outline-offset: -.6rem; box-shadow: 0 .8rem 1.6rem #1D070566; }
 .invitation h2 { font-size: 2.6rem; }
@@ -184,6 +184,10 @@ textarea { flex: 1; min-width: 0; padding: .6rem .8rem; border-radius: .5rem; bo
 .points li { padding-left: 1.2rem; position: relative; }
 .points li::before { content: ""; position: absolute; left: .15rem; top: .55em; width: .42rem; height: .42rem; border-radius: 50%; background: var(--maroon); }
 .points a { color: var(--maroon); justify-self: start; margin-block: -.5rem; }
+
+/* ---- Before the first line goes out ---- */
+.consent { display: grid; gap: .9rem; max-width: 40rem; margin-inline: auto; }
+.consent h2 { font-size: 1.7rem; }
 
 /* ---- A round ---- */
 .tag { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: .1rem 1rem; width: fit-content; margin: 0 auto .6rem; padding: .3rem 1.3rem; background: var(--turmeric); color: var(--maroon); border-radius: .25rem; }
@@ -359,7 +363,7 @@ th[scope="col"] { color: var(--sand); }
   .sound { margin-top: .1rem; font-size: 1.1rem; }
   .lead { font-size: 1.12rem; }
   [data-view="home"] .doll { width: 9.500rem; }
-  [data-view="learn"] .doll { width: 7rem; }
+  [data-view="learn"] .doll, [data-view="consent"] .doll { width: 7rem; }
   .step { width: calc(88% + 4% * var(--n, 0)); }
   .step .row { gap: .4rem; padding: .5rem .5rem 0; }
   .tile { min-height: 4.9rem; padding: .35rem .2rem; }
