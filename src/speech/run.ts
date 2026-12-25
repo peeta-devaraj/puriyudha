@@ -2,14 +2,14 @@
 // Stage "hear": every clip through Saaras, then each raw take through Prism.
 // Stage "corrected": only the takes whose words were changed, through Prism again.
 import { MAX_ERRORS_IN_A_ROW, MIN_GAP_MS, STOP_STATUSES } from "../settings.ts";
-import type { Candidate, Card, Provenance, RunStatus } from "../core/types.ts";
+import type { Candidate, Card, RunStatus } from "../core/types.ts";
 import { LedgerDamaged } from "../runner/chain.ts";
 import { costMicroInr, LimitReached } from "../runner/ledger.ts";
-import { buildBeliefRequest, callPrism } from "../sarvam/prism.ts";
+import { buildBeliefRequest, callPrism, RequestRefused } from "../sarvam/prism.ts";
 import { ProviderError } from "../sarvam/transport.ts";
 import type { CallOptions } from "../sarvam/transport.ts";
-import { appendSpeechEvent, reserveSpeech, settleSpeech, speechAmount, summariseSpeech } from "./ledger.ts";
-import type { SpeechCall, SpeechLimits, Stage } from "./ledger.ts";
+import { appendSpeechEvent, reserveSpeech, settleSpeech, speechAmount, startStage, summariseSpeech } from "./ledger.ts";
+import type { SpeechCall, SpeechLimits, Stage, StageIdentity } from "./ledger.ts";
 import { hearJobs, linesOfTake, takes } from "./plan.ts";
 import type { Take, TakeLines } from "./plan.ts";
 import { buildHearForm, callSaaras } from "./saaras.ts";
@@ -35,7 +35,7 @@ export type StageInput = {
   fixed: string[][] | null; // corrected texts by take, for the corrected stage
   deck: readonly Card[];
   candidates: readonly Candidate[];
-  identity: { words: Provenance; data_settings_checked: string; fingerprint: string };
+  identity: StageIdentity;
   key: string;
   limits: SpeechLimits;
   ledgerPath: string;
@@ -75,6 +75,17 @@ export function fixedLines(take: Take, fixed: readonly string[][], deck: readonl
   return takeLines(take, fixed[index(take.mode)], fixed[index(take.mode === "translate" ? "codemix" : take.mode)], deck);
 }
 
+// What she would be sent. Null when the lines are more than one request may hold: then
+// nothing is sent, because a shortened explanation would be judged as if it were whole.
+export function requestFor(lines: readonly string[], candidates: readonly Candidate[]): string | null {
+  try {
+    return buildBeliefRequest(lines, candidates);
+  } catch (error) {
+    if (error instanceof RequestRefused) return null;
+    throw error;
+  }
+}
+
 function describe(error: unknown): NonNullable<CallRecord["error"]> {
   if (error instanceof ProviderError) {
     return { kind: error.kind, reason: error.reason, status: error.status, request_id: error.requestId };
@@ -100,7 +111,7 @@ export async function executeStage(input: StageInput): Promise<StageOutput> {
   let errorsInARow = 0;
   let lastStart: number | null = null;
 
-  appendSpeechEvent(ledgerPath, { type: "stage_start", stage, ...input.identity }, now());
+  startStage(ledgerPath, stage, input.identity, now());
 
   // One request: pace it, reserve it, send it, and keep whatever usage came back.
   async function send(cost: SpeechCall, timeoutMs: number, perform: (options: CallOptions) => Promise<{ latencyMs: number; inputTokens: number | null }>) {
@@ -152,8 +163,8 @@ export async function executeStage(input: StageInput): Promise<StageOutput> {
 
   async function decide(lines: TakeLines | null) {
     if (lines === null || lines.lines.length === 0) return;
-    const body = buildBeliefRequest(lines.lines, candidates); // lines and candidates only
-    if (findDecided(store, body)) return;
+    const body = requestFor(lines.lines, candidates); // lines and candidates only
+    if (body === null || findDecided(store, body)) return; // too long is a miss, see score.ts
     await send({ call: "decide", body_bytes: Buffer.byteLength(body, "utf8") }, input.decideTimeoutMs, async (options) => {
       const { answer, latencyMs } = await callPrism(body, options);
       store.decided.push({ body_sha256: sha256(body), probabilities: answer.probabilities, latency_ms: Math.round(latencyMs) });
@@ -162,21 +173,26 @@ export async function executeStage(input: StageInput): Promise<StageOutput> {
     });
   }
 
-  if (stage === "hear") {
-    for (const { slot, mode } of hearJobs()) {
-      const clip = clips.get(slot.name)!;
-      const clip_sha256 = sha256(clip.audio);
-      if (findHeard(store, clip_sha256, mode)) continue;
-      await send({ call: "hear", seconds: clip.seconds }, input.hearTimeoutMs, async (options) => {
-        const { transcript, latencyMs } = await callSaaras(buildHearForm(clip.audio, mode, slot.language), options);
-        store.heard.push({ clip_sha256, mode, transcript, latency_ms: Math.round(latencyMs) });
-        input.save();
-        return { latencyMs, inputTokens: null };
-      });
+  // Whatever goes wrong in here, the stage is closed and its receipt gets written.
+  try {
+    if (stage === "hear") {
+      for (const { slot, mode } of hearJobs()) {
+        const clip = clips.get(slot.name)!;
+        const clip_sha256 = sha256(clip.audio);
+        if (findHeard(store, clip_sha256, mode)) continue;
+        await send({ call: "hear", seconds: clip.seconds }, input.hearTimeoutMs, async (options) => {
+          const { transcript, latencyMs } = await callSaaras(buildHearForm(clip.audio, mode, slot.language), options);
+          store.heard.push({ clip_sha256, mode, transcript, latency_ms: Math.round(latencyMs) });
+          input.save();
+          return { latencyMs, inputTokens: null };
+        });
+      }
+      for (const take of takes()) await decide(rawLines(take, clips, store, deck));
+    } else {
+      for (const take of takes()) await decide(fixedLines(take, input.fixed!, deck));
     }
-    for (const take of takes()) await decide(rawLines(take, clips, store, deck));
-  } else {
-    for (const take of takes()) await decide(fixedLines(take, input.fixed!, deck));
+  } catch {
+    stopReason ??= "internal error";
   }
 
   let status: RunStatus = calls.every((c) => c.error === null) && stopReason === null ? "complete" : "incomplete";

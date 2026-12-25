@@ -24,10 +24,10 @@ import {
   TIMEOUT_MS,
 } from "../src/settings.ts";
 import { checkSpeech } from "../src/speech/gate.ts";
-import { audioMicroInr, SPEECH_LIMIT_NOTE, SPEECH_LIMITS, summariseSpeech } from "../src/speech/ledger.ts";
+import { audioMicroInr, continuationProblems, SPEECH_LIMIT_NOTE, SPEECH_LIMITS, summariseSpeech } from "../src/speech/ledger.ts";
 import { clipSlots, hearJobs, takeLabel, takes } from "../src/speech/plan.ts";
-import { buildSpeechReceipt, speechFingerprint, writeSpeechReceipt } from "../src/speech/receipt.ts";
-import { executeStage, heardTexts } from "../src/speech/run.ts";
+import { buildSpeechReceipt, clipHashes, speechFingerprint, writeSpeechReceipt } from "../src/speech/receipt.ts";
+import { executeStage, fixedLines, heardTexts, requestFor } from "../src/speech/run.ts";
 import type { Clips } from "../src/speech/run.ts";
 import { evaluateSpeech } from "../src/speech/score.ts";
 import type { SpeechEvaluation } from "../src/speech/score.ts";
@@ -95,7 +95,8 @@ function refuse(problems: readonly string[], print: (line: string) => void): num
 
 function dryRun({ root, print }: SpeechDependencies): number {
   const paths = speechPaths(root);
-  const candidates = toCandidates(readDeck(paths.deck));
+  const deck = readDeck(paths.deck);
+  const candidates = toCandidates(deck);
   const jobs = hearJobs();
   const { clips, problems } = readClips(paths.clips);
   const secondsOf = (name: string) => clips.get(name)?.seconds ?? CLIP_MAX_SECONDS;
@@ -130,6 +131,12 @@ function dryRun({ root, print }: SpeechDependencies): number {
     const spent = summariseSpeech(paths.ledger);
     print(`  Attempts left: ${Math.max(0, SPEECH_LIMITS.attempts - spent.attempts)} of ${SPEECH_LIMITS.attempts}`);
     print(`  Local limit left: ${rupees(Math.max(0, SPEECH_LIMITS.budgetMicroInr - spent.microInr))} of ${rupees(SPEECH_LIMITS.budgetMicroInr)}`);
+    if (spent.bound !== null && problems.length === 0) {
+      const changed = continuationProblems(paths.ledger, { words: spent.bound.words, fingerprint: speechFingerprint(deck), clip_sha256s: clipHashes(clips) });
+      for (const problem of changed) print(`  ${problem}`);
+      if (changed.length > 0) print("  Live mode will refuse to start.");
+      healthy = changed.length === 0;
+    }
   } catch (error) {
     healthy = false;
     print(`  ${(error as Error).message}. Live mode will refuse to start.`);
@@ -181,6 +188,7 @@ function readFixed(path: string, clips: Clips, store: Store): { fixed: string[][
 function review({ root, print }: SpeechDependencies): number {
   const paths = speechPaths(root);
   const { clips } = readClips(paths.clips);
+  const deck = readDeck(paths.deck);
   const store = readStore(paths.store);
   const { fixed, problems } = readFixed(paths.sheet, clips, store);
   if (fixed === null) {
@@ -193,7 +201,9 @@ function review({ root, print }: SpeechDependencies): number {
     const heard = heardTexts(take, clips, store) as string[];
     const differs = heard.some((text, n) => text !== fixed[i][n]);
     if (differs) changed++;
-    print(`${takeLabel(take)}: ${differs ? "corrected, would be sent again" : "unchanged, not sent again"}`);
+    const lines = fixedLines(take, fixed, deck)!.lines;
+    const tooLong = lines.length > 0 && requestFor(lines, toCandidates(deck)) === null;
+    print(`${takeLabel(take)}: ${tooLong ? "too long for her, would count as a miss" : differs ? "corrected, would be sent again" : "unchanged, not sent again"}`);
     heard.forEach((text, n) => {
       print(`  heard ${n + 1}: ${text}`);
       if (text !== fixed[i][n]) print(`  fixed ${n + 1}: ${fixed[i][n]}`);
@@ -208,7 +218,7 @@ function review({ root, print }: SpeechDependencies): number {
 function printEvaluation(e: SpeechEvaluation, print: (line: string) => void): void {
   const show = (counts: SpeechEvaluation["as_heard"]) =>
     Object.entries(counts).forEach(([name, c]) => {
-      if (c) print(`  ${name.replaceAll("_", " ")}: ${c.right_first} of ${c.of} right first, ${c.right_and_locked} locked${c.unknown ? `, ${c.unknown} not decided` : ""}`);
+      if (c) print(`  ${name.replaceAll("_", " ")}: ${c.right_first} of ${c.of} right first, ${c.right_and_locked} locked${c.too_long ? `, ${c.too_long} too long for her` : ""}${c.unknown ? `, ${c.unknown} not decided` : ""}`);
     });
   print("Right concept ranked first, transcripts as heard");
   show(e.as_heard);
@@ -242,28 +252,29 @@ async function live(deps: SpeechDependencies, stageFlag: string | undefined): Pr
   }
   const { clips, problems: clipProblems } = readClips(paths.clips);
   problems.push(...clipProblems);
+  // Looked at before the sheet: a changed clip has no transcript, and that would hide the reason.
+  const binding = approval !== null && deck.length > 0 && clipProblems.length === 0
+    ? { words: approval.words, fingerprint: speechFingerprint(deck), clip_sha256s: clipHashes(clips) }
+    : null;
+  const changed = binding === null ? [] : continuationProblems(paths.ledger, binding);
+  problems.push(...changed);
   let fixed: string[][] | null = null;
-  if (stageFlag === "corrected" && clipProblems.length === 0) {
+  if (stageFlag === "corrected" && clipProblems.length === 0 && changed.length === 0) {
     const sheet = readFixed(paths.sheet, clips, store);
     fixed = sheet.fixed;
     problems.push(...sheet.problems);
   }
-  if (approval === null || problems.length > 0) return refuse(problems, print);
+  if (approval === null || binding === null || problems.length > 0) return refuse(problems, print);
   const { stage, limits, words, data_settings_checked } = approval;
 
   const release = takeLock(paths.lock, now());
   if (release === null) return refuse(["Another run is in progress. If you are sure it is not, delete receipts/run.lock"], print);
   try {
-    try {
-      const spent = summariseSpeech(paths.ledger);
-      if (spent.words !== null && spent.words !== words) return refuse([`Earlier speech requests declared ${spent.words}. SPEECH_WORDS must stay the same`], print);
-      if (spent.overruns > 0) return refuse(["An earlier reply used more than was reserved for it. The local limit can no longer be trusted"], print);
-    } catch (error) {
-      return refuse([(error as Error).message], print);
-    }
+    const since = continuationProblems(paths.ledger, binding); // again, now that nobody else can write
+    if (since.length > 0) return refuse(since, print);
 
     const candidates = toCandidates(deck);
-    const identity = { words, data_settings_checked, fingerprint: speechFingerprint(candidates) };
+    const identity = { ...binding, data_settings_checked };
     const startedAt = now();
     const commit = currentCommit(root);
     print(`Speech test, stage "${stage}" started. At most ${limits.attempts} attempts in total.`);
@@ -291,7 +302,13 @@ async function live(deps: SpeechDependencies, stageFlag: string | undefined): Pr
       shouldStop: deps.shouldStop,
     });
 
-    const evaluation = evaluateSpeech(clips, store, fixed, deck, candidates);
+    let evaluation: SpeechEvaluation | null = null;
+    try {
+      evaluation = evaluateSpeech(clips, store, fixed, deck, candidates);
+    } catch {
+      output.status = "incomplete"; // the receipt still gets written, without results
+      output.stopReason ??= "the results could not be worked out";
+    }
     let ledger = null;
     try {
       ledger = summariseSpeech(paths.ledger);
@@ -302,7 +319,7 @@ async function live(deps: SpeechDependencies, stageFlag: string | undefined): Pr
     const path = writeSpeechReceipt(paths.receipts, stage, startedAt, receipt);
 
     print(`Stage "${stage}" ${output.status}${output.stopReason ? `: ${output.stopReason}` : ""}. Requests ${receipt.this_stage.requests}, attempts ${receipt.this_stage.attempts}.`);
-    printEvaluation(evaluation, print);
+    if (evaluation !== null) printEvaluation(evaluation, print);
     print(`Receipt: ${path}`);
     const heard = heardByTake(clips, store);
     if (stage === "hear" && heard !== null) {

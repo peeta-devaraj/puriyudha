@@ -278,6 +278,20 @@ try {
   check("start over: the new round hears only its own line", JSON.parse(heard.at(-1)!).state.heard_so_far.length === 1);
   check("nothing is stored in the browser", (await look("localStorage.length + sessionStorage.length + document.cookie.length")) === 0);
 
+  // A right guess, then a clue she never answers
+  await tell(WRONG_FIRST, "wrong");
+  await tell(THEN_RIGHT, "revised");
+  const before = troubles.length;
+  behave = "fail";
+  await tell("One clue too many.", "failed");
+  behave = "well";
+  await click("finish");
+  const verdict = await text("recognition");
+  check("an unanswered clue: the look back says last successful guess, not where she ended", verdict.startsWith("Her last successful guess was your card, Dynamic programming. She never answered the clue you gave after that") && !verdict.includes("She ended"), verdict);
+  check("an unanswered clue: the line itself says so too", (await text("debrief-lines")).includes("hasn't answered this line"));
+  await shoot("phone-unanswered-clue");
+  troubles.splice(before);
+
   // Everything the page asked for, from the first screen to the last
   const outside = requests.filter((r) => !r.url.startsWith(`${web.origin}/`));
   check("every request went to this computer's own page", outside.length === 0, outside.map((r) => r.url));

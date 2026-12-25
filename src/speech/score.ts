@@ -6,21 +6,23 @@ import { outcomeWithTarget } from "../core/outcomes.ts";
 import type { Candidate, Card } from "../core/types.ts";
 import { nearestRank } from "../runner/score.ts";
 import type { Verdict } from "../runner/score.ts";
-import { buildBeliefRequest } from "../sarvam/prism.ts";
 import { hearJobs, takes } from "./plan.ts";
 import type { Take, TakeLines } from "./plan.ts";
-import { fixedLines, heardTexts, rawLines } from "./run.ts";
+import { fixedLines, heardTexts, rawLines, requestFor } from "./run.ts";
 import type { Clips } from "./run.ts";
 import type { HearMode } from "./saaras.ts";
 import { findDecided, findHeard, sha256 } from "./store.ts";
 import type { Store } from "./store.ts";
 
 function judge(take: Take, lines: TakeLines | null, store: Store, candidates: readonly Candidate[]) {
-  const nothing = { top: null, right_first: null as boolean | null, probabilities: null, decide_ms: null, dropped_clips: lines?.dropped ?? null, silent_clips: lines?.silent ?? null };
+  const nothing = { top: null, right_first: null as boolean | null, probabilities: null, decide_ms: null, lines: lines?.lines.length ?? null, dropped_clips: lines?.dropped ?? null, silent_clips: lines?.silent ?? null };
   if (lines === null) return { ...nothing, outcome: "not_heard" };
   // She was given nothing to go on. That is a miss, not an unknown.
   if (lines.lines.length === 0) return { ...nothing, outcome: "nothing_to_send", right_first: false };
-  const decided = findDecided(store, buildBeliefRequest(lines.lines, candidates));
+  const body = requestFor(lines.lines, candidates);
+  // More than she can be sent. She never heard any of it, so it has no score and is a miss.
+  if (body === null) return { ...nothing, outcome: "too_long", right_first: false };
+  const decided = findDecided(store, body);
   if (!decided) return { ...nothing, outcome: "not_decided" };
   const top = topOption(decided.probabilities);
   return {
@@ -57,7 +59,7 @@ export function evaluateSpeech(clips: Clips, store: Store, fixed: string[][] | n
     if (judged.some((j) => j === null)) return null;
     const right = judged.filter((j) => j!.right_first === true).length;
     const unknown = judged.filter((j) => j!.right_first === null).length;
-    return { right_first: right, right_and_locked: judged.filter((j) => j!.outcome === "right_locked").length, unknown, of: SPEECH_CONCEPTS.length };
+    return { right_first: right, right_and_locked: judged.filter((j) => j!.outcome === "right_locked").length, too_long: judged.filter((j) => j!.outcome === "too_long").length, unknown, of: SPEECH_CONCEPTS.length };
   };
   const counts = (version: "as_heard" | "after_correction") => ({
     english_transcribe: count("transcribe", version),

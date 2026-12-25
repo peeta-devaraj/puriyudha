@@ -69,7 +69,8 @@ test("a request to Saaras holds five fields and no hint", async () => {
 test("a Saaras reply is read strictly", () => {
   assert.equal(parseHearResponse({ transcript: "  one\n two\t" }), "one two");
   assert.equal(parseHearResponse({ transcript: "" }), "");
-  for (const bad of [null, undefined, {}, [], "text", { transcript: 4 }, { transcript: null }, { transcript: "x".repeat(1_001) }]) {
+  assert.equal(parseHearResponse({ transcript: "x".repeat(6_000) }).length, 6_000); // never cut and never thrown away
+  for (const bad of [null, undefined, {}, [], "text", { transcript: 4 }, { transcript: null }]) {
     assert.throws(() => parseHearResponse(bad), { name: "SaarasError" });
   }
 });
@@ -131,7 +132,7 @@ for (const [what, edit] of [
 
 // ---- Money ----
 
-const start = { type: "stage_start", stage: "hear", words: "human-authored", data_settings_checked: "2026-12-25", fingerprint: "a".repeat(64) } as const;
+const start = { type: "stage_start", stage: "hear", words: "human-authored", data_settings_checked: "2026-12-25", fingerprint: "a".repeat(64), clip_sha256s: Array.from({ length: 16 }, () => "b".repeat(64)) } as const;
 const newLedger = () => {
   const path = join(tempFolder(), "speech-ledger.jsonl");
   appendSpeechEvent(path, start, 0);

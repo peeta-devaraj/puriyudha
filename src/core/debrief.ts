@@ -7,7 +7,8 @@ import type { Round } from "./round.ts";
 
 export type Recognition = {
   result: "recognised" | "wrong_concept" | "not_sure" | "nothing_heard";
-  finalGuess: string | null;
+  finalGuess: string | null; // from the last answer she gave
+  unanswered: boolean; // a clue she was given after that and never answered
   firstRightAt: number | null; // which passed-on line she first named the card after
   wrongGuesses: string[]; // concepts she named on the way that were not the card
   movedMostAt: number | null; // an observation about two readings, not a cause
@@ -31,11 +32,36 @@ export function recognitionOf(round: Round): Recognition {
   return {
     result: seen.length === 0 ? "nothing_heard" : finalGuess === null ? "not_sure" : finalGuess === target ? "recognised" : "wrong_concept",
     finalGuess,
+    unanswered: round.lines.some((line) => line.struck === null && line.reading === null),
     firstRightAt: firstRight === -1 ? null : firstRight + 1,
     wrongGuesses: [...new Set(guesses.filter((id): id is string => id !== null && id !== target))],
     movedMostAt,
     movedMostToward: movedMostAt === null ? null : largest > 0,
   };
+}
+
+// Where she ended can only be said when her last clue was answered.
+export function summaryOf(round: Round, nameOf: (id: string) => string): string {
+  const r = recognitionOf(round);
+  const card = round.card.name_en;
+  const guess = r.finalGuess === null ? "" : nameOf(r.finalGuess);
+  const main = r.unanswered
+    ? {
+        recognised: `Her last successful guess was your card, ${card}.`,
+        wrong_concept: `Her last successful guess was ${guess}, and your card was ${card}.`,
+        not_sure: `In her last answer she was unsure, and your card was ${card}.`,
+        nothing_heard: `She never answered your clue, so there is no guess to look back at. Your card was ${card}.`,
+      }[r.result]
+    : {
+        recognised: `Yes. She ended on your card, ${card}.`,
+        wrong_concept: `Not this time. She ended on ${guess}, and your card was ${card}.`,
+        not_sure: `Not quite. She ended unsure, and your card was ${card}.`,
+        nothing_heard: "She didn't get to hear anything about your card.",
+      }[r.result];
+  const silence = r.unanswered && r.result !== "nothing_heard" ? " She never answered the clue you gave after that, so we can't say where she ended." : "";
+  const earlier = r.wrongGuesses.filter((id) => id !== r.finalGuess);
+  const way = earlier.length > 0 ? ` On the way she guessed ${earlier.map(nameOf).join(" and ")}.` : "";
+  return main + silence + way;
 }
 
 // No checker exists yet, so there is one possible answer. A checker may add others

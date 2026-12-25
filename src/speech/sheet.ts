@@ -1,6 +1,6 @@
 // The transcripts as a plain text file the speaker can correct before anything is
 // sent again. Only the "fixed" lines are read back.
-import { TRANSCRIPT_MAX_CHARACTERS } from "../settings.ts";
+import { CORRECTION_MAX_CHARACTERS } from "../settings.ts";
 import { tidyLine } from "../core/lines.ts";
 import { takeLabel } from "./plan.ts";
 import type { Take } from "./plan.ts";
@@ -47,7 +47,7 @@ export function readSheet(text: string, takes: readonly { take: Take; heard: str
       const text = now?.get(`fixed ${i + 1}`);
       if (now?.get(`heard ${i + 1}`) !== original) problems.push(`${at}: the heard line is missing or was changed`);
       if (text === undefined) problems.push(`${at}: the fixed line is missing`);
-      else if ([...text].length > TRANSCRIPT_MAX_CHARACTERS) problems.push(`${at}: the fixed line is too long`);
+      else if (text !== original && [...text].length > CORRECTION_MAX_CHARACTERS) problems.push(`${at}: the fixed line is too long`);
       return text ?? "";
     });
   });

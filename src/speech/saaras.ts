@@ -1,6 +1,6 @@
 // Everything about talking to Saaras. A request holds the sound, the model, the mode
 // and the language spoken. There is no parameter for a concept, a word list or a hint.
-import { HEAR_ENDPOINT, HEAR_MODEL, TRANSCRIPT_MAX_CHARACTERS } from "../settings.ts";
+import { HEAR_ENDPOINT, HEAR_MODEL } from "../settings.ts";
 import { tidyLine } from "../core/lines.ts";
 import type { Language } from "../core/types.ts";
 import { isRetryable, isSeatBudgetExhausted, parseJson, ProviderError, realSleep, retryDelay, safeRequestId, sendOnce } from "../sarvam/transport.ts";
@@ -26,15 +26,12 @@ export function buildHearForm(audio: Buffer, mode: HearMode, language: Language)
   return form;
 }
 
-// An empty transcript is a real answer: she caught no words.
+// An empty transcript is a real answer: she caught no words. A very long one is real
+// too, and was paid for, so it is kept whole. Whether she can take it is decided later.
 export function parseHearResponse(json: unknown): string {
   const transcript = (json as { transcript?: unknown } | null | undefined)?.transcript;
   if (typeof transcript !== "string") throw new SaarasError("invalid_response", { status: 200, reason: "there is no transcript" });
-  const text = tidyLine(transcript);
-  if ([...text].length > TRANSCRIPT_MAX_CHARACTERS) {
-    throw new SaarasError("invalid_response", { status: 200, reason: `the transcript is over ${TRANSCRIPT_MAX_CHARACTERS} characters` });
-  }
-  return text;
+  return tidyLine(transcript);
 }
 
 export type HearResult = { transcript: string; attempts: number; latencyMs: number };

@@ -1,5 +1,5 @@
 // Draws the page from the round. Everything a person typed is set as text, never as HTML.
-import { recognitionOf, factsOf } from "../core/debrief.ts";
+import { factsOf, recognitionOf, summaryOf } from "../core/debrief.ts";
 import { percent } from "../core/doll.ts";
 import { topOption, tornPair } from "../core/belief.ts";
 import { linesLeft, readings, stateOf } from "../core/round.ts";
@@ -139,16 +139,8 @@ export function drawRound(round: Round, nameOf: (id: string) => string, isNewRea
 
 export function drawDebrief(round: Round, nameOf: (id: string) => string): void {
   const r = recognitionOf(round);
-  const card = round.card.name_en;
-  const main = {
-    recognised: `Yes. She ended on your card, ${card}.`,
-    wrong_concept: `Not this time. She ended on ${r.finalGuess ? nameOf(r.finalGuess) : ""}, and your card was ${card}.`,
-    not_sure: `Not quite. She ended unsure, and your card was ${card}.`,
-    nothing_heard: "She didn't get to hear anything about your card.",
-  }[r.result];
-  const earlier = r.wrongGuesses.filter((id) => id !== r.finalGuess);
-  const way = earlier.length > 0 ? ` On the way she guessed ${earlier.map(nameOf).join(" and ")}.` : "";
-  say("recognition", main + way);
+  const summary = summaryOf(round, nameOf);
+  say("recognition", summary);
   let heard = 0;
   $("debrief-lines").replaceChildren(
     ...round.lines.map((line) => {
@@ -167,5 +159,5 @@ export function drawDebrief(round: Round, nameOf: (id: string) => string): void 
     }),
   );
   $<HTMLAnchorElement>("source").href = round.card.source_url;
-  say("live", `Finished. ${main}${way} The facts were not checked.`);
+  say("live", `Finished. ${summary} The facts were not checked.`);
 }
