@@ -4,6 +4,15 @@ Run by the owner on 25 December 2026 at 12:17 IST, stage "hear" only, from commi
 
 **In short:** the connection works, it is fast and cheap, and clear computer-read English kept its meaning in all 8 transcripts. Tamil-English kept it in 7 of 8 in each mode. By the rule written before the run, that supports **a spoken English extra at most**, with typing as the main way to play.
 
+## Closed on 25 December 2026
+
+Dot checked the transcripts, the receipt and all 50 ledger entries, and found the frozen script and clip hashes unchanged. The owner closed the experiment.
+
+- **The strict meaning score stands.** Dot notes that in the "ticket" clip the core idea, first in first out, was not lost.
+- **The second stage and Prism Run 2 won't be run.** They would add little.
+- The ₹1.93 includes a safety margin of 25 percent. At list prices alone it is about ₹1.55. The real bill is still unchecked.
+- The result allows an optional, experimental English microphone. It is not a claim about how well people are heard.
+
 ## Did it work?
 
 | | |
@@ -89,7 +98,7 @@ If a microphone is built, the learner should see what was heard and be able to f
 - Two computer voices, one per language, in clean sound. No accents, noise, hesitation or real microphone.
 - The Tamil lines are written sentences with English terms, not natural mixed speech.
 - Four concepts, two clips each, one run. The counts are far too small for a rate.
-- One judge for meaning, an AI that also wrote the lines. The owner and Dot haven't checked it yet.
+- One judge for meaning, an AI that also wrote the lines. Dot has since checked the transcripts and called the strict score fair.
 
 ## Checking it
 

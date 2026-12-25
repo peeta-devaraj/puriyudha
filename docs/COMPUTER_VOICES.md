@@ -1,6 +1,6 @@
 # Computer-voice check
 
-**Stage "hear" was run on 25 December 2026: see `COMPUTER_VOICES_RESULTS.md`.** The rest of this page is as it was before the run. The owner can't record the 16 clips for the speech test, so Windows' own voices read 16 short AI-written lines instead. Everything else works like the speech test in `SPEECH_TEST.md`.
+**Closed. Stage "hear" was run on 25 December 2026, and the second stage won't be: see `COMPUTER_VOICES_RESULTS.md`.** The rest of this page is as it was before the run. The owner can't record the 16 clips for the speech test, so Windows' own voices read 16 short AI-written lines instead. Everything else works like the speech test in `SPEECH_TEST.md`.
 
 **It can answer:** does Saaras work with our code, how long do hearing and deciding take, and are the transcripts of clear speech good enough for the listener?
 
