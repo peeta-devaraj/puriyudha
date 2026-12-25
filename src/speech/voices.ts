@@ -7,6 +7,7 @@ import { MICRO_INR, SPEECH_MAX_ATTEMPTS, SPEECH_MAX_BUDGET_INR, VOICE_CHECK_MAX_
 import type { Language } from "../core/types.ts";
 import type { SpeechLimits } from "./ledger.ts";
 import { clipSlots } from "./plan.ts";
+import { sha256 } from "./store.ts";
 
 export type Voices = "human" | "computer";
 export const VOICES = {
@@ -28,6 +29,24 @@ export function readVoiceScript(path: string): VoiceScript {
   const wrong = clipSlots().filter(({ name, language }) => typeof script.lines?.[name] !== "string" || typeof script.voices?.[language] !== "string");
   if (script.provenance !== "ai-assisted-development" || wrong.length > 0) throw new Error("The lines for the computer voices are not usable");
   return script;
+}
+
+// What is read out and by which voice, whatever the file looks like around it.
+export const scriptHash = ({ voices, lines }: VoiceScript): string =>
+  sha256(JSON.stringify([voices["ta-en"], voices.en, clipSlots().map(({ name }) => [name, lines[name]])]));
+
+// The script and the 16 sounds were written down and committed before anything was sent.
+export type Frozen = { script_sha256: string; clip_sha256s: Record<string, string> };
+export function frozenProblems(path: string, script_sha256: string, clip_sha256s: readonly string[]): string[] {
+  let frozen: Frozen;
+  try {
+    frozen = JSON.parse(readFileSync(path, "utf8"));
+  } catch {
+    return ["fixtures/computer-voices.frozen.json cannot be read"];
+  }
+  const problems = frozen.script_sha256 === script_sha256 ? [] : ["The lines are not the frozen ones in fixtures/computer-voices.frozen.json"];
+  const changed = clipSlots().filter(({ name }, i) => frozen.clip_sha256s?.[name] !== clip_sha256s[i]).map(({ name }) => name);
+  return changed.length === 0 ? problems : [...problems, `These clips are not the frozen ones: ${changed.join(", ")}`];
 }
 
 export type SpeakJob = { voice: string; text: string; path: string };

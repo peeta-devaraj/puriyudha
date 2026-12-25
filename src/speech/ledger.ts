@@ -21,6 +21,7 @@ export type Binding = {
   words: Provenance;
   fingerprint: string; // the settings and the deck
   clip_sha256s: string[]; // the cleaned sound of every clip, in the planned order
+  script_sha256?: string; // what computer voices read out. People have no script
 };
 export type StageIdentity = Binding & { data_settings_checked: string };
 export type SpeechEvent =
@@ -41,7 +42,8 @@ export const audioMicroInr = (seconds: number) =>
 const SHA256 = /^[0-9a-f]{64}$/;
 const isBinding = (b: Binding) =>
   Object.hasOwn(PROVENANCE_NOTES, b.words) && SHA256.test(b.fingerprint) &&
-  Array.isArray(b.clip_sha256s) && b.clip_sha256s.length === clipSlots().length && b.clip_sha256s.every((sha) => SHA256.test(sha));
+  Array.isArray(b.clip_sha256s) && b.clip_sha256s.length === clipSlots().length && b.clip_sha256s.every((sha) => SHA256.test(sha)) &&
+  (b.script_sha256 === undefined || SHA256.test(b.script_sha256));
 
 // The binding the first request was sent under. Before that, anything may still change.
 function boundBy(records: readonly SpeechRecord[]): Binding | null {
@@ -54,6 +56,7 @@ function bindingProblems(bound: Binding | null, now: Binding): string[] {
   const problems: string[] = [];
   if (now.words !== bound.words) problems.push(`Earlier speech requests declared ${bound.words}. SPEECH_WORDS must stay the same`);
   if (now.fingerprint !== bound.fingerprint) problems.push("The speech settings or the deck changed after the first request was sent. Put them back as they were");
+  if (now.script_sha256 !== bound.script_sha256) problems.push("The lines the computer voices read changed after the first request was sent. Put them back as they were");
   const changed = clipSlots().filter((_, i) => now.clip_sha256s[i] !== bound.clip_sha256s[i]).map(({ name }) => name);
   if (changed.length > 0) problems.push(`These recordings changed after the first request was sent: ${changed.join(", ")}. Put the original ones back`);
   return problems;

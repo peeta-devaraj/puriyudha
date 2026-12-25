@@ -5,6 +5,9 @@ import { dirname, join } from "node:path";
 import { test } from "node:test";
 import { speechPaths } from "../scripts/speech.ts";
 import type { SpeechDependencies } from "../scripts/speech.ts";
+import { clipHashes } from "../src/speech/receipt.ts";
+import { sha256 } from "../src/speech/store.ts";
+import { cleanClip } from "../src/speech/wav.ts";
 import { findForbidden, findNames } from "../src/core/guard.ts";
 import { looksLikeInstruction } from "../src/core/instructions.ts";
 import { isTooLong } from "../src/core/lines.ts";
@@ -12,7 +15,7 @@ import { MICRO_INR } from "../src/settings.ts";
 import { checkSpeech } from "../src/speech/gate.ts";
 import { summariseSpeech } from "../src/speech/ledger.ts";
 import { clipSlots } from "../src/speech/plan.ts";
-import { readVoiceScript, VOICES } from "../src/speech/voices.ts";
+import { readVoiceScript, scriptHash, VOICES } from "../src/speech/voices.ts";
 import type { SpeakJob } from "../src/speech/voices.ts";
 import { card, deck, KEY, readJson, tempFolder } from "./helpers.ts";
 import { CORRECTED, HEAR, speechProject, startSpeech, wav } from "./speech-helpers.ts";
@@ -24,12 +27,18 @@ const writeClips = (folder: string, peak = 8_000) => {
   mkdirSync(folder, { recursive: true });
   clipSlots().forEach(({ name }, i) => writeFileSync(join(folder, `${name}.wav`), wav({ tag: i + 1, peak })));
 };
+const freeze = (mine: ReturnType<typeof speechPaths>) => {
+  const clips = new Map(clipSlots().map(({ name }) => [name, cleanClip(readFileSync(join(mine.clips, `${name}.wav`)))]));
+  const shas = clipHashes(clips);
+  writeFileSync(mine.frozen, JSON.stringify({ script_sha256: scriptHash(readVoiceScript(mine.script)), clip_sha256s: Object.fromEntries(clipSlots().map(({ name }, i) => [name, shas[i]])) }));
+};
 function both() {
   const project = speechProject();
   const mine = speechPaths(project.root, "computer");
   mkdirSync(dirname(mine.script), { recursive: true });
   copyFileSync(FIXTURE, mine.script);
   writeClips(mine.clips, 7_000);
+  freeze(mine);
   Object.assign(project.env, { APPROVED_VOICE_CHECK_BUDGET_INR: "3" });
   const receipt = () => readJson(join(mine.receipts, readdirSync(mine.receipts).filter((f) => f.endsWith(".json")).sort((a, b) => a.slice(-22).localeCompare(b.slice(-22))).at(-1)!));
   return { project, mine, receipt };
@@ -147,6 +156,65 @@ test("the review shows what was read beside what was heard, and corrections stil
   assert.equal(project.output[at + 1], "  heard 2: zqx transcribe 15 vvk");
   writeFileSync(mine.sheet, readFileSync(mine.sheet, "utf8").replace("fixed 2: zqx transcribe 15 vvk", `fixed 2: ${lines["queue.en.2"]}`));
   assert.deepEqual([(await startSpeech(project, [...CORRECTED, ...COMPUTER])).decides.length], [1]);
+});
+
+// ---- Frozen before anything is sent ----
+
+const reword = (path: string) => {
+  const script = readJson(path);
+  script.lines["queue.en.2"] += " Always.";
+  writeFileSync(path, JSON.stringify(script));
+};
+test("the committed freeze is the committed script, with a sound for every clip", () => {
+  const frozen = readJson(join(dirname(FIXTURE), "computer-voices.frozen.json"));
+  assert.equal(frozen.script_sha256, scriptHash(readVoiceScript(FIXTURE)));
+  assert.deepEqual(Object.keys(frozen.clip_sha256s), clipSlots().map(({ name }) => name));
+  assert.equal(new Set(Object.values(frozen.clip_sha256s).filter((sha) => /^[0-9a-f]{64}$/.test(sha as string))).size, 16);
+});
+for (const [what, spoil, reason] of [
+  ["a line is reworded", (m) => reword(m.script), /lines are not the frozen ones/],
+  ["another voice is named", (m) => writeFileSync(m.script, readFileSync(m.script, "utf8").replace("Microsoft Heera", "Microsoft Ravi")), /lines are not the frozen ones/],
+  ["a clip is remade", (m) => writeFileSync(join(m.clips, "queue.en.2.wav"), wav({ tag: 16, peak: 9_000 })), /clips are not the frozen ones: queue\.en\.2/],
+  ["nothing was frozen", (m) => writeFileSync(m.frozen, ""), /frozen\.json cannot be read/],
+  ["the script cannot be used", (m) => writeFileSync(m.script, "{}"), /not usable/],
+] as [string, (m: ReturnType<typeof speechPaths>) => void, RegExp][]) {
+  test(`nothing is sent when ${what}`, async () => {
+    const { project, mine } = both();
+    spoil(mine);
+    const dry = await startSpeech(project, COMPUTER);
+    assert.deepEqual([dry.exitCode, dry.calls.length], [1, 0]);
+    assert.match(project.output.join("\n"), /Live mode will refuse to start/);
+    project.output.length = 0;
+    const { calls, exitCode } = await startSpeech(project, [...HEAR, ...COMPUTER]);
+    assert.deepEqual([calls.length, exitCode, existsSync(mine.ledger)], [0, 2, false]);
+    assert.match(project.output.join("\n"), reason);
+  });
+}
+test("the ledger and the receipt name the script before the first reservation", async () => {
+  const { project, mine, receipt } = both();
+  await startSpeech(project, [...HEAR, ...COMPUTER]);
+  const [first, second] = readFileSync(mine.ledger, "utf8").split("\n").slice(0, 2).map((line) => JSON.parse(line));
+  assert.deepEqual([first.type, second.type, first.script_sha256], ["stage_start", "reserve", scriptHash(readVoiceScript(mine.script))]);
+  assert.equal(receipt().script_sha256, first.script_sha256);
+  await startSpeech(project, HEAR);
+  assert.equal("script_sha256" in readJson(project.receipts().at(-1)!), false); // a person has no script
+});
+test("freezing a new script later does not get past the ledger", async () => {
+  const { project, mine } = both();
+  await startSpeech(project, [...HEAR, ...COMPUTER]);
+  reword(mine.script);
+  freeze(mine);
+  project.output.length = 0;
+  const { calls, exitCode } = await startSpeech(project, [...CORRECTED, ...COMPUTER]);
+  assert.deepEqual([calls.length, exitCode], [0, 2]);
+  assert.match(project.output.join("\n"), /lines the computer voices read changed/);
+});
+test("a ledger with a senseless script hash is not trusted", async () => {
+  const { project, mine } = both();
+  await startSpeech(project, [...HEAR, ...COMPUTER]);
+  const [first] = readFileSync(mine.ledger, "utf8").split("\n");
+  writeFileSync(mine.ledger, `${JSON.stringify({ ...JSON.parse(first), script_sha256: "x" })}\n`);
+  assert.throws(() => summariseSpeech(mine.ledger), /does not say what the stage was made of/);
 });
 
 // ---- Making the clips ----

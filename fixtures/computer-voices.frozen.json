@@ -1,0 +1,23 @@
+{
+  "frozen_at": "2026-12-25",
+  "note": "Written before any clip was sent. The hashes are of the cleaned sound, the bytes Saaras gets.",
+  "script_sha256": "9b76b10d53c104b7a0c239d4ecb552c438c879702bfbc76bbd08765ffef6ebcf",
+  "clip_sha256s": {
+    "overfitting.ta-en.1": "6d50e096679fd2464fcbc9def1dd7f8ce4927075511250adec45a285fb06a38c",
+    "overfitting.ta-en.2": "59cda560a10d490c09f656c04c0e2e84b36e46f2c7baadb948f1b2408b4b5e76",
+    "overfitting.en.1": "1a714b08b5e170e355223d891d8e1b4f3bc17a005a0e4f67dde82792b083958d",
+    "overfitting.en.2": "533cc9f48820ab4ee80038c6a02fb1fc833bd3e60c9f5b5c5be11982119ea43a",
+    "precision.ta-en.1": "f8433098618eba173d9c3031832d0d57c03bb1950be14c435406246cfcdd1b62",
+    "precision.ta-en.2": "35de76af804f614a4ffa44005da8aab24851e5cc22ceb78354c31d9d8042c7d9",
+    "precision.en.1": "12f4cf016c25b30d0ed26de7f99257a280e75b891d344ae93a6c293dc4dcf798",
+    "precision.en.2": "a0ae08debd3e3dd7356807d4ab01b5f171957db104503d5c6772545ab8d94008",
+    "recursion.ta-en.1": "096b20666e85978ba67fed8ce2ee48f0c394b5ce40a14cda80e1bebb6eb68c37",
+    "recursion.ta-en.2": "405f8b616832509b343b979d1293be1730f20eb39cc4b8dc35bb2bcb213841df",
+    "recursion.en.1": "8581881203b9d0118064c8c6905d545b317dd7d6a18fac7ea2b3b9418cc6b228",
+    "recursion.en.2": "05f86c53109ddca481ddcd6dc509bb7b2512d124290b5945740f7e1a138b619b",
+    "queue.ta-en.1": "05c3ee0bee657b7ffe617bd0f387539cb488d9da439f744f2272dbf30e6260af",
+    "queue.ta-en.2": "458af9577c416853cec483ae8998339a3e7f3a477414cc88f300f8ee4ec0c9c6",
+    "queue.en.1": "bc5247a3c8fbea93fb21bfe121c66c7c273771cb5982e8d9ae21eaf2d57416e9",
+    "queue.en.2": "1c0a1752b008038e6d3aa0e67d29de7ce7e171fcd6113c974273743ba0ca18ce"
+  }
+}

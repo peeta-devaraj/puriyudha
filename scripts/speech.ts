@@ -27,6 +27,7 @@ import {
 } from "../src/settings.ts";
 import { checkSpeech } from "../src/speech/gate.ts";
 import { audioMicroInr, continuationProblems, SPEECH_LIMIT_NOTE, summariseSpeech } from "../src/speech/ledger.ts";
+import type { Binding } from "../src/speech/ledger.ts";
 import { clipSlots, hearJobs, takeLabel, takes } from "../src/speech/plan.ts";
 import { buildSpeechReceipt, clipHashes, speechFingerprint, writeSpeechReceipt } from "../src/speech/receipt.ts";
 import { executeStage, fixedLines, heardTexts, requestFor } from "../src/speech/run.ts";
@@ -36,7 +37,7 @@ import type { SpeechEvaluation } from "../src/speech/score.ts";
 import { readSheet, writeSheet } from "../src/speech/sheet.ts";
 import { readStore, writeStore } from "../src/speech/store.ts";
 import type { Store } from "../src/speech/store.ts";
-import { limitsFor, readVoiceScript, speakOnWindows, VOICES } from "../src/speech/voices.ts";
+import { frozenProblems, limitsFor, readVoiceScript, scriptHash, speakOnWindows, VOICES } from "../src/speech/voices.ts";
 import type { SpeakJob, Voices } from "../src/speech/voices.ts";
 import { cleanClip, ClipRefused } from "../src/speech/wav.ts";
 import type { Clip } from "../src/speech/wav.ts";
@@ -65,6 +66,7 @@ export function speechPaths(root: string, voices: Voices = "human") {
   return {
     deck: join(root, "src", "decks", "cs-ml.json"),
     script: join(root, "fixtures", "computer-voices.json"),
+    frozen: join(root, "fixtures", "computer-voices.frozen.json"),
     recordings: join(mine, "recordings"),
     clips: join(mine, "clips"),
     store: join(mine, "results.json"),
@@ -93,6 +95,18 @@ function readClips(folder: string): { clips: Clips; problems: string[] } {
     }
   }
   return { clips, problems };
+}
+
+// What this run would be fixed to, and whether it is the set that was frozen for it.
+function bind(paths: ReturnType<typeof speechPaths>, voices: Voices, words: Binding["words"], deck: readonly Card[], clips: Clips) {
+  const binding: Binding = { words, fingerprint: speechFingerprint(deck, voices), clip_sha256s: clipHashes(clips) };
+  if (voices === "human") return { binding, problems: [] };
+  try {
+    binding.script_sha256 = scriptHash(readVoiceScript(paths.script));
+  } catch (error) {
+    return { binding: null, problems: [(error as Error).message] };
+  }
+  return { binding, problems: frozenProblems(paths.frozen, binding.script_sha256, binding.clip_sha256s) };
 }
 
 function refuse(problems: readonly string[], print: (line: string) => void): number {
@@ -143,8 +157,10 @@ function dryRun({ root, print }: SpeechDependencies, voices: Voices): number {
     const spent = summariseSpeech(paths.ledger);
     print(`  Attempts left: ${Math.max(0, limits.attempts - spent.attempts)} of ${limits.attempts}`);
     print(`  Local limit left: ${rupees(Math.max(0, limits.budgetMicroInr - spent.microInr))} of ${rupees(limits.budgetMicroInr)}`);
-    if (spent.bound !== null && problems.length === 0) {
-      const changed = continuationProblems(paths.ledger, { words: spent.bound.words, fingerprint: speechFingerprint(deck, voices), clip_sha256s: clipHashes(clips) });
+    if (problems.length === 0) {
+      const { binding, problems: unfrozen } = bind(paths, voices, spent.bound?.words ?? "ai-assisted-development", deck, clips);
+      if (voices === "computer" && unfrozen.length === 0) print("  The script and all 16 clips are the frozen ones");
+      const changed = [...unfrozen, ...(binding ? continuationProblems(paths.ledger, binding) : [])];
       for (const problem of changed) print(`  ${problem}`);
       if (changed.length > 0) print("  Live mode will refuse to start.");
       healthy = changed.length === 0;
@@ -287,10 +303,10 @@ async function live(deps: SpeechDependencies, stageFlag: string | undefined, voi
   const { clips, problems: clipProblems } = readClips(paths.clips);
   problems.push(...clipProblems);
   // Looked at before the sheet: a changed clip has no transcript, and that would hide the reason.
-  const binding = approval !== null && deck.length > 0 && clipProblems.length === 0
-    ? { words: approval.words, fingerprint: speechFingerprint(deck, voices), clip_sha256s: clipHashes(clips) }
-    : null;
-  const changed = binding === null ? [] : continuationProblems(paths.ledger, binding);
+  const { binding, problems: unfrozen } = approval !== null && deck.length > 0 && clipProblems.length === 0
+    ? bind(paths, voices, approval.words, deck, clips)
+    : { binding: null, problems: [] };
+  const changed = [...unfrozen, ...(binding === null ? [] : continuationProblems(paths.ledger, binding))];
   problems.push(...changed);
   let fixed: string[][] | null = null;
   if (stageFlag === "corrected" && clipProblems.length === 0 && changed.length === 0) {
