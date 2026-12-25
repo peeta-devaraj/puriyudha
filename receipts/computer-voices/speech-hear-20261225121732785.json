@@ -1,0 +1,812 @@
+{
+  "test": "computer-voice check",
+  "voices": "computer",
+  "voices_note": "Computer voices read these lines. Nobody spoke them, so this says nothing about how well people are understood, and it cannot pass the speech test.",
+  "stage": "hear",
+  "source": "live",
+  "status": "complete",
+  "stopped_because": null,
+  "started_at": "2026-12-25T12:17:32.785+05:30",
+  "commit": {
+    "sha": "a6014be75f00f81d30e2c4b3feac85137be0a593",
+    "uncommittedChanges": false
+  },
+  "words": "ai-assisted-development",
+  "fingerprint": "17d587106cd4f038f9f9854341c92a35f8d5c203cc19ce3d7087be9d323321cd",
+  "clip_sha256s": [
+    "6d50e096679fd2464fcbc9def1dd7f8ce4927075511250adec45a285fb06a38c",
+    "59cda560a10d490c09f656c04c0e2e84b36e46f2c7baadb948f1b2408b4b5e76",
+    "1a714b08b5e170e355223d891d8e1b4f3bc17a005a0e4f67dde82792b083958d",
+    "533cc9f48820ab4ee80038c6a02fb1fc833bd3e60c9f5b5c5be11982119ea43a",
+    "f8433098618eba173d9c3031832d0d57c03bb1950be14c435406246cfcdd1b62",
+    "35de76af804f614a4ffa44005da8aab24851e5cc22ceb78354c31d9d8042c7d9",
+    "12f4cf016c25b30d0ed26de7f99257a280e75b891d344ae93a6c293dc4dcf798",
+    "a0ae08debd3e3dd7356807d4ab01b5f171957db104503d5c6772545ab8d94008",
+    "096b20666e85978ba67fed8ce2ee48f0c394b5ce40a14cda80e1bebb6eb68c37",
+    "405f8b616832509b343b979d1293be1730f20eb39cc4b8dc35bb2bcb213841df",
+    "8581881203b9d0118064c8c6905d545b317dd7d6a18fac7ea2b3b9418cc6b228",
+    "05f86c53109ddca481ddcd6dc509bb7b2512d124290b5945740f7e1a138b619b",
+    "05c3ee0bee657b7ffe617bd0f387539cb488d9da439f744f2272dbf30e6260af",
+    "458af9577c416853cec483ae8998339a3e7f3a477414cc88f300f8ee4ec0c9c6",
+    "bc5247a3c8fbea93fb21bfe121c66c7c273771cb5982e8d9ae21eaf2d57416e9",
+    "1c0a1752b008038e6d3aa0e67d29de7ce7e171fcd6113c974273743ba0ca18ce"
+  ],
+  "script_sha256": "9b76b10d53c104b7a0c239d4ecb552c438c879702bfbc76bbd08765ffef6ebcf",
+  "data_settings_checked": "2026-12-25",
+  "words_note": "Read or adapted from AI-written text. It can show that speech reaches the listener. It is not evidence about how people explain things.",
+  "clips": [
+    {
+      "name": "overfitting.ta-en.1",
+      "seconds": 6.93
+    },
+    {
+      "name": "overfitting.ta-en.2",
+      "seconds": 5.72
+    },
+    {
+      "name": "overfitting.en.1",
+      "seconds": 7.53
+    },
+    {
+      "name": "overfitting.en.2",
+      "seconds": 4.82
+    },
+    {
+      "name": "precision.ta-en.1",
+      "seconds": 8.44
+    },
+    {
+      "name": "precision.ta-en.2",
+      "seconds": 6.97
+    },
+    {
+      "name": "precision.en.1",
+      "seconds": 6.87
+    },
+    {
+      "name": "precision.en.2",
+      "seconds": 7.53
+    },
+    {
+      "name": "recursion.ta-en.1",
+      "seconds": 8.58
+    },
+    {
+      "name": "recursion.ta-en.2",
+      "seconds": 8.43
+    },
+    {
+      "name": "recursion.en.1",
+      "seconds": 7.06
+    },
+    {
+      "name": "recursion.en.2",
+      "seconds": 8.52
+    },
+    {
+      "name": "queue.ta-en.1",
+      "seconds": 8.22
+    },
+    {
+      "name": "queue.ta-en.2",
+      "seconds": 7.41
+    },
+    {
+      "name": "queue.en.1",
+      "seconds": 6.79
+    },
+    {
+      "name": "queue.en.2",
+      "seconds": 6.31
+    }
+  ],
+  "this_stage": {
+    "requests": 36,
+    "attempts": 36,
+    "calls": [
+      {
+        "call": "hear",
+        "attempts": 1,
+        "latency_ms": 582,
+        "error": null,
+        "overrun": null
+      },
+      {
+        "call": "hear",
+        "attempts": 1,
+        "latency_ms": 590,
+        "error": null,
+        "overrun": null
+      },
+      {
+        "call": "hear",
+        "attempts": 1,
+        "latency_ms": 185,
+        "error": null,
+        "overrun": null
+      },
+      {
+        "call": "hear",
+        "attempts": 1,
+        "latency_ms": 272,
+        "error": null,
+        "overrun": null
+      },
+      {
+        "call": "hear",
+        "attempts": 1,
+        "latency_ms": 252,
+        "error": null,
+        "overrun": null
+      },
+      {
+        "call": "hear",
+        "attempts": 1,
+        "latency_ms": 251,
+        "error": null,
+        "overrun": null
+      },
+      {
+        "call": "hear",
+        "attempts": 1,
+        "latency_ms": 249,
+        "error": null,
+        "overrun": null
+      },
+      {
+        "call": "hear",
+        "attempts": 1,
+        "latency_ms": 279,
+        "error": null,
+        "overrun": null
+      },
+      {
+        "call": "hear",
+        "attempts": 1,
+        "latency_ms": 327,
+        "error": null,
+        "overrun": null
+      },
+      {
+        "call": "hear",
+        "attempts": 1,
+        "latency_ms": 222,
+        "error": null,
+        "overrun": null
+      },
+      {
+        "call": "hear",
+        "attempts": 1,
+        "latency_ms": 308,
+        "error": null,
+        "overrun": null
+      },
+      {
+        "call": "hear",
+        "attempts": 1,
+        "latency_ms": 236,
+        "error": null,
+        "overrun": null
+      },
+      {
+        "call": "hear",
+        "attempts": 1,
+        "latency_ms": 522,
+        "error": null,
+        "overrun": null
+      },
+      {
+        "call": "hear",
+        "attempts": 1,
+        "latency_ms": 414,
+        "error": null,
+        "overrun": null
+      },
+      {
+        "call": "hear",
+        "attempts": 1,
+        "latency_ms": 212,
+        "error": null,
+        "overrun": null
+      },
+      {
+        "call": "hear",
+        "attempts": 1,
+        "latency_ms": 257,
+        "error": null,
+        "overrun": null
+      },
+      {
+        "call": "hear",
+        "attempts": 1,
+        "latency_ms": 272,
+        "error": null,
+        "overrun": null
+      },
+      {
+        "call": "hear",
+        "attempts": 1,
+        "latency_ms": 317,
+        "error": null,
+        "overrun": null
+      },
+      {
+        "call": "hear",
+        "attempts": 1,
+        "latency_ms": 442,
+        "error": null,
+        "overrun": null
+      },
+      {
+        "call": "hear",
+        "attempts": 1,
+        "latency_ms": 184,
+        "error": null,
+        "overrun": null
+      },
+      {
+        "call": "hear",
+        "attempts": 1,
+        "latency_ms": 312,
+        "error": null,
+        "overrun": null
+      },
+      {
+        "call": "hear",
+        "attempts": 1,
+        "latency_ms": 242,
+        "error": null,
+        "overrun": null
+      },
+      {
+        "call": "hear",
+        "attempts": 1,
+        "latency_ms": 309,
+        "error": null,
+        "overrun": null
+      },
+      {
+        "call": "hear",
+        "attempts": 1,
+        "latency_ms": 414,
+        "error": null,
+        "overrun": null
+      },
+      {
+        "call": "decide",
+        "attempts": 1,
+        "latency_ms": 125,
+        "error": null,
+        "overrun": null
+      },
+      {
+        "call": "decide",
+        "attempts": 1,
+        "latency_ms": 92,
+        "error": null,
+        "overrun": null
+      },
+      {
+        "call": "decide",
+        "attempts": 1,
+        "latency_ms": 78,
+        "error": null,
+        "overrun": null
+      },
+      {
+        "call": "decide",
+        "attempts": 1,
+        "latency_ms": 84,
+        "error": null,
+        "overrun": null
+      },
+      {
+        "call": "decide",
+        "attempts": 1,
+        "latency_ms": 82,
+        "error": null,
+        "overrun": null
+      },
+      {
+        "call": "decide",
+        "attempts": 1,
+        "latency_ms": 77,
+        "error": null,
+        "overrun": null
+      },
+      {
+        "call": "decide",
+        "attempts": 1,
+        "latency_ms": 83,
+        "error": null,
+        "overrun": null
+      },
+      {
+        "call": "decide",
+        "attempts": 1,
+        "latency_ms": 78,
+        "error": null,
+        "overrun": null
+      },
+      {
+        "call": "decide",
+        "attempts": 1,
+        "latency_ms": 76,
+        "error": null,
+        "overrun": null
+      },
+      {
+        "call": "decide",
+        "attempts": 1,
+        "latency_ms": 76,
+        "error": null,
+        "overrun": null
+      },
+      {
+        "call": "decide",
+        "attempts": 1,
+        "latency_ms": 79,
+        "error": null,
+        "overrun": null
+      },
+      {
+        "call": "decide",
+        "attempts": 1,
+        "latency_ms": 79,
+        "error": null,
+        "overrun": null
+      }
+    ]
+  },
+  "local_budget": {
+    "note": "An estimated limit kept on this computer, from audio seconds, request sizes and list prices before GST. It is not a Sarvam billing cap, and the real bill can pass it.",
+    "approved_inr": 3,
+    "attempts_so_far": 36,
+    "attempts_allowed": 60,
+    "estimated_inr_so_far": 1.932905,
+    "replies_over_their_reservation": 0
+  },
+  "results": {
+    "pass_mark": "none, because nobody spoke",
+    "verdict": null,
+    "as_heard": {
+      "english_transcribe": {
+        "right_first": 4,
+        "right_and_locked": 3,
+        "too_long": 0,
+        "unknown": 0,
+        "of": 4
+      },
+      "tamil_english_codemix": {
+        "right_first": 4,
+        "right_and_locked": 3,
+        "too_long": 0,
+        "unknown": 0,
+        "of": 4
+      },
+      "tamil_english_translate": {
+        "right_first": 4,
+        "right_and_locked": 3,
+        "too_long": 0,
+        "unknown": 0,
+        "of": 4
+      }
+    },
+    "after_correction": {
+      "english_transcribe": null,
+      "tamil_english_codemix": null,
+      "tamil_english_translate": null
+    },
+    "clips_corrected": null,
+    "takes_where_correction_changed_the_top": null,
+    "hearing_ms": {
+      "codemix": {
+        "count": 8,
+        "p50": 312,
+        "slowest": 582
+      },
+      "translate": {
+        "count": 8,
+        "p50": 257,
+        "slowest": 590
+      },
+      "transcribe": {
+        "count": 8,
+        "p50": 272,
+        "slowest": 414
+      }
+    },
+    "deciding_ms": {
+      "count": 12,
+      "p50": 79,
+      "slowest": 125
+    },
+    "slow": false,
+    "takes": [
+      {
+        "concept": "overfitting",
+        "language": "ta-en",
+        "mode": "codemix",
+        "as_heard": {
+          "top": "overfitting",
+          "right_first": true,
+          "probabilities": {
+            "accuracy": 0.0036754778120666742,
+            "data_leakage": 0.012053266167640686,
+            "dynamic_programming": 0.004109938163310289,
+            "linked_list": 0.004190104082226753,
+            "loop": 0.004679394420236349,
+            "not_enough_yet": 0.004184992518275976,
+            "overfitting": 0.9425784349441528,
+            "precision": 0.00416740495711565,
+            "queue": 0.004188825376331806,
+            "recall": 0.0038046687841415405,
+            "recursion": 0.00442225718870759,
+            "stack": 0.0040147313848137856,
+            "underfitting": 0.003930596634745598
+          },
+          "decide_ms": 125,
+          "lines": 2,
+          "dropped_clips": 0,
+          "silent_clips": 0,
+          "outcome": "right_locked"
+        },
+        "clips_corrected": null,
+        "after_correction": null,
+        "correction_changed_the_top": null
+      },
+      {
+        "concept": "overfitting",
+        "language": "ta-en",
+        "mode": "translate",
+        "as_heard": {
+          "top": "overfitting",
+          "right_first": true,
+          "probabilities": {
+            "accuracy": 0.003962441347539425,
+            "data_leakage": 0.011013681069016457,
+            "dynamic_programming": 0.004467345308512449,
+            "linked_list": 0.004879541229456663,
+            "loop": 0.00508709903806448,
+            "not_enough_yet": 0.004420152865350246,
+            "overfitting": 0.9387720823287964,
+            "precision": 0.004391513764858246,
+            "queue": 0.004787645768374205,
+            "recall": 0.003879402531310916,
+            "recursion": 0.004990380723029375,
+            "stack": 0.005047510843724012,
+            "underfitting": 0.004301188979297876
+          },
+          "decide_ms": 92,
+          "lines": 2,
+          "dropped_clips": 0,
+          "silent_clips": 0,
+          "outcome": "right_locked"
+        },
+        "clips_corrected": null,
+        "after_correction": null,
+        "correction_changed_the_top": null
+      },
+      {
+        "concept": "overfitting",
+        "language": "en",
+        "mode": "transcribe",
+        "as_heard": {
+          "top": "overfitting",
+          "right_first": true,
+          "probabilities": {
+            "accuracy": 0.0033781633246690035,
+            "data_leakage": 0.030078018084168434,
+            "dynamic_programming": 0.004028845112770796,
+            "linked_list": 0.0042116399854421616,
+            "loop": 0.004108557477593422,
+            "not_enough_yet": 0.0036684167571365833,
+            "overfitting": 0.9273137450218201,
+            "precision": 0.0035492638126015663,
+            "queue": 0.004213054198771715,
+            "recall": 0.0034362871665507555,
+            "recursion": 0.004477252252399921,
+            "stack": 0.003870601998642087,
+            "underfitting": 0.0036661785561591387
+          },
+          "decide_ms": 78,
+          "lines": 2,
+          "dropped_clips": 0,
+          "silent_clips": 0,
+          "outcome": "right_locked"
+        },
+        "clips_corrected": null,
+        "after_correction": null,
+        "correction_changed_the_top": null
+      },
+      {
+        "concept": "precision",
+        "language": "ta-en",
+        "mode": "codemix",
+        "as_heard": {
+          "top": "precision",
+          "right_first": true,
+          "probabilities": {
+            "accuracy": 0.015663938596844673,
+            "data_leakage": 0.003405029186978936,
+            "dynamic_programming": 0.003518266137689352,
+            "linked_list": 0.0035024648532271385,
+            "loop": 0.0033227531239390373,
+            "not_enough_yet": 0.00464213639497757,
+            "overfitting": 0.0034573315642774105,
+            "precision": 0.7664992213249207,
+            "queue": 0.00349829881452024,
+            "recall": 0.18217623233795166,
+            "recursion": 0.0036193840205669403,
+            "stack": 0.0034295362420380116,
+            "underfitting": 0.00326545350253582
+          },
+          "decide_ms": 84,
+          "lines": 2,
+          "dropped_clips": 0,
+          "silent_clips": 0,
+          "outcome": "right_unlocked"
+        },
+        "clips_corrected": null,
+        "after_correction": null,
+        "correction_changed_the_top": null
+      },
+      {
+        "concept": "precision",
+        "language": "ta-en",
+        "mode": "translate",
+        "as_heard": {
+          "top": "precision",
+          "right_first": true,
+          "probabilities": {
+            "accuracy": 0.0044090463779866695,
+            "data_leakage": 0.0037697043735533953,
+            "dynamic_programming": 0.0038076855707913637,
+            "linked_list": 0.003596637863665819,
+            "loop": 0.003659637179225683,
+            "not_enough_yet": 0.0047437334433197975,
+            "overfitting": 0.003301669377833605,
+            "precision": 0.7481703758239746,
+            "queue": 0.003501440631225705,
+            "recall": 0.21016350388526917,
+            "recursion": 0.0037000649608671665,
+            "stack": 0.0037332409992814064,
+            "underfitting": 0.003443213179707527
+          },
+          "decide_ms": 82,
+          "lines": 2,
+          "dropped_clips": 0,
+          "silent_clips": 0,
+          "outcome": "right_unlocked"
+        },
+        "clips_corrected": null,
+        "after_correction": null,
+        "correction_changed_the_top": null
+      },
+      {
+        "concept": "precision",
+        "language": "en",
+        "mode": "transcribe",
+        "as_heard": {
+          "top": "precision",
+          "right_first": true,
+          "probabilities": {
+            "accuracy": 0.004436667542904615,
+            "data_leakage": 0.0030421174596995115,
+            "dynamic_programming": 0.0034675339702516794,
+            "linked_list": 0.0033574660774320364,
+            "loop": 0.0032754894345998764,
+            "not_enough_yet": 0.0034518023021519184,
+            "overfitting": 0.003109605750069022,
+            "precision": 0.7309647798538208,
+            "queue": 0.0033854518551379442,
+            "recall": 0.23165667057037354,
+            "recursion": 0.0032755895517766476,
+            "stack": 0.003483762498944998,
+            "underfitting": 0.0030931374058127403
+          },
+          "decide_ms": 77,
+          "lines": 2,
+          "dropped_clips": 0,
+          "silent_clips": 0,
+          "outcome": "right_unlocked"
+        },
+        "clips_corrected": null,
+        "after_correction": null,
+        "correction_changed_the_top": null
+      },
+      {
+        "concept": "recursion",
+        "language": "ta-en",
+        "mode": "codemix",
+        "as_heard": {
+          "top": "recursion",
+          "right_first": true,
+          "probabilities": {
+            "accuracy": 0.003705899231135845,
+            "data_leakage": 0.003851585555821657,
+            "dynamic_programming": 0.0037346803583204746,
+            "linked_list": 0.0038539955858141184,
+            "loop": 0.0037896744906902313,
+            "not_enough_yet": 0.004437411669641733,
+            "overfitting": 0.0038284994661808014,
+            "precision": 0.0037132578436285257,
+            "queue": 0.0037876509595662355,
+            "recall": 0.004021672531962395,
+            "recursion": 0.9535467028617859,
+            "stack": 0.0037502129562199116,
+            "underfitting": 0.0039788237772881985
+          },
+          "decide_ms": 83,
+          "lines": 2,
+          "dropped_clips": 0,
+          "silent_clips": 0,
+          "outcome": "right_locked"
+        },
+        "clips_corrected": null,
+        "after_correction": null,
+        "correction_changed_the_top": null
+      },
+      {
+        "concept": "recursion",
+        "language": "ta-en",
+        "mode": "translate",
+        "as_heard": {
+          "top": "recursion",
+          "right_first": true,
+          "probabilities": {
+            "accuracy": 0.004913732875138521,
+            "data_leakage": 0.004939668346196413,
+            "dynamic_programming": 0.005147584248334169,
+            "linked_list": 0.004632112104445696,
+            "loop": 0.005062059033662081,
+            "not_enough_yet": 0.005465712398290634,
+            "overfitting": 0.005041169933974743,
+            "precision": 0.005051950458437204,
+            "queue": 0.004810758400708437,
+            "recall": 0.004937483463436365,
+            "recursion": 0.9402574896812439,
+            "stack": 0.0046935128048062325,
+            "underfitting": 0.005046711303293705
+          },
+          "decide_ms": 78,
+          "lines": 2,
+          "dropped_clips": 0,
+          "silent_clips": 0,
+          "outcome": "right_locked"
+        },
+        "clips_corrected": null,
+        "after_correction": null,
+        "correction_changed_the_top": null
+      },
+      {
+        "concept": "recursion",
+        "language": "en",
+        "mode": "transcribe",
+        "as_heard": {
+          "top": "recursion",
+          "right_first": true,
+          "probabilities": {
+            "accuracy": 0.004778649657964706,
+            "data_leakage": 0.004826427903026342,
+            "dynamic_programming": 0.004612583201378584,
+            "linked_list": 0.0044358777813613415,
+            "loop": 0.004500785376876593,
+            "not_enough_yet": 0.00512596033513546,
+            "overfitting": 0.004679933190345764,
+            "precision": 0.004724706523120403,
+            "queue": 0.004896900616586208,
+            "recall": 0.0047950102016329765,
+            "recursion": 0.9438384771347046,
+            "stack": 0.003991249017417431,
+            "underfitting": 0.004793400876224041
+          },
+          "decide_ms": 76,
+          "lines": 2,
+          "dropped_clips": 0,
+          "silent_clips": 0,
+          "outcome": "right_locked"
+        },
+        "clips_corrected": null,
+        "after_correction": null,
+        "correction_changed_the_top": null
+      },
+      {
+        "concept": "queue",
+        "language": "ta-en",
+        "mode": "codemix",
+        "as_heard": {
+          "top": "queue",
+          "right_first": true,
+          "probabilities": {
+            "accuracy": 0.0025193451438099146,
+            "data_leakage": 0.0033826439175754786,
+            "dynamic_programming": 0.0031113082077354193,
+            "linked_list": 0.011209423653781414,
+            "loop": 0.00547843798995018,
+            "not_enough_yet": 0.0061423275619745255,
+            "overfitting": 0.002527826000005007,
+            "precision": 0.0026576716918498278,
+            "queue": 0.9365797638893127,
+            "recall": 0.0023425614926964045,
+            "recursion": 0.003392244689166546,
+            "stack": 0.018103234469890594,
+            "underfitting": 0.0025531684514135122
+          },
+          "decide_ms": 76,
+          "lines": 2,
+          "dropped_clips": 0,
+          "silent_clips": 0,
+          "outcome": "right_locked"
+        },
+        "clips_corrected": null,
+        "after_correction": null,
+        "correction_changed_the_top": null
+      },
+      {
+        "concept": "queue",
+        "language": "ta-en",
+        "mode": "translate",
+        "as_heard": {
+          "top": "queue",
+          "right_first": true,
+          "probabilities": {
+            "accuracy": 0.0033238332252949476,
+            "data_leakage": 0.00358477421104908,
+            "dynamic_programming": 0.0029520413372665644,
+            "linked_list": 0.007472679018974304,
+            "loop": 0.004708215594291687,
+            "not_enough_yet": 0.006575675681233406,
+            "overfitting": 0.0027149871457368135,
+            "precision": 0.0031486712396144867,
+            "queue": 0.9389525651931763,
+            "recall": 0.003115694271400571,
+            "recursion": 0.0034569520503282547,
+            "stack": 0.01719699241220951,
+            "underfitting": 0.0027968990616500378
+          },
+          "decide_ms": 79,
+          "lines": 2,
+          "dropped_clips": 0,
+          "silent_clips": 0,
+          "outcome": "right_locked"
+        },
+        "clips_corrected": null,
+        "after_correction": null,
+        "correction_changed_the_top": null
+      },
+      {
+        "concept": "queue",
+        "language": "en",
+        "mode": "transcribe",
+        "as_heard": {
+          "top": "queue",
+          "right_first": true,
+          "probabilities": {
+            "accuracy": 0.0018836483359336853,
+            "data_leakage": 0.002123311161994934,
+            "dynamic_programming": 0.0019353185780346394,
+            "linked_list": 0.006239234935492277,
+            "loop": 0.0026134513318538666,
+            "not_enough_yet": 0.004946422763168812,
+            "overfitting": 0.0019174760673195124,
+            "precision": 0.0021751404274255037,
+            "queue": 0.9665738344192505,
+            "recall": 0.0022467738017439842,
+            "recursion": 0.002411245834082365,
+            "stack": 0.00289335660636425,
+            "underfitting": 0.0020406446419656277
+          },
+          "decide_ms": 79,
+          "lines": 2,
+          "dropped_clips": 0,
+          "silent_clips": 0,
+          "outcome": "right_locked"
+        },
+        "clips_corrected": null,
+        "after_correction": null,
+        "correction_changed_the_top": null
+      }
+    ]
+  }
+}

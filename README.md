@@ -12,7 +12,7 @@ You explain a concept without naming it. A listener holds a probability for ever
 | Typed round in the browser | Works offline with a stand-in under a TEST DATA banner. **It does not call Sarvam yet** |
 | Recorded round | Real Prism replies from Run 1, labelled as recorded |
 | Speech test | Prepared and tested against a pretend Sarvam. Nothing sent, and no recordings exist |
-| Computer-voice check | A separate technical check with computer-made clips. Ready, nothing sent. It says nothing about how well people are understood |
+| Computer-voice check | A separate technical check with computer-made clips, run once. It works and is fast. English kept its meaning in 8 of 8 transcripts, Tamil-English in 7 of 8 in each mode. It says nothing about how well people are understood. See `docs/COMPUTER_VOICES_RESULTS.md` |
 | Fact checking | Not built. The key points are approved as content, but nothing grades with them, so every fact says "Not checked" |
 
 A guess means that the words pointed to one option on a list. It does not show human-like understanding, true facts or language ability.

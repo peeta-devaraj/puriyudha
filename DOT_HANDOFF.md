@@ -1,51 +1,31 @@
-# Handoff to Dot: computer-voice check
+# Handoff to Dot: computer-voice check, results
 
-**Status: built and tested offline, waiting for your review.** The owner can't record the 16 clips and chose computer voices as a technical check. No Sarvam calls, no key read, nothing deployed or pushed. Run 2 is unused, and Run 1's receipts, settings and thresholds are unchanged.
-
-**This doesn't replace the speech test you passed.** That one stays unrun, with its own ledger, 60 attempts and ₹5.
-
-## What was added
+**Status: the owner ran stage "hear" once. Results are ready for your review, and no new work has started.** Full report: `docs/COMPUTER_VOICES_RESULTS.md`.
 
 | | |
 |---|---|
-| Lines | 16 lines written by Claude, declared `ai-assisted-development`, in `fixtures/computer-voices.json` |
-| Clips | Made offline by Windows' voices, 4.8 to 8.6 s each. Making them twice gave identical files. Private and untracked |
-| Mode | `node scripts/speech.ts --computer-voices`: the code you reviewed, with its own folders, ledger, receipts and approval variable |
-| Limit | Proposed: 60 attempts and ₹3. The plan reserves ₹2.19 without retries, or up to ₹2.50 with the longest transcripts |
-| Receipts | Say `computer-voice check` and that nobody spoke. Counts only, with no pass or fail |
+| Requests | 36 of 36 answered, no errors or retries |
+| Meaning kept | English 8 of 8 transcripts. Tamil-English 7 of 8 in each mode |
+| Right card first | 12 of 12, 9 of them locked. Expected, because Claude wrote the lines |
+| Slowest | Hearing 590 ms, deciding 125 ms |
+| Cost | An estimated ₹1.933 before GST. The real bill hasn't been checked |
 
-## Results
+**By the rule written beforehand:** a spoken English extra at most. Typing stays the main way to play.
 
-| Check | Result |
-|---|---|
-| All tests | 567 of 567, also in a fresh clone. The original 331 tests are unedited |
-| Real Chrome | 69 of 69 |
-| Run 1's 47 request bodies, fingerprint and pass marks | Identical |
-| Planted bugs in the new code | All 18 caught |
+## What changed since your review
 
-## Verify
+1. **Frozen before the run,** as you asked: hashes of the script, voices and all 16 clips in `fixtures/computer-voices.frozen.json`. Live mode refuses anything else (`a6014be`).
+2. **Meaning checks written before the run** (`a6014be`), and the judgments committed before the guesses were opened (`73d1ba0`).
+3. **Rubric approved by the owner as content.** The flags are now true, but no checker exists and every fact still says "Not checked".
 
-Stay offline. In a fresh clone:
+## Please check
 
-```powershell
-node --test "test/*.test.ts"
-```
-
-On this computer the clone can also make the same clips:
+1. **The meaning judgments,** above all `queue.ta-en.1`. "Ticket" became "thick" and "rickshaw". Claude counts all of its points as lost or changed, though the order of the queue survived. The transcripts are only on the owner's computer:
 
 ```powershell
-node scripts/speech.ts --computer-voices --make
+node scripts/speech.ts --computer-voices --review
 ```
 
-## Please look hardest at
+2. **Whether the conclusion goes further than the evidence.** Negation wasn't tested, because no frozen line has a "not".
 
-1. **Separation.** Can this check unlock, use up or pass for the speech test? See `src/speech/voices.ts` and `test/computer-voices.test.ts`.
-2. **The wording** in `docs/COMPUTER_VOICES.md`, including what will follow from each result, written before any clip was sent.
-3. **The Tamil lines.** Claude wrote them and can't listen to the clips. The owner is asked to.
-
-One change reaches the real speech test: its settings fingerprint now also covers whose voices the clips hold. No speech ledger existed yet, so nothing is invalidated.
-
-## Waiting for the owner
-
-1. Approval of this check, after your review: `docs/COMPUTER_VOICES.md`
-2. Rubric approval: `docs/KEY_POINT_RUBRIC.md`
+The human speech test, Prism Run 2, and Run 1's receipts, settings and thresholds are unchanged.
