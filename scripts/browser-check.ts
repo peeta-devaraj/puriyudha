@@ -2,11 +2,12 @@
 //   node scripts/browser-check.ts [folder for screenshots]
 // The four parts run side by side, each with its own Chrome and its own server.
 import { spawn } from "node:child_process";
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { parseDeck } from "../src/core/deck.ts";
 import { HEAR_ENDPOINT, NOT_ENOUGH_ID } from "../src/settings.ts";
+import { playPaths } from "../src/web/budget.ts";
 import { createHandler } from "../src/web/handler.ts";
 import { listen } from "../src/web/listen.ts";
 import type { Running } from "../src/web/listen.ts";
@@ -18,7 +19,7 @@ import { serve } from "./serve.ts";
 const PARTS = ["desktop", "phone", "speech", "live"] as const;
 type Part = (typeof PARTS)[number];
 const root = resolve(import.meta.dirname, "..");
-const shots = resolve(process.argv[2] ?? join(root, "evidence", "work-order-3"));
+const shots = resolve(process.argv[2] ?? join(root, "evidence", "work-order-3r"));
 const part = process.argv[3] as Part | undefined;
 mkdirSync(shots, { recursive: true });
 
@@ -56,6 +57,7 @@ let behave: "well" | "fail" | "nonsense" | "slow" = "well";
 let words = "Test words.";
 let tokens = 0;
 let isBusy = false;
+let meanwhile = () => {}; // what else happens while she is thinking
 let letGo = () => {};
 const fetchImpl = (async (url: string, init: RequestInit) => {
   const isClip = url === HEAR_ENDPOINT;
@@ -65,6 +67,7 @@ const fetchImpl = (async (url: string, init: RequestInit) => {
   }
   else heard.push(String(init.body));
   const [mood, said] = [behave, words];
+  meanwhile();
   if (mood === "fail") return new Response("{}", { status: 500 });
   if (mood === "nonsense") return new Response('{"answers":{}}', { status: 200 });
   if (mood === "slow") await new Promise<void>((done) => (letGo = done));
@@ -74,23 +77,33 @@ const fetchImpl = (async (url: string, init: RequestInit) => {
   return new Response(JSON.stringify({ ...reply, usage: { input_tokens: tokens } }), { status: 200 });
 }) as unknown as typeof fetch;
 
-let web: Running;
-let copy: string | null = null;
-if (part === "live") {
-  // The real start command in a throwaway copy, with the limits on and Sarvam pretended.
-  copy = mkdtempSync(join(tmpdir(), "puriyudha-live-"));
+// The real start command in a throwaway copy, with the limits on and Sarvam pretended.
+const copies: string[] = [];
+async function startLive(approved: { attempts: string; rupees: string }): Promise<{ copy: string; running: Running | null }> {
+  const copy = mkdtempSync(join(tmpdir(), "puriyudha-live-"));
+  copies.push(copy);
   for (const folder of ["public", "src", "fixtures"]) cpSync(join(root, folder), join(copy, folder), { recursive: true });
   const { receipt } = JSON.parse(readFileSync(join(root, "fixtures", "recorded-round.json"), "utf8"));
   cpSync(join(root, "receipts", receipt), join(copy, "receipts", receipt)); // all the recorded round needs
-  const env = { PORT: "0", SARVAM_API_KEY: "made-up-key-for-the-check", APPROVED_PLAY_BUDGET_INR: "0.054", PLAY_DATA_SETTINGS_CHECKED: "2026-12-25" };
-  const { running } = await serve(["--live", "--microphone"], { root: copy, env, fetchImpl, print: () => {} });
-  web = running!;
+  return { copy, running: await serveLive(copy, approved) };
+}
+async function serveLive(copy: string, { attempts, rupees }: { attempts: string; rupees: string }): Promise<Running | null> {
+  const env = { PORT: "0", SARVAM_API_KEY: "made-up-key-for-the-check", APPROVED_PLAY_ATTEMPTS: attempts, APPROVED_PLAY_BUDGET_INR: rupees, PLAY_DATA_SETTINGS_CHECKED: "2026-12-25" };
+  return (await serve(["--live"], { root: copy, env, fetchImpl, print: () => {} })).running;
+}
+
+let web: Running;
+let copy = "";
+if (part === "live") {
+  const started = await startLive({ attempts: "300", rupees: "0.054" });
+  [web, copy] = [started.running!, started.copy];
 } else {
   const limiter = { enter: () => (isBusy ? null : () => {}) };
   web = await listen((origin) => createHandler({ root, deck, origin, source: "test_data", microphone: true, limiter, transport: { fetchImpl, key: "offline-stand-in" } }), 0);
 }
 
 const { cdp, look, until, press, text, focused, tabTo, click, state, tell, shoot, size, motion, results, check, requests, troubles, allowMicrophone, close } = await startBrowser(shots);
+const origins = [web.origin];
 const headMotion = () => look('getComputedStyle(document.querySelector(".head")).animationName');
 const wordSize = (name: string) =>
   look(`parseFloat(getComputedStyle([...document.querySelectorAll(".word .name")].find((e) => e.textContent === "${name}")).fontSize)`);
@@ -502,6 +515,7 @@ async function live(): Promise<void> {
   check("live: the banner says who is guessing and what a guess doesn't show", (await text("banner")).startsWith("LIVE. Sarvam Prism is guessing") && !(await text("banner")).includes("TEST DATA"), await text("banner"));
   await pick("dynamic_programming");
   await click("take-card");
+  check("live: typed only, no microphone is offered", !(await look('document.getElementById("speaking").checkVisibility()')) && (await typing()));
   await tell("It is a useful idea.", "uncertain");
   await tell(WRONG_FIRST, "wrong");
   await tell(THEN_RIGHT, "revised");
@@ -531,8 +545,40 @@ async function live(): Promise<void> {
   check("the same after opening the page again", !(await look('document.getElementById("take-card").checkVisibility()')) && (await look('document.getElementById("shut").checkVisibility()')));
   const logged = troubles.splice(quiet);
   check("only the refused line was logged", logged.length === 1 && logged[0].includes("/api/believe"), logged);
-  const record = readFileSync(join(copy!, "receipts", "play", "play-ledger.jsonl"), "utf8");
+  const record = readFileSync(join(copy, "receipts", "play", "play-ledger.jsonl"), "utf8");
   check("the spending record has five lines paid for and no words in it", (record.match(/"type":"reserve"/g) ?? []).length === 5 && !/useful|piece|saved/.test(record), record.length);
+}
+
+// Dot's fault: a reply that ran far over arrives while something else holds the record.
+async function losesTrack(): Promise<void> {
+  await web.close();
+  const trial = { attempts: "10", rupees: "0.25" };
+  const started = await startLive(trial);
+  web = started.running!;
+  origins.push(web.origin);
+  const { lock, stopped } = playPaths(started.copy);
+  await open();
+  await pick("queue");
+  await click("take-card");
+  await tell("It is a useful idea.", "uncertain");
+  const quiet = troubles.length;
+  const sent = heard.length;
+  tokens = 67_891;
+  meanwhile = () => writeFileSync(lock, "");
+  await cdp("Input.insertText", { text: "People wait at a counter." });
+  await press("Enter");
+  await until('document.getElementById("state").dataset.state === "failed"', "live play closes", 600);
+  meanwhile = () => {};
+  unlinkSync(lock);
+  const says = await text("state-text");
+  check("a cost that can't be recorded: live play closes and that answer isn't shown", heard.length === sent + 1 && says.startsWith("Live play is closed") && !(await typing()) && (await focused()) === "finish", says);
+  await shoot("mocked-live-cost-not-recorded");
+  await open();
+  check("a cost that can't be recorded: no new round, with the record free again", !(await look('document.getElementById("take-card").checkVisibility()')) && (await text("shut")).startsWith("Live play is closed right now"), await text("shut"));
+  check("a cost that can't be recorded: the real cost is noted beside the record", JSON.parse(readFileSync(stopped, "utf8")).input_tokens === 67_891);
+  check("a cost that can't be recorded: starting again is refused", (await serveLive(started.copy, trial)) === null && heard.length === sent + 1);
+  const logged = troubles.splice(quiet);
+  check("only that one answer was logged", logged.length === 1 && logged[0].includes("/api/believe"), logged);
 }
 
 let crashed: unknown = null;
@@ -552,10 +598,13 @@ try {
     await reducedMotion();
     await trouble();
   } else if (part === "speech") await speak();
-  else await live();
+  else {
+    await live();
+    await losesTrack();
+  }
 
   // Everything the page asked for, from the first screen to the last
-  const outside = requests.filter((r) => !r.url.startsWith(`${web.origin}/`));
+  const outside = requests.filter((r) => !origins.some((origin) => r.url.startsWith(`${origin}/`)));
   check(`${part}: every request went to this computer's own page`, outside.length === 0, outside.map((r) => r.url));
   const posts = requests.filter((r) => r.url.endsWith("/api/believe"));
   check(`${part}: the page sends lines and nothing else`, posts.length > 0 && posts.every((r) => Object.keys(JSON.parse(r.postData!)).join() === "lines"), posts.length);
@@ -569,6 +618,6 @@ try {
 } finally {
   await close();
   await web.close();
-  if (copy !== null) await removeFolder(copy);
+  for (const folder of copies) await removeFolder(folder);
 }
 console.log(`RESULT ${JSON.stringify({ finished: crashed === null, results })}`);

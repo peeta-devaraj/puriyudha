@@ -60,8 +60,8 @@ export async function startBrowser(shots: string) {
     if (exceptionDetails) throw new Error(exceptionDetails.exception?.description ?? "the page threw");
     return result.value;
   };
-  const until = async (expression: string, what: string) => {
-    for (let i = 0; i < 200; i++) {
+  const until = async (expression: string, what: string, tries = 200) => {
+    for (let i = 0; i < tries; i++) {
       if (await look(expression)) return;
       await wait(30);
     }
