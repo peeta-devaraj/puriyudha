@@ -1,0 +1,13 @@
+{"seq":1,"at":"2026-12-25T13:53:16.358+05:30","type":"open","attempts_allowed":10,"budget_micro_inr":250000,"microphone":false,"data_settings_checked":"2026-12-25","prev":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"seq":2,"at":"2026-12-25T13:53:49.809+05:30","type":"reserve","call":"decide","body_bytes":1511,"micro_inr":10055,"prev":"22efe1faf4fc3981fb5b9d1e9c43a653acb78627cdbd9a447aba81ac67a8306c"}
+{"seq":3,"at":"2026-12-25T13:53:50.655+05:30","type":"settle","reservation":2,"input_tokens":390,"micro_inr":1950,"prev":"f98d962a1440c2f09ae0ec2e002fa00295ec3144a90a35ed14e42fc367bbde3a"}
+{"seq":4,"at":"2026-12-25T13:54:01.553+05:30","type":"reserve","call":"decide","body_bytes":1609,"micro_inr":10545,"prev":"df06e3e79840cee1206c30365513b96162561f46aafb6e70887195fe1e14b207"}
+{"seq":5,"at":"2026-12-25T13:54:01.712+05:30","type":"settle","reservation":4,"input_tokens":412,"micro_inr":2060,"prev":"f5a9dcde039d1b59be5e3682f05d8ee00b24bb894b63772aed574f4638e9a3d6"}
+{"seq":6,"at":"2026-12-25T13:54:12.071+05:30","type":"reserve","call":"decide","body_bytes":1724,"micro_inr":11120,"prev":"f9d8b828ee34141d699040138d5031c0c348bcd108166da7ec43aef3b1be8005"}
+{"seq":7,"at":"2026-12-25T13:54:12.234+05:30","type":"settle","reservation":6,"input_tokens":439,"micro_inr":2195,"prev":"422cfbab34bf3f80b74e24463c2c1397522453c6ceaac9e4d81a24e276040443"}
+{"seq":8,"at":"2026-12-25T13:54:42.922+05:30","type":"reserve","call":"decide","body_bytes":1709,"micro_inr":11045,"prev":"73e272161209abc49616e9ec62f664fdce96f136ebfe4485ae07698a62287120"}
+{"seq":9,"at":"2026-12-25T13:54:43.070+05:30","type":"settle","reservation":8,"input_tokens":406,"micro_inr":2030,"prev":"f5fc2f762e04a704dd45c771842e087e98ad72a5ed84eebb1f491f4e4fe8ca01"}
+{"seq":10,"at":"2026-12-25T13:54:54.149+05:30","type":"reserve","call":"decide","body_bytes":1952,"micro_inr":12260,"prev":"f09775c9f3a61ff7ab3aec685821878db67078c9f84aa459ae9c9b235259d821"}
+{"seq":11,"at":"2026-12-25T13:54:54.347+05:30","type":"settle","reservation":10,"input_tokens":436,"micro_inr":2180,"prev":"167206a3624490adec47e6aff3589f1ad128c0260ef8d30b59fd394759f75db9"}
+{"seq":12,"at":"2026-12-25T13:55:06.549+05:30","type":"reserve","call":"decide","body_bytes":2233,"micro_inr":13665,"prev":"22b64202c48b8b57f1c3855cf2d664298915675659f059ce14874754a61f4cbc"}
+{"seq":13,"at":"2026-12-25T13:55:06.718+05:30","type":"settle","reservation":12,"input_tokens":475,"micro_inr":2375,"prev":"0cfceda0474cf5132dc3f481dae8821b7da41ef132d2074614fba10c47ce6faa"}
