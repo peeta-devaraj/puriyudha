@@ -11,13 +11,14 @@ import {
   NOT_ENOUGH_DESCRIPTION,
   NOT_ENOUGH_ID,
   RESERVE_EXTRA_TOKENS,
-  RETRY_AFTER_MAX_SECONDS,
-  RETRY_DELAY_MAX_MS,
-  RETRY_DELAY_MIN_MS,
-  SEAT_BUDGET_CODE,
   SUM_TOLERANCE,
 } from "../config.ts";
 import type { Candidate, Card, Probabilities } from "../core/types.ts";
+import { isRetryable, isSeatBudgetExhausted, parseJson, ProviderError, realSleep, retryDelay, safeRequestId, sendOnce } from "./transport.ts";
+import type { CallOptions, ProviderErrorDetails, ProviderErrorKind } from "./transport.ts";
+
+export { realSleep } from "./transport.ts";
+export type { CallOptions } from "./transport.ts";
 
 const FLOAT_NOISE = 1e-9;
 
@@ -121,51 +122,13 @@ export function parseBeliefResponse(json: unknown, expectedIds: readonly string[
 
 // ---- Sending ----
 
-export type PrismErrorKind = "http" | "timeout" | "network" | "invalid_response";
-
-// Carries the status and request id. Never the key, a line of text or the reply.
-export class PrismError extends Error {
-  readonly kind: PrismErrorKind;
-  readonly status: number | null;
-  readonly requestId: string | null;
-  readonly reason: string | null;
-  readonly seatBudgetExhausted: boolean;
-  readonly inputTokens: number | null; // usage that came back with the failed reply, if any
-  constructor(
-    kind: PrismErrorKind,
-    details: {
-      status?: number;
-      requestId?: string | null;
-      reason?: string;
-      seatBudgetExhausted?: boolean;
-      inputTokens?: number | null;
-    } = {},
-  ) {
-    const status = details.status ?? null;
-    const requestId = details.requestId ?? null;
-    const reason = details.reason ?? null;
-    super(`Prism ${kind}: status ${status ?? "none"}, request ${requestId ?? "unknown"}${reason ? `, ${reason}` : ""}`);
+export type PrismErrorKind = ProviderErrorKind;
+export class PrismError extends ProviderError {
+  constructor(kind: PrismErrorKind, details: ProviderErrorDetails = {}) {
+    super("Prism", kind, details);
     this.name = "PrismError";
-    this.kind = kind;
-    this.status = status;
-    this.requestId = requestId;
-    this.reason = reason;
-    this.seatBudgetExhausted = details.seatBudgetExhausted ?? false;
-    this.inputTokens = details.inputTokens ?? null;
   }
 }
-
-export type CallOptions = {
-  fetchImpl: typeof fetch;
-  key: string;
-  timeoutMs: number;
-  // Runs before every attempt, retries included. Throwing here refuses the attempt.
-  beforeAttempt: (attempt: number) => void | Promise<void>;
-  // Replaced in tests so that nothing really waits.
-  sleep?: (ms: number) => Promise<void>;
-  random?: () => number;
-  clock?: () => number;
-};
 
 export type CallResult = {
   answer: BeliefAnswer;
@@ -174,66 +137,10 @@ export type CallResult = {
   requestId: string | null;
 };
 
-type Reply = { status: number; text: string; retryAfter: string | null; requestIdHeader: string | null };
-
-export const realSleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
-
-async function sendOnce(body: string, options: CallOptions): Promise<Reply> {
-  const controller = new AbortController();
-  let timer: NodeJS.Timeout | undefined;
-  const deadline = new Promise<never>((_, reject) => {
-    timer = setTimeout(() => {
-      controller.abort();
-      reject(new PrismError("timeout"));
-    }, options.timeoutMs);
-  });
-  const exchange = (async () => {
-    const response = await options.fetchImpl(ENDPOINT, {
-      method: "POST",
-      headers: { "api-subscription-key": options.key, "content-type": "application/json" },
-      body,
-      redirect: "error", // a redirect would carry the key to another address
-      signal: controller.signal,
-    });
-    return {
-      status: response.status,
-      text: await response.text(),
-      retryAfter: response.headers.get("retry-after"),
-      requestIdHeader: response.headers.get("x-request-id"),
-    };
-  })();
-  exchange.catch(() => {}); // it may still fail after the deadline has already won
-  try {
-    return await Promise.race([exchange, deadline]);
-  } catch {
-    // The original error is dropped on purpose: it could quote a header.
-    throw new PrismError(controller.signal.aborted ? "timeout" : "network");
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
-// The id comes from outside, so it is kept only if it looks like an id and
-// repeats neither the key nor anything we sent.
-function safeRequestId(reply: Reply, json: unknown, body: string, key: string): string | null {
-  const parsed = json as { request_id?: unknown; error?: { request_id?: unknown } } | null | undefined;
-  const id = reply.requestIdHeader ?? parsed?.error?.request_id ?? parsed?.request_id;
-  if (typeof id !== "string" || !/^[\w.:-]{1,100}$/.test(id)) return null;
-  return id.includes(key) || key.includes(id) || body.includes(id) ? null : id;
-}
-
 // A reply we cannot use may still say what it cost.
 function reportedTokens(json: unknown): number | null {
   const tokens = (json as { usage?: { input_tokens?: unknown } } | null | undefined)?.usage?.input_tokens;
   return typeof tokens === "number" && Number.isInteger(tokens) && tokens >= 0 ? tokens : null;
-}
-
-function retryDelay(retryAfter: string | null, random: () => number): number {
-  if (retryAfter !== null && /^\d+$/.test(retryAfter.trim())) {
-    const seconds = Number(retryAfter);
-    if (seconds <= RETRY_AFTER_MAX_SECONDS) return seconds * 1_000;
-  }
-  return RETRY_DELAY_MIN_MS + random() * (RETRY_DELAY_MAX_MS - RETRY_DELAY_MIN_MS);
 }
 
 export async function callPrism(body: string, options: CallOptions): Promise<CallResult> {
@@ -246,14 +153,9 @@ export async function callPrism(body: string, options: CallOptions): Promise<Cal
   for (let attempt = 1; ; attempt++) {
     await options.beforeAttempt(attempt);
     firstSentAt ??= clock();
-    const reply = await sendOnce(body, options);
-
-    let json: unknown;
-    try {
-      json = JSON.parse(reply.text);
-    } catch {
-      json = undefined;
-    }
+    const outgoing = { url: ENDPOINT, headers: { "content-type": "application/json" }, body };
+    const reply = await sendOnce(outgoing, options, (kind) => new PrismError(kind));
+    const json = parseJson(reply.text);
     const requestId = safeRequestId(reply, json, body, options.key);
     const { status } = reply;
     const inputTokens = reportedTokens(json);
@@ -268,10 +170,10 @@ export async function callPrism(body: string, options: CallOptions): Promise<Cal
       }
     }
 
-    const seatBudgetExhausted = reply.text.includes(SEAT_BUDGET_CODE);
     const overReserved = inputTokens !== null && inputTokens > tokensReserved; // then the run has to stop
-    const mayRetry = attempt === 1 && !seatBudgetExhausted && !overReserved && (status === 503 || status === 429);
-    if (!mayRetry) throw new PrismError("http", { status, requestId, seatBudgetExhausted, inputTokens });
+    if (!isRetryable(attempt, reply) || overReserved) {
+      throw new PrismError("http", { status, requestId, seatBudgetExhausted: isSeatBudgetExhausted(reply), inputTokens });
+    }
     await sleep(retryDelay(reply.retryAfter, random));
   }
 }

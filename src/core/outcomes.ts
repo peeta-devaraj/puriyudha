@@ -1,6 +1,6 @@
 // Sorts one result into exactly one group. `null` means the request ended in an
 // error, which is never the same thing as an abstention.
-import { NOT_ENOUGH_ID } from "../config.ts";
+import { NOT_ENOUGH_ID } from "../settings.ts";
 import { isLocked, topOption } from "./belief.ts";
 import type { Probabilities } from "./types.ts";
 

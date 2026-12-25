@@ -1,5 +1,5 @@
 // Belief maths. Pure functions over the raw probabilities Prism returned.
-import { NOT_ENOUGH_ID, TORN_FLOOR } from "../config.ts";
+import { NOT_ENOUGH_ID, TORN_FLOOR } from "../settings.ts";
 import type { Probabilities } from "./types.ts";
 
 // How spread out her beliefs are: 0 when certain, 1 when evenly spread.

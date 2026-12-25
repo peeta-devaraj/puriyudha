@@ -1,8 +1,7 @@
 // The spending record. Every attempt is reserved here before it is sent, so a crash
 // never loses one. The amounts are estimates kept on this computer. Sarvam does not
 // see or enforce them. The file is append only and holds no text or key.
-import { createHash } from "node:crypto";
-import { closeSync, existsSync, fsyncSync, mkdirSync, openSync, readdirSync, readFileSync, rmSync, writeSync } from "node:fs";
+import { closeSync, mkdirSync, openSync, rmSync, writeSync } from "node:fs";
 import { dirname } from "node:path";
 import {
   MAX_ATTEMPTS_PER_RUN,
@@ -15,7 +14,11 @@ import {
   RESERVE_MARGIN,
 } from "../config.ts";
 import type { Provenance, RunNumber, RunStatus } from "../core/types.ts";
+import { appendChain, LedgerDamaged, readChain, timeInIst } from "./chain.ts";
+import type { Chained, ChainRules } from "./chain.ts";
 import { isProvenance } from "./input.ts";
+
+export { LedgerDamaged, timeInIst } from "./chain.ts";
 
 // What a run was made of: its settings, its examples and who wrote them.
 export type RunIdentity = { fingerprint: string; input_sha256: string; provenance: Provenance };
@@ -25,7 +28,7 @@ export type LedgerEvent =
   | { type: "reserve"; run: RunNumber; sent: "smoke" | "explanation"; body_bytes: number; micro_inr: number }
   | { type: "settle"; run: RunNumber; reservation: number; input_tokens: number; micro_inr: number }
   | { type: "run_end"; run: RunNumber; status: RunStatus };
-type LedgerRecord = LedgerEvent & { seq: number; at: string; prev: string };
+type LedgerRecord = LedgerEvent & Chained;
 
 export type Limits = { attemptsPerRun: number; attemptsTotal: number; budgetMicroInr: number };
 export const DEFAULT_LIMITS: Limits = {
@@ -42,13 +45,6 @@ export type LedgerSummary = {
   runs: Record<RunNumber, RunSummary>;
 };
 
-export class LedgerDamaged extends Error {
-  constructor(problem: string) {
-    super(`The ledger cannot be trusted: ${problem}`);
-    this.name = "LedgerDamaged";
-  }
-}
-
 export type LimitName = "attempts_in_run" | "attempts_in_total" | "local_budget";
 export class LimitReached extends Error {
   readonly limit: LimitName;
@@ -64,12 +60,6 @@ export const costMicroInr = (tokens: number) =>
   Math.max(0, Math.ceil(tokens * PRICE_INR_PER_MILLION_INPUT_TOKENS * RESERVE_MARGIN - 1e-9));
 export const reservationMicroInr = (bodyBytes: number) => costMicroInr(bodyBytes + RESERVE_EXTRA_TOKENS);
 
-export function timeInIst(ms: number): string {
-  return new Date(ms + 5.5 * 3_600_000).toISOString().replace("Z", "+05:30");
-}
-
-const FIRST_PREV = "0".repeat(64);
-const hash = (line: string) => createHash("sha256").update(line).digest("hex");
 const isCount = (value: unknown): value is number => Number.isSafeInteger(value) && (value as number) >= 0;
 // A measured amount may be absurdly large. It is still recorded as it came.
 const isAmount = (value: unknown): value is number => Number.isInteger(value) && (value as number) >= 0;
@@ -109,62 +99,12 @@ function checkRecord(record: LedgerRecord, earlier: readonly LedgerRecord[], set
   }
 }
 
-function read(path: string): { records: LedgerRecord[]; lastHash: string } {
-  if (!existsSync(path)) {
-    // A lost ledger must not hand back a fresh budget.
-    const folder = dirname(path);
-    if (existsSync(folder) && readdirSync(folder).some((name) => /^run-.*\.json$/.test(name))) {
-      throw new LedgerDamaged("it is missing, but receipts from earlier runs exist");
-    }
-    return { records: [], lastHash: FIRST_PREV };
-  }
-  let text: string;
-  try {
-    text = readFileSync(path, "utf8");
-  } catch {
-    throw new LedgerDamaged("it cannot be read");
-  }
-  if (text === "") throw new LedgerDamaged("it is empty");
-  if (!text.endsWith("\n")) throw new LedgerDamaged("the last line was cut off");
+const RULES: ChainRules<LedgerRecord> = { check: checkRecord, receiptName: /^run-.*\.json$/ };
 
-  const records: LedgerRecord[] = [];
-  const settled = new Set<number>();
-  let lastHash = FIRST_PREV;
-  for (const line of text.slice(0, -1).split("\n")) {
-    let record: LedgerRecord;
-    try {
-      record = JSON.parse(line);
-    } catch {
-      throw new LedgerDamaged(`line ${records.length + 1} is not JSON`);
-    }
-    if (record === null || typeof record !== "object") throw new LedgerDamaged(`line ${records.length + 1} is not a record`);
-    if (record.seq !== records.length + 1 || record.prev !== lastHash) {
-      throw new LedgerDamaged(`line ${records.length + 1} was changed, moved or follows a missing line`);
-    }
-    checkRecord(record, records, settled);
-    records.push(record);
-    lastHash = hash(line);
-  }
-  return { records, lastHash };
-}
-
-export function appendEvent(path: string, event: LedgerEvent, now: number): number {
-  const { records, lastHash } = read(path); // re-read every time: a damaged file stops the run
-  const seq = records.length + 1;
-  const line = JSON.stringify({ seq, at: timeInIst(now), ...event, prev: lastHash });
-  mkdirSync(dirname(path), { recursive: true });
-  const file = openSync(path, "a");
-  try {
-    writeSync(file, `${line}\n`);
-    fsyncSync(file); // on disk before the request leaves
-  } finally {
-    closeSync(file);
-  }
-  return seq;
-}
+export const appendEvent = (path: string, event: LedgerEvent, now: number): number => appendChain(path, event, now, RULES);
 
 export function summarise(path: string): LedgerSummary {
-  const { records } = read(path);
+  const { records } = readChain(path, RULES);
   const emptyRun = (): RunSummary => ({ attempts: 0, used: false, status: "incomplete", identity: null });
   const summary: LedgerSummary = { attempts: 0, microInr: 0, overruns: 0, runs: { 1: emptyRun(), 2: emptyRun() } };
   const amounts = new Map<number, number>(); // by reservation: the reserved amount, then the settled one
