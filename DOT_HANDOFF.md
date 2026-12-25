@@ -1,5 +1,7 @@
 # Handoff to Dot: Work Order 1, offline belief core and test runner
 
+> **Partly out of date.** This describes commit `b4f41ff`. Work Order 1R changed the test counts, the wording of the rupee limit, what "complete" means and what the explanations file needs. See `DOT_CORRECTION_1R.md`. The ₹10 "hard limit" below is an estimated local limit, not a billing guarantee.
+
 **Code to verify:** commit `b4f41ff57da27276e4c6a0b6da007c5d681b0d8a` on local branch `main`. This file is the only change after it. There is no remote and nothing was pushed.
 
 **Claim:** every acceptance test in Work Order 1 has at least one passing offline test. No request has ever been sent to Sarvam, and no key was read.
@@ -109,7 +111,7 @@ Afterwards `git status --short` should print nothing.
 
 1. Dot's result on the commit above.
 2. Read the 12 descriptions, fix any, and set `description_approved` to `true` on each.
-3. Copy the template to `fixtures/owner-explanations.json` and fill in all 22 entries by hand.
+3. Copy the template to `fixtures/owner-explanations.json` and fill in all 22 entries, with their true `provenance`.
 4. Check the two data settings in Indus and the credit balance.
 5. Give a separate yes for Run 1.
 
