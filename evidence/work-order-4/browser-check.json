@@ -49,7 +49,7 @@
     {
       "check": "desktop: one word shrinks while the other grows",
       "passed": true,
-      "saw": "29.2174,16.2319 then 17.5916,30.1012"
+      "saw": "29.2174,16.2319 then 17.592,30.1012"
     },
     {
       "check": "desktop: a line with a forbidden word is struck and not sent",
@@ -249,7 +249,7 @@
     {
       "check": "phone: one word shrinks while the other grows",
       "passed": true,
-      "saw": "18.3652,14.4696 then 14.8776,18.6304"
+      "saw": "18.3652,14.4696 then 14.8775,18.6304"
     },
     {
       "check": "phone: a line with a forbidden word is struck and not sent",
@@ -394,7 +394,7 @@
     {
       "check": "only the three failed requests were logged",
       "passed": true,
-      "saw": "Failed to load resource: the server responded with a status of 502 (Bad Gateway) http://127.0.0.1:65524/api/believe,Failed to load resource: the server responded with a status of 429 (Too Many Requests) http://127.0.0.1:65524/api/believe,Failed to load resource: the server responded with a status of 502 (Bad Gateway) http://127.0.0.1:65524/api/believe"
+      "saw": "Failed to load resource: the server responded with a status of 502 (Bad Gateway) http://127.0.0.1:62691/api/believe,Failed to load resource: the server responded with a status of 429 (Too Many Requests) http://127.0.0.1:62691/api/believe,Failed to load resource: the server responded with a status of 502 (Bad Gateway) http://127.0.0.1:62691/api/believe"
     },
     {
       "check": "start over: back at the start with nothing kept",
@@ -479,7 +479,7 @@
     {
       "check": "recording says so, counts and shows how loud it is",
       "passed": true,
-      "saw": "Recording\n1 of 12 seconds\n\nStop\nCancel"
+      "saw": "Recording\n0 of 12 seconds\n\nStop\nCancel"
     },
     {
       "check": "the loudness bar follows the sound",
@@ -509,7 +509,7 @@
     {
       "check": "the clip has the whole recording, with nothing missing at the start",
       "passed": true,
-      "saw": "1680 ms, first beep at 458 ms"
+      "saw": "1320 ms, first beep at 408 ms"
     },
     {
       "check": "hearing alone tells her nothing",
@@ -569,7 +569,7 @@
     {
       "check": "only the failed clip was logged",
       "passed": true,
-      "saw": "Failed to load resource: the server responded with a status of 502 (Bad Gateway) http://127.0.0.1:65527/api/hear"
+      "saw": "Failed to load resource: the server responded with a status of 502 (Bad Gateway) http://127.0.0.1:62693/api/hear"
     },
     {
       "check": "waiting for permission is shown",
@@ -704,7 +704,7 @@
     {
       "check": "only the refused line was logged",
       "passed": true,
-      "saw": "Failed to load resource: the server responded with a status of 503 (Service Unavailable) http://127.0.0.1:49154/api/believe"
+      "saw": "Failed to load resource: the server responded with a status of 503 (Service Unavailable) http://127.0.0.1:62696/api/believe"
     },
     {
       "check": "the spending record has five lines paid for and no words in it",
@@ -734,7 +734,7 @@
     {
       "check": "only that one answer was logged",
       "passed": true,
-      "saw": "Failed to load resource: the server responded with a status of 503 (Service Unavailable) http://127.0.0.1:50817/api/believe"
+      "saw": "Failed to load resource: the server responded with a status of 503 (Service Unavailable) http://127.0.0.1:56383/api/believe"
     },
     {
       "check": "live: every request went to this computer's own page",
@@ -859,7 +859,7 @@
     {
       "check": "desktop: explained, missed and not sure stay three different things",
       "passed": true,
-      "saw": "Explained.,Missed.,Not sure."
+      "saw": "You marked: explained.,You marked: missed.,You marked: not sure."
     },
     {
       "check": "desktop: the line is shown as the evidence",
@@ -909,12 +909,12 @@
     {
       "check": "desktop: the second try is set beside the first, better and worse",
       "passed": true,
-      "saw": "Missed. Last time: explained.,Explained. New since last time.,Not sure. Last time: not sure."
+      "saw": "You marked: missed. Last time: explained.,Newly marked as explained.,You marked: not sure. Last time: not sure."
     },
     {
       "check": "desktop: her right guess stays separate from a missed point",
       "passed": true,
-      "saw": "You explained one of the three points"
+      "saw": "You marked one of the three points as explained"
     },
     {
       "check": "desktop: the steps show the latest marks",
@@ -1034,7 +1034,7 @@
     {
       "check": "phone: explained, missed and not sure stay three different things",
       "passed": true,
-      "saw": "Explained.,Missed.,Not sure."
+      "saw": "You marked: explained.,You marked: missed.,You marked: not sure."
     },
     {
       "check": "phone: the line is shown as the evidence",
@@ -1084,12 +1084,12 @@
     {
       "check": "phone: the second try is set beside the first, better and worse",
       "passed": true,
-      "saw": "Missed. Last time: explained.,Explained. New since last time.,Not sure. Last time: not sure."
+      "saw": "You marked: missed. Last time: explained.,Newly marked as explained.,You marked: not sure. Last time: not sure."
     },
     {
       "check": "phone: her right guess stays separate from a missed point",
       "passed": true,
-      "saw": "You explained one of the three points"
+      "saw": "You marked one of the three points as explained"
     },
     {
       "check": "phone: the steps show the latest marks",
@@ -1117,6 +1117,66 @@
       "saw": ""
     },
     {
+      "check": "an unrelated line, a right guess: choosing it is only called choosing it",
+      "passed": true,
+      "saw": "Line selected. You decide whether it supports this point.,Line selected. You decide whether it supports this point.,Line selected. You decide whether it supports this point."
+    },
+    {
+      "check": "an unrelated line, a right guess: the headline says whose marks they are",
+      "passed": true,
+      "saw": "You marked all three points as explained"
+    },
+    {
+      "check": "an unrelated line, a right guess: every point says so too",
+      "passed": true,
+      "saw": "You marked: explained.,You marked: explained.,You marked: explained."
+    },
+    {
+      "check": "an unrelated line, a right guess: nothing on the page praises it or says it was explained",
+      "passed": true,
+      "saw": "You marked all three points as explained\n\nBy your own marks. Nothing here checked whether your lines are right.\n\nLooks only at the items the model marked as positive\n\nYou marked: explained.\n\nThe sky is painted purple on Tuesdays.\n\nGives the share of those that really are positive\n\nYou marked: explained.\n\nThe sky is painted purple on Tuesdays.\n\nFalls when there are more false positives, all else equal\n\nYou marked: explained.\n\nThe sky is painted purple on Tuesdays.\n\nRead about it and check for yourself\n\nExplain it again\nTake a new card\nBack to the start\n\nEasy to mix up with Recall\n\nOne net, two scores\n\nA pond has 10 fish and some old slippers. A small net brings up 4 fish and 1 slipper.\n\nPrecision: 4 of the 5 things in the net are fish, 80%. Recall: 4 of the 10 fish are in the net, 40%.\n\nA much bigger net brings up 9 fish and 9 slippers. What happened to the two scores?\n\nBoth went up\nRecall went up, precision went down\nPrecision went up, recall went down\n\nA draft example that nobody has reviewed yet. It asks about the example only and doesn't grade your explanation."
+    },
+    {
+      "check": "an unrelated line, a right guess: her guess is still told as it was",
+      "passed": true,
+      "saw": "Yes. She ended on your card, Precision."
+    },
+    {
+      "check": "an unrelated line, a right guess: the steps call them your marks",
+      "passed": true,
+      "saw": "Or choose one from the steps\nOverfitting\nஓவர்ஃபிட்டிங்\nNot played yet\nUnderfitting\nஅண்டர்ஃபிட்டிங்\nNot played yet\nData leakage\nடேட்டா லீக்கேஜ்\nNot played yet\nHow well a model learned\nPrecision\nபிரிசிஷன்\nYour marks: explained, explained, explained\nRecall\nரீகால்\nNot played yet\nAccuracy\nஅக்யூரசி\nNot played yet\nHow good its guesses are\nRecursion\nரிகர்ஷன்\nNot played yet\nLoop\nலூப்\nNot played yet\nDynamic programming\nடைனமிக் புரோகிராமிங்\nNot played yet\nDoing something many times\nStack\nஸ்டாக்\nNot played yet\nQueue\nக்யூ\nNot played yet\nLinked list\nலிங்க்டு லிஸ்ட்\nNot played yet\nKeeping things in order\n\nAfter a round you mark your own explanation. A closed loop is a point you marked as explained. The marks last until you close the page."
+    },
+    {
+      "check": "an unrelated line, a wrong guess: choosing it is only called choosing it",
+      "passed": true,
+      "saw": "Line selected. You decide whether it supports this point.,Line selected. You decide whether it supports this point.,Line selected. You decide whether it supports this point."
+    },
+    {
+      "check": "an unrelated line, a wrong guess: the headline says whose marks they are",
+      "passed": true,
+      "saw": "You marked all three points as explained"
+    },
+    {
+      "check": "an unrelated line, a wrong guess: every point says so too",
+      "passed": true,
+      "saw": "You marked: explained.,You marked: explained.,You marked: explained."
+    },
+    {
+      "check": "an unrelated line, a wrong guess: nothing on the page praises it or says it was explained",
+      "passed": true,
+      "saw": "You marked all three points as explained\n\nBy your own marks. Nothing here checked whether your lines are right.\n\nLooks at all the items that really are positive\n\nYou marked: explained.\n\nThe sky is painted purple on Tuesdays.\n\nGives the share of those that the model found\n\nYou marked: explained.\n\nThe sky is painted purple on Tuesdays.\n\nFalls when there are more false negatives, all else equal\n\nYou marked: explained.\n\nThe sky is painted purple on Tuesdays.\n\nRead about it and check for yourself\n\nExplain it again\nTake a new card\nBack to the start\n\nShe took it for Precision on the way\n\nOne net, two scores\n\nA pond has 10 fish and some old slippers. A small net brings up 4 fish and 1 slipper.\n\nPrecision: 4 of the 5 things in the net are fish, 80%. Recall: 4 of the 10 fish are in the net, 40%.\n\nA much bigger net brings up 9 fish and 9 slippers. What happened to the two scores?\n\nBoth went up\nRecall went up, precision went down\nPrecision went up, recall went down\n\nA draft example that nobody has reviewed yet. It asks about the example only and doesn't grade your explanation."
+    },
+    {
+      "check": "an unrelated line, a wrong guess: her guess is still told as it was",
+      "passed": true,
+      "saw": "Not this time. She ended on Precision, and your card was Recall."
+    },
+    {
+      "check": "an unrelated line, a wrong guess: the steps call them your marks",
+      "passed": true,
+      "saw": "Or choose one from the steps\nOverfitting\nஓவர்ஃபிட்டிங்\nNot played yet\nUnderfitting\nஅண்டர்ஃபிட்டிங்\nNot played yet\nData leakage\nடேட்டா லீக்கேஜ்\nNot played yet\nHow well a model learned\nPrecision\nபிரிசிஷன்\nNot played yet\nRecall\nரீகால்\nYour marks: explained, explained, explained\nAccuracy\nஅக்யூரசி\nNot played yet\nHow good its guesses are\nRecursion\nரிகர்ஷன்\nNot played yet\nLoop\nலூப்\nNot played yet\nDynamic programming\nடைனமிக் புரோகிராமிங்\nNot played yet\nDoing something many times\nStack\nஸ்டாக்\nNot played yet\nQueue\nக்யூ\nNot played yet\nLinked list\nலிங்க்டு லிஸ்ட்\nNot played yet\nKeeping things in order\n\nAfter a round you mark your own explanation. A closed loop is a point you marked as explained. The marks last until you close the page."
+    },
+    {
       "check": "loop: every screen fits, with nothing too small to press",
       "passed": true,
       "saw": ""
@@ -1129,7 +1189,7 @@
     {
       "check": "loop: the page sends lines and nothing else",
       "passed": true,
-      "saw": "8"
+      "saw": "12"
     },
     {
       "check": "loop: no question names the card",
@@ -1169,7 +1229,7 @@
     {
       "check": "tutorial: a half-finished check says what was not marked",
       "passed": true,
-      "saw": "Explained.,Not marked.,Not marked."
+      "saw": "Marked by you: explained.,Not marked.,Not marked."
     },
     {
       "check": "tutorial: it can be watched again from the start",
@@ -1179,7 +1239,7 @@
     {
       "check": "tutorial: it leaves no marks on the steps and asked nobody anything",
       "passed": true,
-      "saw": ""
+      "saw": "Not played yet,Not played yet,Not played yet,Not played yet,Not played yet,Not played yet,Not played yet,Not played yet,Not played yet,Not played yet,Not played yet,Not played yet,0,"
     },
     {
       "check": "she reacts the same to the same words, whether her guess is right or wrong",
@@ -1219,12 +1279,12 @@
     {
       "check": "keyboard only: the self-check from start to end",
       "passed": true,
-      "saw": "Explained.,Missed.,Not sure."
+      "saw": "You marked: explained.,You marked: missed.,You marked: not sure."
     },
     {
       "check": "reduced motion: the recorded round has no pause and she stays still",
       "passed": true,
-      "saw": "74 ms, 1 poses"
+      "saw": "53 ms, 1 poses"
     },
     {
       "check": "tutorial: every request went to this computer's own page",

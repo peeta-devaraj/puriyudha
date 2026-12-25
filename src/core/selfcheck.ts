@@ -28,7 +28,7 @@ export function toggleEvidence(check: SelfCheck, at: number, line: number): Self
   return change(check, at, { evidence });
 }
 
-// "I explained it" counts only with a line that shows it.
+// "I explained it" counts only with a line beside it. Whether the line fits is the player's call.
 export const settledMark = (point: Point): Mark | null => (point.mark === "explained" && point.evidence.length === 0 ? null : point.mark);
 export const marksOf = (check: SelfCheck): (Mark | null)[] => check.points.map(settledMark);
 export const toRevisit = (check: SelfCheck): string[] => check.points.filter((point) => settledMark(point) !== "explained").map((point) => point.text);

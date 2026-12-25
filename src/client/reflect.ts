@@ -10,7 +10,8 @@ import { $, drawKolam, make, say, shape } from "./dom.ts";
 import { inWords } from "./view.ts";
 
 type Names = (id: string) => string;
-const MARKS: Record<Mark, string> = { explained: "Explained", missed: "Missed", unsure: "Not sure" };
+const MARKS: Record<Mark, string> = { explained: "explained", missed: "missed", unsure: "not sure" };
+const HOW_MANY = ["none of the three points", "one of the three points", "two of the three points", "all three points"];
 
 export function drawTold(round: Round, nameOf: Names): string {
   const r = recognitionOf(round);
@@ -62,7 +63,7 @@ function drawAnswer(check: SelfCheck, at: number): void {
   $<HTMLFieldSetElement>("evidence").disabled = !isClaimed;
   for (const i of check.lines.keys()) $<HTMLInputElement>(`evidence-${i}`).checked = point.evidence.includes(i);
   $("evidence").classList.toggle("wanted", isClaimed && point.evidence.length === 0);
-  const hint = !isClaimed ? "" : point.evidence.length === 0 ? "Show the line that says it. If none does, it was missed." : "Good, there's a line for it.";
+  const hint = !isClaimed ? "" : point.evidence.length === 0 ? "Show the line that says it. If none does, it was missed." : "Line selected. You decide whether it supports this point.";
   say("check-hint", hint);
   $("check-hint").classList.remove("asked");
   $("check-next").toggleAttribute("aria-disabled", settledMark(point) === null);
@@ -77,11 +78,11 @@ function drawOutcome({ round, check, before, isReplay, isOpen, nameOf }: Outcome
   const explained = marks.filter((mark) => mark === "explained").length;
   const heardNothing = check.lines.length === 0;
   const isSkipped = marks.every((mark) => mark === null);
-  const who = isReplay ? "They" : "You";
+  // Every mark is the player's word, so the page never says that something was explained.
   say("outcome-title",
     heardNothing ? "She heard nothing, so there is nothing to check yet"
     : isSkipped ? "You skipped the check"
-    : `${who} explained ${explained === marks.length ? "all three points" : explained === 0 ? "none of the three points yet" : `${explained === 1 ? "one" : "two"} of the three points`}`);
+    : `You marked ${HOW_MANY[explained]} as explained`);
   say("outcome-note", `${heardNothing || isSkipped ? "" : "By your own marks. "}Nothing here checked whether ${isReplay ? "their" : "your"} lines are right.`);
 
   const steps = before ? sinceLastTime(before, check) : null;
@@ -93,8 +94,9 @@ function drawOutcome({ round, check, before, isReplay, isOpen, nameOf }: Outcome
       drawKolam(kolam, [mark ?? "open"]);
       const body = make("div");
       const step = steps?.[i];
-      const then = !step ? "" : step.closed ? " New since last time." : step.before ? ` Last time: ${MARKS[step.before].toLowerCase()}.` : "";
-      body.append(make("p", point.text, "point-text"), make("p", `${mark ? MARKS[mark] : "Not marked"}.${then}`, "mark"));
+      const now = mark ? `${isReplay ? "Marked by you" : "You marked"}: ${MARKS[mark]}.` : "Not marked.";
+      const said = step?.closed ? "Newly marked as explained." : step?.before ? `${now} Last time: ${MARKS[step.before]}.` : now;
+      body.append(make("p", point.text, "point-text"), make("p", said, "mark"));
       for (const line of point.evidence) body.append(make("p", check.lines[line], "leaf"));
       item.append(kolam, body);
       return item;

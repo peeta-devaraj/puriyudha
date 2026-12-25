@@ -10,7 +10,7 @@ Branch `work-order-4`, from the accepted `5563bfc`. All offline. No request was 
 | Read | Takes a card. She covers her eyes | `desktop-02-card.png` |
 | Explain | Gives a line. Lamps, light and gaze follow her numbers | `phone-03-wrong-guess.png`, `desktop-05-torn.png` |
 | Discover | Sees which idea she has in mind instead, and can try a small example | `phone-04-difference-wrong-answer.png` |
-| Reflect | Marks each approved point, with a line as proof | `phone-06-self-check.png` |
+| Reflect | Marks each approved point, with a line beside it | `phone-06-self-check.png` |
 | What is left | Three findings, kept apart from her guess | `desktop-07-what-is-left.png` |
 | Retry | Explains again, with only the open points on the card | `phone-08-second-try.png`, `desktop-09-since-last-time.png` |
 
@@ -22,12 +22,28 @@ The three other examples are in `phone-comparison-climb.png`, `phone-comparison-
 
 | Check | Result |
 |---|---|
-| Tests | 725 of 725 (696 before, 29 new) |
-| Chrome, six parts side by side | 251 of 251 |
+| Tests | 726 of 726 (696 before, 30 new) |
+| Chrome, six parts side by side | 263 of 263 |
 | Faults planted in throwaway copies | 20 of 20 noticed |
 | Nine screen sizes, 320 to 1920 px wide | Nothing wider than the screen |
 
-`browser-check.json` lists all 251.
+`browser-check.json` lists all 263.
+
+## Corrected after Dot's review
+
+Dot gave the line "The sky is painted purple on Tuesdays." as evidence for all three points. The page answered "Good, there's a line for it." and "You explained all three points". It sounded as if somebody had checked. Nobody had.
+
+| Before | Now |
+|---|---|
+| Good, there's a line for it. | Line selected. You decide whether it supports this point. |
+| You explained all three points | You marked all three points as explained |
+| Explained. | You marked: explained. For the recorded round: Marked by you: explained. |
+| Explained. New since last time. | Newly marked as explained. |
+| A closed loop is a point you explained. | A closed loop is a point you marked as explained. |
+
+Only words changed. Twelve new Chrome checks play Dot's case, once with a right guess and once with a wrong one. Ten of them fail on the old words. See `unrelated-line-recall-1-selected.png` and `unrelated-line-recall-2-outcome.png`.
+
+**Two Chrome runs before the final four had a failure each.** In one, the unit tests ran at the same time and the speech part timed out. In the other, the count of requests during the recorded round was off once, and the check didn't say by what. Now it does. Neither came back in four full runs in a row, and the second has no proven cause.
 
 ## Chrome checks that changed
 

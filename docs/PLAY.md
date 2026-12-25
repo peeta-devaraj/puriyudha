@@ -15,7 +15,7 @@ Open http://127.0.0.1:4180. A small stand-in on this computer answers, under a r
 1. **Read.** Take a random card, or choose one from the steps. She covers her eyes. "Remind me what it means" shows the three approved points, and they go away when you start.
 2. **Explain** without the three forbidden words, in English, Tamil or both. Five lines at most. Each idea is a lamp, and its flame and name grow with her belief. From 80% she names one.
 3. **Discover the mix-up.** When she has another idea in mind, the page asks what is true of yours and not of that one. Four pairs also have a small example to try. A guess is never the end, and only you finish the round.
-4. **Look back.** The wall says what she could tell. Below, you go through the three points: "I explained it", "I missed it" or "I'm not sure". "I explained it" needs one of your lines as proof.
+4. **Look back.** The wall says what she could tell. Below, you go through the three points: "I explained it", "I missed it" or "I'm not sure". "I explained it" needs one of your lines beside it. Whether the line supports the point is your call, and the page says so.
 5. **Explain it again.** The card shows only what you missed or were unsure of. Afterwards both tries stand side by side.
 
 Your marks stay on the steps until you close the page. They are not saved or sent.

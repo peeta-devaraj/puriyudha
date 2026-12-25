@@ -12,6 +12,7 @@ type Tools = Awaited<ReturnType<typeof startBrowser>> & { deck: readonly Card[];
 const LIKE_PRECISION = "Of the ones it flagged, how many really were fish.";
 const LIKE_RECALL = "How many it got out of every real one, and how many slipped away.";
 const FORBIDDEN = "How many it missed."; // struck, so it can't be evidence
+const UNRELATED = "The sky is painted purple on Tuesdays."; // Dot's line: it supports nothing
 
 export async function learning(part: "loop" | "tutorial", { look, until, press, text, focused, tabTo, click, tell, shoot, snap, size, motion, check, requests, deck, open, heard }: Tools): Promise<void> {
   const recall = deck.find((card) => card.id === "recall")!;
@@ -98,7 +99,7 @@ export async function learning(part: "loop" | "tutorial", { look, until, press, 
     await click("check-next");
     await answer("missed");
     await answer("unsure");
-    check(`${where}: explained, missed and not sure stay three different things`, (await marks()).join() === "Explained.,Missed.,Not sure." && (await focused()) === "outcome-title", await marks());
+    check(`${where}: explained, missed and not sure stay three different things`, (await marks()).join() === "You marked: explained.,You marked: missed.,You marked: not sure." && (await focused()) === "outcome-title", await marks());
     check(`${where}: the line is shown as the evidence`, (await texts("#findings .leaf")).join() === LIKE_RECALL, await texts("#findings .leaf"));
     check(`${where}: it says whose marks these are and that nothing checked the facts`, (await text("outcome-note")) === "By your own marks. Nothing here checked whether your lines are right.", await text("outcome-note"));
     check(`${where}: nothing in the self-check was sent anywhere`, heard.length === asked[0] && requests.length === asked[1]);
@@ -127,8 +128,8 @@ export async function learning(part: "loop" | "tutorial", { look, until, press, 
     await answer("missed");
     await answer("explained", 0);
     await answer("unsure");
-    check(`${where}: the second try is set beside the first, better and worse`, (await marks()).join("|") === "Missed. Last time: explained.|Explained. New since last time.|Not sure. Last time: not sure.", await marks());
-    check(`${where}: her right guess stays separate from a missed point`, (await text("recognition")).startsWith("Yes. She ended on your card") && (await text("outcome-title")) === "You explained one of the three points", await text("outcome-title"));
+    check(`${where}: the second try is set beside the first, better and worse`, (await marks()).join("|") === "You marked: missed. Last time: explained.|Newly marked as explained.|You marked: not sure. Last time: not sure.", await marks());
+    check(`${where}: her right guess stays separate from a missed point`, (await text("recognition")).startsWith("Yes. She ended on your card") && (await text("outcome-title")) === "You marked one of the three points as explained", await text("outcome-title"));
     await shoot(name("09-since-last-time"), true);
 
     // Start over
@@ -149,6 +150,35 @@ export async function learning(part: "loop" | "tutorial", { look, until, press, 
     check(`${where}: and an empty round changes no marks`, (await tile("recall")) === "Your marks: missed, explained, not sure");
     await open();
     check(`${where}: opening the page again forgets all of it`, (await tile("recall")) === "Not played yet");
+  }
+
+  // A line that supports nothing, given for every point. The page must not endorse it,
+  // whether she guessed the card or not.
+  for (const id of part === "loop" ? ["precision", "recall"] : []) {
+    const guess = id === "precision" ? "a right guess" : "a wrong guess";
+    await size(1280, 800);
+    await open();
+    await click(`tile-${id}`);
+    await click("explain");
+    await tell(UNRELATED, "uncertain");
+    await tell(LIKE_PRECISION, id === "precision" ? "likely" : "wrong");
+    await click("finish");
+    const hints: string[] = [];
+    for (let i = 0; i < 3; i++) {
+      await click("mark-explained");
+      await click("evidence-0");
+      hints.push(await text("check-hint"));
+      if (i === 0) await shoot(`unrelated-line-${id}-1-selected`, true);
+      await click("check-next");
+    }
+    check(`an unrelated line, ${guess}: choosing it is only called choosing it`, hints.every((hint) => hint === "Line selected. You decide whether it supports this point."), hints);
+    check(`an unrelated line, ${guess}: the headline says whose marks they are`, (await text("outcome-title")) === "You marked all three points as explained" && (await text("outcome-note")) === "By your own marks. Nothing here checked whether your lines are right.", await text("outcome-title"));
+    check(`an unrelated line, ${guess}: every point says so too`, (await marks()).every((mark) => mark === "You marked: explained.") && (await texts("#findings .leaf")).join() === [UNRELATED, UNRELATED, UNRELATED].join(), await marks());
+    check(`an unrelated line, ${guess}: nothing on the page praises it or says it was explained`, !/\bgood\b|well done|correct|you explained|there's a line for it/i.test(await text("reflect")), await text("reflect"));
+    check(`an unrelated line, ${guess}: her guess is still told as it was`, (await text("recognition")).startsWith("Yes. She ended on your card") === (id === "precision"), await text("recognition"));
+    await shoot(`unrelated-line-${id}-2-outcome`, true);
+    await click("home");
+    check(`an unrelated line, ${guess}: the steps call them your marks`, (await look(`document.querySelector("#tile-${id} .unseen").textContent`)) === "Your marks: explained, explained, explained" && (await text("shelf")).includes("A closed loop is a point you marked as explained."), await text("shelf"));
   }
 
   const allFit = () => check(`${part}: every screen fits, with nothing too small to press`, cramped.length === 0, cramped);
@@ -180,11 +210,11 @@ export async function learning(part: "loop" | "tutorial", { look, until, press, 
   check("tutorial: judging the recorded lines is about them, not about you", (await text("ask-title")) === "Now you judge: did they explain it?" && (await text("self-check")).includes("They explained it"), await text("ask-title"));
   await answer("explained", 1);
   await click("check-skip");
-  check("tutorial: a half-finished check says what was not marked", (await marks()).join() === "Explained.,Not marked.,Not marked.", await marks());
+  check("tutorial: a half-finished check says what was not marked", (await marks()).join() === "Marked by you: explained.,Not marked.,Not marked." && (await text("outcome-title")) === "You marked one of the three points as explained", await marks());
   await click("same-card");
   check("tutorial: it can be watched again from the start", (await view()) === "round" && (await texts("#lines li")).length === 0 && (await focused()) === "next" && (await text("caption")).startsWith("The card says"), await focused());
   await click("reset");
-  check("tutorial: it leaves no marks on the steps and asked nobody anything", (await texts("#steps .unseen")).every((t) => t === "Not played yet") && heard.length === quiet[0] && requests.length === quiet[1]);
+  check("tutorial: it leaves no marks on the steps and asked nobody anything", (await texts("#steps .unseen")).every((t) => t === "Not played yet") && heard.length === quiet[0] && requests.length === quiet[1], [await texts("#steps .unseen"), heard.length - quiet[0], requests.slice(quiet[1]).map((r) => r.url)]);
 
   // She can't know which card it is: the same line gets the same doll, right or wrong
   const dolls: string[] = [];
@@ -246,7 +276,7 @@ export async function learning(part: "loop" | "tutorial", { look, until, press, 
   await press("ArrowDown");
   await tabTo("check-next");
   await press("Enter");
-  check("keyboard only: the self-check from start to end", (await marks()).join() === "Explained.,Missed.,Not sure.", await marks());
+  check("keyboard only: the self-check from start to end", (await marks()).join() === "You marked: explained.,You marked: missed.,You marked: not sure.", await marks());
 
   // Without movement: no pause, no glances, and every word is still there
   await motion("reduce");
