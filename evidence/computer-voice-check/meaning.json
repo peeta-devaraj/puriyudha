@@ -1,0 +1,148 @@
+{
+  "judged_by": "Claude (AI), before opening the receipt or any of Prism's guesses",
+  "checks": "docs/COMPUTER_VOICES.md, points in the order of its table. The English recursion.2 line never says it stops, so it has two points",
+  "transcripts_sha256": "f8827f287f213cbba93db74e8745bfb834b27a4cb5edae7e04f3cf762121128f",
+  "transcripts_kept": "Only on the owner's computer, in speech-private/computer-voices/transcripts.txt",
+  "points": {
+    "codemix": {
+      "overfitting.1": [
+        "kept",
+        "kept",
+        "kept"
+      ],
+      "overfitting.2": [
+        "kept",
+        "kept"
+      ],
+      "precision.1": [
+        "kept",
+        "kept"
+      ],
+      "precision.2": [
+        "kept",
+        "kept",
+        "kept"
+      ],
+      "recursion.1": [
+        "kept",
+        "kept",
+        "kept"
+      ],
+      "recursion.2": [
+        "kept",
+        "kept",
+        "kept"
+      ],
+      "queue.1": [
+        "lost",
+        "lost"
+      ],
+      "queue.2": [
+        "kept",
+        "kept"
+      ]
+    },
+    "translate": {
+      "overfitting.1": [
+        "kept",
+        "kept",
+        "kept"
+      ],
+      "overfitting.2": [
+        "kept",
+        "kept"
+      ],
+      "precision.1": [
+        "kept",
+        "kept"
+      ],
+      "precision.2": [
+        "kept",
+        "kept",
+        "kept"
+      ],
+      "recursion.1": [
+        "kept",
+        "kept",
+        "kept"
+      ],
+      "recursion.2": [
+        "kept",
+        "kept",
+        "kept"
+      ],
+      "queue.1": [
+        "changed",
+        "changed"
+      ],
+      "queue.2": [
+        "kept",
+        "kept"
+      ]
+    },
+    "transcribe": {
+      "overfitting.1": [
+        "kept",
+        "kept",
+        "kept"
+      ],
+      "overfitting.2": [
+        "kept",
+        "kept"
+      ],
+      "precision.1": [
+        "kept",
+        "kept"
+      ],
+      "precision.2": [
+        "kept",
+        "kept",
+        "kept"
+      ],
+      "recursion.1": [
+        "kept",
+        "kept",
+        "kept"
+      ],
+      "recursion.2": [
+        "kept",
+        "kept"
+      ],
+      "queue.1": [
+        "kept",
+        "kept"
+      ],
+      "queue.2": [
+        "kept",
+        "kept"
+      ]
+    }
+  },
+  "notes": {
+    "codemix queue.1": "Both times, the word for ticket came out as 'thick'. Who goes first is still right, but what they wait for and get is gone",
+    "translate queue.1": "Both times, ticket became 'rickshaw', a thing nobody mentioned. Who goes first is still right",
+    "added not": "None in any of the 24"
+  },
+  "per_mode": {
+    "codemix": {
+      "kept": 18,
+      "lost": 2,
+      "changed": 0
+    },
+    "translate": {
+      "kept": 18,
+      "lost": 0,
+      "changed": 2
+    },
+    "transcribe": {
+      "kept": 19,
+      "lost": 0,
+      "changed": 0
+    }
+  },
+  "transcripts_with_every_point_kept": {
+    "codemix": "7 of 8",
+    "translate": "7 of 8",
+    "transcribe": "8 of 8"
+  }
+}
