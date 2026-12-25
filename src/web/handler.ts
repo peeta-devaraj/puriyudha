@@ -35,17 +35,27 @@ import { loadReplay } from "./replay.ts";
 
 const CLIENT_FILES = [
   "src/client/app.ts",
+  "src/client/compare.ts",
+  "src/client/dom.ts",
   "src/client/microphone.ts",
+  "src/client/reflect.ts",
+  "src/client/shelf.ts",
+  "src/client/stage.ts",
   "src/client/view.ts",
   "src/core/belief.ts",
   "src/core/debrief.ts",
   "src/core/doll.ts",
+  "src/core/gaze.ts",
   "src/core/guard.ts",
   "src/core/instructions.ts",
   "src/core/lines.ts",
   "src/core/round.ts",
+  "src/core/selfcheck.ts",
   "src/core/sound.ts",
   "src/core/voice.ts",
+  "src/learn/comparisons.ts",
+  "src/learn/tutorial.ts",
+  "src/learn/worked.ts",
   "src/settings.ts",
 ];
 const MAX_REQUEST_BYTES = 8_000;
