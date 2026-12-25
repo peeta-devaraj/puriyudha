@@ -10,7 +10,7 @@ import { createSite } from "../src/online/site.ts";
 import type { Env } from "../src/online/site.ts";
 
 export type SavedState = { attempts: number; microInr: number; today: number; waiting: Record<string, unknown>; stopped: { because: string } | null };
-type Trouble = "none" | "never arrives" | "answer is lost" | "arrives twice";
+export type Trouble = "none" | "never arrives" | "answer is lost" | "arrives twice" | "arrives late"; // late: after the sender gave up
 
 export type Sarvam = (body: string, n: number) => Response | Promise<Response>;
 
@@ -25,6 +25,7 @@ export function pretendHost(origin: string, deck: readonly Card[], settings: Onl
     headers: [] as Record<string, string>[],
     reports: [] as string[],
     afterwards: [] as Promise<unknown>[], // what the host was asked to finish
+    behave, // how Sarvam answers
     brokenDisk: false,
     writesLeft: Infinity, // before the disk breaks
   };
@@ -64,6 +65,11 @@ export function pretendHost(origin: string, deck: readonly Card[], settings: Onl
           const trouble = world.trouble(message);
           await new Promise((done) => setImmediate(done)); // messages overtake each other on the way
           if (trouble === "never arrives") throw new Error("Network connection lost");
+          if (trouble === "arrives late") {
+            const later = async () => { for (let i = 0; i < 12; i++) await new Promise((done) => setImmediate(done)); await deliver(body); };
+            world.afterwards.push(later().catch(() => {}));
+            throw new Error("Timed out");
+          }
           if (trouble === "arrives twice") await deliver(body);
           const response = await deliver(body);
           if (trouble === "answer is lost") throw new Error("Network connection lost");
@@ -75,7 +81,7 @@ export function pretendHost(origin: string, deck: readonly Card[], settings: Onl
   const fetchImpl = (async (_url: string, init: RequestInit) => {
     world.sent.push(String(init.body));
     world.headers.push(init.headers as Record<string, string>);
-    return behave(String(init.body), world.sent.length);
+    return world.behave(String(init.body), world.sent.length);
   }) as unknown as typeof fetch;
   const site = createSite({ deck, fetchImpl, report: (problem) => void world.reports.push(problem), sleep: () => new Promise((done) => setImmediate(done)), now: () => Date.now() });
   const call = (request: Request) => site(request, { ...world.env, COUNTER }, { waitUntil: (work) => void world.afterwards.push(work) });

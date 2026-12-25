@@ -11,6 +11,9 @@
 // the sender repeats it when no answer came. It counts once. A reservation is never let
 // through twice, not even one that was only announced as given up.
 //
+// The numbers of the attempts come from here, and each is given out once. So whoever gives
+// one up or tells its outcome can only mean their own, whatever got lost on the way.
+//
 // It keeps amounts and times, never a line, a key or a visitor's address.
 import { costMicroInr, LedgerDamaged, LimitReached, reservationMicroInr, speechAmount, timeInIst } from "../runner/limits.ts";
 import type { SpeechCall, SpeechLimits } from "../runner/limits.ts";
@@ -38,13 +41,15 @@ export type Ending =
   | { do: "keep"; ticket: number; because: KeptBecause }
   | { do: "refuse"; ticket: number }; // Sarvam refused the key or the account
 export type Message =
+  | { do: "number" } // the answer is a number for one attempt. Nothing is reserved yet
   | { do: "reserve"; ticket: number; call: SpeechCall; visitor: string }
   | Ending
   | { do: "lose"; about: Ending } // the sender could not get this one through
   | { do: "forget"; ticket: number } // it was never sent, because no answer to "reserve" came back
   | { do: "look" }; // may one more typed line of any size be sent?
-export type Reply = "ok" | "wait" | "used_up" | "busy" | "closed"; // "wait": somebody else's attempt is under way
+export type Reply = number | "ok" | "wait" | "used_up" | "busy" | "closed"; // "wait": somebody else's attempt is under way
 
+type Because = "refused" | "overrun" | "lost";
 type State = {
   attempts: number; // of every opening together. This and the next one never go back to zero
   microInr: number; // settled amounts, and full reservations where the use is not known
@@ -52,17 +57,36 @@ type State = {
   today: number; // attempts on that day
   recent: number[]; // when the attempts of the last minute were made
   waiting: Record<string, { at: number; opening: string }>; // no outcome yet
-  stopped: { opening: string; because: "refused" | "overrun" | "lost"; at: string } | null;
+  stopped: { opening: string; because: Because; at: string } | null;
 };
 type Attempt = { at: string; opening: string; reserved_micro_inr: number; outcome: string | null; micro_inr: number };
 
 const NEW: State = { attempts: 0, microInr: 0, day: "", today: 0, recent: [], waiting: {}, stopped: null };
+const NUMBERS_AT_A_TIME = 1_000;
 const isCount = (value: unknown) => Number.isSafeInteger(value) && (value as number) >= 0;
 
 export function createCounter(store: Store, approved: Approved | null, now: () => number): (message: Message) => Reply {
   // In memory only: who asked, and how often. It is gone when the host lets this rest.
   const visitors = createLimiter({ perMinute: PLAYER_QUESTIONS_PER_MINUTE, atOnce: PLAYER_QUESTIONS_AT_ONCE, perHour: VISITOR_QUESTIONS_PER_HOUR }, now);
   const underWay = new Map<number, () => void>();
+
+  // Numbers are taken a block at a time, and the block is on record before the first one is
+  // given out. After a restart the rest of the block is skipped.
+  let next = 0;
+  let end = 0;
+  const taken = (): number => {
+    const saved = store.get("numbers") ?? 0;
+    if (!isCount(saved)) throw new LedgerDamaged("the counter is not whole");
+    return saved as number;
+  };
+  function giveNumber(): number {
+    if (next === end) {
+      const start = taken();
+      store.put("numbers", start + NUMBERS_AT_A_TIME);
+      [next, end] = [start, start + NUMBERS_AT_A_TIME];
+    }
+    return next++;
+  }
 
   const nameOf = (ticket: number) => `attempt:${ticket}`;
   const find = (ticket: number) => store.get(nameOf(ticket)) as Attempt | undefined;
@@ -92,6 +116,7 @@ export function createCounter(store: Store, approved: Approved | null, now: () =
   }
 
   function reserve(ticket: number, call: SpeechCall, visitor: string): Reply {
+    if (!isCount(ticket) || ticket >= taken()) return "closed"; // it isn't from here
     if (find(ticket) !== undefined) return "closed"; // whatever became of it, this one is taken
     const at = now();
     const state = load(at);
@@ -124,65 +149,83 @@ export function createCounter(store: Store, approved: Approved | null, now: () =
     return "ok";
   }
 
-  // The outcome, its cost and, if it comes to that, the closing are one step. `stops` says
-  // that this outcome closes live play whatever it cost.
-  function finish(ticket: number, outcome: string, cost: number | null, stops: "refused" | "lost" | null = null): Reply {
-    underWay.get(ticket)?.();
-    underWay.delete(ticket);
-    const attempt = find(ticket);
-    if (attempt === undefined) return "closed"; // this is not the counter it was reserved in
-    if (attempt.outcome !== null) return attempt.outcome === outcome ? "ok" : "closed"; // said twice
-    const at = now();
-    const state = load(at);
-    const amount = cost ?? attempt.reserved_micro_inr;
-    if (!isCount(amount)) return "closed";
-    const { [ticket]: _, ...waiting } = state.waiting;
-    const because = amount > attempt.reserved_micro_inr ? "overrun" : stops;
-    store.together(() => {
-      store.put(nameOf(ticket), { ...attempt, outcome, micro_inr: amount } satisfies Attempt);
-      store.put("state", { ...state, microInr: state.microInr - attempt.reserved_micro_inr + amount, waiting, stopped: because === null ? state.stopped : stopped(because, at) } satisfies State);
-    });
-    return "ok";
-  }
-  const stopped = (because: "refused" | "overrun" | "lost", at: number) => ({ opening: approved?.opening ?? "", because, at: timeInIst(at) });
-
   const tell = (ending: Ending): [outcome: string, cost: number | null, stops: "refused" | null] =>
     ending.do === "settle" ? [`used ${ending.tokens} tokens`, costMicroInr(ending.tokens), null] : ending.do === "keep" ? [ending.because, null, null] : ["refused", null, "refused"];
 
-  // The sender tried to tell this outcome and never heard that it arrived. If it had arrived,
-  // all is well. If not, it is recorded now with the higher of the two amounts, and live play
-  // closes: something between the two is broken, and the owner has to look.
-  function lose(about: Ending): Reply {
-    const { ticket } = about;
-    const [outcome, cost] = tell(about);
-    const attempt = find(ticket);
-    if (attempt?.outcome === outcome) return "ok";
-    const known = cost !== null && isCount(cost) ? cost : 0;
-    if (attempt?.outcome !== null) {
-      const at = now(); // unknown here, or on record with another outcome
-      store.put("state", { ...load(at), stopped: stopped("lost", at) } satisfies State);
-    } else finish(ticket, `lost: ${outcome}`, Math.max(attempt.reserved_micro_inr, known), "lost");
-    return "closed";
+  // The outcome, its cost and, if it comes to that, the closing are one step. An attempt
+  // that isn't on record was sent all the same, so it is counted now.
+  function write(ticket: number, attempt: Attempt | undefined, outcome: string, amount: number, because: Because | null): void {
+    const at = now();
+    const state = load(at);
+    const { opening } = approved ?? { opening: "" };
+    const before = attempt ?? { at: timeInIst(at), opening, reserved_micro_inr: 0, micro_inr: 0 };
+    const { [ticket]: _, ...waiting } = state.waiting;
+    store.together(() => {
+      store.put(nameOf(ticket), { ...before, outcome, micro_inr: amount } satisfies Attempt);
+      store.put("state", {
+        ...state,
+        attempts: state.attempts + (attempt === undefined ? 1 : 0),
+        microInr: state.microInr - before.micro_inr + amount,
+        waiting,
+        stopped: because === null ? state.stopped : { opening, because, at: timeInIst(at) },
+      } satisfies State);
+    });
   }
 
-  // Leaves a mark even if the reservation never arrived, in case it is only late.
-  function forget(ticket: number): Reply {
-    if (find(ticket) !== undefined) return finish(ticket, "not sent", null);
-    store.put(nameOf(ticket), { at: timeInIst(now()), opening: approved?.opening ?? "", reserved_micro_inr: 0, outcome: "not sent", micro_inr: 0 } satisfies Attempt);
+  function finish(ending: Ending): Reply {
+    const [outcome, cost, stops] = tell(ending);
+    const attempt = find(ending.ticket);
+    if (attempt?.outcome !== null) return lose(ending); // said twice, or it doesn't fit what is on record
+    const amount = cost ?? attempt.reserved_micro_inr;
+    if (!isCount(amount)) return "closed";
+    write(ending.ticket, attempt, outcome, amount, amount > attempt.reserved_micro_inr ? "overrun" : stops);
     return "ok";
   }
 
+  // The sender tried to tell this outcome and never heard that it arrived. If it had arrived,
+  // all is well. If not, it is recorded now with the highest amount known, and live play
+  // closes: something between the two is broken, and the owner has to look.
+  function lose(about: Ending): Reply {
+    const [outcome, cost] = tell(about);
+    const attempt = find(about.ticket);
+    if (attempt?.outcome === outcome) return "ok";
+    if (attempt?.outcome === `lost: ${outcome}`) return "closed"; // only late, or said twice
+    const reserved = attempt?.reserved_micro_inr ?? 0;
+    const amount = Math.max(attempt?.micro_inr ?? 0, cost !== null && isCount(cost) ? cost : reserved);
+    write(about.ticket, attempt, `lost: ${outcome}`, amount, attempt !== undefined && amount > reserved ? "overrun" : "lost");
+    return "closed";
+  }
+
+  // Only whoever was given the number says this, and only instead of sending. It leaves a
+  // mark even if the reservation never arrived, in case it is only late.
+  function forget(ticket: number): Reply {
+    const attempt = find(ticket);
+    if (attempt === undefined) store.put(nameOf(ticket), { at: timeInIst(now()), opening: approved?.opening ?? "", reserved_micro_inr: 0, outcome: "not sent", micro_inr: 0 } satisfies Attempt);
+    else if (attempt.outcome === null) write(ticket, attempt, "not sent", attempt.reserved_micro_inr, null);
+    return "ok";
+  }
+
+  const release = (ticket: number) => {
+    underWay.get(ticket)?.();
+    underWay.delete(ticket);
+  };
+
   return (message) => {
     switch (message.do) {
+      case "number":
+        return giveNumber();
       case "reserve":
         return reserve(message.ticket, message.call, message.visitor);
       case "settle":
       case "keep":
       case "refuse":
-        return finish(message.ticket, ...tell(message));
+        release(message.ticket);
+        return finish(message);
       case "lose":
+        release(message.about.ticket);
         return lose(message.about);
       case "forget":
+        release(message.ticket);
         return forget(message.ticket);
       case "look": {
         const at = now();

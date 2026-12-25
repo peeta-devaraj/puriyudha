@@ -48,11 +48,11 @@ The totals count over every opening and never go back to zero. This record is se
 | A total is reached | You approve a higher total |
 | Sarvam refuses the key, or there is no credit | You give a new `ONLINE_OPENING` |
 | A reply cost more than was set aside for it | You give a new `ONLINE_OPENING` |
-| The outcome of a request couldn't be recorded the normal way | You give a new `ONLINE_OPENING`. It is recorded with the higher of the two amounts, what it cost or what was set aside |
+| The outcome of a request couldn't be recorded the normal way, or doesn't fit what is on record | You give a new `ONLINE_OPENING`. It is recorded with the highest amount known, what it cost or what was set aside |
 | Not even that got through, and 30 seconds have passed | You give a new `ONLINE_OPENING`, or the outcome arrives after all. The full amount stays counted |
 | The spending record can't be reached or read | It works again. Nothing is sent without it |
 
-**While the outcome of a request is missing, nobody else's is sent.** So whatever goes wrong, at most one cost is unknown. A refused key and the closing are recorded in the same step, so one can't be there without the other.
+**While the outcome of a request is missing, nobody else's is sent.** So whatever goes wrong, at most one cost is unknown. A refused key and the closing are recorded in the same step, so one can't be there without the other. The counter gives each request its own number and never the same one twice, so nobody can cancel or finish somebody else's request by mistake.
 
 Before you reopen it, compare the usage in your Sarvam account with what you approved. The recorded round goes on in every case.
 

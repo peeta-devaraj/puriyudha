@@ -9,12 +9,6 @@ import type { Ending, Message, Reply } from "./counter.ts";
 const TRIES = 3;
 const PAUSE_MS = 200;
 
-// Tickets are drawn here, so that a repeated outcome is recognised.
-const newTicket = () => {
-  const [high, low] = crypto.getRandomValues(new Uint32Array(2));
-  return (high % 2 ** 21) * 2 ** 32 + low;
-};
-
 export function counterBudget(ask: (message: Message) => Promise<Reply>, visitor: string, sleep: (ms: number) => Promise<void>): Budget {
   async function insist(message: Message): Promise<Reply> {
     for (let tries = 1; ; tries++) {
@@ -35,7 +29,9 @@ export function counterBudget(ask: (message: Message) => Promise<Reply>, visitor
   }
   return {
     reserve: async (call) => {
-      const ticket = newTicket();
+      // The counter gives out each number once. If one gets lost on the way, nobody uses it.
+      const ticket = await insist({ do: "number" }).catch(() => null);
+      if (typeof ticket !== "number") throw new BudgetUnavailable();
       let reply: Reply;
       try {
         reply = await ask({ do: "reserve", ticket, call, visitor });
