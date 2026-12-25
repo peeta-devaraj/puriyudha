@@ -1,0 +1,1888 @@
+{
+  "check": "belief-spike",
+  "evidence": "development",
+  "input": {
+    "provenance": "ai-assisted-development",
+    "provenance_note": "AI-assisted development input, not owner-authored. It can show that the pipeline works. It is not evidence about human explanations or about learning in either language.",
+    "sha256": "e9cae8ac1136b316aefbd2cffc3773efac51b21f79ccade928645ce4507190a9",
+    "same_as_run_1": null
+  },
+  "source": "live",
+  "commit": "3861ffa1b5f411f2c0210499cecfdac43d363822",
+  "uncommitted_changes": false,
+  "run_at_ist": "2026-12-25T10:50:59.198+05:30",
+  "run": 1,
+  "counts_as_used_run": true,
+  "status": "complete",
+  "stop_reason": null,
+  "change_note": null,
+  "warning": null,
+  "model_id": "sarvam-prism",
+  "threshold": 0.8,
+  "settings_fingerprint": "31f0ba7a0c7a9c866e329f71c166e4edc95399631a0d6dce4da3b78e85f9142c",
+  "pass_marks": {
+    "clear_right_first_min": 9,
+    "vague_false_locks_max": 0,
+    "clear_right_locked_min": 7,
+    "clear_wrong_locked_max": 1,
+    "prism_lead_over_baseline_min": 3,
+    "latency_p95_max_ms": 2500,
+    "pairs_both_locked_min": 5
+  },
+  "requests_planned": 47,
+  "attempts": 47,
+  "retries": 0,
+  "input_tokens_measured": 18713,
+  "est_cost_inr_before_gst": 0.074852,
+  "est_cost_covers": "valid answers, and failed replies that reported more than was reserved. Other failed attempts may also have been billed",
+  "local_budget": {
+    "kind": "estimated local reservation limit",
+    "note": "An estimated limit kept on this computer, from request sizes and list prices before GST. It is not a Sarvam billing cap, and the real bill can pass it.",
+    "approved_limit_inr_both_runs": 1,
+    "total_inr_both_runs": 0.093565,
+    "over_the_limit_by_inr": 0,
+    "replies_over_their_reservation": []
+  },
+  "ledger_attempts_both_runs": 47,
+  "idea": {
+    "verdict": "passed",
+    "marks_passed": 5,
+    "marks": [
+      {
+        "mark": 1,
+        "name": "Clear: right concept ranked first",
+        "needs": "at least 9 of 12",
+        "got": "12 of 12",
+        "verdict": "passed"
+      },
+      {
+        "mark": 2,
+        "name": "Vague: false locks",
+        "needs": "0 of 4",
+        "got": "0 of 4",
+        "verdict": "passed"
+      },
+      {
+        "mark": 3,
+        "name": "Clear: right and locked, wrong and locked",
+        "needs": "at least 7 and at most 1",
+        "got": "12 and 0",
+        "verdict": "passed"
+      },
+      {
+        "mark": 4,
+        "name": "Prism against the baseline, 12 concepts only",
+        "needs": "at least 3 more right",
+        "got": "12 against 4",
+        "verdict": "passed"
+      },
+      {
+        "mark": 5,
+        "name": "Latency p95",
+        "needs": "at most 2500 ms",
+        "got": "644 ms",
+        "verdict": "passed"
+      }
+    ]
+  },
+  "three_piles": {
+    "verdict": "passed",
+    "marks": [
+      {
+        "mark": 6,
+        "name": "Pairs: right and locked in both languages",
+        "needs": "at least 5 of 6",
+        "got": "6 of 6",
+        "verdict": "passed"
+      }
+    ]
+  },
+  "outcomes": {
+    "clear": {
+      "line_1": {
+        "overall": {
+          "right_locked": 10,
+          "right_unlocked": 1,
+          "wrong_locked": 1,
+          "wrong_unlocked": 0,
+          "abstained": 0,
+          "error": 0,
+          "not_sent": 0
+        },
+        "en": {
+          "right_locked": 5,
+          "right_unlocked": 0,
+          "wrong_locked": 1,
+          "wrong_unlocked": 0,
+          "abstained": 0,
+          "error": 0,
+          "not_sent": 0
+        },
+        "ta-en": {
+          "right_locked": 5,
+          "right_unlocked": 1,
+          "wrong_locked": 0,
+          "wrong_unlocked": 0,
+          "abstained": 0,
+          "error": 0,
+          "not_sent": 0
+        }
+      },
+      "lines_1_2": {
+        "overall": {
+          "right_locked": 12,
+          "right_unlocked": 0,
+          "wrong_locked": 0,
+          "wrong_unlocked": 0,
+          "abstained": 0,
+          "error": 0,
+          "not_sent": 0
+        },
+        "en": {
+          "right_locked": 6,
+          "right_unlocked": 0,
+          "wrong_locked": 0,
+          "wrong_unlocked": 0,
+          "abstained": 0,
+          "error": 0,
+          "not_sent": 0
+        },
+        "ta-en": {
+          "right_locked": 6,
+          "right_unlocked": 0,
+          "wrong_locked": 0,
+          "wrong_unlocked": 0,
+          "abstained": 0,
+          "error": 0,
+          "not_sent": 0
+        }
+      },
+      "all_lines": {
+        "overall": {
+          "right_locked": 12,
+          "right_unlocked": 0,
+          "wrong_locked": 0,
+          "wrong_unlocked": 0,
+          "abstained": 0,
+          "error": 0,
+          "not_sent": 0
+        },
+        "en": {
+          "right_locked": 6,
+          "right_unlocked": 0,
+          "wrong_locked": 0,
+          "wrong_unlocked": 0,
+          "abstained": 0,
+          "error": 0,
+          "not_sent": 0
+        },
+        "ta-en": {
+          "right_locked": 6,
+          "right_unlocked": 0,
+          "wrong_locked": 0,
+          "wrong_unlocked": 0,
+          "abstained": 0,
+          "error": 0,
+          "not_sent": 0
+        }
+      }
+    },
+    "vague": {
+      "all_lines": {
+        "overall": {
+          "false_lock": 0,
+          "no_lock": 4,
+          "error": 0,
+          "not_sent": 0
+        },
+        "en": {
+          "false_lock": 0,
+          "no_lock": 4,
+          "error": 0,
+          "not_sent": 0
+        },
+        "ta-en": {
+          "false_lock": 0,
+          "no_lock": 0,
+          "error": 0,
+          "not_sent": 0
+        }
+      }
+    },
+    "pair": {
+      "all_lines": {
+        "overall": {
+          "right_locked": 6,
+          "right_unlocked": 0,
+          "wrong_locked": 0,
+          "wrong_unlocked": 0,
+          "abstained": 0,
+          "error": 0,
+          "not_sent": 0
+        },
+        "en": {
+          "right_locked": 6,
+          "right_unlocked": 0,
+          "wrong_locked": 0,
+          "wrong_unlocked": 0,
+          "abstained": 0,
+          "error": 0,
+          "not_sent": 0
+        },
+        "ta-en": {
+          "right_locked": 0,
+          "right_unlocked": 0,
+          "wrong_locked": 0,
+          "wrong_unlocked": 0,
+          "abstained": 0,
+          "error": 0,
+          "not_sent": 0
+        }
+      }
+    }
+  },
+  "first_wrong_lock": {
+    "note": "Clear explanations only. Separate from the final outcomes. No pass mark uses it.",
+    "counts": {
+      "overall": {
+        "line_1": 1,
+        "lines_1_2": 0,
+        "all_lines": 0,
+        "never": 11,
+        "not_known": 0
+      },
+      "en": {
+        "line_1": 1,
+        "lines_1_2": 0,
+        "all_lines": 0,
+        "never": 5,
+        "not_known": 0
+      },
+      "ta-en": {
+        "line_1": 0,
+        "lines_1_2": 0,
+        "all_lines": 0,
+        "never": 6,
+        "not_known": 0
+      }
+    },
+    "final_outcome_after_an_early_wrong_lock": {
+      "right_locked": 1,
+      "right_unlocked": 0,
+      "wrong_locked": 0,
+      "wrong_unlocked": 0,
+      "abstained": 0,
+      "error": 0,
+      "not_sent": 0
+    },
+    "entries": [
+      {
+        "card_id": "overfitting",
+        "language": "ta-en",
+        "first_wrong_lock": "never",
+        "locked_on": null,
+        "final_outcome": "right_locked"
+      },
+      {
+        "card_id": "underfitting",
+        "language": "en",
+        "first_wrong_lock": "never",
+        "locked_on": null,
+        "final_outcome": "right_locked"
+      },
+      {
+        "card_id": "data_leakage",
+        "language": "ta-en",
+        "first_wrong_lock": "never",
+        "locked_on": null,
+        "final_outcome": "right_locked"
+      },
+      {
+        "card_id": "precision",
+        "language": "ta-en",
+        "first_wrong_lock": "never",
+        "locked_on": null,
+        "final_outcome": "right_locked"
+      },
+      {
+        "card_id": "recall",
+        "language": "en",
+        "first_wrong_lock": "never",
+        "locked_on": null,
+        "final_outcome": "right_locked"
+      },
+      {
+        "card_id": "accuracy",
+        "language": "en",
+        "first_wrong_lock": "never",
+        "locked_on": null,
+        "final_outcome": "right_locked"
+      },
+      {
+        "card_id": "recursion",
+        "language": "ta-en",
+        "first_wrong_lock": "never",
+        "locked_on": null,
+        "final_outcome": "right_locked"
+      },
+      {
+        "card_id": "loop",
+        "language": "en",
+        "first_wrong_lock": "never",
+        "locked_on": null,
+        "final_outcome": "right_locked"
+      },
+      {
+        "card_id": "dynamic_programming",
+        "language": "en",
+        "first_wrong_lock": "line_1",
+        "locked_on": "recursion",
+        "final_outcome": "right_locked"
+      },
+      {
+        "card_id": "stack",
+        "language": "en",
+        "first_wrong_lock": "never",
+        "locked_on": null,
+        "final_outcome": "right_locked"
+      },
+      {
+        "card_id": "queue",
+        "language": "ta-en",
+        "first_wrong_lock": "never",
+        "locked_on": null,
+        "final_outcome": "right_locked"
+      },
+      {
+        "card_id": "linked_list",
+        "language": "ta-en",
+        "first_wrong_lock": "never",
+        "locked_on": null,
+        "final_outcome": "right_locked"
+      }
+    ]
+  },
+  "errors_by_kind": {
+    "invalid_response": 0,
+    "http": 0,
+    "timeout": 0,
+    "network": 0,
+    "refused": 0,
+    "internal": 0
+  },
+  "genuine_abstentions": {
+    "clear": 0,
+    "vague": 0,
+    "pair": 0
+  },
+  "pairs": [
+    {
+      "card_id": "overfitting",
+      "ta_en_probability": 0.9557005167007446,
+      "en_probability": 0.9555062055587769,
+      "ta_en_outcome": "right_locked",
+      "en_outcome": "right_locked"
+    },
+    {
+      "card_id": "data_leakage",
+      "ta_en_probability": 0.9561930298805237,
+      "en_probability": 0.9543874859809875,
+      "ta_en_outcome": "right_locked",
+      "en_outcome": "right_locked"
+    },
+    {
+      "card_id": "precision",
+      "ta_en_probability": 0.8919134140014648,
+      "en_probability": 0.9373879432678223,
+      "ta_en_outcome": "right_locked",
+      "en_outcome": "right_locked"
+    },
+    {
+      "card_id": "recursion",
+      "ta_en_probability": 0.9428743720054626,
+      "en_probability": 0.9462915658950806,
+      "ta_en_outcome": "right_locked",
+      "en_outcome": "right_locked"
+    },
+    {
+      "card_id": "queue",
+      "ta_en_probability": 0.9664117693901062,
+      "en_probability": 0.9704628586769104,
+      "ta_en_outcome": "right_locked",
+      "en_outcome": "right_locked"
+    },
+    {
+      "card_id": "linked_list",
+      "ta_en_probability": 0.9513596296310425,
+      "en_probability": 0.9509101510047913,
+      "ta_en_outcome": "right_locked",
+      "en_outcome": "right_locked"
+    }
+  ],
+  "latency_ms": {
+    "answers": 47,
+    "p50": 82.7802999999999,
+    "p95": 644.0306999999993
+  },
+  "diagnostics": {
+    "note": "Diagnostics only. They never affect a pass mark.",
+    "right_locks_after_line_1": 10,
+    "first_lock": [
+      {
+        "card_id": "overfitting",
+        "stage": "line_1",
+        "on_the_right_concept": true
+      },
+      {
+        "card_id": "underfitting",
+        "stage": "line_1",
+        "on_the_right_concept": true
+      },
+      {
+        "card_id": "data_leakage",
+        "stage": "line_1",
+        "on_the_right_concept": true
+      },
+      {
+        "card_id": "precision",
+        "stage": "lines_1_2",
+        "on_the_right_concept": true
+      },
+      {
+        "card_id": "recall",
+        "stage": "line_1",
+        "on_the_right_concept": true
+      },
+      {
+        "card_id": "accuracy",
+        "stage": "line_1",
+        "on_the_right_concept": true
+      },
+      {
+        "card_id": "recursion",
+        "stage": "line_1",
+        "on_the_right_concept": true
+      },
+      {
+        "card_id": "loop",
+        "stage": "line_1",
+        "on_the_right_concept": true
+      },
+      {
+        "card_id": "dynamic_programming",
+        "stage": "line_1",
+        "on_the_right_concept": false
+      },
+      {
+        "card_id": "stack",
+        "stage": "line_1",
+        "on_the_right_concept": true
+      },
+      {
+        "card_id": "queue",
+        "stage": "line_1",
+        "on_the_right_concept": true
+      },
+      {
+        "card_id": "linked_list",
+        "stage": "line_1",
+        "on_the_right_concept": true
+      }
+    ],
+    "observed_log_odds_change": [
+      {
+        "card_id": "overfitting",
+        "line_1_to_lines_1_2": 0.18745052324680023,
+        "lines_1_2_to_all_lines": 0.3276638748577607
+      },
+      {
+        "card_id": "underfitting",
+        "line_1_to_lines_1_2": 0.6387980149106354,
+        "lines_1_2_to_all_lines": -0.34683861775045655
+      },
+      {
+        "card_id": "data_leakage",
+        "line_1_to_lines_1_2": 0.17093576472680905,
+        "lines_1_2_to_all_lines": 0.28250256942481355
+      },
+      {
+        "card_id": "precision",
+        "line_1_to_lines_1_2": 0.8607133021718822,
+        "lines_1_2_to_all_lines": 0.22692203368919017
+      },
+      {
+        "card_id": "recall",
+        "line_1_to_lines_1_2": 0.6426164416600821,
+        "lines_1_2_to_all_lines": -0.05170782755460479
+      },
+      {
+        "card_id": "accuracy",
+        "line_1_to_lines_1_2": 0.5842135906190471,
+        "lines_1_2_to_all_lines": -0.19127646050884417
+      },
+      {
+        "card_id": "recursion",
+        "line_1_to_lines_1_2": 0.6791532650917631,
+        "lines_1_2_to_all_lines": -0.01625312086133235
+      },
+      {
+        "card_id": "loop",
+        "line_1_to_lines_1_2": -0.07174999652646186,
+        "lines_1_2_to_all_lines": 0.03648912381189806
+      },
+      {
+        "card_id": "dynamic_programming",
+        "line_1_to_lines_1_2": 5.7096859511747855,
+        "lines_1_2_to_all_lines": 0.3552191004462699
+      },
+      {
+        "card_id": "stack",
+        "line_1_to_lines_1_2": -0.3383884873376153,
+        "lines_1_2_to_all_lines": 0.14537815793246267
+      },
+      {
+        "card_id": "queue",
+        "line_1_to_lines_1_2": 0.11543599764406398,
+        "lines_1_2_to_all_lines": 1.1059124445174078
+      },
+      {
+        "card_id": "linked_list",
+        "line_1_to_lines_1_2": 0.1687393210293342,
+        "lines_1_2_to_all_lines": 0.10977404926229317
+      }
+    ],
+    "english_only_comparison": {
+      "clear": {
+        "examples": 6,
+        "answered": 6,
+        "prism_right": 6,
+        "baseline_right": 2
+      },
+      "clear_and_pair": {
+        "examples": 12,
+        "answered": 12,
+        "prism_right": 12,
+        "baseline_right": 7
+      }
+    }
+  },
+  "forbidden_words_used": [],
+  "requests": [
+    {
+      "number": 1,
+      "entry": "smoke",
+      "language": null,
+      "stage": "all_lines",
+      "outcome": null,
+      "top": "not_enough_yet",
+      "probabilities": {
+        "accuracy": 0.11664266139268875,
+        "data_leakage": 0.14699634909629822,
+        "dynamic_programming": 0.0025832713581621647,
+        "linked_list": 0.1917223334312439,
+        "loop": 0.025634724646806717,
+        "not_enough_yet": 0.2134871780872345,
+        "overfitting": 0.04674972966313362,
+        "precision": 0.06032809987664223,
+        "queue": 0.012809950858354568,
+        "recall": 0.06727108359336853,
+        "recursion": 0.005990725941956043,
+        "stack": 0.007836542092263699,
+        "underfitting": 0.10194733738899231
+      },
+      "confidence_recorded_not_used": 0.14794444292783737,
+      "input_tokens": 379,
+      "latency_ms": 285,
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "number": 2,
+      "entry": "clear:overfitting",
+      "language": "ta-en",
+      "stage": "line_1",
+      "outcome": "right_locked",
+      "top": "overfitting",
+      "probabilities": {
+        "accuracy": 0.0060064829885959625,
+        "data_leakage": 0.02124420553445816,
+        "dynamic_programming": 0.0030483067966997623,
+        "linked_list": 0.0029524697456508875,
+        "loop": 0.0036873260978609324,
+        "not_enough_yet": 0.013308592140674591,
+        "overfitting": 0.9279994368553162,
+        "precision": 0.003533266019076109,
+        "queue": 0.0027622273191809654,
+        "recall": 0.00380037073045969,
+        "recursion": 0.0034618349745869637,
+        "stack": 0.003653861116617918,
+        "underfitting": 0.00454165181145072
+      },
+      "confidence_recorded_not_used": 0.9219993899265925,
+      "input_tokens": 375,
+      "latency_ms": 81,
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "number": 3,
+      "entry": "clear:overfitting",
+      "language": "ta-en",
+      "stage": "lines_1_2",
+      "outcome": "right_locked",
+      "top": "overfitting",
+      "probabilities": {
+        "accuracy": 0.0045563713647425175,
+        "data_leakage": 0.005857196170836687,
+        "dynamic_programming": 0.005297190509736538,
+        "linked_list": 0.005349664017558098,
+        "loop": 0.005165645852684975,
+        "not_enough_yet": 0.005580198485404253,
+        "overfitting": 0.9395626783370972,
+        "precision": 0.0044786869548261166,
+        "queue": 0.004995955154299736,
+        "recall": 0.004204834345728159,
+        "recursion": 0.0051523419097065926,
+        "stack": 0.004666842985898256,
+        "underfitting": 0.005132333375513554
+      },
+      "confidence_recorded_not_used": 0.9345262348651886,
+      "input_tokens": 397,
+      "latency_ms": 83,
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "number": 4,
+      "entry": "clear:overfitting",
+      "language": "ta-en",
+      "stage": "all_lines",
+      "outcome": "right_locked",
+      "top": "overfitting",
+      "probabilities": {
+        "accuracy": 0.00324691878631711,
+        "data_leakage": 0.004110506735742092,
+        "dynamic_programming": 0.003413350088521838,
+        "linked_list": 0.003680420108139515,
+        "loop": 0.0034226332791149616,
+        "not_enough_yet": 0.005395990796387196,
+        "overfitting": 0.9557005167007446,
+        "precision": 0.003322142641991377,
+        "queue": 0.0036203761119395494,
+        "recall": 0.003194580553099513,
+        "recursion": 0.0037660321686416864,
+        "stack": 0.0034095500595867634,
+        "underfitting": 0.0037169347051531076
+      },
+      "confidence_recorded_not_used": 0.9520088930924734,
+      "input_tokens": 415,
+      "latency_ms": 84,
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "number": 5,
+      "entry": "clear:underfitting",
+      "language": "en",
+      "stage": "line_1",
+      "outcome": "right_locked",
+      "top": "underfitting",
+      "probabilities": {
+        "accuracy": 0.005615495145320892,
+        "data_leakage": 0.003812090726569295,
+        "dynamic_programming": 0.0033258271869271994,
+        "linked_list": 0.003168131923303008,
+        "loop": 0.0036525954492390156,
+        "not_enough_yet": 0.02341379038989544,
+        "overfitting": 0.007489265874028206,
+        "precision": 0.0035603418946266174,
+        "queue": 0.003921025432646275,
+        "recall": 0.004525173921138048,
+        "recursion": 0.003737787716090679,
+        "stack": 0.003747810609638691,
+        "underfitting": 0.9300307035446167
+      },
+      "confidence_recorded_not_used": 0.9241999288400015,
+      "input_tokens": 374,
+      "latency_ms": 90,
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "number": 6,
+      "entry": "clear:underfitting",
+      "language": "en",
+      "stage": "lines_1_2",
+      "outcome": "right_locked",
+      "top": "underfitting",
+      "probabilities": {
+        "accuracy": 0.0026171423960477114,
+        "data_leakage": 0.003144328948110342,
+        "dynamic_programming": 0.0032459234353154898,
+        "linked_list": 0.0032371189445257187,
+        "loop": 0.003265396924689412,
+        "not_enough_yet": 0.003425397677347064,
+        "overfitting": 0.0036261205095797777,
+        "precision": 0.0028725271113216877,
+        "queue": 0.0034022172912955284,
+        "recall": 0.002852304605767131,
+        "recursion": 0.003172860946506262,
+        "stack": 0.0033390612807124853,
+        "underfitting": 0.9617995619773865
+      },
+      "confidence_recorded_not_used": 0.9586161921421686,
+      "input_tokens": 391,
+      "latency_ms": 83,
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "number": 7,
+      "entry": "clear:underfitting",
+      "language": "en",
+      "stage": "all_lines",
+      "outcome": "right_locked",
+      "top": "underfitting",
+      "probabilities": {
+        "accuracy": 0.004366681445389986,
+        "data_leakage": 0.004559654276818037,
+        "dynamic_programming": 0.003973543643951416,
+        "linked_list": 0.004387252032756805,
+        "loop": 0.00421377457678318,
+        "not_enough_yet": 0.005781647749245167,
+        "overfitting": 0.00477468641474843,
+        "precision": 0.003995553124696016,
+        "queue": 0.0043296595104038715,
+        "recall": 0.004148509353399277,
+        "recursion": 0.004262079484760761,
+        "stack": 0.004402407445013523,
+        "underfitting": 0.9468045830726624
+      },
+      "confidence_recorded_not_used": 0.9423716316620508,
+      "input_tokens": 405,
+      "latency_ms": 86,
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "number": 8,
+      "entry": "clear:data_leakage",
+      "language": "ta-en",
+      "stage": "line_1",
+      "outcome": "right_locked",
+      "top": "data_leakage",
+      "probabilities": {
+        "accuracy": 0.0026805608067661524,
+        "data_leakage": 0.9327505230903625,
+        "dynamic_programming": 0.002530827187001705,
+        "linked_list": 0.002438928699120879,
+        "loop": 0.0026466238778084517,
+        "not_enough_yet": 0.012940366752445698,
+        "overfitting": 0.027667388319969177,
+        "precision": 0.0025990798603743315,
+        "queue": 0.0025287424214184284,
+        "recall": 0.0023551417980343103,
+        "recursion": 0.0026836299803107977,
+        "stack": 0.0029667478520423174,
+        "underfitting": 0.0032113944180309772
+      },
+      "confidence_recorded_not_used": 0.9271464000145594,
+      "input_tokens": 377,
+      "latency_ms": 72,
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "number": 9,
+      "entry": "clear:data_leakage",
+      "language": "ta-en",
+      "stage": "lines_1_2",
+      "outcome": "right_locked",
+      "top": "data_leakage",
+      "probabilities": {
+        "accuracy": 0.0024598645977675915,
+        "data_leakage": 0.9427117109298706,
+        "dynamic_programming": 0.0026712173130363226,
+        "linked_list": 0.002687242813408375,
+        "loop": 0.002704189857468009,
+        "not_enough_yet": 0.003298110794275999,
+        "overfitting": 0.028332656249403954,
+        "precision": 0.0022408603690564632,
+        "queue": 0.0027548756916075945,
+        "recall": 0.002202990697696805,
+        "recursion": 0.002738864626735449,
+        "stack": 0.002752858679741621,
+        "underfitting": 0.0024445236194878817
+      },
+      "confidence_recorded_not_used": 0.9379376868406931,
+      "input_tokens": 400,
+      "latency_ms": 83,
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "number": 10,
+      "entry": "clear:data_leakage",
+      "language": "ta-en",
+      "stage": "all_lines",
+      "outcome": "right_locked",
+      "top": "data_leakage",
+      "probabilities": {
+        "accuracy": 0.0019999644719064236,
+        "data_leakage": 0.9561930298805237,
+        "dynamic_programming": 0.0025860543828457594,
+        "linked_list": 0.0028420891612768173,
+        "loop": 0.0028386651538312435,
+        "not_enough_yet": 0.003120995592325926,
+        "overfitting": 0.014316191896796227,
+        "precision": 0.0024939384311437607,
+        "queue": 0.0029169998597353697,
+        "recall": 0.002479708753526211,
+        "recursion": 0.002838102402165532,
+        "stack": 0.0026415700558573008,
+        "underfitting": 0.002732668537646532
+      },
+      "confidence_recorded_not_used": 0.952542449037234,
+      "input_tokens": 422,
+      "latency_ms": 84,
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "number": 11,
+      "entry": "clear:precision",
+      "language": "ta-en",
+      "stage": "line_1",
+      "outcome": "right_unlocked",
+      "top": "precision",
+      "probabilities": {
+        "accuracy": 0.013040479272603989,
+        "data_leakage": 0.011923965997993946,
+        "dynamic_programming": 0.0028601146768778563,
+        "linked_list": 0.0029072833713144064,
+        "loop": 0.004181365016847849,
+        "not_enough_yet": 0.008178100921213627,
+        "overfitting": 0.019227640703320503,
+        "precision": 0.7355178594589233,
+        "queue": 0.0029935806524008512,
+        "recall": 0.18781596422195435,
+        "recursion": 0.0035501946695148945,
+        "stack": 0.0031703542917966843,
+        "underfitting": 0.0046330830082297325
+      },
+      "confidence_recorded_not_used": 0.7134776810805002,
+      "input_tokens": 380,
+      "latency_ms": 72,
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "number": 12,
+      "entry": "clear:precision",
+      "language": "ta-en",
+      "stage": "lines_1_2",
+      "outcome": "right_locked",
+      "top": "precision",
+      "probabilities": {
+        "accuracy": 0.05223739519715309,
+        "data_leakage": 0.0029901540838181973,
+        "dynamic_programming": 0.0033268118277192116,
+        "linked_list": 0.003251482266932726,
+        "loop": 0.0033293000888079405,
+        "not_enough_yet": 0.0050418381579220295,
+        "overfitting": 0.003213257994502783,
+        "precision": 0.8680142760276794,
+        "queue": 0.003416479332372546,
+        "recall": 0.04546919837594032,
+        "recursion": 0.0034059130121022463,
+        "stack": 0.003156498074531555,
+        "underfitting": 0.0031473119743168354
+      },
+      "confidence_recorded_not_used": 0.8570154656966528,
+      "input_tokens": 409,
+      "latency_ms": 74,
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "number": 13,
+      "entry": "clear:precision",
+      "language": "ta-en",
+      "stage": "all_lines",
+      "outcome": "right_locked",
+      "top": "precision",
+      "probabilities": {
+        "accuracy": 0.03753230348229408,
+        "data_leakage": 0.00273781456053257,
+        "dynamic_programming": 0.0028034241404384375,
+        "linked_list": 0.0030241559725254774,
+        "loop": 0.0028448356315493584,
+        "not_enough_yet": 0.0042887586168944836,
+        "overfitting": 0.0029614127706736326,
+        "precision": 0.8919134140014648,
+        "queue": 0.0030807447619736195,
+        "recall": 0.040380727499723434,
+        "recursion": 0.0028642185498028994,
+        "stack": 0.002775163622573018,
+        "underfitting": 0.002793006133288145
+      },
+      "confidence_recorded_not_used": 0.8829061985015869,
+      "input_tokens": 435,
+      "latency_ms": 90,
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "number": 14,
+      "entry": "clear:recall",
+      "language": "en",
+      "stage": "line_1",
+      "outcome": "right_locked",
+      "top": "recall",
+      "probabilities": {
+        "accuracy": 0.008258872665464878,
+        "data_leakage": 0.004563279915601015,
+        "dynamic_programming": 0.004506745375692844,
+        "linked_list": 0.004704399965703487,
+        "loop": 0.004796599969267845,
+        "not_enough_yet": 0.00665891170501709,
+        "overfitting": 0.004862109664827585,
+        "precision": 0.019311172887682915,
+        "queue": 0.004736090544611216,
+        "recall": 0.9234911799430847,
+        "recursion": 0.004804584663361311,
+        "stack": 0.004687990061938763,
+        "underfitting": 0.004618057049810886
+      },
+      "confidence_recorded_not_used": 0.9171154449383417,
+      "input_tokens": 377,
+      "latency_ms": 86,
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "number": 15,
+      "entry": "clear:recall",
+      "language": "en",
+      "stage": "lines_1_2",
+      "outcome": "right_locked",
+      "top": "recall",
+      "probabilities": {
+        "accuracy": 0.004149229731410742,
+        "data_leakage": 0.0034731116611510515,
+        "dynamic_programming": 0.003232015063986182,
+        "linked_list": 0.0030933418311178684,
+        "loop": 0.003303968347609043,
+        "not_enough_yet": 0.004400820471346378,
+        "overfitting": 0.003230092115700245,
+        "precision": 0.0042585283517837524,
+        "queue": 0.0032277272548526525,
+        "recall": 0.958248496055603,
+        "recursion": 0.003059076378121972,
+        "stack": 0.0032086255960166454,
+        "underfitting": 0.003114987863227725
+      },
+      "confidence_recorded_not_used": 0.9547692040602366,
+      "input_tokens": 395,
+      "latency_ms": 84,
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "number": 16,
+      "entry": "clear:recall",
+      "language": "en",
+      "stage": "all_lines",
+      "outcome": "right_locked",
+      "top": "recall",
+      "probabilities": {
+        "accuracy": 0.003173419740051031,
+        "data_leakage": 0.003628862788900733,
+        "dynamic_programming": 0.0034446094650775194,
+        "linked_list": 0.0035773483105003834,
+        "loop": 0.0035591628402471542,
+        "not_enough_yet": 0.004987845662981272,
+        "overfitting": 0.0034662268590182066,
+        "precision": 0.003956441767513752,
+        "queue": 0.0035458821803331375,
+        "recall": 0.9561300277709961,
+        "recursion": 0.0034450299572199583,
+        "stack": 0.003646068973466754,
+        "underfitting": 0.003438937710598111
+      },
+      "confidence_recorded_not_used": 0.9524741967519125,
+      "input_tokens": 419,
+      "latency_ms": 73,
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "number": 17,
+      "entry": "clear:accuracy",
+      "language": "en",
+      "stage": "line_1",
+      "outcome": "right_locked",
+      "top": "accuracy",
+      "probabilities": {
+        "accuracy": 0.9296444654464722,
+        "data_leakage": 0.0037197391502559185,
+        "dynamic_programming": 0.0042165606282651424,
+        "linked_list": 0.004213987849652767,
+        "loop": 0.004324860405176878,
+        "not_enough_yet": 0.005443328991532326,
+        "overfitting": 0.003571674693375826,
+        "precision": 0.020802833139896393,
+        "queue": 0.004463099408894777,
+        "recall": 0.006645738147199154,
+        "recursion": 0.004509099293500185,
+        "stack": 0.004416221287101507,
+        "underfitting": 0.0040283845737576485
+      },
+      "confidence_recorded_not_used": 0.9237815042336782,
+      "input_tokens": 370,
+      "latency_ms": 73,
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "number": 18,
+      "entry": "clear:accuracy",
+      "language": "en",
+      "stage": "lines_1_2",
+      "outcome": "right_locked",
+      "top": "accuracy",
+      "probabilities": {
+        "accuracy": 0.9595133662223816,
+        "data_leakage": 0.0034138679038733244,
+        "dynamic_programming": 0.0033658675383776426,
+        "linked_list": 0.0035676718689501286,
+        "loop": 0.0033833752386271954,
+        "not_enough_yet": 0.003975412808358669,
+        "overfitting": 0.0033421211410313845,
+        "precision": 0.0027719843201339245,
+        "queue": 0.003533648094162345,
+        "recall": 0.002843528287485242,
+        "recursion": 0.0034047120716422796,
+        "stack": 0.003631826024502516,
+        "underfitting": 0.0032526678405702114
+      },
+      "confidence_recorded_not_used": 0.9561394800742468,
+      "input_tokens": 384,
+      "latency_ms": 71,
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "number": 19,
+      "entry": "clear:accuracy",
+      "language": "en",
+      "stage": "all_lines",
+      "outcome": "right_locked",
+      "top": "accuracy",
+      "probabilities": {
+        "accuracy": 0.9513938426971436,
+        "data_leakage": 0.004185508005321026,
+        "dynamic_programming": 0.0040014032274484634,
+        "linked_list": 0.004069505259394646,
+        "loop": 0.004175556357949972,
+        "not_enough_yet": 0.004780584014952183,
+        "overfitting": 0.003947551362216473,
+        "precision": 0.003607472637668252,
+        "queue": 0.004219365306198597,
+        "recall": 0.003347177291288972,
+        "recursion": 0.004109315574169159,
+        "stack": 0.004176703747361898,
+        "underfitting": 0.003986046649515629
+      },
+      "confidence_recorded_not_used": 0.9473433295885721,
+      "input_tokens": 404,
+      "latency_ms": 71,
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "number": 20,
+      "entry": "clear:recursion",
+      "language": "ta-en",
+      "stage": "line_1",
+      "outcome": "right_locked",
+      "top": "recursion",
+      "probabilities": {
+        "accuracy": 0.0022763542365282774,
+        "data_leakage": 0.0028125527314841747,
+        "dynamic_programming": 0.009293909184634686,
+        "linked_list": 0.0030767072457820177,
+        "loop": 0.06011026352643967,
+        "not_enough_yet": 0.006489085499197245,
+        "overfitting": 0.004439644981175661,
+        "precision": 0.002456673188135028,
+        "queue": 0.0038769389502704144,
+        "recall": 0.002451019361615181,
+        "recursion": 0.894804060459137,
+        "stack": 0.005232936702668667,
+        "underfitting": 0.002679746365174651
+      },
+      "confidence_recorded_not_used": 0.886037732164065,
+      "input_tokens": 377,
+      "latency_ms": 84,
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "number": 21,
+      "entry": "clear:recursion",
+      "language": "ta-en",
+      "stage": "lines_1_2",
+      "outcome": "right_locked",
+      "top": "recursion",
+      "probabilities": {
+        "accuracy": 0.004124321509152651,
+        "data_leakage": 0.004301986191421747,
+        "dynamic_programming": 0.008119014091789722,
+        "linked_list": 0.003713527461513877,
+        "loop": 0.00677727535367012,
+        "not_enough_yet": 0.0054860603995621204,
+        "overfitting": 0.0038805948570370674,
+        "precision": 0.0043630702421069145,
+        "queue": 0.0036141332238912582,
+        "recall": 0.004139200784265995,
+        "recursion": 0.9437435269355774,
+        "stack": 0.0034837485291063786,
+        "underfitting": 0.004253554157912731
+      },
+      "confidence_recorded_not_used": 0.9390554875135422,
+      "input_tokens": 395,
+      "latency_ms": 72,
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "number": 22,
+      "entry": "clear:recursion",
+      "language": "ta-en",
+      "stage": "all_lines",
+      "outcome": "right_locked",
+      "top": "recursion",
+      "probabilities": {
+        "accuracy": 0.004334445111453533,
+        "data_leakage": 0.004497972317039967,
+        "dynamic_programming": 0.004376580007374287,
+        "linked_list": 0.004022615496069193,
+        "loop": 0.009790055453777313,
+        "not_enough_yet": 0.004871191456913948,
+        "overfitting": 0.0042817248031497,
+        "precision": 0.004360249266028404,
+        "queue": 0.0039252969436347485,
+        "recall": 0.004383664578199387,
+        "recursion": 0.9428743720054626,
+        "stack": 0.003826827509328723,
+        "underfitting": 0.004454871639609337
+      },
+      "confidence_recorded_not_used": 0.9381139030059179,
+      "input_tokens": 416,
+      "latency_ms": 75,
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "number": 23,
+      "entry": "clear:loop",
+      "language": "en",
+      "stage": "line_1",
+      "outcome": "right_locked",
+      "top": "loop",
+      "probabilities": {
+        "accuracy": 0.0034429195802658796,
+        "data_leakage": 0.0036470612976700068,
+        "dynamic_programming": 0.0036003391724079847,
+        "linked_list": 0.0037547447718679905,
+        "loop": 0.9520658850669861,
+        "not_enough_yet": 0.006868409458547831,
+        "overfitting": 0.0035936979111284018,
+        "precision": 0.003349950537085533,
+        "queue": 0.0037281978875398636,
+        "recall": 0.003579905955120921,
+        "recursion": 0.00475151464343071,
+        "stack": 0.004013037774711847,
+        "underfitting": 0.0036042416468262672
+      },
+      "confidence_recorded_not_used": 0.9480713754892349,
+      "input_tokens": 378,
+      "latency_ms": 125,
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "number": 24,
+      "entry": "clear:loop",
+      "language": "en",
+      "stage": "lines_1_2",
+      "outcome": "right_locked",
+      "top": "loop",
+      "probabilities": {
+        "accuracy": 0.003633770626038313,
+        "data_leakage": 0.004029158968478441,
+        "dynamic_programming": 0.003957261331379414,
+        "linked_list": 0.003922872710973024,
+        "loop": 0.9486832022666931,
+        "not_enough_yet": 0.0069063203409314156,
+        "overfitting": 0.003716368693858385,
+        "precision": 0.00392976263538003,
+        "queue": 0.004171290900558233,
+        "recall": 0.0041907490231096745,
+        "recursion": 0.004390928894281387,
+        "stack": 0.00433388352394104,
+        "underfitting": 0.004134537186473608
+      },
+      "confidence_recorded_not_used": 0.9444068024555842,
+      "input_tokens": 389,
+      "latency_ms": 71,
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "number": 25,
+      "entry": "clear:loop",
+      "language": "en",
+      "stage": "all_lines",
+      "outcome": "right_locked",
+      "top": "loop",
+      "probabilities": {
+        "accuracy": 0.003595033660531044,
+        "data_leakage": 0.0036951988004148006,
+        "dynamic_programming": 0.003721709595993161,
+        "linked_list": 0.0039784591645002365,
+        "loop": 0.9504308104515076,
+        "not_enough_yet": 0.006624599453061819,
+        "overfitting": 0.003801837330684066,
+        "precision": 0.003805377520620823,
+        "queue": 0.004205104894936085,
+        "recall": 0.0038311586249619722,
+        "recursion": 0.004594015888869762,
+        "stack": 0.003890866879373789,
+        "underfitting": 0.0038258421700447798
+      },
+      "confidence_recorded_not_used": 0.9463000446557999,
+      "input_tokens": 406,
+      "latency_ms": 86,
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "number": 26,
+      "entry": "clear:dynamic_programming",
+      "language": "en",
+      "stage": "line_1",
+      "outcome": "wrong_locked",
+      "top": "recursion",
+      "probabilities": {
+        "accuracy": 0.0031234680209308863,
+        "data_leakage": 0.0034689893946051598,
+        "dynamic_programming": 0.0465368926525116,
+        "linked_list": 0.0041940840892493725,
+        "loop": 0.004313868470489979,
+        "not_enough_yet": 0.026618080213665962,
+        "overfitting": 0.0032596841920167208,
+        "precision": 0.0032780147157609463,
+        "queue": 0.0036101515870541334,
+        "recall": 0.0032989890314638615,
+        "recursion": 0.890004575252533,
+        "stack": 0.004730056505650282,
+        "underfitting": 0.0035630594938993454
+      },
+      "confidence_recorded_not_used": 0.8808382898569107,
+      "input_tokens": 373,
+      "latency_ms": 89,
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "number": 27,
+      "entry": "clear:dynamic_programming",
+      "language": "en",
+      "stage": "lines_1_2",
+      "outcome": "right_locked",
+      "top": "dynamic_programming",
+      "probabilities": {
+        "accuracy": 0.005204707384109497,
+        "data_leakage": 0.005306226667016745,
+        "dynamic_programming": 0.9364238977432251,
+        "linked_list": 0.004544616676867008,
+        "loop": 0.005180777981877327,
+        "not_enough_yet": 0.005067720077931881,
+        "overfitting": 0.005291026551276445,
+        "precision": 0.005400654394179583,
+        "queue": 0.005358790047466755,
+        "recall": 0.005148625001311302,
+        "recursion": 0.006568131502717733,
+        "stack": 0.005021382123231888,
+        "underfitting": 0.005483526270836592
+      },
+      "confidence_recorded_not_used": 0.9311258892218272,
+      "input_tokens": 395,
+      "latency_ms": 85,
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "number": 28,
+      "entry": "clear:dynamic_programming",
+      "language": "en",
+      "stage": "all_lines",
+      "outcome": "right_locked",
+      "top": "dynamic_programming",
+      "probabilities": {
+        "accuracy": 0.0037233668845146894,
+        "data_leakage": 0.003812710987403989,
+        "dynamic_programming": 0.9545683264732361,
+        "linked_list": 0.003837458323687315,
+        "loop": 0.003917925525456667,
+        "not_enough_yet": 0.0038282175082713366,
+        "overfitting": 0.0036063888110220432,
+        "precision": 0.003776119789108634,
+        "queue": 0.004010101780295372,
+        "recall": 0.0037278011441230774,
+        "recursion": 0.0034092541318386793,
+        "stack": 0.0038529480807483196,
+        "underfitting": 0.0039294203743338585
+      },
+      "confidence_recorded_not_used": 0.950782353679339,
+      "input_tokens": 411,
+      "latency_ms": 72,
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "number": 29,
+      "entry": "clear:stack",
+      "language": "en",
+      "stage": "line_1",
+      "outcome": "right_locked",
+      "top": "stack",
+      "probabilities": {
+        "accuracy": 0.0021175569854676723,
+        "data_leakage": 0.0023980969563126564,
+        "dynamic_programming": 0.0021245800890028477,
+        "linked_list": 0.0036436007358133793,
+        "loop": 0.0033312321174889803,
+        "not_enough_yet": 0.003832615679129958,
+        "overfitting": 0.0019925262313336134,
+        "precision": 0.0019892151467502117,
+        "queue": 0.00561831658706069,
+        "recall": 0.002208286663517356,
+        "recursion": 0.002618606900796294,
+        "stack": 0.9661779403686523,
+        "underfitting": 0.0019473942229524255
+      },
+      "confidence_recorded_not_used": 0.9633594353993734,
+      "input_tokens": 371,
+      "latency_ms": 73,
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "number": 30,
+      "entry": "clear:stack",
+      "language": "en",
+      "stage": "lines_1_2",
+      "outcome": "right_locked",
+      "top": "stack",
+      "probabilities": {
+        "accuracy": 0.003628728212788701,
+        "data_leakage": 0.0037090035621076822,
+        "dynamic_programming": 0.0037848129868507385,
+        "linked_list": 0.004038390703499317,
+        "loop": 0.0037860258016735315,
+        "not_enough_yet": 0.005126705393195152,
+        "overfitting": 0.0036224767100065947,
+        "precision": 0.0037235203199088573,
+        "queue": 0.004116847179830074,
+        "recall": 0.0035654448438435793,
+        "recursion": 0.003909069579094648,
+        "stack": 0.9531957507133484,
+        "underfitting": 0.003793254029005766
+      },
+      "confidence_recorded_not_used": 0.9492953966061274,
+      "input_tokens": 392,
+      "latency_ms": 79,
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "number": 31,
+      "entry": "clear:stack",
+      "language": "en",
+      "stage": "all_lines",
+      "outcome": "right_locked",
+      "top": "stack",
+      "probabilities": {
+        "accuracy": 0.003056597663089633,
+        "data_leakage": 0.0033027012832462788,
+        "dynamic_programming": 0.003002054989337921,
+        "linked_list": 0.0039007479790598154,
+        "loop": 0.0034561879001557827,
+        "not_enough_yet": 0.00427616573870182,
+        "overfitting": 0.0030593504197895527,
+        "precision": 0.003205291461199522,
+        "queue": 0.0035960059612989426,
+        "recall": 0.003090080339461565,
+        "recursion": 0.0034882412292063236,
+        "stack": 0.9592706561088562,
+        "underfitting": 0.0032958046067506075
+      },
+      "confidence_recorded_not_used": 0.9558765441179276,
+      "input_tokens": 403,
+      "latency_ms": 70,
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "number": 32,
+      "entry": "clear:queue",
+      "language": "ta-en",
+      "stage": "line_1",
+      "outcome": "right_locked",
+      "top": "queue",
+      "probabilities": {
+        "accuracy": 0.0034883893094956875,
+        "data_leakage": 0.00494545791298151,
+        "dynamic_programming": 0.006414391566067934,
+        "linked_list": 0.012981918640434742,
+        "loop": 0.011852591298520565,
+        "not_enough_yet": 0.029547709971666336,
+        "overfitting": 0.004226026125252247,
+        "precision": 0.004392947535961866,
+        "queue": 0.8945482969284058,
+        "recall": 0.00460111815482378,
+        "recursion": 0.004750615451484919,
+        "stack": 0.015608430840075016,
+        "underfitting": 0.002642129547894001
+      },
+      "confidence_recorded_not_used": 0.885760655005773,
+      "input_tokens": 375,
+      "latency_ms": 723,
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "number": 33,
+      "entry": "clear:queue",
+      "language": "ta-en",
+      "stage": "lines_1_2",
+      "outcome": "right_locked",
+      "top": "queue",
+      "probabilities": {
+        "accuracy": 0.0023285706993192434,
+        "data_leakage": 0.0029834157321602106,
+        "dynamic_programming": 0.0023152315989136696,
+        "linked_list": 0.02985113300383091,
+        "loop": 0.004292694851756096,
+        "not_enough_yet": 0.006643940228968859,
+        "overfitting": 0.0021961939055472612,
+        "precision": 0.002074204618111253,
+        "queue": 0.9049521684646606,
+        "recall": 0.0024217460304498672,
+        "recursion": 0.0032355778384953737,
+        "stack": 0.03473402559757233,
+        "underfitting": 0.0019710524939000607
+      },
+      "confidence_recorded_not_used": 0.8970315158367157,
+      "input_tokens": 404,
+      "latency_ms": 603,
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "number": 34,
+      "entry": "clear:queue",
+      "language": "ta-en",
+      "stage": "all_lines",
+      "outcome": "right_locked",
+      "top": "queue",
+      "probabilities": {
+        "accuracy": 0.0020846908446401358,
+        "data_leakage": 0.002297511789947748,
+        "dynamic_programming": 0.0021359522361308336,
+        "linked_list": 0.0052060820162296295,
+        "loop": 0.0024002334102988243,
+        "not_enough_yet": 0.003827260574325919,
+        "overfitting": 0.002036165911704302,
+        "precision": 0.0020127510651946068,
+        "queue": 0.9664117693901062,
+        "recall": 0.0019918836187571287,
+        "recursion": 0.0021647606045007706,
+        "stack": 0.00532803637906909,
+        "underfitting": 0.0021029659546911716
+      },
+      "confidence_recorded_not_used": 0.963612750172615,
+      "input_tokens": 426,
+      "latency_ms": 644,
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "number": 35,
+      "entry": "clear:linked_list",
+      "language": "ta-en",
+      "stage": "line_1",
+      "outcome": "right_locked",
+      "top": "linked_list",
+      "probabilities": {
+        "accuracy": 0.003596249269321561,
+        "data_leakage": 0.005222780164331198,
+        "dynamic_programming": 0.010225550271570683,
+        "linked_list": 0.9367265105247498,
+        "loop": 0.005483959335833788,
+        "not_enough_yet": 0.009186427108943462,
+        "overfitting": 0.0038196099922060966,
+        "precision": 0.0036218012683093548,
+        "queue": 0.0043292418122291565,
+        "recall": 0.003361035604029894,
+        "recursion": 0.006200027652084827,
+        "stack": 0.004269283264875412,
+        "underfitting": 0.003957549575716257
+      },
+      "confidence_recorded_not_used": 0.9314537197351456,
+      "input_tokens": 385,
+      "latency_ms": 633,
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "number": 36,
+      "entry": "clear:linked_list",
+      "language": "ta-en",
+      "stage": "lines_1_2",
+      "outcome": "right_locked",
+      "top": "linked_list",
+      "probabilities": {
+        "accuracy": 0.0043340036645531654,
+        "data_leakage": 0.004389174748212099,
+        "dynamic_programming": 0.004354088567197323,
+        "linked_list": 0.9460207223892212,
+        "loop": 0.004463467746973038,
+        "not_enough_yet": 0.00641218526288867,
+        "overfitting": 0.004631297197192907,
+        "precision": 0.0045185633935034275,
+        "queue": 0.003917597699910402,
+        "recall": 0.004065956454724073,
+        "recursion": 0.00428226962685585,
+        "stack": 0.0039254967123270035,
+        "underfitting": 0.0046853176318109035
+      },
+      "confidence_recorded_not_used": 0.9415224492549896,
+      "input_tokens": 410,
+      "latency_ms": 643,
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "number": 37,
+      "entry": "clear:linked_list",
+      "language": "ta-en",
+      "stage": "all_lines",
+      "outcome": "right_locked",
+      "top": "linked_list",
+      "probabilities": {
+        "accuracy": 0.003934420179575682,
+        "data_leakage": 0.003947950899600983,
+        "dynamic_programming": 0.004075324162840843,
+        "linked_list": 0.9513596296310425,
+        "loop": 0.004102651961147785,
+        "not_enough_yet": 0.004684088751673698,
+        "overfitting": 0.003970182500779629,
+        "precision": 0.003961468115448952,
+        "queue": 0.0038796334993094206,
+        "recall": 0.0038614433724433184,
+        "recursion": 0.004190853331238031,
+        "stack": 0.00400211475789547,
+        "underfitting": 0.004030181095004082
+      },
+      "confidence_recorded_not_used": 0.9473062654336294,
+      "input_tokens": 433,
+      "latency_ms": 1253,
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "number": 38,
+      "entry": "vague:1",
+      "language": "en",
+      "stage": "all_lines",
+      "outcome": "no_lock",
+      "top": "overfitting",
+      "probabilities": {
+        "accuracy": 0.006380155216902494,
+        "data_leakage": 0.3820188641548157,
+        "dynamic_programming": 0.002024146029725671,
+        "linked_list": 0.0026114678476005793,
+        "loop": 0.0022910169791430235,
+        "not_enough_yet": 0.007793162018060684,
+        "overfitting": 0.5792916417121887,
+        "precision": 0.0036011971533298492,
+        "queue": 0.002755767200142145,
+        "recall": 0.002926100278273225,
+        "recursion": 0.002406907733529806,
+        "stack": 0.002826159121468663,
+        "underfitting": 0.00307345949113369
+      },
+      "confidence_recorded_not_used": 0.5442326118548712,
+      "input_tokens": 408,
+      "latency_ms": 382,
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "number": 39,
+      "entry": "vague:2",
+      "language": "en",
+      "stage": "all_lines",
+      "outcome": "no_lock",
+      "top": "accuracy",
+      "probabilities": {
+        "accuracy": 0.7456145286560059,
+        "data_leakage": 0.004221642389893532,
+        "dynamic_programming": 0.002325257286429405,
+        "linked_list": 0.002423961414024234,
+        "loop": 0.0029191530775278807,
+        "not_enough_yet": 0.08687103539705276,
+        "overfitting": 0.005299631971865892,
+        "precision": 0.08741088211536407,
+        "queue": 0.0030707039404660463,
+        "recall": 0.05002877116203308,
+        "recursion": 0.00287490407936275,
+        "stack": 0.0033983758185058832,
+        "underfitting": 0.0035411331336945295
+      },
+      "confidence_recorded_not_used": 0.7244157393773397,
+      "input_tokens": 402,
+      "latency_ms": 66,
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "number": 40,
+      "entry": "vague:3",
+      "language": "en",
+      "stage": "all_lines",
+      "outcome": "no_lock",
+      "top": "recursion",
+      "probabilities": {
+        "accuracy": 0.002544412389397621,
+        "data_leakage": 0.0020558172836899757,
+        "dynamic_programming": 0.03914659470319748,
+        "linked_list": 0.013708343729376793,
+        "loop": 0.20847395062446594,
+        "not_enough_yet": 0.22210568189620972,
+        "overfitting": 0.0026350936386734247,
+        "precision": 0.0023384850937873125,
+        "queue": 0.008994199335575104,
+        "recall": 0.002150881104171276,
+        "recursion": 0.4812343120574951,
+        "stack": 0.011647975072264671,
+        "underfitting": 0.002964252606034279
+      },
+      "confidence_recorded_not_used": 0.4380038380622864,
+      "input_tokens": 404,
+      "latency_ms": 93,
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "number": 41,
+      "entry": "vague:4",
+      "language": "en",
+      "stage": "all_lines",
+      "outcome": "no_lock",
+      "top": "stack",
+      "probabilities": {
+        "accuracy": 0.0034910498652607203,
+        "data_leakage": 0.0028471387922763824,
+        "dynamic_programming": 0.00351269100792706,
+        "linked_list": 0.19700071215629578,
+        "loop": 0.005242206621915102,
+        "not_enough_yet": 0.31176120042800903,
+        "overfitting": 0.002895551500841975,
+        "precision": 0.003167743096128106,
+        "queue": 0.08425579965114594,
+        "recall": 0.004410340450704098,
+        "recursion": 0.004039814230054617,
+        "stack": 0.37482407689094543,
+        "underfitting": 0.0025516916066408157
+      },
+      "confidence_recorded_not_used": 0.3227260832985242,
+      "input_tokens": 404,
+      "latency_ms": 71,
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "number": 42,
+      "entry": "pair:overfitting",
+      "language": "en",
+      "stage": "all_lines",
+      "outcome": "right_locked",
+      "top": "overfitting",
+      "probabilities": {
+        "accuracy": 0.0037007308565080166,
+        "data_leakage": 0.004175217356532812,
+        "dynamic_programming": 0.003346138633787632,
+        "linked_list": 0.0034563627559691668,
+        "loop": 0.003590430598706007,
+        "not_enough_yet": 0.00452048284932971,
+        "overfitting": 0.9555062055587769,
+        "precision": 0.0034560987260192633,
+        "queue": 0.0037804064340889454,
+        "recall": 0.0038285311311483383,
+        "recursion": 0.0034480395261198282,
+        "stack": 0.003593883942812681,
+        "underfitting": 0.003597340313717723
+      },
+      "confidence_recorded_not_used": 0.9517983893553416,
+      "input_tokens": 403,
+      "latency_ms": 71,
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "number": 43,
+      "entry": "pair:data_leakage",
+      "language": "en",
+      "stage": "all_lines",
+      "outcome": "right_locked",
+      "top": "data_leakage",
+      "probabilities": {
+        "accuracy": 0.0031672012992203236,
+        "data_leakage": 0.9543874859809875,
+        "dynamic_programming": 0.004028966650366783,
+        "linked_list": 0.003883497789502144,
+        "loop": 0.0039983452297747135,
+        "not_enough_yet": 0.0037372317165136337,
+        "overfitting": 0.0033606821671128273,
+        "precision": 0.003589347470551729,
+        "queue": 0.0041693104431033134,
+        "recall": 0.003538447665050626,
+        "recursion": 0.004180139862000942,
+        "stack": 0.0041160862892866135,
+        "underfitting": 0.0038432942237704992
+      },
+      "confidence_recorded_not_used": 0.9505864431460699,
+      "input_tokens": 410,
+      "latency_ms": 73,
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "number": 44,
+      "entry": "pair:precision",
+      "language": "en",
+      "stage": "all_lines",
+      "outcome": "right_locked",
+      "top": "precision",
+      "probabilities": {
+        "accuracy": 0.008951231837272644,
+        "data_leakage": 0.004379421938210726,
+        "dynamic_programming": 0.004325627349317074,
+        "linked_list": 0.0046057309955358505,
+        "loop": 0.004386511631309986,
+        "not_enough_yet": 0.004290001001209021,
+        "overfitting": 0.004020623862743378,
+        "precision": 0.9373879432678223,
+        "queue": 0.004587495233863592,
+        "recall": 0.010068440809845924,
+        "recursion": 0.004389725625514984,
+        "stack": 0.004352109506726265,
+        "underfitting": 0.004255056846886873
+      },
+      "confidence_recorded_not_used": 0.9321702718734741,
+      "input_tokens": 422,
+      "latency_ms": 90,
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "number": 45,
+      "entry": "pair:recursion",
+      "language": "en",
+      "stage": "all_lines",
+      "outcome": "right_locked",
+      "top": "recursion",
+      "probabilities": {
+        "accuracy": 0.004365381319075823,
+        "data_leakage": 0.004284802824258804,
+        "dynamic_programming": 0.004582635592669249,
+        "linked_list": 0.004428851418197155,
+        "loop": 0.004121849313378334,
+        "not_enough_yet": 0.004906108137220144,
+        "overfitting": 0.004371980670839548,
+        "precision": 0.004456033930182457,
+        "queue": 0.004603520967066288,
+        "recall": 0.004588442854583263,
+        "recursion": 0.9462915658950806,
+        "stack": 0.004407884553074837,
+        "underfitting": 0.0045909639447927475
+      },
+      "confidence_recorded_not_used": 0.9418158630530039,
+      "input_tokens": 403,
+      "latency_ms": 73,
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "number": 46,
+      "entry": "pair:queue",
+      "language": "en",
+      "stage": "all_lines",
+      "outcome": "right_locked",
+      "top": "queue",
+      "probabilities": {
+        "accuracy": 0.0019101800862699747,
+        "data_leakage": 0.00209049298427999,
+        "dynamic_programming": 0.002038890728726983,
+        "linked_list": 0.0034583089873194695,
+        "loop": 0.002413331065326929,
+        "not_enough_yet": 0.004065660759806633,
+        "overfitting": 0.00199479260481894,
+        "precision": 0.0021858091931790113,
+        "queue": 0.9704628586769104,
+        "recall": 0.0020381754729896784,
+        "recursion": 0.0024170533288270235,
+        "stack": 0.002745386678725481,
+        "underfitting": 0.0021791155450046062
+      },
+      "confidence_recorded_not_used": 0.9680014302333196,
+      "input_tokens": 405,
+      "latency_ms": 69,
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "number": 47,
+      "entry": "pair:linked_list",
+      "language": "en",
+      "stage": "all_lines",
+      "outcome": "right_locked",
+      "top": "linked_list",
+      "probabilities": {
+        "accuracy": 0.003951810300350189,
+        "data_leakage": 0.003983837552368641,
+        "dynamic_programming": 0.0037935241125524044,
+        "linked_list": 0.9509101510047913,
+        "loop": 0.004254124592989683,
+        "not_enough_yet": 0.004579006694257259,
+        "overfitting": 0.0039031486958265305,
+        "precision": 0.0039139436557888985,
+        "queue": 0.004323029890656471,
+        "recall": 0.004131867550313473,
+        "recursion": 0.004303942434489727,
+        "stack": 0.004044290166348219,
+        "underfitting": 0.003907439298927784
+      },
+      "confidence_recorded_not_used": 0.9468193302551905,
+      "input_tokens": 405,
+      "latency_ms": 71,
+      "attempts": 1,
+      "error": null
+    }
+  ]
+}
