@@ -1,6 +1,6 @@
 // The learning loop: the player's own check, the second try, her gaze and the comparisons.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { react } from "../src/core/doll.ts";
@@ -185,4 +185,17 @@ test("the line to get wrong is not in the recording, and the page says so", () =
   assert.ok(replay.steps.every((step) => step.line !== DECOY.line));
   assert.match(DECOY.why, /isn't in the recording/);
   assert.deepEqual(findForbidden(DECOY.line, card("dynamic_programming")), []); // a line a player could have used
+});
+
+// Dot's finding in the review of Work Order 4: a line about a purple sky was called good
+// evidence. The Chrome check plays that case. This keeps the old words from coming back.
+test("the page never vouches for a mark: it says that the player marked it", () => {
+  const client = join(PROJECT, "src", "client");
+  const page = [...readdirSync(client).map((name) => join(client, name)), join(PROJECT, "public", "index.html")].map((path) => readFileSync(path, "utf8")).join("\n");
+  for (const claim of [/there's a line for it/i, /(you|they) explained (all|one|two|none|\$)/i, /a point you explained/i, /new since last time/i, /"Explained"/]) {
+    assert.doesNotMatch(page, claim);
+  }
+  for (const said of ["Line selected. You decide whether it supports this point.", "You marked ${HOW_MANY[explained]} as explained", "Newly marked as explained.", "A closed loop is a point you marked as explained."]) {
+    assert.ok(page.includes(said), said);
+  }
 });

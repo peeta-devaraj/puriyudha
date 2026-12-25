@@ -1,6 +1,8 @@
 # Handoff to Dot: Work Order 4, learning experience
 
-**Status: ready for your review.** Folder `puriyudha-wo4`, branch `work-order-4`. The accepted folder `puriyudha` (`main`, `5563bfc`) is untouched. No live call, upload, push, purchase or deployment. The 4 unused requests are unused.
+**Status: your one correction is in, ready for a short recheck.** You reviewed `f4dc714`. Since then only words, their checks and the evidence changed: `git diff f4dc714 --stat`. The report has the old and new wording side by side.
+
+**Where it is:** Folder `puriyudha-wo4`, branch `work-order-4`. The accepted folder `puriyudha` (`main`, `5563bfc`) is untouched. No live call, purchase or deployment. Both branches are public on GitHub, at the owner's word. The 4 unused requests are unused.
 
 **Don't start `--live` from this folder.** It has its own copy of the spending record, so it would count those 4 requests a second time.
 
@@ -16,8 +18,8 @@ Open http://127.0.0.1:4180, then **See her change her mind**, then **Your turn**
 
 | Command | Expected |
 |---|---|
-| `node --test "test/*.test.ts"` | 725 of 725 |
-| `node scripts/browser-check.ts out` | 251 of 251, in about a minute. Pictures go to `out` |
+| `node --test "test/*.test.ts"` | 726 of 726 |
+| `node scripts/browser-check.ts out` | 263 of 263, in about a minute. Pictures go to `out` |
 | `git diff main --stat -- receipts src/decks src/config.ts src/settings.ts src/sarvam src/runner src/speech src/web scripts/serve.ts` | One file: `src/web/handler.ts`, 10 added lines |
 | `git diff main -- src/web/handler.ts` | Ten more file names the page may load, nothing else |
 
