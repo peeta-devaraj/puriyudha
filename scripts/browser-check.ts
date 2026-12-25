@@ -1,6 +1,6 @@
 // Plays the page in the installed Chrome, offline, and checks what a player sees:
 //   node scripts/browser-check.ts [folder for screenshots]
-// The six parts run side by side, each with its own Chrome and its own server.
+// The seven parts run side by side, each with its own Chrome and its own server.
 import { spawn } from "node:child_process";
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -13,14 +13,15 @@ import { listen } from "../src/web/listen.ts";
 import type { Running } from "../src/web/listen.ts";
 import { standIn } from "../src/web/standin.ts";
 import { learning } from "./browser-learning.ts";
+import { online, serveOnline } from "./browser-online.ts";
 import { removeFolder, startBrowser, wait } from "./browser.ts";
 import type { Result } from "./browser.ts";
 import { serve } from "./serve.ts";
 
-const PARTS = ["desktop", "phone", "speech", "live", "loop", "tutorial"] as const;
+const PARTS = ["desktop", "phone", "speech", "live", "loop", "tutorial", "online"] as const;
 type Part = (typeof PARTS)[number];
 const root = resolve(import.meta.dirname, "..");
-const shots = resolve(process.argv[2] ?? join(root, "evidence", "work-order-4"));
+const shots = resolve(process.argv[2] ?? join(root, "evidence", "work-order-5"));
 const part = process.argv[3] as Part | undefined;
 mkdirSync(shots, { recursive: true });
 
@@ -96,7 +97,11 @@ async function serveLive(copy: string, { attempts, rupees }: { attempts: string;
 
 let web: Running;
 let copy = "";
-if (part === "live") {
+let host: Awaited<ReturnType<typeof serveOnline>> | undefined;
+if (part === "online") {
+  host = await serveOnline(root, deck, fetchImpl);
+  web = host.web;
+} else if (part === "live") {
   const started = await startLive({ attempts: "300", rupees: "0.054" });
   [web, copy] = [started.running!, started.copy];
 } else {
@@ -125,6 +130,7 @@ const lookBack = () => until('document.body.dataset.view === "reflect"', "the lo
 async function takeCard(): Promise<void> {
   await click("take-card");
   await click("explain");
+  if (await look('document.body.dataset.view === "consent"')) await click("agree"); // only when live, and only once
 }
 // The same card again, past the player's own check, which has its own part.
 async function sameCard(): Promise<void> {
@@ -547,7 +553,10 @@ async function live(): Promise<void> {
   check("live: the page says that lines go to Sarvam before any is written", (await text("where")).includes("goes to Sarvam, an outside service"), await text("where"));
   check("live: the banner says who is guessing and what a guess doesn't show", (await text("banner")).startsWith("LIVE. Sarvam Prism is guessing") && !(await text("banner")).includes("TEST DATA"), await text("banner"));
   await pick("dynamic_programming");
-  await takeCard();
+  await click("take-card");
+  await click("explain");
+  check("live: she asks first, and there is nowhere to type yet", (await look("document.body.dataset.view")) === "consent" && !(await typing()) && heard.length === 0, await look("document.body.dataset.view"));
+  await click("agree");
   check("live: typed only, no microphone is offered", !(await look('document.getElementById("speaking").checkVisibility()')) && (await typing()));
   await tell("It is a useful idea.", "uncertain");
   await tell(WRONG_FIRST, "wrong");
@@ -632,6 +641,7 @@ try {
     await trouble();
   } else if (part === "speech") await speak();
   else if (part === "loop" || part === "tutorial") await learning(part, { ...browser, deck, open, heard });
+  else if (part === "online") await online({ ...browser, open, heard, host: host! });
   else {
     await live();
     await losesTrack();

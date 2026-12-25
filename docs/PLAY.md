@@ -43,6 +43,8 @@ No person's voice has been tested with it. The computer-voice check used 16 made
 
 **It ran once, on 25 December 2026:** 6 typed requests, see `evidence/live-trial-1/REPORT.md`. That approval is used up. Every further run needs its own, and it has to name the new total.
 
+The first time in a page, it asks whether you are 18 or over and agree that your lines go to Sarvam. Nothing can be typed before that.
+
 It starts only if all of these hold. If one is missing, it stops and says which. It never switches to test data by itself.
 
 | Condition | Why |
@@ -134,4 +136,4 @@ Any of them gives back budget that was already spent. The only independent check
 
 ## Only on this computer
 
-The server answers to this computer alone, and only to its own page. It is not ready to be put on the internet: it can tell players apart only by address, and the spending record is a file in this folder. A public version needs its own design and its own approval.
+The server started here answers to this computer alone, and only to its own page. Its spending record is a file in this folder, so it must not be put on the internet. The online version has its own server and its own record, and it isn't online yet. See `docs/ONLINE.md`.

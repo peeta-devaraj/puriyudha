@@ -11,6 +11,7 @@ You explain a concept without naming it. A listener holds a probability for ever
 | Kickoff test of Sarvam Prism | Run 1 done on 25 December 2026: 47 of 47 answered, all six marks passed. The explanations were AI-assisted, so this shows the pipeline works and nothing about learning |
 | Typed round in the browser, English, Tamil or both | A complete round works offline, with a stand-in under a TEST DATA banner. **Two short rounds also ran live with Sarvam Prism on 25 December 2026,** one in English and one in Tamil-English, with lines written by Claude: `evidence/live-trial-1/REPORT.md` |
 | Speaking a line, English only | Optional and experimental. You check the words before she gets them. No person's voice has been tested with it |
+| On the internet | Built and tested against a stand-in, **not online yet.** One spending limit for all visitors, and closed until the owner opens it. See `docs/ONLINE.md` |
 | Recorded round | Real Prism replies from Run 1, labelled as recorded, now told as a short tutorial |
 | Looking back | You check the three approved points yourself, with your own lines as proof, and can explain the card again. Your marks are not grades |
 | Four confusing pairs | A small example for each. **Draft by Claude, not reviewed.** The page says so |
@@ -33,7 +34,8 @@ Then open http://127.0.0.1:4180. Only this computer can reach it. It plays offli
 | Command | What it does |
 |---|---|
 | `node --test "test/*.test.ts"` | All tests, offline |
-| `node scripts/browser-check.ts` | Plays the page in the installed Chrome, offline, and saves screenshots. Takes about a minute |
+| `node scripts/browser-check.ts` | Plays the page in the installed Chrome, offline, and saves screenshots. Takes one to two minutes |
+| `node scripts/build-online.ts` | Writes the files for the online version to `dist/online`. Sends nothing |
 | `node scripts/spike.ts` | Dry run of the kickoff test |
 | `node scripts/speech.ts` | Dry run of the speech test. See `docs/SPEECH_TEST.md` |
 | `node scripts/speech.ts --computer-voices` | Dry run of the computer-voice check. See `docs/COMPUTER_VOICES.md` |
@@ -113,13 +115,17 @@ If a run is killed, `receipts/run.lock` stays behind on purpose. Check that noth
 | `src/sarvam/prism.ts` | Builds the request, checks the reply, sends it |
 | `src/sarvam/transport.ts` | Deadline, retry rule and safe errors, shared with Saaras |
 | `src/core/voice.ts`, `src/core/sound.ts` | The steps of speaking one line, and the sound file that is sent |
-| `src/web/handler.ts` | Answers the page: what she believes, and what was said |
-| `src/web/budget.ts` | The spending record of live play |
+| `src/web/answers.ts` | Answers the page: what she believes, and what was said. Used here and online |
+| `src/web/spending.ts` | The rules for reserving and settling an attempt, used here and online |
+| `src/web/handler.ts` | The files the page may load on this computer |
+| `src/web/budget.ts` | The spending record of live play on this computer |
+| `src/online/` | The online version: the counter for all visitors, its conditions and the Worker |
 | `src/web/gate.ts` | The conditions for live play |
 | `src/web/limiter.ts` | How often one player may ask |
 | `src/web/` | Also the local server, the offline stand-in and the recorded round |
 | `src/client/`, `public/` | The page |
 | `src/speech/` | The speech test |
+| `src/runner/limits.ts` | What an attempt may cost, and when one is refused |
 | `src/runner/chain.ts` | The hash-chained file under all the ledgers |
 | `src/runner/input.ts` | Provenance and the input hash |
 | `src/runner/plan.ts` | The 47 requests of a run |
