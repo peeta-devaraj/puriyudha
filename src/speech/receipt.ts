@@ -14,15 +14,18 @@ import type { Clips, StageOutput } from "./run.ts";
 import type { SpeechEvaluation } from "./score.ts";
 import { buildHearForm } from "./saaras.ts";
 import { sha256 } from "./store.ts";
+import { VOICES } from "./voices.ts";
+import type { Voices } from "./voices.ts";
 
 // Everything besides the sound that decides what is sent and how it is judged. The key
 // points are left out: they play no part here, so approving them does not stop a test.
-export function speechFingerprint(deck: readonly Card[]): string {
+export function speechFingerprint(deck: readonly Card[], voices: Voices = "human"): string {
   const hearing = hearJobs().map(({ slot, mode }) => {
     const fields = [...buildHearForm(Buffer.alloc(0), mode, slot.language)].filter(([name]) => name !== "file");
     return [slot.name, fields];
   });
   const settings = {
+    voices,
     hearing: [HEAR_ENDPOINT, hearing],
     line_limits: [MAX_LINES, MAX_LINE_CHARACTERS, MAX_BODY_BYTES, CORRECTION_MAX_CHARACTERS],
     names_and_forbidden_words: deck.map((card) => [card.id, card.name_en, card.name_ta, card.variants, card.forbidden]),
@@ -38,6 +41,7 @@ export const clipHashes = (clips: Clips) => clipSlots().map(({ name }) => sha256
 export type SpeechReceiptInput = {
   stage: Stage;
   source: "live" | "fake";
+  voices: Voices;
   commit: { sha: string; uncommittedChanges: boolean | null };
   startedAt: number;
   identity: StageIdentity;
@@ -52,7 +56,9 @@ export function buildSpeechReceipt(input: SpeechReceiptInput) {
   const { output, ledger, limits } = input;
   const inr = (micro: number) => micro / MICRO_INR;
   return {
-    test: "speech",
+    test: input.voices === "computer" ? "computer-voice check" : "speech",
+    voices: input.voices,
+    voices_note: VOICES[input.voices].note,
     stage: input.stage,
     source: input.source,
     status: output.status,

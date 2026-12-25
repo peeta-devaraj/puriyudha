@@ -99,6 +99,7 @@ export const SPEECH_CONCEPTS: readonly string[] = ["overfitting", "precision", "
 export const CLIPS_PER_RECORDING = 2;
 export const SPEECH_MAX_ATTEMPTS = 60; // every stage together, retries included
 export const SPEECH_MAX_BUDGET_INR = 5; // every stage together, see LOCAL_LIMIT_NOTE
+export const VOICE_CHECK_MAX_BUDGET_INR = 3; // the computer-voice check, on a ledger of its own
 export const PRICE_INR_PER_AUDIO_MINUTE = 0.49; // before GST, billed per second
 export const SPEECH_RIGHT_MIN = 3; // of 4, in English and in the better Tamil-English mode
 export const SPEECH_SLOW_MS = 5_000; // hearing plus deciding above this changes the design, not the verdict

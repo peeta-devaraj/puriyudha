@@ -4,6 +4,8 @@
 //   node scripts/speech.ts --live --stage hear         clips to Saaras, raw transcripts to Prism
 //   node scripts/speech.ts --review                    show the corrections, offline
 //   node scripts/speech.ts --live --stage corrected    only the changed transcripts to Prism
+// With --computer-voices, all of these run the separate check on computer-made clips:
+//   node scripts/speech.ts --computer-voices --make    let Windows' voices read the lines, offline
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -24,7 +26,7 @@ import {
   TIMEOUT_MS,
 } from "../src/settings.ts";
 import { checkSpeech } from "../src/speech/gate.ts";
-import { audioMicroInr, continuationProblems, SPEECH_LIMIT_NOTE, SPEECH_LIMITS, summariseSpeech } from "../src/speech/ledger.ts";
+import { audioMicroInr, continuationProblems, SPEECH_LIMIT_NOTE, summariseSpeech } from "../src/speech/ledger.ts";
 import { clipSlots, hearJobs, takeLabel, takes } from "../src/speech/plan.ts";
 import { buildSpeechReceipt, clipHashes, speechFingerprint, writeSpeechReceipt } from "../src/speech/receipt.ts";
 import { executeStage, fixedLines, heardTexts, requestFor } from "../src/speech/run.ts";
@@ -34,6 +36,8 @@ import type { SpeechEvaluation } from "../src/speech/score.ts";
 import { readSheet, writeSheet } from "../src/speech/sheet.ts";
 import { readStore, writeStore } from "../src/speech/store.ts";
 import type { Store } from "../src/speech/store.ts";
+import { limitsFor, readVoiceScript, speakOnWindows, VOICES } from "../src/speech/voices.ts";
+import type { SpeakJob, Voices } from "../src/speech/voices.ts";
 import { cleanClip, ClipRefused } from "../src/speech/wav.ts";
 import type { Clip } from "../src/speech/wav.ts";
 
@@ -44,6 +48,7 @@ export type SpeechDependencies = {
   source: "live" | "fake"; // goes into the receipt, so a test can never pass for a real run
   print: (line: string) => void;
   convert: (from: string, to: string) => void;
+  speak?: (jobs: readonly SpeakJob[]) => void;
   sleep?: (ms: number) => Promise<void>;
   random?: () => number;
   clock?: () => number;
@@ -54,16 +59,21 @@ export type SpeechDependencies = {
 
 const rupees = (microInr: number) => `₹${(microInr / MICRO_INR).toFixed(2)}`;
 
-export const speechPaths = (root: string) => ({
-  deck: join(root, "src", "decks", "cs-ml.json"),
-  recordings: join(root, "speech-private", "recordings"),
-  clips: join(root, "speech-private", "clips"),
-  store: join(root, "speech-private", "results.json"),
-  sheet: join(root, "speech-private", "transcripts.txt"),
-  receipts: join(root, "receipts"),
-  ledger: join(root, "receipts", "speech-ledger.jsonl"),
-  lock: join(root, "receipts", "run.lock"), // shared with the belief test: one run at a time
-});
+export function speechPaths(root: string, voices: Voices = "human") {
+  const mine = join(root, "speech-private", VOICES[voices].folder);
+  const receipts = join(root, "receipts", VOICES[voices].folder);
+  return {
+    deck: join(root, "src", "decks", "cs-ml.json"),
+    script: join(root, "fixtures", "computer-voices.json"),
+    recordings: join(mine, "recordings"),
+    clips: join(mine, "clips"),
+    store: join(mine, "results.json"),
+    sheet: join(mine, "transcripts.txt"),
+    receipts,
+    ledger: join(receipts, "speech-ledger.jsonl"),
+    lock: join(root, "receipts", "run.lock"), // shared by every test: one run at a time
+  };
+}
 
 const readDeck = (path: string): Card[] => parseDeck(JSON.parse(readFileSync(path, "utf8")));
 
@@ -93,8 +103,9 @@ function refuse(problems: readonly string[], print: (line: string) => void): num
 
 // ---- Dry run ----
 
-function dryRun({ root, print }: SpeechDependencies): number {
-  const paths = speechPaths(root);
+function dryRun({ root, print }: SpeechDependencies, voices: Voices): number {
+  const paths = speechPaths(root, voices);
+  const limits = limitsFor(voices);
   const deck = readDeck(paths.deck);
   const candidates = toCandidates(deck);
   const jobs = hearJobs();
@@ -105,7 +116,8 @@ function dryRun({ root, print }: SpeechDependencies): number {
   const longest = Array.from({ length: 2 }, () => "x".repeat(MAX_LINE_CHARACTERS));
   const decision = reservationMicroInr(Buffer.byteLength(buildBeliefRequest(longest, candidates), "utf8"));
 
-  print("DRY RUN of the speech test. Nothing is sent and no key is read.");
+  print(`DRY RUN of the ${VOICES[voices].title.toLowerCase()}. Nothing is sent and no key is read.`);
+  if (voices === "computer") print(VOICES.computer.note);
   print("");
   print(`Concepts: ${SPEECH_CONCEPTS.join(", ")}`);
   print("Planned requests");
@@ -118,9 +130,9 @@ function dryRun({ root, print }: SpeechDependencies): number {
   print(`  Total: up to ${jobs.length + takes().length * 2}`);
   print("codemix and translate get the same bytes of every Tamil-English clip.");
   print("Sent with a clip: the sound, the model, the mode and the language spoken. Nothing else.");
-  print("Limits for the whole speech test, retries included");
-  print(`  Attempts: ${SPEECH_LIMITS.attempts}`);
-  print(`  Local limit: ${rupees(SPEECH_LIMITS.budgetMicroInr)}  (proposed, waiting for the owner's approval)`);
+  print("Limits for every stage together, retries included");
+  print(`  Attempts: ${limits.attempts}`);
+  print(`  Local limit: ${rupees(limits.budgetMicroInr)}  (proposed, waiting for the owner's approval)`);
   print(`  Most this plan reserves without retries, before GST: ${rupees(hearing + decision * takes().length * 2)}`);
   print(`    Hearing ${rupees(hearing)} for ${seconds} s of sound, deciding ${rupees(decision * takes().length * 2)}`);
   print(`  ${SPEECH_LIMIT_NOTE}`);
@@ -129,10 +141,10 @@ function dryRun({ root, print }: SpeechDependencies): number {
   print("Speech ledger");
   try {
     const spent = summariseSpeech(paths.ledger);
-    print(`  Attempts left: ${Math.max(0, SPEECH_LIMITS.attempts - spent.attempts)} of ${SPEECH_LIMITS.attempts}`);
-    print(`  Local limit left: ${rupees(Math.max(0, SPEECH_LIMITS.budgetMicroInr - spent.microInr))} of ${rupees(SPEECH_LIMITS.budgetMicroInr)}`);
+    print(`  Attempts left: ${Math.max(0, limits.attempts - spent.attempts)} of ${limits.attempts}`);
+    print(`  Local limit left: ${rupees(Math.max(0, limits.budgetMicroInr - spent.microInr))} of ${rupees(limits.budgetMicroInr)}`);
     if (spent.bound !== null && problems.length === 0) {
-      const changed = continuationProblems(paths.ledger, { words: spent.bound.words, fingerprint: speechFingerprint(deck), clip_sha256s: clipHashes(clips) });
+      const changed = continuationProblems(paths.ledger, { words: spent.bound.words, fingerprint: speechFingerprint(deck, voices), clip_sha256s: clipHashes(clips) });
       for (const problem of changed) print(`  ${problem}`);
       if (changed.length > 0) print("  Live mode will refuse to start.");
       healthy = changed.length === 0;
@@ -149,8 +161,8 @@ function dryRun({ root, print }: SpeechDependencies): number {
 // ---- Offline helpers ----
 
 // Any recording ffmpeg can read becomes a plain WAV with its titles and dates left out.
-function convertRecordings({ root, print, convert }: SpeechDependencies): number {
-  const paths = speechPaths(root);
+function convertRecordings({ root, print, convert }: SpeechDependencies, voices: Voices): number {
+  const paths = speechPaths(root, voices);
   const files = existsSync(paths.recordings) ? readdirSync(paths.recordings) : [];
   mkdirSync(paths.clips, { recursive: true });
   let failed = 0;
@@ -173,6 +185,25 @@ function convertRecordings({ root, print, convert }: SpeechDependencies): number
   return failed === 0 ? 0 : 1;
 }
 
+// The clips for the computer-voice check. Once one was sent they are never made again.
+function makeClips(deps: SpeechDependencies): number {
+  const { root, print, speak } = deps;
+  const paths = speechPaths(root, "computer");
+  try {
+    if (summariseSpeech(paths.ledger).attempts > 0) {
+      print("Nothing was made: the first request was already sent, so these clips stay as they are.");
+      return 2;
+    }
+    const { voices, lines } = readVoiceScript(paths.script);
+    mkdirSync(paths.recordings, { recursive: true });
+    speak!(clipSlots().map(({ name, language }) => ({ voice: voices[language], text: lines[name], path: join(paths.recordings, `${name}.wav`) })));
+  } catch (error) {
+    print(`No clips were made. ${error instanceof Error && error.name === "LedgerDamaged" ? error.message : "This needs Windows with the two voices named in fixtures/computer-voices.json"}.`);
+    return 1;
+  }
+  return convertRecordings(deps, "computer");
+}
+
 function heardByTake(clips: Clips, store: Store) {
   const all = takes().map((take) => ({ take, heard: heardTexts(take, clips, store) }));
   return all.every(({ heard }) => heard.every((text) => text !== null)) ? (all as { take: (typeof all)[number]["take"]; heard: string[] }[]) : null;
@@ -181,12 +212,13 @@ function heardByTake(clips: Clips, store: Store) {
 function readFixed(path: string, clips: Clips, store: Store): { fixed: string[][] | null; problems: string[] } {
   const heard = heardByTake(clips, store);
   if (heard === null) return { fixed: null, problems: ["Not every clip has a transcript yet. Run --stage hear first"] };
-  if (!existsSync(path)) return { fixed: null, problems: ["speech-private/transcripts.txt is missing"] };
+  if (!existsSync(path)) return { fixed: null, problems: ["transcripts.txt is missing"] };
   return readSheet(readFileSync(path, "utf8"), heard);
 }
 
-function review({ root, print }: SpeechDependencies): number {
-  const paths = speechPaths(root);
+function review({ root, print }: SpeechDependencies, voices: Voices): number {
+  const paths = speechPaths(root, voices);
+  const read = voices === "computer" ? readVoiceScript(paths.script).lines : null;
   const { clips } = readClips(paths.clips);
   const deck = readDeck(paths.deck);
   const store = readStore(paths.store);
@@ -205,6 +237,7 @@ function review({ root, print }: SpeechDependencies): number {
     const tooLong = lines.length > 0 && requestFor(lines, toCandidates(deck)) === null;
     print(`${takeLabel(take)}: ${tooLong ? "too long for her, would count as a miss" : differs ? "corrected, would be sent again" : "unchanged, not sent again"}`);
     heard.forEach((text, n) => {
+      if (read) print(`  read  ${n + 1}: ${read[`${take.concept}.${take.language}.${n + 1}`]}`);
       print(`  heard ${n + 1}: ${text}`);
       if (text !== fixed[i][n]) print(`  fixed ${n + 1}: ${fixed[i][n]}`);
     });
@@ -231,15 +264,16 @@ function printEvaluation(e: SpeechEvaluation, print: (line: string) => void): vo
   for (const [mode, t] of Object.entries(e.hearing_ms)) print(`  ${mode}: median ${t.p50 ?? "none"}, slowest ${t.slowest ?? "none"}`);
   print(`Time to decide, ms: median ${e.deciding_ms.p50 ?? "none"}, slowest ${e.deciding_ms.slowest ?? "none"}`);
   print(`Pass mark: ${e.pass_mark}`);
+  if (e.verdict === null) return;
   print(`  English: ${e.verdict.english}`);
   print(`  Tamil-English, better mode: ${e.verdict.tamil_english_better_mode}`);
 }
 
-async function live(deps: SpeechDependencies, stageFlag: string | undefined): Promise<number> {
+async function live(deps: SpeechDependencies, stageFlag: string | undefined, voices: Voices): Promise<number> {
   const { root, print } = deps;
   const { now = Date.now, sleep = realSleep, random = Math.random, clock = () => performance.now() } = deps;
-  const paths = speechPaths(root);
-  const { approval, problems } = checkSpeech(stageFlag, deps.env, now());
+  const paths = speechPaths(root, voices);
+  const { approval, problems } = checkSpeech(stageFlag, deps.env, now(), voices);
 
   let deck: Card[] = [];
   let store: Store = { heard: [], decided: [] };
@@ -254,7 +288,7 @@ async function live(deps: SpeechDependencies, stageFlag: string | undefined): Pr
   problems.push(...clipProblems);
   // Looked at before the sheet: a changed clip has no transcript, and that would hide the reason.
   const binding = approval !== null && deck.length > 0 && clipProblems.length === 0
-    ? { words: approval.words, fingerprint: speechFingerprint(deck), clip_sha256s: clipHashes(clips) }
+    ? { words: approval.words, fingerprint: speechFingerprint(deck, voices), clip_sha256s: clipHashes(clips) }
     : null;
   const changed = binding === null ? [] : continuationProblems(paths.ledger, binding);
   problems.push(...changed);
@@ -277,7 +311,8 @@ async function live(deps: SpeechDependencies, stageFlag: string | undefined): Pr
     const identity = { ...binding, data_settings_checked };
     const startedAt = now();
     const commit = currentCommit(root);
-    print(`Speech test, stage "${stage}" started. At most ${limits.attempts} attempts in total.`);
+    print(`${VOICES[voices].title}, stage "${stage}" started. At most ${limits.attempts} attempts in total.`);
+    if (voices === "computer") print(VOICES.computer.note);
     print(`Words: ${words}. ${SPOKEN_WORDS_NOTES[words]}`);
     print(`Local limit: ${rupees(limits.budgetMicroInr)}. ${SPEECH_LIMIT_NOTE}`);
     const output = await executeStage({
@@ -304,7 +339,7 @@ async function live(deps: SpeechDependencies, stageFlag: string | undefined): Pr
 
     let evaluation: SpeechEvaluation | null = null;
     try {
-      evaluation = evaluateSpeech(clips, store, fixed, deck, candidates);
+      evaluation = evaluateSpeech(clips, store, fixed, deck, candidates, voices);
     } catch {
       output.status = "incomplete"; // the receipt still gets written, without results
       output.stopReason ??= "the results could not be worked out";
@@ -315,7 +350,7 @@ async function live(deps: SpeechDependencies, stageFlag: string | undefined): Pr
     } catch {
       // Left as null: the receipt then says the totals are unknown.
     }
-    const receipt = buildSpeechReceipt({ stage, source: deps.source, commit, startedAt, identity, limits, clips, output, evaluation, ledger });
+    const receipt = buildSpeechReceipt({ stage, source: deps.source, voices, commit, startedAt, identity, limits, clips, output, evaluation, ledger });
     const path = writeSpeechReceipt(paths.receipts, stage, startedAt, receipt);
 
     print(`Stage "${stage}" ${output.status}${output.stopReason ? `: ${output.stopReason}` : ""}. Requests ${receipt.this_stage.requests}, attempts ${receipt.this_stage.attempts}.`);
@@ -323,10 +358,10 @@ async function live(deps: SpeechDependencies, stageFlag: string | undefined): Pr
     print(`Receipt: ${path}`);
     const heard = heardByTake(clips, store);
     if (stage === "hear" && heard !== null) {
-      if (existsSync(paths.sheet)) print("speech-private/transcripts.txt already exists, so it was left alone.");
+      if (existsSync(paths.sheet)) print(`${paths.sheet} already exists, so it was left alone.`);
       else {
         writeFileSync(paths.sheet, writeSheet(heard.map(({ take, heard: texts }) => ({ take, heard: texts, fixed: texts }))));
-        print("Next: correct speech-private/transcripts.txt, then run --review.");
+        print(`Next: correct ${paths.sheet}, then run --review.`);
       }
     }
     return output.status === "complete" ? 0 : 1;
@@ -336,20 +371,22 @@ async function live(deps: SpeechDependencies, stageFlag: string | undefined): Pr
 }
 
 export async function main(argv: readonly string[], deps: SpeechDependencies): Promise<number> {
-  let flags: { live?: boolean; stage?: string; convert?: boolean; review?: boolean };
+  let flags: { live?: boolean; stage?: string; convert?: boolean; review?: boolean; make?: boolean; "computer-voices"?: boolean };
   try {
     flags = parseArgs({
       args: [...argv],
-      options: { live: { type: "boolean" }, stage: { type: "string" }, convert: { type: "boolean" }, review: { type: "boolean" } },
+      options: { live: { type: "boolean" }, stage: { type: "string" }, convert: { type: "boolean" }, review: { type: "boolean" }, make: { type: "boolean" }, "computer-voices": { type: "boolean" } },
     }).values;
-    if ([flags.live, flags.convert, flags.review].filter(Boolean).length > 1 || (flags.stage !== undefined && !flags.live)) throw new Error("mixed");
+    if ([flags.live, flags.convert, flags.review, flags.make].filter(Boolean).length > 1 || (flags.stage !== undefined && !flags.live) || (flags.make && !flags["computer-voices"])) throw new Error("mixed");
   } catch {
-    deps.print("Use nothing for a dry run, --convert, --review, or --live --stage hear, or --live --stage corrected.");
+    deps.print("Use nothing for a dry run, --convert, --review, or --live --stage hear, or --live --stage corrected. Add --computer-voices for the separate check, which also has --make.");
     return 2;
   }
-  if (flags.live) return live(deps, flags.stage);
-  if (flags.convert) return convertRecordings(deps);
-  return flags.review ? review(deps) : dryRun(deps);
+  const voices: Voices = flags["computer-voices"] ? "computer" : "human";
+  if (flags.make) return makeClips(deps);
+  if (flags.live) return live(deps, flags.stage, voices);
+  if (flags.convert) return convertRecordings(deps, voices);
+  return flags.review ? review(deps, voices) : dryRun(deps, voices);
 }
 
 if (import.meta.main) {
@@ -366,6 +403,7 @@ if (import.meta.main) {
     source: "live",
     print: console.log,
     convert: (from, to) => void execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-i", from, ...wav, to], { stdio: "ignore" }),
+    speak: speakOnWindows,
     shouldStop: () => stopRequested,
   });
 }

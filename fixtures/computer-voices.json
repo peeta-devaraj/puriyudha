@@ -1,0 +1,23 @@
+{
+  "provenance": "ai-assisted-development",
+  "note": "Written by Claude (AI) on 25 December 2026, only to be read out by computer voices in a technical check. Nobody explained these ideas this way, and they are not the owner's words.",
+  "voices": { "ta-en": "Microsoft Valluvar", "en": "Microsoft Heera" },
+  "lines": {
+    "overfitting.ta-en.1": "என் மாடல், ஏற்கனவே பார்த்த பழைய கேள்விகளுக்கு எல்லாம் சூப்பரா பதில் சொல்லுது.",
+    "overfitting.ta-en.2": "ஆனா புதுசா ஒரு கேள்வி வந்தா, ரொம்ப மோசமா தப்பு பண்ணுது.",
+    "overfitting.en.1": "My model gets almost full marks on the old question papers it has already seen many times.",
+    "overfitting.en.2": "But when a new question paper comes, it does very badly.",
+    "precision.ta-en.1": "என் ஆப், சில ஈமெயிலை ஸ்பாம்னு மார்க் பண்ணுது. அது மார்க் பண்ணின மெயிலை மட்டும் பாருங்க.",
+    "precision.ta-en.2": "அந்த மெயில்ல, எத்தனை நிஜமாவே ஸ்பாம்? அந்த பங்கு தான் எனக்கு வேணும்.",
+    "precision.en.1": "My app marks some emails as spam. Now look only at the emails it marked.",
+    "precision.en.2": "Out of those marked emails, how many were really spam? That share is what I want.",
+    "recursion.ta-en.1": "ஒரு பெரிய ப்ராப்ளம் சால்வ் பண்ண, அந்த கோட் தன்னையே மறுபடியும் கூப்பிடுது, ஆனா சின்ன ப்ராப்ளத்தோட.",
+    "recursion.ta-en.2": "இப்படியே சின்னதா ஆகிட்டே போகும். ரொம்ப சின்னதா ஆனதும், நேரா பதில் சொல்லி நிறுத்திடும்.",
+    "recursion.en.1": "To solve a big problem, the code asks a copy of its own self to solve a smaller one.",
+    "recursion.en.2": "That copy calls another copy, smaller again, until the problem is so small that the answer is obvious.",
+    "queue.ta-en.1": "டிக்கெட் கவுண்டர்ல எல்லாரும் வெயிட் பண்றாங்க. யார் முன்னாடி வந்தாங்களோ, அவங்களுக்கு தான் முன்னாடி டிக்கெட்.",
+    "queue.ta-en.2": "புதுசா வர்றவங்க பின்னாடி நிக்கணும். முன்னாடி இருக்கிறவங்க தான் அடுத்து போவாங்க.",
+    "queue.en.1": "People are waiting at a ticket counter. Whoever came earliest gets the ticket earliest.",
+    "queue.en.2": "New people join at the back, and the next person always leaves from the front."
+  }
+}

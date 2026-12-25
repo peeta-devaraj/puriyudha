@@ -13,6 +13,7 @@ import type { Clips } from "./run.ts";
 import type { HearMode } from "./saaras.ts";
 import { findDecided, findHeard, sha256 } from "./store.ts";
 import type { Store } from "./store.ts";
+import type { Voices } from "./voices.ts";
 
 function judge(take: Take, lines: TakeLines | null, store: Store, candidates: readonly Candidate[]) {
   const nothing = { top: null, right_first: null as boolean | null, probabilities: null, decide_ms: null, lines: lines?.lines.length ?? null, dropped_clips: lines?.dropped ?? null, silent_clips: lines?.silent ?? null };
@@ -40,7 +41,7 @@ const verdict = (right: number, unknown: number): Verdict =>
 
 const spread = (values: number[]) => ({ count: values.length, p50: nearestRank(values, 50), slowest: values.length ? Math.max(...values) : null });
 
-export function evaluateSpeech(clips: Clips, store: Store, fixed: string[][] | null, deck: readonly Card[], candidates: readonly Candidate[]) {
+export function evaluateSpeech(clips: Clips, store: Store, fixed: string[][] | null, deck: readonly Card[], candidates: readonly Candidate[], voices: Voices = "human") {
   const rows = takes().map((take, i) => {
     const raw = judge(take, rawLines(take, clips, store, deck), store, candidates);
     const texts = heardTexts(take, clips, store);
@@ -81,8 +82,9 @@ export function evaluateSpeech(clips: Clips, store: Store, fixed: string[][] | n
   const allHear = Object.values(hearTimes).flat();
 
   return {
-    pass_mark: `right concept ranked first in at least ${SPEECH_RIGHT_MIN} of ${SPEECH_CONCEPTS.length}, judged on the transcripts as heard`,
-    verdict: {
+    // The pass mark is about a person speaking. Computer voices get counts and no verdict.
+    pass_mark: voices === "computer" ? "none, because nobody spoke" : `right concept ranked first in at least ${SPEECH_RIGHT_MIN} of ${SPEECH_CONCEPTS.length}, judged on the transcripts as heard`,
+    verdict: voices === "computer" ? null : {
       english: verdict(asHeard.english_transcribe!.right_first, asHeard.english_transcribe!.unknown),
       tamil_english_better_mode: (tamil.includes("passed") ? "passed" : tamil.includes("not decided") ? "not decided" : "failed") as Verdict,
     },
