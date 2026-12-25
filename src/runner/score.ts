@@ -149,6 +149,7 @@ export function evaluate(results: readonly RequestResult[], candidates: readonly
       vague: countsFor(results, "vague", ["all_lines"]),
       pair: countsFor(results, "pair", ["all_lines"]),
     },
+    first_wrong_lock: firstWrongLocks(results),
     // Two different things, kept apart: a reply we rejected, and a valid reply
     // whose top option was "not_enough_yet".
     errors_by_kind: errors,
@@ -164,6 +165,47 @@ export function evaluate(results: readonly RequestResult[], candidates: readonly
 }
 
 export type Evaluation = ReturnType<typeof evaluate>;
+
+// Where a lock on the wrong concept first shows up as lines are added. Only the
+// clear explanations are sent in prefixes, so only they are counted. This is about
+// the way there: the outcomes above say where each explanation ended.
+function firstWrongLocks(results: readonly RequestResult[]) {
+  const clear = results.filter((r) => r.request.kind === "clear");
+  const entries = [...new Set(clear.map((r) => r.request.card_id!))].map((card_id) => {
+    const prefixes = STAGES.map((stage) => clear.find((r) => r.request.card_id === card_id && r.request.stage === stage)!);
+    let first: Stage | "never" | "not_known" = "never";
+    let locked_on: string | null = null;
+    for (const r of prefixes) {
+      if (r.answer === null) {
+        first = "not_known"; // an unanswered prefix might have been the first
+        break;
+      }
+      if (outcomeOf(r) === "wrong_locked") {
+        first = r.request.stage;
+        locked_on = topOption(r.answer.probabilities).id;
+        break;
+      }
+    }
+    const last = prefixes[prefixes.length - 1];
+    return { card_id, language: last.request.language, first_wrong_lock: first, locked_on, final_outcome: outcomeOf(last) ?? "not_sent" };
+  });
+
+  const count = (rows: typeof entries) =>
+    Object.fromEntries([...STAGES, "never", "not_known"].map((key) => [key, rows.filter((e) => e.first_wrong_lock === key).length]));
+  const early = entries.filter((e) => e.first_wrong_lock === "line_1" || e.first_wrong_lock === "lines_1_2");
+  return {
+    note: "Clear explanations only. Separate from the final outcomes. No pass mark uses it.",
+    counts: {
+      overall: count(entries),
+      en: count(entries.filter((e) => e.language === "en")),
+      "ta-en": count(entries.filter((e) => e.language === "ta-en")),
+    },
+    final_outcome_after_an_early_wrong_lock: Object.fromEntries(
+      [...TARGET_OUTCOMES, "not_sent"].map((name) => [name, early.filter((e) => e.final_outcome === name).length]),
+    ),
+    entries,
+  };
+}
 
 // Worth looking at. None of this affects a pass mark.
 function diagnose(results: readonly RequestResult[], candidates: readonly Candidate[]) {

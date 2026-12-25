@@ -19,12 +19,12 @@ function results(script: Script, options: { latency?: (i: number) => number; ent
   const plan = buildPlan(options.entries ?? fakeEntries(), smokeLines, candidates);
   return plan.map((request, i) => {
     const belief = script(request);
-    if (belief === "not sent") return { request, answer: null, error: null, attempts: 0 };
+    if (belief === "not sent") return { request, answer: null, error: null, attempts: 0, overrun: null };
     if (belief === "error") {
-      return { request, answer: null, error: { kind: "http", reason: null, status: 500, request_id: null }, attempts: 1 };
+      return { request, answer: null, error: { kind: "http", reason: null, status: 500, request_id: null }, attempts: 1, overrun: null };
     }
     const { probabilities } = reply(...belief).answers.concept;
-    return { request, answer: { probabilities, confidence: null, inputTokens: 600, latencyMs: options.latency?.(i) ?? 100 }, error: null, attempts: 1 };
+    return { request, answer: { probabilities, confidence: null, inputTokens: 600, latencyMs: options.latency?.(i) ?? 100 }, error: null, attempts: 1, overrun: null };
   });
 }
 
@@ -197,6 +197,60 @@ test("diagnostics: first lock, locks after line 1, observed change, English only
   assert.equal(change.lines_1_2_to_all_lines, 0);
   assert.deepEqual(diagnostics.english_only_comparison.clear, { examples: 6, answered: 6, prism_right: 6, baseline_right: 0 });
   assert.equal(diagnostics.english_only_comparison.clear_and_pair.examples, 12);
+});
+
+// ---- First wrong lock ----
+
+const prefixes = (id: string, one: Belief, two: Belief, all: Belief): Script => (r) =>
+  r.kind === "clear" && r.card_id === id ? { line_1: one, lines_1_2: two, all_lines: all }[r.stage] : perfect(r);
+const firstWrong = (script: Script) => {
+  const { first_wrong_lock: f } = score(script);
+  return { ...f, stack: f.entries.find((e) => e.card_id === "stack")! };
+};
+
+test("first wrong lock: an early one is counted at its prefix, apart from where it ended", () => {
+  const f = firstWrong(prefixes("stack", ["queue", 0.85], ["queue", 0.95], ["stack", 0.9]));
+  assert.deepEqual(f.counts.overall, { line_1: 1, lines_1_2: 0, all_lines: 0, never: 11, not_known: 0 });
+  assert.deepEqual(f.counts.en, { line_1: 1, lines_1_2: 0, all_lines: 0, never: 5, not_known: 0 });
+  assert.deepEqual(f.counts["ta-en"], { line_1: 0, lines_1_2: 0, all_lines: 0, never: 6, not_known: 0 });
+  assert.deepEqual(f.stack, { card_id: "stack", language: "en", first_wrong_lock: "line_1", locked_on: "queue", final_outcome: "right_locked" });
+  assert.equal(f.final_outcome_after_an_early_wrong_lock.right_locked, 1);
+});
+
+test("first wrong lock: a right lock before it does not hide it", () => {
+  const f = firstWrong(prefixes("stack", ["stack", 0.9], ["queue", 0.9], ["queue", 0.9]));
+  assert.equal(f.stack.first_wrong_lock, "lines_1_2");
+  assert.equal(f.final_outcome_after_an_early_wrong_lock.wrong_locked, 1);
+});
+
+test("first wrong lock: one that only appears with all lines is not an early one", () => {
+  const f = firstWrong(prefixes("stack", ["stack", 0.5], ["stack", 0.5], ["queue", 0.9]));
+  assert.equal(f.stack.first_wrong_lock, "all_lines");
+  assert.deepEqual(Object.values(f.final_outcome_after_an_early_wrong_lock).reduce((a, b) => a + b, 0), 0);
+});
+
+test("first wrong lock: wrong but unlocked, and sure of not enough yet, are not locks", () => {
+  const f = firstWrong(prefixes("stack", ["queue", 0.79], [NO, 0.99], ["queue", 0.5]));
+  assert.equal(f.stack.first_wrong_lock, "never");
+  assert.equal(f.stack.locked_on, null);
+  assert.equal(firstWrong(prefixes("stack", ["queue", 0.8], [NO, 0.99], ["stack", 0.9])).stack.first_wrong_lock, "line_1");
+});
+
+test("first wrong lock: a missing prefix is not known, never a guess", () => {
+  for (const gap of ["error", "not sent"] as const) {
+    assert.equal(firstWrong(prefixes("stack", gap, ["queue", 0.9], ["stack", 0.9])).stack.first_wrong_lock, "not_known");
+    assert.equal(firstWrong(prefixes("stack", ["stack", 0.5], ["stack", 0.5], gap)).stack.first_wrong_lock, "not_known");
+  }
+  const f = firstWrong(prefixes("stack", ["queue", 0.9], ["stack", 0.9], "error"));
+  assert.deepEqual([f.stack.first_wrong_lock, f.stack.final_outcome], ["line_1", "error"]);
+});
+
+test("first wrong lock: no pass mark moves, even if every explanation starts with one", () => {
+  const everyone: Script = (r) => (r.kind === "clear" && r.stage !== "all_lines" ? [wrong(r.card_id!), 0.95] : perfect(r));
+  const e = score(everyone);
+  assert.equal(e.first_wrong_lock.counts.overall.line_1, 12);
+  assert.equal(e.first_wrong_lock.final_outcome_after_an_early_wrong_lock.right_locked, 12);
+  assert.deepEqual([e.idea, e.three_piles], [score(perfect).idea, score(perfect).three_piles]);
 });
 
 test("nearest rank", () => {
