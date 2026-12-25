@@ -114,6 +114,7 @@ export const SPOKEN_WORDS_NOTES: Readonly<Record<Provenance, string>> = {
 
 // Live play. One spending record is shared by typed lines and speech, and by every
 // player, restart and copy of the server that uses this folder. Attempts include retries.
+// These two are the most that can be approved. The owner approves the real limits at the start.
 export const PLAY_MAX_ATTEMPTS = 300; // in total
 export const PLAY_MAX_BUDGET_INR = 10; // in total, see LOCAL_LIMIT_NOTE
 export const PLAY_ATTEMPTS_PER_MINUTE = 30; // everybody together

@@ -27,8 +27,8 @@ import { speechAmount } from "../speech/ledger.ts";
 import type { SpeechCall } from "../speech/ledger.ts";
 import { buildHearForm, callSaaras, SaarasError } from "../speech/saaras.ts";
 import { cleanClip, ClipRefused } from "../speech/wav.ts";
-import { BudgetUnavailable, NOTHING_TO_SPEND, TooBusy } from "./budget.ts";
-import type { Budget } from "./budget.ts";
+import { BudgetUnavailable, NOTHING_TO_SPEND, TooBusy, Unreconciled } from "./budget.ts";
+import type { Budget, KeptBecause } from "./budget.ts";
 import { createLimiter } from "./limiter.ts";
 import type { Limiter } from "./limiter.ts";
 import { loadReplay } from "./replay.ts";
@@ -60,13 +60,13 @@ const headersFor = (microphone: boolean) => ({
   "cache-control": "no-store",
 });
 
-class Shut extends Error {} // Sarvam refused the key or the account, so nothing more is sent
+class Shut extends Error {} // nothing more is sent until the next start
 
 // "Closed" and "used up" mean that trying again will not help.
 function failureOf(error: unknown): FailureKind {
   if (error instanceof LimitReached) return "used_up";
   if (error instanceof TooBusy) return "busy";
-  if (error instanceof Shut || error instanceof LedgerDamaged || error instanceof BudgetUnavailable) return "closed";
+  if (error instanceof Shut || error instanceof Unreconciled || error instanceof LedgerDamaged || error instanceof BudgetUnavailable) return "closed";
   if (!(error instanceof ProviderError)) return "unreachable";
   if (error.kind === "timeout") return "timeout";
   if (error.kind === "invalid_response") return "bad_reply";
@@ -123,14 +123,20 @@ export function createHandler(options: HandlerOptions): (request: Request, playe
     ...CLIENT_FILES.map((path): [string, () => Response] => [`/${path}`, () => send(200, "text/javascript", stripTypeScriptTypes(file(path)))]),
   ]);
 
-  // Reserves every attempt before it leaves, and writes down what was really used.
+  // Reserves every attempt before it leaves, and writes down how it ended. An answer whose
+  // cost can't be written down is not passed on, and shuts live play here and at every start.
   async function paid<T>(cost: SpeechCall, timeoutMs: number, call: (options: CallOptions) => Promise<{ value: T; tokens: number | null }>): Promise<T> {
-    let reservation = 0;
-    const settle = async (tokens: number) => {
+    let underWay: number | null = null; // the reservation of an attempt without an outcome
+    const finish = async (outcome: number | KeptBecause) => {
+      if (underWay === null) return;
+      const reservation = underWay;
+      underWay = null;
       try {
-        await budget.settle(reservation, tokens);
-      } catch {
-        report("What a reply cost could not be written down. Its full reservation still counts.");
+        await (typeof outcome === "number" ? budget.settle(reservation, outcome) : budget.keep(reservation, outcome));
+      } catch (error) {
+        isShut = true;
+        report(`What attempt ${reservation} cost could not be written down${typeof outcome === "number" ? ` (${outcome} tokens)` : ""}. Live play is closed and stays closed. See docs/PLAY.md.`);
+        throw error;
       }
     };
     try {
@@ -138,23 +144,27 @@ export function createHandler(options: HandlerOptions): (request: Request, playe
         timeoutMs,
         ...transport,
         beforeAttempt: async () => {
+          await finish("retried");
           if (isShut) throw new Shut();
-          reservation = await budget.reserve(cost);
+          underWay = await budget.reserve(cost);
         },
       });
-      if (tokens !== null) await settle(tokens);
+      await finish(tokens ?? "answered");
       return value;
     } catch (error) {
-      if (error instanceof ProviderError) {
-        // A failed reply can still report more use than was reserved for it.
-        if (cost.call === "decide" && error.inputTokens !== null && costMicroInr(error.inputTokens) > speechAmount(cost)) await settle(error.inputTokens);
-        if (isRefusal(error)) {
-          isShut = true;
-          report(`Sarvam refused the key or the account (status ${error.status}). Nothing more is sent until the server is started again.`);
-        }
+      if (error instanceof ProviderError && isRefusal(error)) {
+        isShut = true;
+        report(`Sarvam refused the key or the account (status ${error.status}). Nothing more is sent until the server is started again.`);
+      } else if (error instanceof Unreconciled && !isShut) {
+        isShut = true; // another copy of the server lost track of what an attempt cost
+        report(error.message);
       } else if (error instanceof LedgerDamaged || error instanceof BudgetUnavailable) {
         report("The spending record in receipts/play can't be used, so nothing is sent.");
       }
+      // A failed reply can still report more use than was reserved for it.
+      const used = error instanceof ProviderError && cost.call === "decide" ? error.inputTokens : null;
+      const ranOver = used !== null && costMicroInr(used) > speechAmount(cost);
+      await finish(ranOver ? used : error instanceof ProviderError ? error.kind : "unknown");
       throw error;
     }
   }

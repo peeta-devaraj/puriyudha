@@ -18,6 +18,11 @@ export function checkPlay(env: Environment, deck: readonly Card[], now: number):
   const rupees = /^\d+(\.\d+)?$/.test(text) ? Number(text) : 0;
   if (!(rupees > 0 && rupees <= PLAY_MAX_BUDGET_INR)) problems.push(`APPROVED_PLAY_BUDGET_INR must be above 0 and no more than ${PLAY_MAX_BUDGET_INR}`);
 
+  // How many requests in all, retries included and counted over every start in this folder.
+  const count = env.APPROVED_PLAY_ATTEMPTS ?? "";
+  const attempts = /^\d{1,4}$/.test(count) ? Number(count) : 0;
+  if (!(attempts >= 1 && attempts <= PLAY_MAX_ATTEMPTS)) problems.push(`APPROVED_PLAY_ATTEMPTS must be a whole number from 1 to ${PLAY_MAX_ATTEMPTS}`);
+
   const checked = env.PLAY_DATA_SETTINGS_CHECKED ?? "";
   if (!isPastDate(checked, now)) problems.push("PLAY_DATA_SETTINGS_CHECKED must be the date you checked the account's data settings, as YYYY-MM-DD");
 
@@ -25,5 +30,5 @@ export function checkPlay(env: Environment, deck: readonly Card[], now: number):
   if (deck.length === 0 || unapproved.length > 0) problems.push(`Descriptions not approved: ${unapproved.join(", ")}`);
 
   if (problems.length > 0) return { approval: null, problems };
-  return { approval: { key, limits: { attempts: PLAY_MAX_ATTEMPTS, budgetMicroInr: Math.floor(rupees * MICRO_INR) }, data_settings_checked: checked }, problems };
+  return { approval: { key, limits: { attempts, budgetMicroInr: Math.floor(rupees * MICRO_INR) }, data_settings_checked: checked }, problems };
 }

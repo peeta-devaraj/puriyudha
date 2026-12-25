@@ -2,6 +2,7 @@
 // what each question may carry. No test here can reach the network.
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
+import { createHash } from "node:crypto";
 import { appendFileSync, cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -19,12 +20,12 @@ import type { listen } from "../src/web/listen.ts";
 import type { HandlerOptions } from "../src/web/handler.ts";
 import { createLimiter } from "../src/web/limiter.ts";
 import { STAND_IN_TRANSCRIPT, standIn } from "../src/web/standin.ts";
-import { candidates, card, deck, failure, KEY, ok, PROJECT, readJson, reply, respond, tempFolder } from "./helpers.ts";
+import { candidates, card, deck, failure, KEY, ok, PROJECT, readJson, reply, respond, tempFolder, until } from "./helpers.ts";
 import { wav } from "./speech-helpers.ts";
 
 const ORIGIN = "http://127.0.0.1:4180";
 const START = Date.parse("2026-12-26T04:00:00Z");
-const APPROVED = { SARVAM_API_KEY: KEY, APPROVED_PLAY_BUDGET_INR: "10", PLAY_DATA_SETTINGS_CHECKED: "2026-12-25" };
+const APPROVED = { SARVAM_API_KEY: KEY, APPROVED_PLAY_ATTEMPTS: "300", APPROVED_PLAY_BUDGET_INR: "10", PLAY_DATA_SETTINGS_CHECKED: "2026-12-25" };
 const OPENING = { microphone: true, data_settings_checked: "2026-12-25" };
 const WIDE = { attempts: PLAY_MAX_ATTEMPTS, budgetMicroInr: PLAY_MAX_BUDGET_INR * MICRO_INR };
 const heardWords = (transcript: string) => respond(200, { request_id: "s-1", transcript });
@@ -70,6 +71,11 @@ for (const [what, change] of [
   ["no key", { SARVAM_API_KEY: undefined }],
   ["an empty key", { SARVAM_API_KEY: "" }],
   ["a key with a space", { SARVAM_API_KEY: "a b" }],
+  ["no number of attempts", { APPROVED_PLAY_ATTEMPTS: undefined }],
+  ["no attempts at all", { APPROVED_PLAY_ATTEMPTS: "0" }],
+  ["more attempts than can be approved", { APPROVED_PLAY_ATTEMPTS: "301" }],
+  ["half an attempt", { APPROVED_PLAY_ATTEMPTS: "10.5" }],
+  ["attempts in another notation", { APPROVED_PLAY_ATTEMPTS: "1e1" }],
   ["no budget", { APPROVED_PLAY_BUDGET_INR: undefined }],
   ["a budget of zero", { APPROVED_PLAY_BUDGET_INR: "0" }],
   ["a budget over the most allowed", { APPROVED_PLAY_BUDGET_INR: "10.01" }],
@@ -130,7 +136,6 @@ test("--live with everything in place starts and says so, with what is left", as
   assert.deepEqual([run.exitCode, run.isRunning, run.sent.length], [0, true, 0]);
   assert.match(run.output, /0 of 300 attempts and ₹0\.00 of ₹10\.00.*not a Sarvam billing cap.*LIVE: what players type goes to Sarvam/s);
   assert.doesNotMatch(run.output, new RegExp(KEY));
-  assert.match((await started(["--live", "--microphone"], APPROVED)).output, /type or say/);
 });
 test("--live with something missing starts nothing, and doesn't fall back to test data", async () => {
   const run = await started(["--live"], { ...APPROVED, APPROVED_PLAY_BUDGET_INR: undefined });
@@ -138,7 +143,7 @@ test("--live with something missing starts nothing, and doesn't fall back to tes
   assert.match(run.output, /Refused\. The game did not start.*APPROVED_PLAY_BUDGET_INR/s);
   assert.equal(existsSync(playPaths(run.root).ledger), false);
 });
-for (const argv of [["--microphone"], ["--life"], ["live"], ["--live=yes"]]) {
+for (const argv of [["--live", "--microphone"], ["--microphone"], ["--life"], ["live"], ["--live=yes"]]) {
   test(`not understood, so nothing starts: ${argv}`, async () => assert.deepEqual((({ exitCode, isRunning }) => [exitCode, isRunning])(await started(argv, APPROVED)), [2, false]));
 }
 test("a lost or damaged spending record keeps live play off, and offline play on", async () => {
@@ -166,18 +171,17 @@ test("a record held by another program keeps live play off", async () => {
   assert.equal(run.exitCode, 2);
   assert.match(run.output, /ledger\.lock/);
 });
-test("a full round through the start command: typed, spoken, corrected, and paid for once each", async () => {
-  const { exitCode, handler, sent, root } = await started(["--live", "--microphone"], APPROVED);
+test("a full typed round through the start command, paid for once each, with no way to send speech", async () => {
+  const { exitCode, handler, sent, root } = await started(["--live"], APPROVED);
   assert.equal(exitCode, 0);
   const post = async (path: string, type: string, body: BodyInit) => (await handler!(new Request(`${ORIGIN}${path}`, { method: "POST", headers: { origin: ORIGIN, "content-type": type }, body }), "p")).json();
   const believe = (lines: string[]) => post("/api/believe", "application/json", JSON.stringify({ lines }));
   assert.equal((await believe(["first line"])).source, "live");
-  const { transcript } = await post("/api/hear", "audio/wav", new Uint8Array(wav()));
-  assert.equal(transcript, "some spoken words");
-  assert.equal(sent.length, 2); // hearing alone asks her nothing
-  await believe(["first line", "some corrected words"]);
-  assert.deepEqual(JSON.parse(sent[2].body).state.heard_so_far, ["first line", "some corrected words"]);
-  assert.equal(summarisePlay(playPaths(root).ledger, START).attempts, 3);
+  assert.deepEqual(await post("/api/hear", "audio/wav", new Uint8Array(wav())), { error: "not_found" });
+  await believe(["first line", "a corrected line"]);
+  assert.equal(sent.length, 2);
+  assert.deepEqual(JSON.parse(sent[1].body).state.heard_so_far, ["first line", "a corrected line"]);
+  assert.equal(summarisePlay(playPaths(root).ledger, START).attempts, 2);
 });
 
 // ---- What is spent ----
@@ -266,28 +270,41 @@ test("a reply that used more than was reserved is written down and closes play",
     assert.equal(g.sent.length, 1);
   }
 });
-test("a record that breaks during play closes it, and a paid answer is still given", async () => {
+// Until Work Order 3R the first answer was still given.
+test("a record that breaks during play closes it, starting with the answer that can't be recorded", async () => {
   const g = await game((sent) => (appendFileSync(g.ledger, "x"), well(sent, 1)));
-  assert.equal((await g.ask()).status, 200);
+  assert.deepEqual(await told(await g.ask()), [503, { error: "closed" }]);
   assert.deepEqual(await told(await g.ask()), [503, { error: "closed" }]);
   assert.equal(g.sent.length, 1);
-  assert.match(g.reports.join("\n"), /could not be written down.*can't be used/s);
+  assert.match(g.reports.join("\n"), /could not be written down \(600 tokens\)\. Live play is closed and stays closed/);
   assert.equal((await (await g.page()).json()).open, false);
 });
-for (const [what, line] of [
-  ["a settlement for speech", { type: "settle", reservation: 2, input_tokens: 1, micro_inr: 1 }],
-  ["a settlement for nothing", { type: "settle", reservation: 9, input_tokens: 1, micro_inr: 1 }],
-  ["a reservation of nothing", { type: "reserve", call: "decide", body_bytes: 0, micro_inr: 1 }],
-  ["a reservation without a price", { type: "reserve", call: "decide", body_bytes: 10 }],
-  ["an unknown kind of line", { type: "gift", micro_inr: 1 }],
-] as [string, object][]) {
+// Lines 1 to 5: opened, a clip and its outcome, a typed line and its outcome. Then a clip (6)
+// and a typed line (7) without one.
+for (const [what, line, reason] of [
+  ["a settlement for speech", { type: "settle", reservation: 6, input_tokens: 1, micro_inr: 1 }, "settles nothing"],
+  ["a settlement for nothing", { type: "settle", reservation: 9, input_tokens: 1, micro_inr: 1 }, "settles nothing"],
+  ["a second settlement", { type: "settle", reservation: 4, input_tokens: 1, micro_inr: 1 }, "settles nothing"],
+  ["a settlement without an amount", { type: "settle", reservation: 7, input_tokens: 1 }, "has bad amounts"],
+  ["a second outcome for a clip", { type: "kept", reservation: 2, because: "answered" }, "keeps nothing"],
+  ["a second outcome for a settled line", { type: "kept", reservation: 4, because: "http" }, "keeps nothing"],
+  ["an outcome for nothing", { type: "kept", reservation: 1, because: "http" }, "keeps nothing"],
+  ["an outcome without a reason", { type: "kept", reservation: 7 }, "does not say why"],
+  ["a reservation of nothing", { type: "reserve", call: "decide", body_bytes: 0, micro_inr: 1 }, "not a valid reservation"],
+  ["a reservation without a price", { type: "reserve", call: "decide", body_bytes: 10 }, "not a valid reservation"],
+  ["an unknown kind of line", { type: "gift", micro_inr: 1 }, "unknown type"],
+] as [string, object, string][]) {
   test(`a record with ${what} is not trusted`, async () => {
-    const { createHash } = await import("node:crypto");
     const g = await game();
     await g.hear();
-    const last = readFileSync(g.ledger, "utf8").trim().split("\n").at(-1)!;
-    appendFileSync(g.ledger, `${JSON.stringify({ seq: 3, at: "2026-12-26T09:30:00.000+05:30", ...line, prev: createHash("sha256").update(last).digest("hex") })}\n`);
-    assert.throws(() => g.spent(), /cannot be trusted/);
+    await g.ask();
+    await g.budget.reserve({ call: "hear", seconds: 2 });
+    await g.budget.reserve({ call: "decide", body_bytes: 10 });
+    const lines = readFileSync(g.ledger, "utf8").trim().split("\n");
+    assert.equal(lines.length, 7);
+    const prev = createHash("sha256").update(lines[6]).digest("hex");
+    appendFileSync(g.ledger, `${JSON.stringify({ seq: 8, at: "2026-12-26T09:30:00.000+05:30", ...line, prev })}\n`);
+    assert.throws(() => g.spent(), new RegExp(`cannot be trusted: line 8 .*${reason}`));
   });
 }
 
@@ -309,12 +326,12 @@ test("one player can't have many questions open at once", async () => {
   const letGo: (() => void)[] = [];
   const g = await game(async (sent) => (await new Promise<void>((done) => letGo.push(done)), well(sent, 1)), { limiter: createLimiter({ perMinute: 100, atOnce: 2 }, () => 0) });
   const open = [g.ask(), g.ask()];
-  while (letGo.length < 2) await new Promise((done) => setTimeout(done, 1));
+  await until(() => letGo.length >= 2);
   assert.deepEqual(await told(await g.ask()), [429, { error: "busy" }]);
   letGo.forEach((go) => go());
   for (const answer of open) assert.equal((await answer).status, 200);
   const next = g.ask();
-  while (letGo.length < 3) await new Promise((done) => setTimeout(done, 1));
+  await until(() => letGo.length >= 3);
   letGo[2]();
   assert.equal((await next).status, 200);
 });

@@ -184,3 +184,9 @@ export async function start(project: Project, argv: string[], behave: Behaviour 
 }
 
 export const lastReceipt = (project: Project) => readJson(project.receipts().at(-1)!);
+
+// Waits for something that happens in a moment, and fails if it doesn't.
+export async function until(isTrue: () => boolean): Promise<void> {
+  for (let i = 0; i < 500 && !isTrue(); i++) await new Promise((done) => setTimeout(done, 5));
+  if (!isTrue()) throw new Error("It never happened");
+}

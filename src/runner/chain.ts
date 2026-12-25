@@ -1,5 +1,8 @@
-// An append-only file in which every line carries the hash of the line before it, so
-// a changed, moved or missing line is noticed. Both spending ledgers are built on it.
+// An append-only file in which every line carries the hash of the line before it, so a
+// line changed by accident, moved or lost from the middle is noticed. All the spending
+// ledgers are built on it. It is no protection against somebody with access to the
+// folder: whole lines removed from the end, an older copy put back, or a file written
+// anew with fresh hashes all look intact.
 import { createHash } from "node:crypto";
 import { closeSync, existsSync, fsyncSync, mkdirSync, openSync, readdirSync, readFileSync, writeSync } from "node:fs";
 import { dirname } from "node:path";
