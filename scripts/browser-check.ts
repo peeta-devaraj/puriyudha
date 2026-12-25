@@ -1,124 +1,96 @@
 // Plays the page in the installed Chrome, offline, and checks what a player sees:
 //   node scripts/browser-check.ts [folder for screenshots]
-// Set CHROME if Chrome is somewhere else. Uses Chrome's own debugging port and nothing
-// installed. Chrome gets an empty profile and can reach no address but this computer.
+// The four parts run side by side, each with its own Chrome and its own server.
 import { spawn } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { parseDeck } from "../src/core/deck.ts";
+import { HEAR_ENDPOINT, NOT_ENOUGH_ID } from "../src/settings.ts";
 import { createHandler } from "../src/web/handler.ts";
 import { listen } from "../src/web/listen.ts";
+import type { Running } from "../src/web/listen.ts";
 import { standIn } from "../src/web/standin.ts";
+import { removeFolder, startBrowser, wait } from "./browser.ts";
+import type { Result } from "./browser.ts";
+import { serve } from "./serve.ts";
 
+const PARTS = ["desktop", "phone", "speech", "live"] as const;
+type Part = (typeof PARTS)[number];
 const root = resolve(import.meta.dirname, "..");
-const shots = resolve(process.argv[2] ?? join(root, "evidence", "work-order-2"));
-const chromePath = process.env.CHROME ?? "C:/Program Files/Google/Chrome/Application/chrome.exe";
+const shots = resolve(process.argv[2] ?? join(root, "evidence", "work-order-3"));
+const part = process.argv[3] as Part | undefined;
+mkdirSync(shots, { recursive: true });
+
+if (part === undefined) {
+  const outputs = await Promise.all(
+    PARTS.map((name) => new Promise<{ name: Part; output: string }>((done) => {
+      const child = spawn(process.execPath, [import.meta.filename, shots, name], { stdio: ["ignore", "pipe", "pipe"] });
+      let output = "";
+      for (const stream of [child.stdout, child.stderr]) stream.on("data", (data) => (output += data));
+      child.on("close", () => done({ name, output }));
+    })),
+  );
+  const parts = outputs.map(({ name, output }) => {
+    const saved = /^RESULT (.*)$/m.exec(output);
+    console.log(output.split("\n").filter((line) => !line.startsWith("RESULT") && line.trim()).join("\n"));
+    if (!saved) console.log(`FAIL ${name}: this part died. ${output.slice(-1_500)}`);
+    return saved ? (JSON.parse(saved[1]) as { finished: boolean; results: Result[] }) : { finished: false, results: [{ check: `${name}: this part ran`, passed: false, saw: output.slice(-300) }] };
+  });
+  const results = parts.flatMap((p) => p.results);
+  const failed = results.filter((r) => !r.passed).length;
+  const finished = parts.every((p) => p.finished);
+  console.log(`${results.length - failed} of ${results.length} browser checks passed${finished ? "" : ", and a part stopped early"}`);
+  writeFileSync(join(shots, "browser-check.json"), `${JSON.stringify({ passed: failed === 0 && finished, results }, null, 2)}\n`);
+  process.exit(failed === 0 && finished ? 0 : 1);
+}
+
+// ---- A server with a stand-in that can be told to fail, to be slow, or what to hear ----
+
 const deck = parseDeck(JSON.parse(readFileSync(join(root, "src", "decks", "cs-ml.json"), "utf8")));
-const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
-
-// ---- The server, with a stand-in that can be told to fail or to be slow ----
-
-const heard: string[] = [];
+const heard: string[] = []; // every request to the pretend Prism
+let clips = 0; // and how many went to the pretend Saaras
+let lastClip = Buffer.alloc(0);
+let lastAnswer: Record<string, number> = {};
 let behave: "well" | "fail" | "nonsense" | "slow" = "well";
+let words = "Test words.";
+let tokens = 0;
+let isBusy = false;
 let letGo = () => {};
 const fetchImpl = (async (url: string, init: RequestInit) => {
-  heard.push(String(init.body));
-  if (behave === "fail") return new Response("{}", { status: 500 });
-  if (behave === "nonsense") return new Response('{"answers":{}}', { status: 200 });
-  if (behave === "slow") await new Promise<void>((done) => (letGo = done));
-  return standIn(url, init);
+  const isClip = url === HEAR_ENDPOINT;
+  if (isClip) {
+    clips++;
+    lastClip = Buffer.from(await ((init.body as FormData).get("file") as File).arrayBuffer());
+  }
+  else heard.push(String(init.body));
+  const [mood, said] = [behave, words];
+  if (mood === "fail") return new Response("{}", { status: 500 });
+  if (mood === "nonsense") return new Response('{"answers":{}}', { status: 200 });
+  if (mood === "slow") await new Promise<void>((done) => (letGo = done));
+  if (isClip) return new Response(JSON.stringify({ transcript: said }), { status: 200 });
+  const reply = await (await standIn(url, init)).json();
+  lastAnswer = reply.answers.concept.probabilities;
+  return new Response(JSON.stringify({ ...reply, usage: { input_tokens: tokens } }), { status: 200 });
 }) as unknown as typeof fetch;
-const web = await listen((origin) => createHandler({ root, deck, origin, source: "test_data", transport: { fetchImpl, key: "offline-stand-in" } }), 0);
 
-// ---- Chrome ----
+let web: Running;
+let copy: string | null = null;
+if (part === "live") {
+  // The real start command in a throwaway copy, with the limits on and Sarvam pretended.
+  copy = mkdtempSync(join(tmpdir(), "puriyudha-live-"));
+  for (const folder of ["public", "src", "fixtures"]) cpSync(join(root, folder), join(copy, folder), { recursive: true });
+  const { receipt } = JSON.parse(readFileSync(join(root, "fixtures", "recorded-round.json"), "utf8"));
+  cpSync(join(root, "receipts", receipt), join(copy, "receipts", receipt)); // all the recorded round needs
+  const env = { PORT: "0", SARVAM_API_KEY: "made-up-key-for-the-check", APPROVED_PLAY_BUDGET_INR: "0.054", PLAY_DATA_SETTINGS_CHECKED: "2026-12-25" };
+  const { running } = await serve(["--live", "--microphone"], { root: copy, env, fetchImpl, print: () => {} });
+  web = running!;
+} else {
+  const limiter = { enter: () => (isBusy ? null : () => {}) };
+  web = await listen((origin) => createHandler({ root, deck, origin, source: "test_data", microphone: true, limiter, transport: { fetchImpl, key: "offline-stand-in" } }), 0);
+}
 
-const profile = mkdtempSync(join(tmpdir(), "puriyudha-chrome-"));
-const chrome = spawn(chromePath, [
-  "--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "--no-first-run", "--no-default-browser-check",
-  "--disable-background-networking", "--disable-sync", "--disable-extensions", "--mute-audio",
-  "--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1", "about:blank",
-], { stdio: "ignore" });
-const portFile = join(profile, "DevToolsActivePort");
-for (let i = 0; i < 100 && !existsSync(portFile); i++) await wait(100);
-await wait(200);
-const port = readFileSync(portFile, "utf8").split("\n")[0];
-const target = (await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()).find((t: { type: string }) => t.type === "page");
-const socket = new WebSocket(target.webSocketDebuggerUrl);
-await new Promise((done) => socket.addEventListener("open", done, { once: true }));
-
-let lastId = 0;
-const waiting = new Map<number, (message: { result?: any; error?: { message: string } }) => void>();
-const requests: { url: string; method: string; postData?: string }[] = [];
-const troubles: string[] = [];
-socket.addEventListener("message", ({ data }) => {
-  const message = JSON.parse(data);
-  if (message.id) return waiting.get(message.id)?.(message);
-  if (message.method === "Network.requestWillBeSent") requests.push(message.params.request);
-  if (message.method === "Runtime.exceptionThrown") troubles.push(message.params.exceptionDetails.exception?.description ?? message.params.exceptionDetails.text);
-  if (message.method === "Log.entryAdded" && message.params.entry.level === "error") troubles.push(`${message.params.entry.text} ${message.params.entry.url ?? ""}`);
-});
-const cdp = (method: string, params: object = {}): Promise<any> =>
-  new Promise((done, fail) => {
-    const id = ++lastId;
-    waiting.set(id, ({ result, error }) => (error ? fail(new Error(`${method}: ${error.message}`)) : done(result)));
-    socket.send(JSON.stringify({ id, method, params }));
-  });
-const look = async (expression: string): Promise<any> => {
-  const { result, exceptionDetails } = await cdp("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true });
-  if (exceptionDetails) throw new Error(exceptionDetails.exception?.description ?? "the page threw");
-  return result.value;
-};
-const until = async (expression: string, what: string) => {
-  for (let i = 0; i < 100; i++) {
-    if (await look(expression)) return;
-    await wait(30);
-  }
-  throw new Error(`Timed out: ${what}`);
-};
-const KEYS: Record<string, [number, string?]> = { Tab: [9], Enter: [13, "\r"], Space: [32, " "] };
-const press = async (key: string, modifiers = 0) => {
-  const [windowsVirtualKeyCode, text] = KEYS[key];
-  const event = { key: key === "Space" ? " " : key, code: key, windowsVirtualKeyCode, modifiers };
-  await cdp("Input.dispatchKeyEvent", { type: text ? "keyDown" : "rawKeyDown", ...event, text });
-  await cdp("Input.dispatchKeyEvent", { type: "keyUp", ...event });
-};
-const text = (id: string) => look(`document.getElementById("${id}").innerText`);
-const focused = () => look("document.activeElement.id");
-// Moves with Tab alone until the wanted control has the focus.
-const tabTo = async (id: string) => {
-  for (let i = 0; i < 25; i++) {
-    if ((await focused()) === id) return;
-    await press("Tab");
-  }
-  throw new Error(`Tab never reached #${id}`);
-};
-const click = async (id: string) => {
-  const box = await look(`(() => { const e = document.getElementById("${id}"); e.scrollIntoView({ block: "nearest" }); const b = e.getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2]; })()`);
-  for (const type of ["mousePressed", "mouseReleased"]) await cdp("Input.dispatchMouseEvent", { type, x: box[0], y: box[1], button: "left", clickCount: 1 });
-};
-const state = () => look('document.getElementById("state").dataset.state');
-const tell = async (line: string, expected: string) => {
-  await look('document.getElementById("line").focus(); document.getElementById("line").select()');
-  await cdp("Input.insertText", { text: line });
-  await press("Enter");
-  await until(`document.getElementById("state").dataset.state === "${expected}"`, `state ${expected} after "${line}"`);
-};
-mkdirSync(shots, { recursive: true });
-const shoot = async (name: string, wholePage = false) => {
-  await wait(1_100); // after the nod and the growing words
-  await look("window.scrollTo(0, 0)");
-  const { data } = await cdp("Page.captureScreenshot", { format: "png", captureBeyondViewport: wholePage });
-  writeFileSync(join(shots, `${name}.png`), Buffer.from(data, "base64"));
-};
-const size = (width: number, height: number, mobile = false) => cdp("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile });
-const motion = (value: "reduce" | "no-preference") => cdp("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value }] });
-
-const results: { check: string; passed: boolean; saw: string }[] = [];
-const check = (name: string, passed: boolean, saw: unknown = "") => {
-  results.push({ check: name, passed, saw: String(saw) });
-  console.log(`${passed ? "ok  " : "FAIL"} ${name}${passed ? "" : `  saw: ${saw}`}`);
-};
+const { cdp, look, until, press, text, focused, tabTo, click, state, tell, shoot, size, motion, results, check, requests, troubles, allowMicrophone, close } = await startBrowser(shots);
 const headMotion = () => look('getComputedStyle(document.querySelector(".head")).animationName');
 const wordSize = (name: string) =>
   look(`parseFloat(getComputedStyle([...document.querySelectorAll(".word .name")].find((e) => e.textContent === "${name}")).fontSize)`);
@@ -214,36 +186,30 @@ async function playReplay(where: string): Promise<void> {
   check(`${where}: the replay asks nobody anything`, heard.length === sent && requests.length === asked, `${heard.length - sent} and ${requests.length - asked}`);
 }
 
-let crashed: unknown = null;
-try {
-  for (const domain of ["Page", "Runtime", "Network", "Log"]) await cdp(`${domain}.enable`);
-  // The draw is random. For the checks it is steered from outside, so the page needs no test switch.
-  await cdp("Page.addScriptToEvaluateOnNewDocument", {
-    source: "crypto.getRandomValues = (a) => { a[0] = window.__pick ?? 0; return a; };",
-  });
-  await motion("no-preference");
-  await size(1280, 800);
-  await playRound("desktop");
-  await playReplay("desktop");
-  check("desktop: the doll sways", (await headMotion()).includes("sway"), await headMotion());
-  await size(390, 844, true);
-  await playRound("phone");
-  await playReplay("phone");
+// A round in Tamil-English, and her numbers exactly as they came.
+async function playMixed(where: string): Promise<void> {
+  await open();
+  await pick("queue");
+  await click("take-card");
+  check(`${where}: the page says which languages she takes`, (await text("form")).includes("in English, தமிழ் or both"), await text("form"));
+  await tell("Ticket counter-ல எல்லாரும் wait பண்றாங்க.", "uncertain");
+  await tell("புதுசா வர்றவங்க பின்னாடி நிக்கணும், முன்னாடி இருக்கிறவங்க அடுத்து போவாங்க.", "likely");
+  const { heard_so_far } = JSON.parse(heard.at(-1)!).state;
+  check(`${where}: Tamil-English reaches her letter for letter, with the line before it`, heard_so_far.length === 2 && heard_so_far[1].startsWith("புதுசா வர்றவங்க பின்னாடி"), heard_so_far);
+  const rows = await look('[...document.querySelectorAll("#numbers-rows tr")].map((r) => Number(r.children[1].textContent))');
+  const expected = Object.values(lastAnswer).sort((a, b) => b - a);
+  check(`${where}: all 13 numbers are shown exactly as received`, rows.length === 13 && rows.every((n: number, i: number) => n === expected[i]), rows);
+  const shown = await look('[...document.querySelectorAll(".word .number")].map((e) => e.textContent).filter(Boolean).length');
+  check(`${where}: each of the 13 options has its number beside it`, shown === 13, shown);
+  await click("numbers");
+  await shoot(`${where}-tamil-english`, true);
+}
 
-  // Reduced motion
-  await motion("reduce");
+async function trouble(): Promise<void> {
   await open();
   await pick("dynamic_programming");
   await click("take-card");
-  await tell("It is a useful idea.", "uncertain");
-  const still = await headMotion();
-  const tilt = await look('getComputedStyle(document.querySelector(".head")).rotate');
   await tell(WRONG_FIRST, "wrong");
-  check("reduced motion: no sway and no nod, one still tilt", still === "none" && (await headMotion()) === "none" && parseFloat(tilt) !== 0, `${still}, ${tilt}`);
-  check("reduced motion: words change without moving", (await look('getComputedStyle(document.querySelector(".word .name")).transitionProperty')) === "none");
-  check("reduced motion: the state is still written out", (await text("state")).includes("Wrong guess"), await text("state"));
-  await shoot("phone-reduced-motion");
-  await motion("no-preference");
 
   // Trouble. Browsers log every failed request, so what they log here is expected.
   const quiet = troubles.length;
@@ -255,6 +221,11 @@ try {
   await click("again");
   await until('document.getElementById("state").dataset.state === "wrong"', "an answer after trying again");
   check("no answer: trying again works", true);
+  isBusy = true;
+  await tell("And one more.", "failed");
+  check("too many questions: she says to wait, and the line is kept", (await text("state-text")).startsWith("Too many questions at once") && !(await look('document.getElementById("again").hidden')), await text("state-text"));
+  isBusy = false;
+  await click("take-back");
   behave = "nonsense";
   await tell("One more thing.", "failed");
   check("a senseless answer is thrown away", (await text("state-text")).includes("made no sense"), await text("state-text"));
@@ -262,7 +233,7 @@ try {
   await click("take-back");
   check("taking a line back returns it to the box", (await look('document.getElementById("line").value')) === "One more thing." && (await state()) === "wrong", await state());
   const logged = troubles.splice(quiet);
-  check("only the two failed requests were logged", logged.length === 2 && logged.every((t) => t.includes("/api/believe")), logged);
+  check("only the three failed requests were logged", logged.length === 3 && logged.every((t) => t.includes("/api/believe")), logged);
 
   // Starting over while she is still thinking
   behave = "slow";
@@ -292,31 +263,280 @@ try {
   await shoot("phone-unanswered-clue");
   troubles.splice(before);
 
+  // Finishing while she is still thinking
+  await click("same-card");
+  await tell("It is a useful idea.", "uncertain");
+  behave = "slow";
+  await tell("Too late to count.", "thinking");
+  await click("finish");
+  behave = "well";
+  letGo();
+  await settle();
+  const [spoken, after] = [await text("live"), await text("debrief-lines")];
+  check("finish while she is thinking: a late answer changes nothing", spoken.startsWith("Finished.") && (await state()) !== "failed" && after.includes("hasn't answered this line"), `${await state()}: ${spoken}`);
+}
+
+async function reducedMotion(): Promise<void> {
+  await motion("reduce");
+  await open();
+  await pick("dynamic_programming");
+  await click("take-card");
+  await tell("It is a useful idea.", "uncertain");
+  const still = await headMotion();
+  const tilt = await look('getComputedStyle(document.querySelector(".head")).rotate');
+  await tell(WRONG_FIRST, "wrong");
+  check("reduced motion: no sway and no nod, one still tilt", still === "none" && (await headMotion()) === "none" && parseFloat(tilt) !== 0, `${still}, ${tilt}`);
+  check("reduced motion: words change without moving", (await look('getComputedStyle(document.querySelector(".word .name")).transitionProperty')) === "none");
+  check("reduced motion: the state is still written out", (await text("state")).includes("Wrong guess"), await text("state"));
+  await shoot("phone-reduced-motion");
+  await motion("no-preference");
+
+}
+
+// ---- Speaking ----
+
+const phase = () => look('document.getElementById("voice").hidden ? "off" : document.getElementById("recording").hidden ? "checking" : document.getElementById("recording").dataset.phase');
+const untilPhase = (wanted: string) =>
+  until(`(document.getElementById("voice").hidden ? "off" : document.getElementById("recording").hidden ? "checking" : document.getElementById("recording").dataset.phase) === "${wanted}"`, `speaking is ${wanted}`);
+const microphonesOn = () => look('window.__streams.flatMap((s) => s.getTracks()).filter((t) => t.readyState === "live").length');
+const typing = () => look('document.getElementById("form").checkVisibility()');
+const record = async (ms = 1_300) => {
+  await click("speak");
+  await untilPhase("recording");
+  await wait(ms);
+  await click("stop");
+};
+
+async function speak(): Promise<void> {
+  await size(1280, 800);
+  await open();
+  await pick("queue");
+  await click("take-card");
+  const offer = await text("speaking");
+  check("speech is offered as experimental, untested and English only", offer.includes("Speak in English") && offer.includes("Experimental, and not tested with real voices yet"), offer);
+  check("the microphone is off until it is asked for", (await look("window.__streams.length")) === 0);
+
+  await allowMicrophone(web.origin, "denied");
+  await click("speak");
+  await until('document.getElementById("voice-problem").textContent !== ""', "the refusal");
+  check("a refused microphone is explained, and typing still works", (await text("voice-problem")).startsWith("The browser didn't allow the microphone") && (await typing()), await text("voice-problem"));
+
+  await allowMicrophone(web.origin, "granted");
+  await tabTo("speak");
+  await press("Enter");
+  await untilPhase("recording");
+  await wait(700);
+  check("recording says so, counts and shows how loud it is", (await text("recording")).includes("Recording") && /\d+ of 12 seconds/.test(await text("seconds")), await text("recording"));
+  // The made-up microphone beeps twice a second, so the bar has to rise and fall again.
+  const loudness = 'Number(getComputedStyle(document.getElementById("level")).getPropertyValue("--level"))';
+  await until(`${loudness} > 0.02`, "the loudness bar rises");
+  await until(`${loudness} < 0.02`, "the loudness bar falls");
+  check("the loudness bar follows the sound", true);
+  check("recording: Stop has the focus and typing is put away", (await focused()) === "stop" && !(await typing()), await focused());
+  await shoot("desktop-speech-1-recording");
+  await press("Escape");
+  await untilPhase("off");
+  check("Escape cancels: the microphone is off and nothing was sent", (await microphonesOn()) === 0 && clips === 0 && (await typing()), `${await microphonesOn()} on, ${clips} sent`);
+
+  await record(200);
+  await until('document.getElementById("voice-problem").textContent !== ""', "too short");
+  check("too short: caught in the page and never sent", (await text("voice-problem")).startsWith("That was too short") && clips === 0 && (await microphonesOn()) === 0, await text("voice-problem"));
+
+  words = "People wait at a rickshaw counter.";
+  await tabTo("speak");
+  await press("Enter");
+  await untilPhase("recording");
+  await wait(1_300);
+  await press("Enter");
+  await untilPhase("checking");
+  check("what was heard is shown to be checked, with the focus on it", (await look('document.getElementById("transcript").value')) === words && (await focused()) === "transcript", await focused());
+  // The made-up microphone beeps half a second after it opens. A later beep would mean that
+  // the start was filled with silence, and a short clip that something was dropped. The
+  // recorder works in steps of 60 ms, so the last one or two may be missing.
+  const at = (i: number) => Math.abs(lastClip.readInt16LE(44 + i * 2));
+  const samples = (lastClip.length - 44) / 2;
+  let beep = 0;
+  while (beep < samples && at(beep) < 600) beep++;
+  check("the clip has the whole recording, with nothing missing at the start", samples / 16 >= 1_300 - 150 && beep / 16 < 540, `${Math.round(samples / 16)} ms, first beep at ${Math.round(beep / 16)} ms`);
+  check("hearing alone tells her nothing", clips === 1 && heard.length === 0 && (await look('document.querySelectorAll("#lines li").length')) === 0, `${clips} clips, ${heard.length} questions`);
+  check("the microphone is off while the words are checked", (await microphonesOn()) === 0);
+  await shoot("desktop-speech-2-check-the-words");
+  await cdp("Input.dispatchKeyEvent", { type: "keyDown", key: "a", code: "KeyA", windowsVirtualKeyCode: 65, modifiers: 2, commands: ["selectAll"] });
+  await cdp("Input.insertText", { text: "People are waiting at a ticket counter, join at the back and leave from the front." });
+  await press("Enter");
+  check("Enter in the box doesn't send by accident", heard.length === 0 && (await phase()) === "checking", heard.length);
+  await tabTo("tell-heard");
+  await press("Enter");
+  await until('document.getElementById("state").dataset.state === "likely"', "her guess from the corrected words");
+  const sent = JSON.parse(heard.at(-1)!).state.heard_so_far;
+  check("she gets the corrected words and never the misheard ones", sent.length === 1 && sent[0].includes("ticket counter") && !heard.join().includes("rickshaw"), sent);
+  check("afterwards the line box is back, with the focus", (await typing()) && (await focused()) === "line", await focused());
+
+  words = "The queue moves on.";
+  await record();
+  await untilPhase("checking");
+  const asked = heard.length;
+  await click("tell-heard");
+  check("a forbidden word that was heard is struck and not sent", heard.length === asked && (await look('document.querySelectorAll("#lines .struck").length')) === 1 && (await phase()) === "checking", heard.length - asked);
+  await click("throw-away");
+  check("throwing the words away sends nothing", heard.length === asked && (await phase()) === "off" && (await focused()) === "speak", await focused());
+
+  behave = "slow";
+  words = "Late words.";
+  await record();
+  await untilPhase("reading");
+  await wait(300);
+  await click("cancel");
+  letGo();
+  await settle();
+  check("cancelled while it was being written down: late words change nothing", (await phase()) === "off" && (await look('document.getElementById("transcript").value')) === "", await phase());
+
+  behave = "fail";
+  const quiet = troubles.length;
+  await record();
+  await until('document.getElementById("voice-problem").textContent !== ""', "the failure");
+  check("speech that fails says so, scores nothing and leaves typing open", (await text("voice-problem")).startsWith("Your words couldn't be written down") && (await typing()) && (await state()) === "likely", await text("voice-problem"));
+  behave = "well";
+  words = "";
+  await record();
+  await until('document.getElementById("voice-problem").textContent.startsWith("No words")', "no words");
+  check("no words heard is said plainly", true);
+  await tell("They join at the back.", "likely");
+  check("typing clears the old microphone problem", (await look('document.getElementById("voice-problem").textContent')) === "");
+  const logged = troubles.splice(quiet);
+  check("only the failed clip was logged", logged.length === 1 && logged[0].includes("/api/hear"), logged);
+
+  // A permission that comes after the player has changed their mind
+  await look("window.__hold = new Promise((done) => (window.__allow = done)); 0");
+  await click("speak");
+  await untilPhase("asking");
+  check("waiting for permission is shown", (await text("recording")).includes("Waiting for the microphone"), await text("recording"));
+  await click("cancel");
+  await look("window.__allow(); window.__hold = undefined; 0");
+  await settle();
+  check("a late permission turns nothing on", (await microphonesOn()) === 0 && (await phase()) === "off", await microphonesOn());
+
+  // Twelve seconds, with the clock pushed forward
+  words = "It stopped by itself.";
+  await click("speak");
+  await untilPhase("recording");
+  await wait(1_200);
+  await look("window.__skip = 12_000; 0");
+  await untilPhase("checking");
+  check("recording stops by itself at 12 seconds", (await microphonesOn()) === 0 && (await look('document.getElementById("transcript").value')) === words);
+  await click("throw-away");
+  await look("window.__skip = 0");
+
+  await click("speak");
+  await untilPhase("recording");
+  await click("finish");
+  await until('document.body.dataset.view === "debrief"', "the look back");
+  check("finishing while recording turns the microphone off", (await microphonesOn()) === 0);
+  await click("same-card");
+  await click("speak");
+  await untilPhase("recording");
+  await click("reset");
+  check("starting over while recording turns the microphone off", (await microphonesOn()) === 0 && (await look("document.body.dataset.view")) === "intro");
+
+  await size(390, 844, true);
+  await open();
+  await pick("queue");
+  await click("take-card");
+  words = "People wait and whoever came first goes first.";
+  await click("speak");
+  await untilPhase("recording");
+  await wait(1_200);
+  await shoot("phone-speech-1-recording");
+  const fits = async () => (await look("document.scrollingElement.scrollWidth <= innerWidth")) && (await look('[...document.querySelectorAll("button, textarea")].filter((e) => e.checkVisibility() && e.getBoundingClientRect().height < 44).length')) === 0;
+  const recordingFits = await fits();
+  await click("stop");
+  await untilPhase("checking");
+  check("phone: both speech steps fit, with buttons big enough to press", recordingFits && (await fits()));
+  await shoot("phone-speech-2-check-the-words");
+  await click("reset");
+  await click("watch");
+  check("speech is not offered in the recorded round", !(await look('document.getElementById("speaking").checkVisibility()')));
+
+  const clipsSent = requests.filter((r) => r.url.endsWith("/api/hear"));
+  check("a clip goes out as sound and nothing else", clipsSent.length === clips && clipsSent.every((r) => r.method === "POST" && (r.headers["content-type"] ?? r.headers["Content-Type"]) === "audio/wav" && !/queue/i.test(JSON.stringify([r.url, r.headers]))), `${clips} and ${clipsSent.length}`);
+}
+
+// ---- Live, with Sarvam pretended: the labels, the limits, and what happens at the end ----
+
+async function live(): Promise<void> {
+  await size(390, 844, true);
+  tokens = 1_800; // a little under what is reserved, so that five lines use up the limit
+  await open();
+  check("live: the page says that lines go to Sarvam before any is written", (await text("where")).includes("goes to Sarvam, an outside service"), await text("where"));
+  check("live: the banner says who is guessing and what a guess doesn't show", (await text("banner")).startsWith("LIVE. Sarvam Prism is guessing") && !(await text("banner")).includes("TEST DATA"), await text("banner"));
+  await pick("dynamic_programming");
+  await click("take-card");
+  await tell("It is a useful idea.", "uncertain");
+  await tell(WRONG_FIRST, "wrong");
+  await tell(THEN_RIGHT, "revised");
+  check("live: a wrong guess is changed by the next clue", (await text("bubble")) === "No, wait. Is it Dynamic programming?", await text("bubble"));
+  await click("finish");
+  await until('document.body.dataset.view === "debrief"', "the look back");
+  check("live: facts are still not checked", (await text("debrief")).includes("Not checked."));
+  await click("same-card");
+  await tell("It is a useful idea.", "uncertain");
+  await tell("More about it.", "uncertain");
+  const quiet = troubles.length;
+  const sent = heard.length;
+  await tell("The line that no longer fits the limit.", "failed");
+  const says = await text("state-text");
+  check("the budget runs out: nothing is sent, the line is kept, nothing is scored", heard.length === sent && says.startsWith("The spending limit for this game is used up") && (await text("lines")).includes("no longer fits"), says);
+  check("the budget runs out: no pointless Try again, and the recorded round is offered", !(await look('document.getElementById("again").checkVisibility()')) && (await look('document.getElementById("watch-instead").checkVisibility()')));
+  check("the budget runs out: the line box is put away and Finish has the focus", !(await typing()) && !(await look('document.getElementById("take-back").checkVisibility()')) && (await focused()) === "finish" && (await text("left")) === "", await focused());
+  await shoot("mocked-live-budget-used-up");
+  await click("watch-instead");
+  check("the recorded round still plays, under its own label", (await text("banner")).startsWith("RECORDED ROUND"), await text("banner"));
+  await click("next");
+  await settle();
+  check("and it shows the saved numbers", (await text("state-text")).includes("Recursion 89.0%"), await text("state-text"));
+  await click("reset");
+  check("after that no new round is offered, only the recorded one", !(await look('document.getElementById("take-card").checkVisibility()')) && (await text("shut")).startsWith("Live play is closed right now") && (await focused()) === "watch", await focused());
+  await open();
+  check("the same after opening the page again", !(await look('document.getElementById("take-card").checkVisibility()')) && (await look('document.getElementById("shut").checkVisibility()')));
+  const logged = troubles.splice(quiet);
+  check("only the refused line was logged", logged.length === 1 && logged[0].includes("/api/believe"), logged);
+  const record = readFileSync(join(copy!, "receipts", "play", "play-ledger.jsonl"), "utf8");
+  check("the spending record has five lines paid for and no words in it", (record.match(/"type":"reserve"/g) ?? []).length === 5 && !/useful|piece|saved/.test(record), record.length);
+}
+
+let crashed: unknown = null;
+try {
+  if (part === "desktop") {
+    await size(1280, 800);
+    await playRound("desktop");
+    await playReplay("desktop");
+    check("desktop: the doll sways", (await headMotion()).includes("sway"), await headMotion());
+    await playMixed("desktop");
+  } else if (part === "phone") {
+    await size(390, 844, true);
+    await playRound("phone");
+    await playReplay("phone");
+    await playMixed("phone");
+    await reducedMotion();
+    await trouble();
+  } else if (part === "speech") await speak();
+  else await live();
+
   // Everything the page asked for, from the first screen to the last
   const outside = requests.filter((r) => !r.url.startsWith(`${web.origin}/`));
-  check("every request went to this computer's own page", outside.length === 0, outside.map((r) => r.url));
-  const posts = requests.filter((r) => r.method === "POST");
-  check("the page sends lines and nothing else", posts.length > 0 && posts.every((r) => Object.keys(JSON.parse(r.postData!)).join() === "lines"), posts.length);
-  check("no request names the card", posts.every((r) => !/dynamic|programming/i.test(r.postData!)));
-  check("no errors in the console", troubles.length === 0, troubles);
+  check(`${part}: every request went to this computer's own page`, outside.length === 0, outside.map((r) => r.url));
+  const posts = requests.filter((r) => r.url.endsWith("/api/believe"));
+  check(`${part}: the page sends lines and nothing else`, posts.length > 0 && posts.every((r) => Object.keys(JSON.parse(r.postData!)).join() === "lines"), posts.length);
+  check(`${part}: no question names the card`, posts.every((r) => !/dynamic|programming|queue/i.test(r.postData!)));
+  check(`${part}: Prism is asked about all 13 options and told nothing else`, heard.every((body) => { const { model, state: s, questions, ...rest } = JSON.parse(body); return model === "sarvam-prism" && Object.keys(s).join() === "heard_so_far" && Object.keys(questions.concept.criteria).length === 13 && NOT_ENOUGH_ID in questions.concept.criteria && Object.keys(rest).length === 0; }));
+  check(`${part}: nothing is stored in the browser`, (await look("localStorage.length + sessionStorage.length + document.cookie.length")) === 0);
+  check(`${part}: no errors in the console`, troubles.length === 0, troubles);
 } catch (error) {
   crashed = error;
-  console.log(`FAIL stopped early: ${(error as Error).message}`);
+  console.log(`FAIL ${part} stopped early: ${(error as Error).message}`);
 } finally {
-  await cdp("Browser.close").catch(() => {});
-  socket.close();
-  await Promise.race([new Promise((done) => chrome.once("exit", done)), wait(3_000)]);
-  chrome.kill();
+  await close();
   await web.close();
-  for (let i = 0; i < 10 && existsSync(profile); i++) {
-    try {
-      rmSync(profile, { recursive: true, force: true });
-    } catch {
-      await wait(300); // Chrome may still be letting go of its files
-    }
-  }
+  if (copy !== null) await removeFolder(copy);
 }
-const failed = results.filter((r) => !r.passed).length;
-console.log(`${results.length - failed} of ${results.length} browser checks passed${crashed ? ", and the run stopped early" : ""}`);
-writeFileSync(join(shots, "browser-check.json"), `${JSON.stringify({ passed: failed === 0 && !crashed, results }, null, 2)}\n`);
-process.exitCode = failed === 0 && !crashed ? 0 : 1;
+console.log(`RESULT ${JSON.stringify({ finished: crashed === null, results })}`);
