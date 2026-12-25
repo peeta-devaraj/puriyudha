@@ -36,9 +36,22 @@ Only `src/core/guard.ts` may be told which card is secret. The function that bui
 |---|---|---|
 | Planned requests | 47 | 94 |
 | Most attempts, retries included | 60 | 120 |
-| Spending limit before GST | | ₹10 |
+| Estimated local limit before GST | | ₹10 |
 
-Every attempt is reserved in `receipts/ledger.jsonl` before it is sent. A crash can only overcount.
+**The rupee limit is an estimate, not a guarantee.** It lives on this computer and is worked out from request sizes and list prices. Sarvam has no such cap, so one oversized bill can pass it. The program reserves an estimate in `receipts/ledger.jsonl` before every attempt and refuses an attempt that would not fit. If a reply reports more usage than was reserved for it, the measured figure is recorded, the run stops there and the receipt shows the gap.
+
+## Who wrote the explanations
+
+The explanations file must declare its `provenance` as exactly one of these:
+
+| Value | Meaning |
+|---|---|
+| `human-authored` | The owner wrote every line without AI |
+| `ai-assisted-development` | AI wrote, translated or edited at least one line |
+
+Without a valid value, live mode refuses to start. Every receipt records the value and one SHA-256 of the whole set, never the text. The program cannot check who really wrote a line.
+
+**Results on AI-assisted input only show that the pipeline works.** They are not evidence about human explanations or about learning in either language.
 
 ## Live mode
 
@@ -47,11 +60,11 @@ Only the owner runs it. It refuses to start unless all of these hold:
 - `--live` and `--run 1` or `--run 2`
 - `SARVAM_API_KEY` is set, and `APPROVED_BUDGET_INR` is above 0 and at most 10 for both runs together
 - every card has `description_approved: true`
-- `fixtures/owner-explanations.json` has all 22 entries, written by the owner, with 3 to 5 lines each
+- `fixtures/owner-explanations.json` declares its provenance and has all 22 entries, with 3 to 5 lines each
 - no clear or pair entry says its own card's name
 - no other run is in progress, and the ledger is intact
 
-Run 2 also needs a run 1 that was used and `--change-note "what changed"`. If run 1 was complete, the settings must have changed too.
+Run 2 also needs a run 1 that was used, `--change-note "what changed"`, and the same explanations with the same provenance as run 1. If run 1 was complete, the settings must have changed too. **So the set you use for run 1 is the only set the two runs can test.**
 
 Do both runs from this one folder. The ledger lives here, and a second copy of the folder would start its own count.
 
@@ -69,6 +82,7 @@ If a run is killed, `receipts/run.lock` stays behind on purpose. Check that noth
 | `src/core/outcomes.ts` | Sorts each result into exactly one group |
 | `src/core/baseline.ts` | The non-AI comparison (TF-IDF similarity) |
 | `src/sarvam/prism.ts` | Builds the request, checks the reply, sends it |
+| `src/runner/input.ts` | Provenance and the input hash |
 | `src/runner/plan.ts` | The 47 requests of a run |
 | `src/runner/gate.ts` | The live-mode conditions |
 | `src/runner/ledger.ts` | Attempts, money and the run lock |
@@ -79,4 +93,4 @@ If a run is killed, `receipts/run.lock` stays behind on purpose. Check that noth
 
 ## Credits
 
-Concept, decisions and test explanations by the owner. Code in this milestone written with Claude Code.
+Concept and decisions by the owner. Code and card drafts in this milestone written with Claude Code. Each receipt says whether its explanations were human-authored or AI-assisted.
