@@ -6,31 +6,44 @@ You explain a concept without naming it. A listener holds a probability for ever
 
 ## What is here so far
 
-Only the offline core and the test runner for the kickoff test. There is no app, no speech and no server yet. **Nothing in this repo has called Sarvam.**
+| Part | State |
+|---|---|
+| Kickoff test of Sarvam Prism | Run 1 done on 25 December 2026: 47 of 47 answered, all six marks passed. The explanations were AI-assisted, so this shows the pipeline works and nothing about learning |
+| Typed round in the browser | Works offline with a stand-in under a TEST DATA banner. **It does not call Sarvam yet** |
+| Recorded round | Real Prism replies from Run 1, labelled as recorded |
+| Speech test | Prepared and tested against a pretend Sarvam. Nothing sent |
+| Fact checking | Not built. The key points are a draft waiting for approval, so every fact says "Not checked" |
 
-The kickoff test asks one question: can Sarvam Prism pick out which concept a person is describing, and hold back when the description is vague? It is a blind classification test. Passing it would show that the words pointed to one option on a list. It would not show human-like understanding.
+A guess means that the words pointed to one option on a list. It does not show human-like understanding, true facts or language ability.
 
 ## Run it
 
 You need Node 24 or newer. There is nothing to install.
 
 ```powershell
-node --test "test/*.test.ts"
+npm start
 ```
 
-```powershell
-node scripts/spike.ts
-```
+Then open http://127.0.0.1:4180. Only this computer can reach it.
 
-The second command is a dry run. It prints the planned requests, the limits, the likely cost and what the ledger says is left. It sends nothing and reads no key.
+| Command | What it does |
+|---|---|
+| `node --test "test/*.test.ts"` | All tests, offline |
+| `node scripts/browser-check.ts` | Plays the page in the installed Chrome and saves screenshots |
+| `node scripts/spike.ts` | Dry run of the kickoff test |
+| `node scripts/speech.ts` | Dry run of the speech test. See `docs/SPEECH_TEST.md` |
+
+Dry runs print the plan, the limits and what is left. They send nothing and read no key.
 
 ## The blind rule
 
 > For the same admitted lines and the same deck, the request is byte-for-byte identical whichever card is secret.
 
-Only `src/core/guard.ts` may be told which card is secret. The function that builds the request takes admitted lines and the options, and has no way to receive a card. `test/blind.test.ts` compares the full request for all 12 cards.
+Only `src/core/guard.ts` may be told which card is secret. The function that builds the request takes admitted lines and the options, and has no way to receive a card. In the page, that check runs in the player's own browser, so the server never learns which card was drawn. `test/blind.test.ts` compares the full request for all 12 cards.
 
-## Limits
+## Limits of the kickoff test
+
+The speech test has its own ledger and its own limits: 60 attempts and ₹5.
 
 | | One run | Both runs together |
 |---|---|---|
@@ -53,7 +66,7 @@ Without a valid value, live mode refuses to start. Every receipt records the val
 
 **Results on AI-assisted input only show that the pipeline works.** They are not evidence about human explanations or about learning in either language.
 
-## Live mode
+## Live mode of the kickoff test
 
 Only the owner runs it. It refuses to start unless all of these hold:
 
@@ -74,14 +87,25 @@ If a run is killed, `receipts/run.lock` stays behind on purpose. Check that noth
 
 | File | Job |
 |---|---|
-| `src/config.ts` | Every setting, limit and pass mark |
+| `src/settings.ts` | Every setting, limit and pass mark |
+| `src/config.ts` | The settings plus their fingerprint |
 | `src/decks/cs-ml.json` | The 12 cards |
 | `src/core/deck.ts` | Checks the deck file |
 | `src/core/guard.ts` | Forbidden words, and which lines are admitted |
 | `src/core/belief.ts` | Entropy, lock, torn pair, observed change |
 | `src/core/outcomes.ts` | Sorts each result into exactly one group |
+| `src/core/round.ts` | One round as plain data: lines, readings and states |
+| `src/core/doll.ts` | How she reacts, from her readings alone |
+| `src/core/debrief.ts` | Recognition and facts, kept apart |
+| `src/core/instructions.ts` | Spots orders to the listener |
+| `src/core/lines.ts` | Tidies any text into a line |
 | `src/core/baseline.ts` | The non-AI comparison (TF-IDF similarity) |
 | `src/sarvam/prism.ts` | Builds the request, checks the reply, sends it |
+| `src/sarvam/transport.ts` | Deadline, retry rule and safe errors, shared with Saaras |
+| `src/web/` | The local server, the offline stand-in and the recorded round |
+| `src/client/`, `public/` | The page |
+| `src/speech/` | The speech test |
+| `src/runner/chain.ts` | The hash-chained file under both ledgers |
 | `src/runner/input.ts` | Provenance and the input hash |
 | `src/runner/plan.ts` | The 47 requests of a run |
 | `src/runner/gate.ts` | The live-mode conditions |
@@ -89,8 +113,8 @@ If a run is killed, `receipts/run.lock` stays behind on purpose. Check that noth
 | `src/runner/run.ts` | Sends a run and knows when to stop |
 | `src/runner/score.ts` | Counts outcomes and applies the pass marks |
 | `src/runner/receipt.ts` | One JSON record per run, with no explanation text and no key |
-| `scripts/spike.ts` | The command |
+| `scripts/` | The four commands above |
 
 ## Credits
 
-Concept and decisions by the owner. Code and card drafts in this milestone written with Claude Code. Each receipt says whether its explanations were human-authored or AI-assisted.
+Concept and decisions by the owner. Code, card drafts and the draft rubric written with Claude Code. The doll is an original drawing, inspired by the bobblehead dolls of Thanjavur. Each receipt says whether its explanations were human-authored or AI-assisted.
