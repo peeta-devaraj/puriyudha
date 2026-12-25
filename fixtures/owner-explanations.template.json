@@ -1,0 +1,33 @@
+{
+  "read_me": [
+    "Copy this file to fixtures/owner-explanations.json, which Git ignores, and fill in that copy.",
+    "The owner writes every line by hand. No AI, not even to polish.",
+    "Each entry needs 3 to 5 lines, one idea a line, under 200 characters each.",
+    "Never use the concept's own name or a spelling of it.",
+    "The vague entries may be in either language. Change \"en\" to \"ta-en\" if you wrote one in Tamil-English."
+  ],
+  "entries": [
+    {"card_id":"overfitting","language":"ta-en","kind":"clear","lines":["OWNER TO WRITE"]},
+    {"card_id":"underfitting","language":"en","kind":"clear","lines":["OWNER TO WRITE"]},
+    {"card_id":"data_leakage","language":"ta-en","kind":"clear","lines":["OWNER TO WRITE"]},
+    {"card_id":"precision","language":"ta-en","kind":"clear","lines":["OWNER TO WRITE"]},
+    {"card_id":"recall","language":"en","kind":"clear","lines":["OWNER TO WRITE"]},
+    {"card_id":"accuracy","language":"en","kind":"clear","lines":["OWNER TO WRITE"]},
+    {"card_id":"recursion","language":"ta-en","kind":"clear","lines":["OWNER TO WRITE"]},
+    {"card_id":"loop","language":"en","kind":"clear","lines":["OWNER TO WRITE"]},
+    {"card_id":"dynamic_programming","language":"en","kind":"clear","lines":["OWNER TO WRITE"]},
+    {"card_id":"stack","language":"en","kind":"clear","lines":["OWNER TO WRITE"]},
+    {"card_id":"queue","language":"ta-en","kind":"clear","lines":["OWNER TO WRITE"]},
+    {"card_id":"linked_list","language":"ta-en","kind":"clear","lines":["OWNER TO WRITE"]},
+    {"card_id":"overfitting","language":"en","kind":"pair","lines":["OWNER TO WRITE"]},
+    {"card_id":"data_leakage","language":"en","kind":"pair","lines":["OWNER TO WRITE"]},
+    {"card_id":"precision","language":"en","kind":"pair","lines":["OWNER TO WRITE"]},
+    {"card_id":"recursion","language":"en","kind":"pair","lines":["OWNER TO WRITE"]},
+    {"card_id":"queue","language":"en","kind":"pair","lines":["OWNER TO WRITE"]},
+    {"card_id":"linked_list","language":"en","kind":"pair","lines":["OWNER TO WRITE"]},
+    {"card_id":null,"language":"en","kind":"vague","group":"model_fit","lines":["OWNER TO WRITE"]},
+    {"card_id":null,"language":"en","kind":"vague","group":"scores","lines":["OWNER TO WRITE"]},
+    {"card_id":null,"language":"en","kind":"vague","group":"repetition","lines":["OWNER TO WRITE"]},
+    {"card_id":null,"language":"en","kind":"vague","group":"structures","lines":["OWNER TO WRITE"]}
+  ]
+}
