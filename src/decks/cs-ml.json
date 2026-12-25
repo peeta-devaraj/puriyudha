@@ -43,8 +43,8 @@
     "listener_description": "A model looks good only because it was shown facts it will not have in real use",
     "key_points": [
       "Information that would not be available at prediction time gets into what the model learns from",
-      "Scores look better during evaluation than they really are",
-      "Performance drops when the model is used for real"
+      "Can make scores look better during evaluation than they should",
+      "Results in real use can fall short of what the evaluation promised"
     ],
     "source_url": "https://en.wikipedia.org/wiki/Leakage_(machine_learning)",
     "description_approved": true,
@@ -61,7 +61,7 @@
     "key_points": [
       "Looks only at the items the model marked as positive",
       "Gives the share of those that really are positive",
-      "Falls when there are more false positives"
+      "Falls when there are more false positives, all else equal"
     ],
     "source_url": "https://en.wikipedia.org/wiki/Precision_and_recall",
     "description_approved": true,
@@ -78,7 +78,7 @@
     "key_points": [
       "Looks at all the items that really are positive",
       "Gives the share of those that the model found",
-      "Falls when there are more false negatives"
+      "Falls when there are more false negatives, all else equal"
     ],
     "source_url": "https://en.wikipedia.org/wiki/Precision_and_recall",
     "description_approved": true,
@@ -127,7 +127,7 @@
     "forbidden": ["repeat", "iterate", "again"],
     "listener_description": "A block of code runs over and over until its condition is met or its items run out",
     "key_points": [
-      "The same block of code runs more than once",
+      "The same block of code can repeat, though it may also run once or not at all",
       "A condition or a list of items decides how many times",
       "It never ends if the stopping condition is never reached"
     ],

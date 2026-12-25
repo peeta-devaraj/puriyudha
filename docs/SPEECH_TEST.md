@@ -17,7 +17,7 @@
 | Corrected transcripts to Prism, only the changed ones | up to 12 |
 | **Total** | **up to 48** |
 
-With sixteen 12-second clips and no retries, the program would reserve ₹3.22. **₹5 is an estimate kept on this computer, not a Sarvam billing cap.** Saaras doesn't report what it charged, so each clip stays counted at its full reserved price.
+With sixteen 12-second clips and no retries, the program would reserve ₹3.22, or up to ₹3.53 if every transcript were as long as she can take. **₹5 is an estimate kept on this computer, not a Sarvam billing cap.** Saaras doesn't report what it charged, so each clip stays counted at its full reserved price.
 
 ## 2. Before any recording is sent
 
@@ -45,7 +45,8 @@ The runner asks for the date you checked these. It can't check them itself.
 2. Explain it the way you would to a friend. **Use your own words if you can.** Notes are fine, but reading out AI-written text makes the whole test AI-assisted.
 3. Clip 1 starts the explanation and clip 2 finishes it. Stop between thoughts, not in the middle of a word.
 4. Say the same ideas in both languages, but don't translate word for word.
-5. Don't keep re-recording until it sounds perfect. Redo a clip only if you said a forbidden word or something went wrong.
+5. **Listen to all 16 before the live run.** The first request locks them (see section 4).
+6. Don't keep re-recording until it sounds perfect. Redo a clip only if you said a forbidden word or something went wrong.
 
 Windows Sound Recorder is fine. Any format works. Create the folder:
 
@@ -100,13 +101,15 @@ The date you checked the settings in step 2:
 $env:SPEECH_DATA_SETTINGS_CHECKED = 'YYYY-MM-DD'
 ```
 
+**The first request locks the test.** After it, the program refuses to go on if any recording, a setting, the deck's words or `SPEECH_WORDS` changed, and it names the changed recordings. Approving the key points changes nothing here.
+
 **Stage 1: hear and decide.**
 
 ```powershell
 node scripts/speech.ts --live --stage hear
 ```
 
-If a clip fails, running it again sends only what is missing. Every attempt still counts toward the 60.
+If a clip fails, running it again with the same recordings sends only what is missing. Every attempt still counts toward the 60.
 
 **Correct the transcripts.** Open `speech-private\transcripts.txt` and change only the lines that start with `fixed`. Fix what was misheard. Don't improve what you said. Then look at both versions, offline:
 
@@ -120,11 +123,13 @@ node scripts/speech.ts --review
 node scripts/speech.ts --live --stage corrected
 ```
 
-Close the window afterwards. The receipts in `receipts/speech-*.json` hold counts, probabilities and times, and no words.
+Close the window afterwards. The receipts in `receipts/speech-*.json` hold counts, probabilities, times and fingerprints of the sound, and no words.
 
 ## 5. How it is judged
 
 **Pass: the right concept ranked first in at least 3 of 4 in English, and in at least 3 of 4 in the better Tamil-English mode,** on the transcripts as heard. Corrections are reported, but can't turn a fail into a pass.
+
+**A transcript that is too long for her is a miss.** She can take five lines of 200 characters per take. Beyond that nothing is sent and nothing is shortened: the receipt says `too_long`, the whole text stays in your private file, and the run goes on.
 
 Time to hear, time to decide, how many clips needed correcting, and whether that changed her top guess are reported separately.
 

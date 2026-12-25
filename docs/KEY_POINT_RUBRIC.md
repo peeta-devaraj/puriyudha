@@ -1,6 +1,6 @@
-# Key point rubric: draft, waiting for the owner
+# Key point rubric: draft 2, waiting for the owner
 
-**Status: not approved.** Claude (AI) drafted this on 25 December 2026. All 36 points have `key_points_approved: false` in `src/decks/cs-ml.json`, and the page shows every fact as "Not checked" until the owner approves them. Approving the rubric does not build a checker. That is a later step.
+**Status: not approved.** Claude (AI) drafted this on 25 December 2026, and corrected it the same day after Dot's review. All 36 points have `key_points_approved: false` in `src/decks/cs-ml.json`, and the page shows every fact as "Not checked" until the owner approves them. Approving the rubric does not build a checker. That is a later step.
 
 ## What this is for
 
@@ -21,15 +21,25 @@ She can recognise a card from an explanation that is false. "It scores badly on 
 
 ## Decisions for you
 
-The page linked from the card does not support three of the points. Each has a second source below. The points are correct as far as those sources go, but please choose: **accept the second source**, or change the point.
+**1. Three points need a second source,** because the page linked from the card does not support them. Dot recommends accepting all three, with the stronger sources below.
 
 | Card | Point | Problem | Second source |
 |---|---|---|---|
-| Accuracy | Can mislead when one class is much more common than the other | The linked page does not say this | [Accuracy paradox](https://en.wikipedia.org/wiki/Accuracy_paradox), revision 1385232951 |
-| Stack | Used for things like undo and tracking function calls | Function calls are there, undo is not | [Undo](https://en.wikipedia.org/wiki/Undo), revision 1387327627 |
-| Queue | Used for things like print jobs and waiting tasks | Waiting items are there, print jobs are not | [Spooling](https://en.wikipedia.org/wiki/Spooling), revision 1326125401 |
+| Accuracy | Can mislead when one class is much more common than the other | The linked page does not say this | [Balanced accuracy score](https://scikit-learn.org/stable/modules/model_evaluation.html#balanced-accuracy-score), scikit-learn 1.10.0 |
+| Stack | Used for things like undo and tracking function calls | Function calls are there, undo is not | [QUndoStack](https://doc.qt.io/qt-6/qundostack.html), Qt 6.12.1 |
+| Queue | Used for things like print jobs and waiting tasks | Waiting items are there, print jobs are not | [Overview of CUPS](https://openprinting.github.io/cups/doc/overview.html), OpenPrinting |
 
-All sources are Wikipedia pages, read as plain text on 25 December 2026. They are good enough for checking a definition, but they are not a textbook. "Source says" is a paraphrase.
+**2. Five points were reworded,** because the first wording claimed too much:
+
+| Card | Before | Now |
+|---|---|---|
+| Data leakage | Scores look better during evaluation than they really are | Can make scores look better during evaluation than they should |
+| Data leakage | Performance drops when the model is used for real | Results in real use can fall short of what the evaluation promised |
+| Precision | Falls when there are more false positives | Falls when there are more false positives, all else equal |
+| Recall | Falls when there are more false negatives | Falls when there are more false negatives, all else equal |
+| Loop | The same block of code runs more than once | The same block of code can repeat, though it may also run once or not at all |
+
+The other sources are Wikipedia pages. Everything was read as plain text on 25 December 2026. That is good enough for checking a definition, but these are not textbooks. "Source says" is a paraphrase.
 
 ## The cards
 
@@ -60,8 +70,8 @@ Source: [Leakage (machine learning)](https://en.wikipedia.org/wiki/Leakage_(mach
 | Key point | Said, for example | Contradicted, for example | Source says |
 |---|---|---|---|
 | Information that would not be available at prediction time gets into what the model learns from | It studied with a peek at the answer sheet | It only learned from things it would really have | Introduction: training used information that is missing at prediction time |
-| Scores look better during evaluation than they really are | The marks look great but they are fake | The scores come out lower than they should | Introduction: performance estimates are too optimistic |
-| Performance drops when the model is used for real | It falls apart once people use it | It works even better in real use | Introduction: it seems better in evaluation than it would be in production |
+| Can make scores look better during evaluation than they should | The marks look great but they are fake | It always makes the scores come out lower | Introduction: performance estimates are too optimistic |
+| Results in real use can fall short of what the evaluation promised | Once people use it, it may not live up to its marks | You can trust the test marks for real use | Introduction: it seems better in evaluation than it would be in production. A drop is likely, not certain |
 
 ### Precision (`precision`)
 
@@ -71,7 +81,7 @@ Source: [Precision and recall](https://en.wikipedia.org/wiki/Precision_and_recal
 |---|---|---|---|
 | Looks only at the items the model marked as positive | Take just the mails it called spam | Look at every spam mail that exists | Introduction: the denominator is the retrieved items |
 | Gives the share of those that really are positive | How many of those really were spam | How many of all the spam it caught | Introduction: relevant retrieved items divided by all retrieved items |
-| Falls when there are more false positives | Each good mail it flags by mistake pulls it down | Flagging good mails doesn't change it | Follows from the formula: they add to the denominator only |
+| Falls when there are more false positives, all else equal | Each good mail it flags by mistake pulls it down | Flagging good mails doesn't change it | Follows from the formula: with the true positives unchanged, only the denominator grows |
 
 ### Recall (`recall`)
 
@@ -81,17 +91,17 @@ Source: [Precision and recall](https://en.wikipedia.org/wiki/Precision_and_recal
 |---|---|---|---|
 | Looks at all the items that really are positive | Start from every sick person there is | Look only at the people it flagged | Introduction: the denominator is all relevant items |
 | Gives the share of those that the model found | How many of the sick people it caught | How many of the flagged people were sick | Introduction: relevant retrieved items divided by all relevant items |
-| Falls when there are more false negatives | Every sick person who slips past pulls it down | People who slip past don't matter to it | Follows from the formula: each one is a relevant item that was not retrieved |
+| Falls when there are more false negatives, all else equal | Every sick person who slips past pulls it down | People who slip past don't matter to it | Follows from the formula: with the true positives unchanged, only the denominator grows |
 
 ### Accuracy (`accuracy`)
 
-Source: [Accuracy and precision](https://en.wikipedia.org/wiki/Accuracy_and_precision), revision 1389391678. Third point: [Accuracy paradox](https://en.wikipedia.org/wiki/Accuracy_paradox), revision 1385232951
+Source: [Accuracy and precision](https://en.wikipedia.org/wiki/Accuracy_and_precision), revision 1389391678. Third point: [Balanced accuracy score](https://scikit-learn.org/stable/modules/model_evaluation.html#balanced-accuracy-score), scikit-learn 1.10.0
 
 | Key point | Said, for example | Contradicted, for example | Source says |
 |---|---|---|---|
 | Counts every prediction, both positive and negative | Yes answers and no answers both count | Only the yes answers count | In binary classification: true positives and true negatives, out of all cases |
 | Gives the share of predictions that are correct | Right ones out of all it answered | It gives the number of mistakes | In multiclass classification: correct classifications divided by all classifications |
-| Can mislead when one class is much more common than the other | If 99 of 100 are healthy, always saying "healthy" looks great | It is always fair, however rare one class is | **Second source.** It is a poor measure when the classes are unbalanced |
+| Can mislead when one class is much more common than the other | If 99 of 100 are healthy, always saying "healthy" looks great | It is always fair, however rare one class is | **Second source.** A balanced version exists to avoid inflated scores when the classes are unbalanced |
 
 ### Recursion (`recursion`)
 
@@ -109,7 +119,7 @@ Source: [Control flow](https://en.wikipedia.org/wiki/Control_flow), revision 139
 
 | Key point | Said, for example | Contradicted, for example | Source says |
 |---|---|---|---|
-| The same block of code runs more than once | The same steps run many times over | The steps run a single time | Loops: the loop body is executed again after a jump back |
+| The same block of code can repeat, though it may also run once or not at all | The same steps can run many times over | The steps can never run again | Loops: the body is executed again after a jump back. A test at the start may skip it completely |
 | A condition or a list of items decides how many times | Once for each student on the list, or until the bell rings | It is always a random number of times | Loops: once for each item of a collection, or until a condition is met |
 | It never ends if the stopping condition is never reached | Forget the stop rule and it goes on forever | It always stops by itself | Loops: some may go on infinitely |
 
@@ -127,23 +137,23 @@ Source: [Dynamic programming](https://en.wikipedia.org/wiki/Dynamic_programming)
 
 ### Stack (`stack`)
 
-Source: [Stack (abstract data type)](https://en.wikipedia.org/wiki/Stack_(abstract_data_type)), revision 1390115470. Third point, undo: [Undo](https://en.wikipedia.org/wiki/Undo), revision 1387327627
+Source: [Stack (abstract data type)](https://en.wikipedia.org/wiki/Stack_(abstract_data_type)), revision 1390115470. Third point, undo: [QUndoStack](https://doc.qt.io/qt-6/qundostack.html), Qt 6.12.1
 
 | Key point | Said, for example | Contradicted, for example | Source says |
 |---|---|---|---|
 | The last item added is the first one removed | The newest one comes out before the others | The oldest one comes out before the others | Introduction: last in, first out |
 | Items are added and removed at the same end | You only ever touch the top | Add at the bottom, take from the top | Introduction: one end is the only place for adding and removing |
-| Used for things like undo and tracking function calls | Ctrl+Z takes back your newest change | It is what a print queue uses | Compile-time memory management: the call stack. **Second source** for undo |
+| Used for things like undo and tracking function calls | Ctrl+Z takes back your newest change | It is what a print queue uses | Compile-time memory management: the call stack. **Second source** for undo: commands are pushed on a stack and can be undone |
 
 ### Queue (`queue`)
 
-Source: [Queue (abstract data type)](https://en.wikipedia.org/wiki/Queue_(abstract_data_type)), revision 1370002097. Third point, print jobs: [Spooling](https://en.wikipedia.org/wiki/Spooling), revision 1326125401
+Source: [Queue (abstract data type)](https://en.wikipedia.org/wiki/Queue_(abstract_data_type)), revision 1370002097. Third point, print jobs: [Overview of CUPS](https://openprinting.github.io/cups/doc/overview.html), OpenPrinting
 
 | Key point | Said, for example | Contradicted, for example | Source says |
 |---|---|---|---|
 | The first item added is the first one removed | Whoever came earliest is served earliest | The newest arrival is served before the others | Introduction: the first element added is the first one removed |
 | Items are added at one end and removed at the other | Join at the back, leave from the front | Join and leave at the same end | Introduction: added at the back, removed at the front |
-| Used for things like print jobs and waiting tasks | Documents waiting for the office printer | It is how undo works | Introduction: things held to be processed later. **Second source** for print jobs |
+| Used for things like print jobs and waiting tasks | Documents waiting for the office printer | It is how undo works | Introduction: things held to be processed later. **Second source** for print jobs: each printer has a queue, and a finished job leaves it before the next one |
 
 ### Linked list (`linked_list`)
 
@@ -157,4 +167,4 @@ Source: [Linked list](https://en.wikipedia.org/wiki/Linked_list), revision 13915
 
 ## How to approve
 
-Reply with "Approve the rubric", or list what to change by card and point. For each of the three flagged points, say whether you accept the second source. Claude then sets `key_points_approved` for those cards and records your decision here. Nothing is approved by silence.
+Reply with "Approve the rubric", or list what to change by card and point. That accepts the three second sources and the five new wordings, unless you say otherwise. Claude then sets `key_points_approved` for those cards and records your decision here. Nothing is approved by silence.
