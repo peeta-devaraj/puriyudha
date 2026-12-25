@@ -306,7 +306,7 @@ async function trouble(): Promise<void> {
   check("no answer: trying again works", true);
   isBusy = true;
   await tell("And one more.", "failed");
-  check("too many questions: she says to wait, and the line is kept", (await text("state-text")).startsWith("Too many questions at once") && !(await look('document.getElementById("again").hidden')), await text("state-text"));
+  check("too many questions: she says to wait, and the line is kept", (await text("state-text")).startsWith("She is busy right now") && !(await look('document.getElementById("again").hidden')), await text("state-text"));
   isBusy = false;
   await click("take-back");
   behave = "nonsense";
