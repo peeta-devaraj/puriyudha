@@ -55,15 +55,16 @@
       <button id="take-card" class="main">Take a card</button>
       <button id="watch">Watch a recorded round</button>
     </div>
-    <p class="small">Lines are typed in this version. They go to a small program on this computer and nowhere else.</p>
+    <p id="shut" class="problem" hidden>Live play is closed right now. You can still watch the recorded round.</p>
+    <p id="where" class="small"></p>
   </section>
 
   <section id="round" class="round" aria-label="Your round" hidden>
     <div id="state" class="state"><p id="state-name" class="chip"></p><p id="state-text"></p></div>
     <form id="form" novalidate>
-      <label for="line">Describe your card</label>
+      <label for="line">Describe your card</label> <span id="languages" class="small">in English, <span lang="ta">தமிழ்</span> or both</span>
       <div class="entry">
-        <textarea id="line" rows="2" autocomplete="off" aria-describedby="problem left"></textarea>
+        <textarea id="line" rows="2" autocomplete="off" aria-describedby="languages problem left"></textarea>
         <button class="main" id="tell">Tell her</button>
       </div>
     </form>
@@ -72,10 +73,29 @@
       <p id="recorded-line"></p>
       <button class="main" id="next">Play this line</button>
     </div>
+    <div id="voice" class="voice" role="group" aria-label="Speaking a line" hidden>
+      <div id="recording">
+        <p><span class="dot" aria-hidden="true"></span><span id="recording-status"></span> <span id="meter"><span id="seconds"></span><span id="level" class="level" aria-hidden="true"></span></span></p>
+        <div class="buttons"><button type="button" id="stop" class="main">Stop</button><button type="button" id="cancel">Cancel</button></div>
+      </div>
+      <form id="check" novalidate>
+        <label for="transcript">Is this what you said? Fix it before she gets it.</label>
+        <textarea id="transcript" rows="3" autocomplete="off" aria-describedby="problem"></textarea>
+        <div class="buttons"><button class="main" id="tell-heard">Yes, tell her this</button><button type="button" id="throw-away">Throw it away</button></div>
+      </form>
+    </div>
     <p id="problem" class="problem"></p>
+    <div id="speaking" class="speaking" hidden>
+      <div id="speak-offer">
+        <button type="button" id="speak">Speak in English</button>
+        <p class="small">Experimental, and not tested with real voices yet. Up to 12 seconds, and you check the words first.</p>
+      </div>
+      <p id="voice-problem" class="problem"></p>
+    </div>
     <div class="buttons">
       <button id="again" hidden>Try again</button>
       <button id="take-back" hidden>Take it back</button>
+      <button id="watch-instead" hidden>Watch the recorded round</button>
       <button id="finish">Finish the round</button>
       <button id="reset" class="quiet">Start over</button>
       <span id="left" class="small"></span>

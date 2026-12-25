@@ -74,7 +74,7 @@ export function factsOf(round: Round): Facts {
   return {
     points: key_points.map((text) => ({ text, status: "not_checked" })),
     why: key_points_approved
-      ? "Nothing in this version compares your lines with these points."
+      ? "Nothing in this version compares your lines with these points. Compare them yourself."
       : "These points are a draft and nobody has approved them yet, so your lines were not compared with them.",
   };
 }

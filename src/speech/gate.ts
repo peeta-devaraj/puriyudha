@@ -8,7 +8,7 @@ import type { Voices } from "./voices.ts";
 
 export type SpeechApproval = { stage: Stage; key: string; limits: SpeechLimits; words: Provenance; data_settings_checked: string };
 
-const isPastDate = (text: string, now: number) => {
+export const isPastDate = (text: string, now: number) => {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(text)) return false;
   const day = Date.parse(`${text}T00:00:00+05:30`);
   return Number.isFinite(day) && new Date(day + 5.5 * 3_600_000).toISOString().startsWith(text) && day <= now;

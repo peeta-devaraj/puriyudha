@@ -9,7 +9,7 @@ import { isTooLong, tidyLine } from "./lines.ts";
 import type { Card, Probabilities } from "./types.ts";
 
 export type Origin = "typed" | "confirmed_transcript" | "recorded";
-export type FailureKind = "timeout" | "unreachable" | "bad_reply" | "closed";
+export type FailureKind = "timeout" | "unreachable" | "bad_reply" | "busy" | "used_up" | "closed";
 export type RoundLine = {
   text: string;
   origin: Origin;

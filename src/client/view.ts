@@ -5,7 +5,11 @@ import { topOption, tornPair } from "../core/belief.ts";
 import { linesLeft, readings, stateOf } from "../core/round.ts";
 import type { FailureKind, Round, RoundLine, RoundState, StateName } from "../core/round.ts";
 import type { Card, Probabilities } from "../core/types.ts";
+import type { Voice, VoiceProblem } from "../core/voice.ts";
 import { NOT_ENOUGH_ID } from "../settings.ts";
+
+// Trying again won't help: there is nobody left to ask in this round.
+export const isOver = (round: Round): boolean => round.failure === "used_up" || round.failure === "closed";
 
 export const $ = <T extends HTMLElement = HTMLElement>(id: string): T => document.getElementById(id) as T;
 const make = (tag: string, text = "", className = "") => {
@@ -38,7 +42,22 @@ const FAILURES: Record<FailureKind, string> = {
   timeout: "She took too long to answer. Your line is still here, and nothing was scored.",
   unreachable: "She couldn't be reached. Your line is still here, and nothing was scored.",
   bad_reply: "Her answer made no sense, so it was thrown away. Your line is still here, and nothing was scored.",
-  closed: "She can't listen any more today. You can finish this round or watch the recorded one.",
+  busy: "Too many questions at once. Wait a few seconds and try again. Your line is still here, and nothing was scored.",
+  used_up: "The spending limit for this game is used up, so she can't answer any more. Nothing was scored for your last line. You can still finish the round.",
+  closed: "Live play is closed, so she can't answer any more. Nothing was scored for your last line. You can still finish the round.",
+};
+const VOICE_PROBLEMS: Record<VoiceProblem, string> = {
+  refused: "The browser didn't allow the microphone. You can type instead.",
+  no_microphone: "The microphone didn't work. You can type instead.",
+  too_short: "That was too short. Speak for at least a second, or type instead.",
+  too_quiet: "That was almost silent, so it wasn't sent. Check the microphone or type instead.",
+  nothing_heard: "No words were heard. Try again or type instead.",
+  timeout: "Writing down your words took too long. Try again or type instead.",
+  unreachable: "Your words couldn't be written down. Try again or type instead.",
+  bad_reply: "What came back made no sense, so it was thrown away. Try again or type instead.",
+  busy: "Too many questions at once. Wait a few seconds, or type instead.",
+  used_up: "There is nothing left to spend on speech. Try typing instead.",
+  closed: "Speech is closed. Try typing instead.",
 };
 
 const words = new Map<string, HTMLElement>();
@@ -127,14 +146,34 @@ export function drawRound(round: Round, nameOf: (id: string) => string, isNewRea
   $("state").dataset.state = state.name;
   drawReading(readings(round).at(-1), nameOf);
   drawDoll(state, struck, isNewReading);
-  $("again").hidden = state.name !== "failed";
-  $("take-back").hidden = state.name !== "failed";
+  $("again").hidden = $("take-back").hidden = state.name !== "failed" || isOver(round);
+  $("watch-instead").hidden = state.name !== "failed" || !isOver(round);
   const left = linesLeft(round);
-  say("left", isReplay ? "" : left === 1 ? "1 line left" : `${left} lines left`);
+  say("left", isReplay || isOver(round) ? "" : left === 1 ? "1 line left" : `${left} lines left`);
   $("lines").replaceChildren(...round.lines.map((line) => lineItem(line, nameOf)));
   $("lines-title").hidden = round.lines.length === 0;
   // One spoken summary for a screen reader, instead of thirteen changing numbers.
   if (state.name !== "thinking") say("live", problem || `${STATE_NAMES[state.name]}. She says: ${state.reaction.says} ${text}`);
+}
+
+// `offered` is false while there is nothing to say a line about: she is thinking, or has heard five.
+export function drawVoice(voice: Voice, offered: boolean): void {
+  const { phase, problem } = voice;
+  $("speaking").hidden = phase !== "off" || (!offered && problem === null);
+  $("speak-offer").hidden = !offered;
+  $("voice").hidden = phase === "off";
+  $("recording").hidden = phase === "off" || phase === "checking";
+  $("check").hidden = phase !== "checking";
+  $("stop").hidden = phase !== "recording";
+  $("meter").hidden = phase !== "recording";
+  $("recording").dataset.phase = phase;
+  const status = { off: "", checking: "", asking: "Waiting for the microphone. Your browser may ask you to allow it.", recording: "Recording", reading: "Writing down what you said" }[phase];
+  say("recording-status", status);
+  say("voice-problem", phase === "off" && problem ? VOICE_PROBLEMS[problem] : "");
+  if (phase === "recording") say("live", "Recording. Press Stop when you are done.");
+  else if (phase === "reading" || phase === "asking") say("live", status);
+  else if (phase === "checking") say("live", "Check what was heard. She doesn't get it until you tell her.");
+  else if (problem) say("live", VOICE_PROBLEMS[problem]);
 }
 
 export function drawDebrief(round: Round, nameOf: (id: string) => string): void {

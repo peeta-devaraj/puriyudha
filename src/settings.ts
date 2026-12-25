@@ -111,3 +111,15 @@ export const SPOKEN_WORDS_NOTES: Readonly<Record<Provenance, string>> = {
     "Read or adapted from AI-written text. It can show that speech reaches the listener. " +
     "It is not evidence about how people explain things.",
 };
+
+// Live play. One spending record is shared by typed lines and speech, and by every
+// player, restart and copy of the server that uses this folder. Attempts include retries.
+export const PLAY_MAX_ATTEMPTS = 300; // in total
+export const PLAY_MAX_BUDGET_INR = 10; // in total, see LOCAL_LIMIT_NOTE
+export const PLAY_ATTEMPTS_PER_MINUTE = 30; // everybody together
+export const PLAYER_QUESTIONS_PER_MINUTE = 20; // one address
+export const PLAYER_QUESTIONS_AT_ONCE = 2;
+
+// Replies that are longer than any real one are not read to the end
+export const MAX_REPLY_BYTES = 64_000;
+export const TRANSCRIPT_MAX_CHARACTERS = 1_000; // for one spoken line in the game

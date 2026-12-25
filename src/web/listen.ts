@@ -1,27 +1,31 @@
 // Connects the handler to Node's web server, on this computer only.
 import { createServer } from "node:http";
 import type { Server } from "node:http";
+import { CLIP_MAX_BYTES } from "../settings.ts";
 
-const MAX_BYTES = 16_000; // the handler has its own, lower limit. This one stops the reading
+// The handler has its own, lower limits. These stop the reading.
+const maxBytes = (path = "") => (path === "/api/hear" ? CLIP_MAX_BYTES + 1_000 : 16_000);
 
 export type Running = { server: Server; origin: string; close: () => Promise<void> };
 
-export async function listen(makeHandler: (origin: string) => (request: Request) => Promise<Response>, port: number): Promise<Running> {
-  let handler: ((request: Request) => Promise<Response>) | null = null;
+type Handler = (request: Request, player: string) => Promise<Response>;
+
+export async function listen(makeHandler: (origin: string) => Handler, port: number): Promise<Running> {
+  let handler: Handler | null = null;
   const server = createServer(async (incoming, outgoing) => {
     try {
       const chunks: Buffer[] = [];
       let size = 0;
       for await (const chunk of incoming) {
         size += chunk.length;
-        if (size > MAX_BYTES) {
+        if (size > maxBytes(incoming.url)) {
           outgoing.writeHead(413, { connection: "close" }).end();
           return;
         }
         chunks.push(chunk);
       }
       const headers = new Headers();
-      for (const name of ["origin", "content-type"]) {
+      for (const name of ["origin", "content-type", "sec-fetch-site"]) {
         const value = incoming.headers[name];
         if (typeof value === "string") headers.set(name, value);
       }
@@ -32,7 +36,7 @@ export async function listen(makeHandler: (origin: string) => (request: Request)
         headers,
         body: hasBody ? Buffer.concat(chunks) : undefined,
       });
-      const response = await handler!(request);
+      const response = await handler!(request, incoming.socket.remoteAddress ?? "unknown");
       outgoing.writeHead(response.status, Object.fromEntries(response.headers));
       outgoing.end(await response.text());
     } catch {
@@ -40,6 +44,9 @@ export async function listen(makeHandler: (origin: string) => (request: Request)
       outgoing.end(); // never the error itself: it could quote a line
     }
   });
+  server.headersTimeout = 5_000;
+  server.requestTimeout = 15_000; // for the whole question to arrive
+  server.maxConnections = 50;
   await new Promise<void>((resolve, reject) => {
     server.once("error", reject);
     server.listen(port, "127.0.0.1", resolve);

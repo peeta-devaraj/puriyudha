@@ -149,11 +149,14 @@ test("the page has no inline script or style and asks for nothing outside", asyn
 
 // ---- Offline ----
 
-test("the page server has no way to go live", () => {
+// Until Work Order 3 no way to go live existed at all. Now there is one, in one place.
+test("only the start command can reach the network, and only the gate reads the key", () => {
   const folder = join(PROJECT, "src", "web");
-  const code = [...readdirSync(folder).map((f) => join(folder, f)), join(PROJECT, "scripts", "serve.ts")].map((f) => readFileSync(f, "utf8")).join("\n");
-  assert.doesNotMatch(code, /SARVAM_API_KEY|globalThis\.fetch|(?<![\w.])fetch\(/);
-  assert.match(code, /fetchImpl: standIn/);
+  const files = [...readdirSync(folder).map((f) => join(folder, f)), join(PROJECT, "scripts", "serve.ts")];
+  const holding = (what: RegExp) => files.filter((f) => what.test(readFileSync(f, "utf8"))).map((f) => f.replaceAll("\\", "/").split("/").at(-1)).sort();
+  assert.deepEqual(holding(/globalThis\.fetch|(?<![\w.])fetch\(/), ["serve.ts"]);
+  assert.deepEqual(holding(/SARVAM_API_KEY/), ["gate.ts", "serve.ts"]);
+  assert.deepEqual(holding(/process\.env/), ["serve.ts"]);
 });
 test("the stand-in is blind: it sees the request and passes the same checks as Prism", async () => {
   const { handler } = server();

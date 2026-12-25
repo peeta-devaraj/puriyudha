@@ -19,6 +19,7 @@ footer { padding-block: 1.5rem; }
 
 .banner { padding: .5rem 1.25rem; text-align: center; font-weight: 600; background: #B3142B; color: #fff; }
 .banner.recorded-round { background: var(--rice); color: var(--deep); }
+.banner.live { background: var(--deep); color: var(--rice); }
 .banner:empty { display: none; }
 
 .card { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem 1.1rem; padding-block: .4rem; }
@@ -84,6 +85,15 @@ button:hover { border-color: var(--rice); }
 textarea { flex: 1; min-width: 0; padding: .6rem .8rem; border-radius: .6rem; border: 1.5px solid var(--soft); background: var(--deep); color: var(--rice); font: inherit; resize: vertical; }
 .problem { color: #FFD9A0; }
 .problem:empty { display: none; }
+.speaking > div { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .9rem; }
+.speaking .small { flex: 1 1 16rem; }
+.voice, .voice form, .voice #recording { display: grid; gap: .6rem; }
+.voice { padding: .8rem 1rem; border: 1.5px solid var(--soft); border-radius: .6rem; }
+.voice #recording > p { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .7rem; font-weight: 600; }
+.voice #meter { display: flex; flex: 1 1 12rem; align-items: center; gap: .7rem; font-weight: 400; font-variant-numeric: tabular-nums; }
+.voice .dot { width: .85rem; height: .85rem; border-radius: 50%; border: 2px solid var(--soft); }
+.voice [data-phase="recording"] .dot { background: #FF5A70; border-color: #FF5A70; }
+.level { --level: 0; flex: 1; height: .6rem; border-radius: .3rem; background: linear-gradient(var(--turmeric), var(--turmeric)) 0 / calc(var(--level) * 100%) 100% no-repeat var(--deep); }
 .recorded { display: grid; gap: .4rem; justify-items: start; }
 .recorded #recorded-line { font-size: 1.15rem; }
 .round h3 { font-size: 1rem; }

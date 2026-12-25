@@ -2,6 +2,7 @@
 // error type, one retry rule. Errors carry a status and an id. They never carry the
 // key, a line of text, a transcript or the reply.
 import {
+  MAX_REPLY_BYTES,
   RETRY_AFTER_MAX_SECONDS,
   RETRY_DELAY_MAX_MS,
   RETRY_DELAY_MIN_MS,
@@ -56,6 +57,19 @@ type Outgoing = { url: string; headers: Record<string, string>; body: string | F
 
 export const realSleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
+// A reply past the limit is dropped, and an empty text then fails every later check.
+async function readReply(response: Response): Promise<string> {
+  const decoder = new TextDecoder();
+  let text = "";
+  let size = 0;
+  for await (const chunk of response.body ?? []) {
+    size += chunk.length;
+    if (size > MAX_REPLY_BYTES) return "";
+    text += decoder.decode(chunk, { stream: true });
+  }
+  return text + decoder.decode();
+}
+
 // `fail` builds the caller's own error type.
 export async function sendOnce(
   outgoing: Outgoing,
@@ -80,7 +94,7 @@ export async function sendOnce(
     });
     return {
       status: response.status,
-      text: await response.text(),
+      text: await readReply(response),
       retryAfter: response.headers.get("retry-after"),
       requestIdHeader: response.headers.get("x-request-id"),
     };
