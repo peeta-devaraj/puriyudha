@@ -36,6 +36,8 @@ node scripts/browser-check.ts
 node scripts/speech.ts
 ```
 
+Node prints a warning that `stripTypeScriptTypes` is experimental. That is expected: it turns the TypeScript files into JavaScript for the browser without a build step.
+
 Expect 515 tests passed, 67 of 67 browser checks, and a dry run that sends nothing. To confirm that the original tests and receipts are untouched, this should list only added files:
 
 ```powershell
