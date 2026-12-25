@@ -3,6 +3,9 @@
 receipts/raw/
 fixtures/owner-explanations.json
 
+# Voice recordings, transcripts and corrections: private, never committed
+speech-private/
+
 # Local only: the run lock and the folders the tests create and delete
 receipts/run.lock
 .test-tmp/

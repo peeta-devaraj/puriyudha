@@ -1,7 +1,6 @@
 // The kickoff test. A dry run unless told otherwise.
 //   node scripts/spike.ts                 prints the plan, sends nothing
 //   node scripts/spike.ts --live --run 1  only the owner runs this
-import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
@@ -21,6 +20,7 @@ import {
 } from "../src/config.ts";
 import { parseDeck } from "../src/core/deck.ts";
 import type { Card } from "../src/core/types.ts";
+import { currentCommit } from "../src/runner/commit.ts";
 import { checkLive, PROVENANCE_PROBLEM } from "../src/runner/gate.ts";
 import type { Environment } from "../src/runner/gate.ts";
 import { inputSha256, readInput } from "../src/runner/input.ts";
@@ -76,16 +76,6 @@ function explanations(path: string): Input | null {
     return readInput(readJson(path));
   } catch {
     return null;
-  }
-}
-
-function currentCommit(root: string): { sha: string; uncommittedChanges: boolean | null } {
-  const git = (...args: string[]) =>
-    execFileSync("git", args, { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
-  try {
-    return { sha: git("rev-parse", "HEAD"), uncommittedChanges: git("status", "--porcelain") !== "" };
-  } catch {
-    return { sha: "unknown", uncommittedChanges: null };
   }
 }
 

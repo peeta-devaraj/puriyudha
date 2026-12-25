@@ -79,3 +79,34 @@ export const PASS_MARKS = {
   latency_p95_max_ms: 2_500, // mark 5
   pairs_both_locked_min: 5, // mark 6, of 6
 } as const;
+
+// How long the typed round waits for a decision
+export const BELIEVE_TIMEOUT_MS = 5_000;
+
+// Speech test: what Saaras is sent. No keyterms, prompt or hint: there is no setting for one.
+export const HEAR_ENDPOINT = "https://api.sarvam.ai/speech-to-text";
+export const HEAR_MODEL = "saaras:v4";
+export const HEAR_TIMEOUT_MS = 8_000;
+export const TRANSCRIPT_MAX_CHARACTERS = 1_000;
+export const CLIP_SAMPLE_RATE = 16_000;
+export const CLIP_MIN_SECONDS = 1;
+export const CLIP_MAX_SECONDS = 12;
+export const CLIP_MAX_BYTES = 400_000;
+export const CLIP_QUIET_PEAK = 650; // of 32,767. Below this a clip is as good as silent
+
+// Speech test: size, limits and pass marks. Fixed on 25 December, before any recording was sent.
+export const SPEECH_CONCEPTS: readonly string[] = ["overfitting", "precision", "recursion", "queue"]; // one per group
+export const CLIPS_PER_RECORDING = 2;
+export const SPEECH_MAX_ATTEMPTS = 60; // every stage together, retries included
+export const SPEECH_MAX_BUDGET_INR = 5; // every stage together, see LOCAL_LIMIT_NOTE
+export const PRICE_INR_PER_AUDIO_MINUTE = 0.49; // before GST, billed per second
+export const SPEECH_RIGHT_MIN = 3; // of 4, in English and in the better Tamil-English mode
+export const SPEECH_SLOW_MS = 5_000; // hearing plus deciding above this changes the design, not the verdict
+
+// Whose words the recordings are. Declared, not checked.
+export const SPOKEN_WORDS_NOTES: Readonly<Record<Provenance, string>> = {
+  "human-authored": "Declared as the speaker's own words. One speaker, four concepts. Development input, not independent evidence.",
+  "ai-assisted-development":
+    "Read or adapted from AI-written text. It can show that speech reaches the listener. " +
+    "It is not evidence about how people explain things.",
+};
