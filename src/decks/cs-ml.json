@@ -1,0 +1,206 @@
+[
+  {
+    "id": "overfitting",
+    "name_en": "Overfitting",
+    "name_ta": "ஓவர்ஃபிட்டிங்",
+    "variants": ["overfit", "overfitted", "ஓவர்பிட்டிங்"],
+    "group": "model_fit",
+    "forbidden": ["memorise", "training", "fit"],
+    "listener_description": "A model does well on examples it has seen and badly on new ones",
+    "key_points": [
+      "Does well on data it has seen",
+      "Does badly on new data",
+      "Usually a model too complex for its data"
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/Overfitting",
+    "description_approved": false,
+    "key_points_approved": false
+  },
+  {
+    "id": "underfitting",
+    "name_en": "Underfitting",
+    "name_ta": "அண்டர்ஃபிட்டிங்",
+    "variants": ["underfit", "underfitted", "அண்டர்பிட்டிங்"],
+    "group": "model_fit",
+    "forbidden": ["simple", "training", "fit"],
+    "listener_description": "A model is too simple to do well even on examples it has seen",
+    "key_points": [
+      "Does badly even on data it has seen",
+      "Also does badly on new data",
+      "Usually a model too simple for the pattern in the data"
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/Overfitting",
+    "description_approved": false,
+    "key_points_approved": false
+  },
+  {
+    "id": "data_leakage",
+    "name_en": "Data leakage",
+    "name_ta": "டேட்டா லீக்கேஜ்",
+    "variants": ["data leak", "leakage", "டேட்டா லீக்"],
+    "group": "model_fit",
+    "forbidden": ["test", "future", "leak"],
+    "listener_description": "A model looks good only because it was shown facts it will not have in real use",
+    "key_points": [
+      "Information that would not be available at prediction time gets into what the model learns from",
+      "Scores look better during evaluation than they really are",
+      "Performance drops when the model is used for real"
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/Leakage_(machine_learning)",
+    "description_approved": false,
+    "key_points_approved": false
+  },
+  {
+    "id": "precision",
+    "name_en": "Precision",
+    "name_ta": "பிரிசிஷன்",
+    "variants": ["positive predictive value", "ப்ரிசிஷன்"],
+    "group": "scores",
+    "forbidden": ["positive", "false alarm", "correct"],
+    "listener_description": "A score gives the share of items a model flagged that truly deserved the flag",
+    "key_points": [
+      "Looks only at the items the model marked as positive",
+      "Gives the share of those that really are positive",
+      "Falls when there are more false positives"
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/Precision_and_recall",
+    "description_approved": false,
+    "key_points_approved": false
+  },
+  {
+    "id": "recall",
+    "name_en": "Recall",
+    "name_ta": "ரீகால்",
+    "variants": ["sensitivity", "true positive rate", "ரிகால்"],
+    "group": "scores",
+    "forbidden": ["positive", "missed", "found"],
+    "listener_description": "A score gives the share of items deserving a flag that the model managed to catch",
+    "key_points": [
+      "Looks at all the items that really are positive",
+      "Gives the share of those that the model found",
+      "Falls when there are more false negatives"
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/Precision_and_recall",
+    "description_approved": false,
+    "key_points_approved": false
+  },
+  {
+    "id": "accuracy",
+    "name_en": "Accuracy",
+    "name_ta": "அக்யூரசி",
+    "variants": ["accurate", "அக்குரசி"],
+    "group": "scores",
+    "forbidden": ["correct", "percentage", "overall"],
+    "listener_description": "A score gives the share of all the answers from a model that turned out to be right",
+    "key_points": [
+      "Counts every prediction, both positive and negative",
+      "Gives the share of predictions that are correct",
+      "Can mislead when one class is much more common than the other"
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/Accuracy_and_precision",
+    "description_approved": false,
+    "key_points_approved": false
+  },
+  {
+    "id": "recursion",
+    "name_en": "Recursion",
+    "name_ta": "ரிகர்ஷன்",
+    "variants": ["recursive", "recursively", "recurse", "ரிகர்சன்"],
+    "group": "repetition",
+    "forbidden": ["itself", "base case", "function"],
+    "listener_description": "A function solves a problem by calling itself on smaller versions of that problem",
+    "key_points": [
+      "A function calls itself",
+      "Each call works on a smaller version of the problem",
+      "A base case stops the calls"
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/Recursion_(computer_science)",
+    "description_approved": false,
+    "key_points_approved": false
+  },
+  {
+    "id": "loop",
+    "name_en": "Loop",
+    "name_ta": "லூப்",
+    "variants": ["looping", "looped", "லூப்பிங்"],
+    "group": "repetition",
+    "forbidden": ["repeat", "iterate", "again"],
+    "listener_description": "A block of code runs over and over until its condition is met or its items run out",
+    "key_points": [
+      "The same block of code runs more than once",
+      "A condition or a list of items decides how many times",
+      "It never ends if the stopping condition is never reached"
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/Control_flow",
+    "description_approved": false,
+    "key_points_approved": false
+  },
+  {
+    "id": "dynamic_programming",
+    "name_en": "Dynamic programming",
+    "name_ta": "டைனமிக் புரோகிராமிங்",
+    "variants": ["DP", "dynamic program", "டைனமிக் ப்ரோகிராமிங்"],
+    "group": "repetition",
+    "forbidden": ["subproblem", "store", "memoization"],
+    "listener_description": "A method solves each overlapping smaller problem once and keeps the answer for reuse",
+    "key_points": [
+      "Breaks a problem into smaller problems that overlap",
+      "Solves each smaller problem only once",
+      "Saves those answers and reuses them"
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/Dynamic_programming",
+    "description_approved": false,
+    "key_points_approved": false
+  },
+  {
+    "id": "stack",
+    "name_en": "Stack",
+    "name_ta": "ஸ்டாக்",
+    "variants": ["stacked", "stacking", "ஸ்டேக்"],
+    "group": "structures",
+    "forbidden": ["plate", "LIFO", "push"],
+    "listener_description": "A collection hands back the item added most recently, leaving older ones underneath",
+    "key_points": [
+      "The last item added is the first one removed",
+      "Items are added and removed at the same end",
+      "Used for things like undo and tracking function calls"
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/Stack_(abstract_data_type)",
+    "description_approved": false,
+    "key_points_approved": false
+  },
+  {
+    "id": "queue",
+    "name_en": "Queue",
+    "name_ta": "க்யூ",
+    "variants": ["queued", "queueing", "queuing", "கியூ"],
+    "group": "structures",
+    "forbidden": ["line", "FIFO", "first"],
+    "listener_description": "A collection hands back the item that has waited longest, leaving newer ones behind it",
+    "key_points": [
+      "The first item added is the first one removed",
+      "Items are added at one end and removed at the other",
+      "Used for things like print jobs and waiting tasks"
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/Queue_(abstract_data_type)",
+    "description_approved": false,
+    "key_points_approved": false
+  },
+  {
+    "id": "linked_list",
+    "name_en": "Linked list",
+    "name_ta": "லிங்க்டு லிஸ்ட்",
+    "variants": ["link list", "லிங்க்ட் லிஸ்ட்"],
+    "group": "structures",
+    "forbidden": ["node", "pointer", "chain"],
+    "listener_description": "A collection stores each item with the location of the one that comes after it",
+    "key_points": [
+      "Each item holds a reference to the next item",
+      "Items do not have to sit side by side in memory",
+      "Reaching an item in the middle means walking there from the start"
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/Linked_list",
+    "description_approved": false,
+    "key_points_approved": false
+  }
+]
