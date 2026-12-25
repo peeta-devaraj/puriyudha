@@ -53,9 +53,9 @@ export function createSite({ deck, fetchImpl, report = () => {}, sleep = realSle
       if (approval === null) report(`Live play is closed. ${problems.join(". ")}`);
       return json(200, { open: approval !== null && (await isOpen()) });
     }
+    if (url.pathname !== "/api/believe") return json(404, { error: "not_found" });
     if (approval === null) return json(503, { error: "closed" });
-    const answered = answer(url.pathname, request, "one");
-    if (answered === null) return json(404, { error: "not_found" });
+    const answered = answer(url.pathname, request, "one")!;
     // A visitor who leaves while she is thinking must not lose the outcome of that attempt.
     context.waitUntil(answered.then(() => {}, () => {}));
     return answered;

@@ -13,7 +13,7 @@ You explain a concept without naming it. A listener holds a probability for ever
 | Speaking a line, English only | Optional and experimental. You check the words before she gets them. No person's voice has been tested with it |
 | On the internet | Built and tested against a stand-in, **not online yet.** One spending limit for all visitors, and closed until the owner opens it. See `docs/ONLINE.md` |
 | Recorded round | Real Prism replies from Run 1, labelled as recorded, now told as a short tutorial |
-| Looking back | You check the three approved points yourself, with your own lines as proof, and can explain the card again. Your marks are not grades |
+| Looking back | You check the three approved points yourself, choose which of your lines you count as evidence, and can explain the card again. Your marks are not grades |
 | Four confusing pairs | A small example for each. **Draft by Claude, not reviewed.** The page says so |
 | Speech test with people | Prepared, never run. No recordings exist |
 | Computer-voice check | A separate technical check with computer-made clips, run once and closed. It works and is fast. English kept its meaning in 8 of 8 transcripts, Tamil-English in 7 of 8 in each mode. It says nothing about how well people are understood. See `docs/COMPUTER_VOICES_RESULTS.md` |

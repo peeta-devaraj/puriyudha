@@ -21,7 +21,7 @@
         <button id="watch" class="main">See her change her mind</button>
         <button id="take-card">Take a card</button>
       </div>
-      <p id="shut" class="problem" hidden>Live play is closed right now. You can still watch the recorded round.</p>
+      <p id="shut" class="problem" hidden></p>
       <p id="where" class="small"></p>
     </section>
 
@@ -105,7 +105,7 @@
   <!-- The floor: what the player does and says -->
   <div class="floor">
     <section id="shelf" class="shelf" aria-labelledby="shelf-title" hidden>
-      <h2 id="shelf-title">Or choose one from the steps</h2>
+      <h2 id="shelf-title"></h2>
       <div id="steps" class="steps"></div>
       <p class="small">After a round you mark your own explanation. A closed loop is a point you marked as explained. The marks last until you close the page.</p>
     </section>
@@ -133,8 +133,9 @@
 
     <section id="consent" class="consent" aria-labelledby="consent-title" hidden>
       <h2 id="consent-title" tabindex="-1">Before she listens</h2>
-      <p>Every line you tell her goes to Sarvam, an AI company, to get her guess. This game doesn't keep your lines. Sarvam may keep a copy, so leave out names and anything private.</p>
-      <p id="consent-host" class="small" hidden>This website runs on Cloudflare, which sees your internet address, as every website's host does. The game uses the address for up to an hour to share her time out fairly. It is never written down.</p>
+      <p>Every line you tell her goes to Sarvam, an AI company, to get her guess. Sarvam may keep a copy, so leave out names and anything private.</p>
+      <p>Your lines stay in this tab until you close it, so that you can look back at them. This game's server passes them on and doesn't save them.</p>
+      <p id="consent-host" class="small" hidden>This website runs on Cloudflare, which sees your internet address, as every website's host does. To share her time out fairly, the game counts the questions from each address, or from its first part, over the last hour. It keeps that count in memory only, not in its records. Old counts are cleared when somebody asks later, or when the server restarts.</p>
       <div class="buttons">
         <button id="agree" class="main">I'm 18 or over and I agree</button>
         <button id="decline">No, show me the recorded round</button>

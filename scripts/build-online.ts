@@ -1,6 +1,7 @@
 // Writes the files the host serves for the online game into dist/online:
 //   node scripts/build-online.ts
 // The same page as on this computer, as plain JavaScript. Nothing is sent anywhere.
+import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { stripTypeScriptTypes } from "node:module";
 import { dirname, join, resolve } from "node:path";
@@ -43,4 +44,14 @@ export function buildOnline(root: string): string[] {
   return [...files.keys()];
 }
 
-if (import.meta.main) console.log(`dist/online: ${buildOnline(resolve(import.meta.dirname, "..")).length} files`);
+// One line for each file, so that what is online can be compared with what was approved.
+export const inventory = (files: Map<string, string>) =>
+  [...files].map(([path, content]) => `${createHash("sha256").update(content).digest("hex")}  ${path}\n`).sort((a, b) => (a.slice(66) < b.slice(66) ? -1 : 1)).join("");
+
+if (import.meta.main) {
+  const root = resolve(import.meta.dirname, "..");
+  const count = buildOnline(root).length;
+  const list = inventory(onlineFiles(root));
+  if (process.argv.includes("--list")) process.stdout.write(list);
+  else console.log(`dist/online: ${count} files, inventory ${createHash("sha256").update(list).digest("hex").slice(0, 16)}`);
+}

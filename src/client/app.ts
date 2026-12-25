@@ -10,7 +10,7 @@ import { askToSpeak, microphoneIsOn, recordingEnded, SILENT, stopSpeaking, voice
 import type { Voice } from "../core/voice.ts";
 import type { Comparison } from "../learn/comparisons.ts";
 import { BEATS, DECOY, THINKING_BEAT_MS } from "../learn/tutorial.ts";
-import { CLIP_MAX_SECONDS, MODEL, NOT_ENOUGH_ID, OPEN_CHECK_MS, PROVENANCE_NOTES } from "../settings.ts";
+import { CLIP_MAX_SECONDS, MODEL, NOT_ENOUGH_ID, OPEN_CHECK_MS, OPEN_PATIENCE_MS, PROVENANCE_NOTES } from "../settings.ts";
 import { buildComparison } from "./compare.ts";
 import { $, make, say, wantsStillness } from "./dom.ts";
 import { canRecord, problemOf, startRecording } from "./microphone.ts";
@@ -30,12 +30,17 @@ const isOnline = loaded.open === "ask";
 // closed, and the recorded round is still there.
 async function askIfOpen(): Promise<boolean> {
   try {
-    return (await (await fetch("/api/open", { signal: AbortSignal.timeout(OPEN_CHECK_MS) })).json()).open === true;
+    const response = await fetch("/api/open", { signal: AbortSignal.timeout(OPEN_CHECK_MS) });
+    return response.ok && (await response.json()).open === true;
   } catch {
     return false;
   }
 }
-const game = { ...loaded, open: loaded.open === "ask" ? await askIfOpen() : loaded.open };
+const game = { ...loaded, open: loaded.open === true }; // closed until the server says otherwise
+let isChecking = isOnline;
+const checked = isOnline ? askIfOpen().then((open) => { game.open = open; isChecking = false; }) : Promise.resolve();
+// A quick answer spares the first screen a change under the player's eyes. A slow one isn't waited for.
+await Promise.race([checked, new Promise((done) => setTimeout(done, OPEN_PATIENCE_MS))]);
 const ids = [...game.deck.map((card) => card.id), NOT_ENOUGH_ID];
 const isLive = game.source === "live";
 const nameOf = (id: string) => game.deck.find((card) => card.id === id)?.name_en ?? "not enough yet";
@@ -56,6 +61,34 @@ let hasAgreed = !isLive; // that lines may go to Sarvam. Asked once, and forgott
 
 // ---- What is on screen ----
 
+const dayOf = (time: string) => new Date(time).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" });
+
+// Where her guesses come from right now. Live play can close while the page is open, so
+// this is asked again whenever that may have changed. "LIVE" only while she can answer.
+function whoAnswers(): [look: string, words: string] {
+  const { recorded_at, model, provenance } = game.replay;
+  if (isReplay) return ["recorded-round", `RECORDED ROUND, ${dayOf(recorded_at)}. Saved replies from ${model}, nothing is live. ${provenance === "human-authored" ? "" : "The lines were written with AI help."}`];
+  if (!isLive) return ["", "TEST DATA. An offline stand-in is answering, not Sarvam. Its guesses mean nothing."];
+  if (game.open) return ["live", "LIVE. Sarvam Prism is guessing. It can be wrong, and a right guess doesn't show that your facts are right."];
+  if (isChecking) return ["recorded-round", "RECORDED ROUND READY. Checking whether live play is open."];
+  if (round) return ["recorded-round", "LIVE PLAY HAS CLOSED. Nothing more is sent. Any guess in this round came from Sarvam Prism."];
+  return ["recorded-round", "RECORDED DEMO ONLY. Live play is closed. Watch a saved Sarvam Prism round."];
+}
+function label(): void {
+  const [look, words] = whoAnswers();
+  $("banner").className = `banner ${look}`.trim();
+  $("banner").textContent = words;
+  $("take-card").hidden = !game.open;
+  $("shut").hidden = game.open;
+  $("shut").textContent = isChecking ? "Checking whether you can play a round of your own." : "Live play is closed right now. You can still watch the recorded round.";
+  $("shelf-title").textContent = game.open ? "Or choose one from the steps" : "The twelve ideas she knows";
+  $("where").textContent = !isLive
+    ? "This copy runs offline. What you tell her goes to a small program on this computer and nowhere else."
+    : game.open
+      ? "What you tell her goes to Sarvam, an outside service, to get her guess, so leave out anything private. It stays in this tab until you close it, and this game's server doesn't save it."
+      : "Nothing is sent to Sarvam while you watch. The recorded round is made of replies that were saved earlier.";
+}
+
 type View = "home" | "learn" | "consent" | "round" | "reflect";
 function show(view: View): void {
   document.body.dataset.view = view;
@@ -69,19 +102,8 @@ function show(view: View): void {
   $("film").hidden = !isReplay;
   $("told").hidden = $("reflect").hidden = view !== "reflect";
   $("numbers").hidden = view !== "round" && view !== "reflect";
-  $("take-card").hidden = !game.open;
-  $("shut").hidden = game.open;
-  $("where").textContent = isLive
-    ? "What you tell her goes to Sarvam, an outside service, to get her guess, so leave out anything private. This game keeps none of it."
-    : "This copy runs offline. What you tell her goes to a small program on this computer and nowhere else.";
-  const { recorded_at, commit, model, provenance } = game.replay;
-  const day = new Date(recorded_at).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" });
-  $("banner").className = isReplay ? "banner recorded-round" : isLive ? "banner live" : "banner";
-  $("banner").textContent = isReplay
-    ? `RECORDED ROUND, ${day}. Saved replies from ${model}, nothing is live. ${provenance === "human-authored" ? "" : "The lines were written with AI help."}`
-    : isLive
-      ? "LIVE. Sarvam Prism is guessing. It can be wrong, and a right guess doesn't show that your facts are right."
-      : "TEST DATA. An offline stand-in is answering, not Sarvam. Its guesses mean nothing.";
+  label();
+  const { commit, model, provenance } = game.replay;
   $("numbers-note").textContent = isReplay
     ? `As received from ${model} in test run 1 at commit ${commit.slice(0, 7)}. The short pause before each answer is only pacing. ${PROVENANCE_NOTES[provenance]}`
     : isLive
@@ -183,7 +205,7 @@ function begin(next: Card, replay: boolean): void {
 
 function goHome(): void {
   leave();
-  pose("listening", "I know twelve ideas. Which one are you thinking of?");
+  pose("listening", game.open ? "I know twelve ideas. Which one are you thinking of?" : "Watch me change my mind.");
   drawShelf(game.deck, tries, game.open);
   show("home");
   scrollTo(0, 0);
@@ -202,7 +224,10 @@ async function ask(lines: string[]): Promise<Probabilities | FailureKind> {
     const reply = await response.json();
     if (response.ok) return isReading(reply.probabilities) ? reply.probabilities : "bad_reply";
     const failure = failureIn(reply);
-    if (failure === "used_up" || failure === "closed") game.open = false; // no new round can be answered either
+    if (failure === "used_up" || failure === "closed") {
+      game.open = false; // no new round can be answered either
+      label();
+    }
     return failure;
   } catch (error) {
     return failureFrom(error);
@@ -458,3 +483,13 @@ wireReflection();
 buildStage(game.deck);
 buildShelf(game.deck, (chosen) => showCard(chosen));
 goHome();
+// The answer came after the first screen. Whoever is watching the recorded round goes on watching.
+if (isChecking) {
+  void checked.then(() => {
+    const at = scrollY;
+    if (document.body.dataset.view === "home") goHome();
+    label();
+    if (document.body.dataset.view === "round") draw();
+    scrollTo(0, at);
+  });
+}

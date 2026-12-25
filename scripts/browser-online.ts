@@ -13,7 +13,9 @@ const SETTINGS = {
 };
 const TYPES: Record<string, string> = { html: "text/html", svg: "image/svg+xml", css: "text/css", json: "application/json", js: "text/javascript" };
 
-type Mood = "well" | "dead" | "slow";
+const NOT_APPROVED = { SARVAM_API_KEY: undefined, ONLINE_OPENING: "", APPROVED_ONLINE_ATTEMPTS: "", APPROVED_ONLINE_ATTEMPTS_PER_DAY: "", APPROVED_ONLINE_BUDGET_INR: "", ONLINE_DATA_SETTINGS_CHECKED: "" };
+
+type Mood = "well" | "dead" | "slow" | "late" | "liar";
 export async function serveOnline(root: string, deck: readonly Card[], sarvam: typeof fetch) {
   const files = onlineFiles(root);
   const headers = files.get("_headers")!.split("\n").slice(1).filter(Boolean).map((line) => line.trim().split(/: (.*)/s).slice(0, 2) as [string, string]);
@@ -24,7 +26,9 @@ export async function serveOnline(root: string, deck: readonly Card[], sarvam: t
       const { pathname } = new URL(request.url);
       if (pathname.startsWith("/api/")) {
         if (state.mood === "dead") return new Response("<h1>Error 1101</h1>", { status: 500, headers: { "content-type": "text/html" } });
+        if (state.mood === "liar") return Response.json({ open: true }, { status: 500 });
         if (state.mood === "slow") await wait(20_000);
+        if (state.mood === "late") await wait(1_500);
         return state.world.call(request);
       }
       const name = pathname === "/" ? "index.html" : pathname.slice(1);
@@ -52,6 +56,7 @@ export async function online({ look, until, press, text, focused, click, tell, s
   await toConsent();
   const words = await text("consent");
   check("online: before the first line it says where lines go and who may keep them", (await view()) === "consent" && words.includes("goes to Sarvam, an AI company") && words.includes("Sarvam may keep a copy") && words.includes("runs on Cloudflare, which sees your internet address"), words);
+  check("online: it says what stays in the tab, and promises nothing about addresses that isn't so", words.includes("stay in this tab until you close it") && words.includes("in memory only, not in its records") && !/never written|doesn't keep|for up to an hour/.test(words), words);
   check("online: nothing can be typed yet, nothing is ticked, and the question has the focus", !(await seen("line")) && (await look('document.querySelectorAll("#consent input").length')) === 0 && (await focused()) === "consent-title", await focused());
   await shoot("phone-consent", true);
   for (const width of [320, 390, 768, 1280]) {
@@ -88,26 +93,66 @@ export async function online({ look, until, press, text, focused, click, tell, s
   const quiet = troubles.length;
   await tell("One line too many.", "failed");
   check("online: at the limit nothing more is sent, and the page says why", heard.length === 3 && (await text("state-text")).startsWith("The spending limit for this game is used up"), await text("state-text"));
+  check("online: the strip at the top stops saying LIVE in the middle of the round", (await text("banner")).startsWith("LIVE PLAY HAS CLOSED. Nothing more is sent."), await text("banner"));
   await shoot("mocked-online-limit-reached");
 
   const isShut = async (why: string) => {
-    check(`online, ${why}: no round is offered, the page says so, and the recorded round plays`, !(await seen("take-card")) && (await text("shut")).startsWith("Live play is closed right now"), await text("shut"));
+    const [banner, home] = [await text("banner"), await look("document.body.innerText")];
+    check(`online, ${why}: the strip says recorded, never live`, banner === "RECORDED DEMO ONLY. Live play is closed. Watch a saved Sarvam Prism round.", banner);
+    check(`online, ${why}: nothing says that she is guessing or that lines are sent`, !/is guessing|goes to Sarvam|Which one are you thinking of|choose one from the steps/i.test(home) && home.includes("Nothing is sent to Sarvam while you watch"), home.slice(0, 400));
+    check(`online, ${why}: no round is offered, and the page says so`, !(await seen("take-card")) && (await text("shut")).startsWith("Live play is closed right now") && (await look('[...document.querySelectorAll(".tile")].every((tile) => tile.disabled)')), await text("shut"));
+    await watchIt(why);
+  };
+  // The whole recorded round, to its real end
+  const watchIt = async (why: string) => {
+    const before = heard.length;
     await click("watch");
     await click("next");
     await until('document.getElementById("state").dataset.state === "wrong"', "the first recorded line");
+    const seenNow = [await text("state-text")];
+    await click("real");
+    await until('document.getElementById("state-text").textContent.includes("93.6%")', "the second recorded line");
+    seenNow.push(await text("state-text"));
+    await click("next");
+    await until('document.getElementById("state-text").textContent.includes("95.4%")', "the last recorded line");
+    seenNow.push(await text("state-text"), await text("banner"));
+    check(`online, ${why}: the recorded round plays to its end and asks nobody`, seenNow[0].includes("Recursion 89.0%") && seenNow[2].includes("Dynamic programming") && seenNow[3].startsWith("RECORDED ROUND") && heard.length === before && !(await seen("your-turn")), seenNow);
   };
   await open();
   await isShut("the limit is reached");
+  // As it goes online first: no key, and no approval in the settings
+  const settings = { ...host.world.env };
+  host.world.restart(NOT_APPROVED);
+  await size(390, 844, true);
+  await open();
+  await shoot("phone-closed-demo", true);
+  await isShut("as committed, without a key");
+  check("online, as committed: the server refuses a line as well", (await look('fetch("/api/believe", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ lines: ["one"] }) }).then(async (r) => r.status + " " + (await r.text()))')) === '503 {"error":"closed"}');
+  await size(1280, 800, false);
+  await open();
+  await shoot("desktop-closed-demo", true);
+  host.world.restart(settings);
+  host.mood = "liar";
+  await open();
+  await isShut("an error that claims to be open");
   host.mood = "dead";
   await open();
   await isShut("the server is down");
   await shoot("mocked-online-server-down");
   host.mood = "slow";
-  const from = Date.now();
   await open();
-  const took = Date.now() - from;
-  check("online, the server hangs: the page waits about four seconds and goes on", took > 3_500 && took < 6_000, took);
-  await isShut("the server hangs");
+  check("online, the server hangs: the recorded round is there before the answer is, under its own label", (await seen("watch")) && !(await seen("take-card")) && (await text("banner")).startsWith("RECORDED ROUND READY. Checking"), await text("banner"));
+  await watchIt("the server hangs"); // while the page is still listening for an answer
+  await click("reset");
+  await until('document.getElementById("banner").textContent.startsWith("RECORDED DEMO ONLY")', "giving up on the server");
+  await isShut("the server hung");
+  // Slow, but open after all
+  host.world.restart({ APPROVED_ONLINE_ATTEMPTS: "9", APPROVED_ONLINE_ATTEMPTS_PER_DAY: "9" });
+  host.mood = "late";
+  await open();
+  check("online, a slow answer: the first screen doesn't wait for it", !(await seen("take-card")) && (await seen("watch")));
+  await until('document.getElementById("take-card").checkVisibility()', "the late answer");
+  check("online, a slow answer: then a card is offered, and only then it says LIVE", (await text("banner")).startsWith("LIVE.") && !(await seen("shut")) && (await text("shelf-title")) === "Or choose one from the steps", await text("banner"));
   host.mood = "well";
   const logged = troubles.splice(quiet);
   check("online: only the refused line and the dead server were logged", logged.every((line) => line.includes("/api/believe") || line.includes("/api/open")), logged);

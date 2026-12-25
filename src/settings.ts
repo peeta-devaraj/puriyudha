@@ -128,7 +128,8 @@ export const ONLINE_MAX_ATTEMPTS = 3_000; // in total
 export const ONLINE_MAX_BUDGET_INR = 10; // in total, see LOCAL_LIMIT_NOTE
 export const VISITOR_QUESTIONS_PER_HOUR = 120; // one address, which a whole office may share
 export const LONGEST_ATTEMPT_MS = 30_000; // far beyond any timeout: an attempt this old has lost its outcome
-export const OPEN_CHECK_MS = 4_000; // how long the page waits to hear whether live play is open
+export const OPEN_CHECK_MS = 4_000; // how long the page listens for whether live play is open. After that it counts as closed
+export const OPEN_PATIENCE_MS = 400; // how long the first screen waits for that. Then it is shown, and live play is added later
 
 // Replies that are longer than any real one are not read to the end
 export const MAX_REPLY_BYTES = 64_000;

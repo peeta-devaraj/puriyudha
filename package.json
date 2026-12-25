@@ -11,6 +11,7 @@
     "start": "node scripts/serve.ts",
     "test": "node --test \"test/*.test.ts\"",
     "build-online": "node scripts/build-online.ts",
+    "check-online": "node scripts/check-online.ts",
     "dry-run": "node scripts/spike.ts",
     "speech-plan": "node scripts/speech.ts"
   }

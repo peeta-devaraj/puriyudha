@@ -13,7 +13,8 @@ import { visitorOf } from "../src/online/site.ts";
 import * as worker from "../src/online/worker.ts";
 import { headersFor } from "../src/web/answers.ts";
 import { CLIENT_FILES } from "../src/web/handler.ts";
-import { onlineFiles } from "../scripts/build-online.ts";
+import { inventory, onlineFiles } from "../scripts/build-online.ts";
+import { checkSite } from "../scripts/check-online.ts";
 import { candidates, deck, failure, KEY, ok, PROJECT, readJson, reply, respond } from "./helpers.ts";
 import { APPROVED, pretendHost, SITE } from "./online-helpers.ts";
 
@@ -333,6 +334,8 @@ test("only the page itself may ask, and only these two things", async (t) => {
   assert.equal(await status("/api/hear", { method: "POST" }), 404); // speech has no approval
   assert.equal(await status("/anything"), 404);
   assert.deepEqual([host.sent.length, host.messages.length], [0, 0]); // none of it reached the counter
+  host.restart({ SARVAM_API_KEY: undefined });
+  assert.deepEqual([await status("/anything"), await status("/api/hear", { method: "POST" })], [404, 404]); // closed or not
 });
 test("only one file reaches the network, only the gate and the site handle the key", () => {
   const folder = join(PROJECT, "src", "online");
@@ -400,4 +403,40 @@ test("nothing private is among the files for the host", () => {
   const all = [...files.values()].join("\n");
   for (const secret of [/api-subscription-key/, /SARVAM_API_KEY/, /owner-explanations/, /C:\\\\?Users/]) assert.doesNotMatch(all, secret);
   assert.deepEqual([...files.keys()].filter((path) => !/^(index\.html|icon\.svg|style\.css|game\.json|_headers|src\/(client|core|learn)\/\w+\.js|src\/settings\.js)$/.test(path)), []);
+});
+
+// ---- Looking at the public site ----
+
+const plain = new Map(files);
+async function visit(change: { settings?: object; swapped?: string; bare?: boolean } = {}) {
+  const host = pretendHost(change.settings ?? {});
+  const headers = Object.fromEntries(plain.get("_headers")!.split("\n").slice(1).filter(Boolean).map((line) => line.trim().split(/: (.*)/s).slice(0, 2)));
+  const asked: string[] = [];
+  const results = await checkSite(SITE, files, (async (url: string, how: RequestInit = {}) => {
+    const { pathname } = new URL(url);
+    asked.push(`${how.method ?? "GET"} ${pathname}`);
+    if (pathname.startsWith("/api/")) return host.call(new Request(url, how));
+    const name = pathname === "/" ? "index.html" : pathname.slice(1);
+    if (name === "_headers" || !plain.has(name)) return host.call(new Request(url, how));
+    const type = name.endsWith(".js") ? "text/javascript" : "text/plain";
+    return new Response(name === change.swapped ? "something else" : plain.get(name)!, { headers: { ...(change.bare ? {} : headers), "content-type": type } });
+  }) as unknown as typeof fetch);
+  return { host, asked, failed: results.filter((r) => !r.passed).map((r) => r.check), results };
+}
+test("the check of the public site passes as committed, without a key, and asks Sarvam nothing", async (t) => {
+  clock(t);
+  const { host, asked, failed, results } = await visit({ settings: Object.fromEntries(Object.keys(APPROVED).map((name) => [name, undefined])) });
+  assert.deepEqual([failed, results.length, host.sent.length], [[], 6, 0]);
+  assert.ok(asked.includes("POST /api/believe"));
+});
+test("it notices another file, missing headers and an open game, and never asks for a guess then", async (t) => {
+  clock(t);
+  const closed = { SARVAM_API_KEY: undefined };
+  assert.deepEqual((await visit({ settings: closed, swapped: "src/client/app.js" })).failed, ["all 27 files are the approved ones"]);
+  assert.deepEqual((await visit({ settings: closed, bare: true })).failed, ["every file has the protective headers"]);
+  const open = await visit();
+  assert.deepEqual([open.failed, open.host.sent.length, open.asked.filter((a) => a.startsWith("POST"))], [["live play is closed"], 0, []]);
+});
+test("the list of files on record is the one that is built", () => {
+  assert.equal(readFileSync(join(PROJECT, "evidence", "work-order-5", "inventory.txt"), "utf8"), inventory(files));
 });
