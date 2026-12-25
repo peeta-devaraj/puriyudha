@@ -1,11 +1,11 @@
 # Work Order 3: evidence
 
-25 December 2026. Code tested: commit `eca4a8a`, from a fresh clone. **No request went to Sarvam, no key was read, and nothing was installed, deployed or pushed.** Live play has never been run.
+25 December 2026. Code tested: commit `b0e2913`, from a fresh clone. **No request went to Sarvam, no key was read, and nothing was installed, deployed or pushed.** Live play has never been run.
 
 | Check | Result |
 |---|---|
 | All tests | **660 of 660 passed** |
-| Installed Chrome, 1280 × 800 and 390 × 844 | **142 of 142 checks passed** |
+| Installed Chrome, 1280 × 800 and 390 × 844 | **145 of 145 checks passed** |
 | Planted bugs: server, spending, speech steps | 58 planted, 58 caught. The first pass caught 52 of 57, and the tests were sharpened |
 | Planted bugs: the page in Chrome | 9 planted, 9 caught. The first pass caught 8. A harmless change passed, as it should |
 | Run 1's 47 request bodies | Identical |
@@ -24,7 +24,7 @@
 | Speech: status, cancel, edit, confirm | `desktop-speech-1` and `-2`, `phone-speech-1` and `-2`. What was misheard never reaches her, only the corrected words |
 | Budget exhaustion | `mocked-live-budget-used-up.png`. **The LIVE banner there is a mock-up run with a pretend Sarvam** |
 | Stale or failed requests | Start over or finish while she is thinking, cancel while words are being written down, late microphone permission |
-| Keyboard | Whole rounds and speech with Tab, Enter and Escape |
+| Keyboard | A whole round, the next one and the recorded round with keys alone. Speech with Tab, Enter and Escape |
 
 ## Limits that were tested
 

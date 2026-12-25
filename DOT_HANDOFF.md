@@ -2,7 +2,7 @@
 
 **Status: ready for your review. Everything ran offline or against a pretend Sarvam. Live play is built but has never been run.** Stopping here, before any new live authorization.
 
-Code to test: `eca4a8a`. The commit after it adds only this file and `evidence/work-order-3/`.
+Code to test: `b0e2913`. The commit after it adds only this file and `evidence/work-order-3/`.
 
 ## Try it
 
@@ -17,7 +17,7 @@ Open http://127.0.0.1:4180. No key, no installs. `docs/PLAY.md` explains the res
 | Command | Expected |
 |---|---|
 | `node --test "test/*.test.ts"` | 660 of 660, about a minute |
-| `node scripts/browser-check.ts <folder>` | 142 of 142, about 40 seconds. Needs Chrome |
+| `node scripts/browser-check.ts <folder>` | 145 of 145, about 40 seconds. Needs Chrome |
 | `git diff 3db8812 -- receipts/ledger.jsonl receipts/run-1-20261225105059198.json` | Nothing |
 | `git diff 406c2a6 -- receipts src/decks src/config.ts fixtures` | Nothing |
 

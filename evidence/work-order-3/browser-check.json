@@ -152,6 +152,21 @@
       "saw": "13"
     },
     {
+      "check": "keyboard only: a whole round, corrected guess included",
+      "passed": true,
+      "saw": "Yes. She ended on your card, Dynamic programming. On the way she guessed Recursion."
+    },
+    {
+      "check": "keyboard only: the next round starts in the line box",
+      "passed": true,
+      "saw": "line"
+    },
+    {
+      "check": "keyboard only: the recorded round, by pressing Enter",
+      "passed": true,
+      "saw": "3 lines, then debrief"
+    },
+    {
       "check": "desktop: every request went to this computer's own page",
       "passed": true,
       "saw": ""
@@ -159,7 +174,7 @@
     {
       "check": "desktop: the page sends lines and nothing else",
       "passed": true,
-      "saw": "6"
+      "saw": "9"
     },
     {
       "check": "desktop: no question names the card",
@@ -369,7 +384,7 @@
     {
       "check": "only the three failed requests were logged",
       "passed": true,
-      "saw": "Failed to load resource: the server responded with a status of 502 (Bad Gateway) http://127.0.0.1:55818/api/believe,Failed to load resource: the server responded with a status of 429 (Too Many Requests) http://127.0.0.1:55818/api/believe,Failed to load resource: the server responded with a status of 502 (Bad Gateway) http://127.0.0.1:55818/api/believe"
+      "saw": "Failed to load resource: the server responded with a status of 502 (Bad Gateway) http://127.0.0.1:54441/api/believe,Failed to load resource: the server responded with a status of 429 (Too Many Requests) http://127.0.0.1:54441/api/believe,Failed to load resource: the server responded with a status of 502 (Bad Gateway) http://127.0.0.1:54441/api/believe"
     },
     {
       "check": "start over: back at the start with nothing kept",
@@ -454,7 +469,7 @@
     {
       "check": "recording says so, counts and shows how loud it is",
       "passed": true,
-      "saw": "Recording\n1 of 12 seconds\n\nStop\nCancel"
+      "saw": "Recording\n0 of 12 seconds\n\nStop\nCancel"
     },
     {
       "check": "the loudness bar follows the sound",
@@ -484,7 +499,7 @@
     {
       "check": "the clip has the whole recording, with nothing missing at the start",
       "passed": true,
-      "saw": "1260 ms, first beep at 328 ms"
+      "saw": "1320 ms, first beep at 238 ms"
     },
     {
       "check": "hearing alone tells her nothing",
@@ -544,7 +559,7 @@
     {
       "check": "only the failed clip was logged",
       "passed": true,
-      "saw": "Failed to load resource: the server responded with a status of 502 (Bad Gateway) http://127.0.0.1:55819/api/hear"
+      "saw": "Failed to load resource: the server responded with a status of 502 (Bad Gateway) http://127.0.0.1:54443/api/hear"
     },
     {
       "check": "waiting for permission is shown",
@@ -674,7 +689,7 @@
     {
       "check": "only the refused line was logged",
       "passed": true,
-      "saw": "Failed to load resource: the server responded with a status of 503 (Service Unavailable) http://127.0.0.1:55820/api/believe"
+      "saw": "Failed to load resource: the server responded with a status of 503 (Service Unavailable) http://127.0.0.1:54444/api/believe"
     },
     {
       "check": "the spending record has five lines paid for and no words in it",
