@@ -11,7 +11,8 @@ You explain a concept without naming it. A listener holds a probability for ever
 | Kickoff test of Sarvam Prism | Run 1 done on 25 December 2026: 47 of 47 answered, all six marks passed. The explanations were AI-assisted, so this shows the pipeline works and nothing about learning |
 | Typed round in the browser | Works offline with a stand-in under a TEST DATA banner. **It does not call Sarvam yet** |
 | Recorded round | Real Prism replies from Run 1, labelled as recorded |
-| Speech test | Prepared and tested against a pretend Sarvam. Nothing sent |
+| Speech test | Prepared and tested against a pretend Sarvam. Nothing sent, and no recordings exist |
+| Computer-voice check | A separate technical check with computer-made clips. Ready, nothing sent. It says nothing about how well people are understood |
 | Fact checking | Not built. The key points are a draft waiting for approval, so every fact says "Not checked" |
 
 A guess means that the words pointed to one option on a list. It does not show human-like understanding, true facts or language ability.
@@ -32,6 +33,7 @@ Then open http://127.0.0.1:4180. Only this computer can reach it.
 | `node scripts/browser-check.ts` | Plays the page in the installed Chrome and saves screenshots |
 | `node scripts/spike.ts` | Dry run of the kickoff test |
 | `node scripts/speech.ts` | Dry run of the speech test. See `docs/SPEECH_TEST.md` |
+| `node scripts/speech.ts --computer-voices` | Dry run of the computer-voice check. See `docs/COMPUTER_VOICES.md` |
 
 Dry runs print the plan, the limits and what is left. They send nothing and read no key.
 
@@ -43,7 +45,7 @@ Only `src/core/guard.ts` may be told which card is secret. The function that bui
 
 ## Limits of the kickoff test
 
-The speech test has its own ledger and its own limits: 60 attempts and ₹5.
+The speech test has its own ledger and its own limits: 60 attempts and ₹5. So does the computer-voice check: 60 attempts and ₹3.
 
 | | One run | Both runs together |
 |---|---|---|
@@ -113,7 +115,7 @@ If a run is killed, `receipts/run.lock` stays behind on purpose. Check that noth
 | `src/runner/run.ts` | Sends a run and knows when to stop |
 | `src/runner/score.ts` | Counts outcomes and applies the pass marks |
 | `src/runner/receipt.ts` | One JSON record per run, with no explanation text and no key |
-| `scripts/` | The four commands above |
+| `scripts/` | The commands above |
 
 ## Credits
 

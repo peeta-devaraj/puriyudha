@@ -1,5 +1,7 @@
 # Speech test: what to record and what to approve
 
+**On hold: the owner can't record clips for now.** A separate check with computer voices is in `COMPUTER_VOICES.md`. It doesn't replace this test or use up its attempts.
+
 **Nothing has been sent. The runner has only been tested against a pretend Sarvam.** It follows section 1b of `Preparation/04_EVALUATION_AND_RISKS.md`.
 
 **The question:** does speech survive the trip into text well enough to be worth building?
