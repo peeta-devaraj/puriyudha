@@ -69,7 +69,8 @@ test("a broken deck is refused", () => {
 });
 
 test("the template has the 22 empty entries the work order lists", () => {
-  const { entries } = readJson(join(PROJECT, "fixtures", "owner-explanations.template.json"));
+  const { entries, provenance } = readJson(join(PROJECT, "fixtures", "owner-explanations.template.json"));
+  assert.equal(provenance, "OWNER TO CHOOSE"); // so a copied template declares nothing by accident
   const slots = (kind: string, language: string) =>
     entries.filter((e: Card & { kind: string; language: string }) => e.kind === kind && e.language === language)
       .map((e: { card_id: string }) => e.card_id);

@@ -126,7 +126,7 @@ export type Project = {
   ledger: string;
   receipts: () => string[];
   writeDeck: (cards: readonly Card[]) => void;
-  writeEntries: (entries: readonly Entry[]) => void;
+  writeEntries: (entries: readonly Entry[], provenance?: unknown) => void;
 };
 
 // Everything a live run needs, all made up: approved cards, 22 entries, key and budget.
@@ -149,8 +149,8 @@ export function fakeProject(): Project {
     receipts: () =>
       existsSync(receiptsFolder) ? readdirSync(receiptsFolder).filter((f) => f.startsWith("run-") && f.endsWith(".json")).sort().map((f) => join(receiptsFolder, f)) : [],
     writeDeck: (cards) => writeFileSync(join(root, "src", "decks", "cs-ml.json"), JSON.stringify(cards)),
-    writeEntries: (list) =>
-      writeFileSync(join(root, "fixtures", "owner-explanations.json"), JSON.stringify({ entries: list })),
+    writeEntries: (list, provenance = "ai-assisted-development") =>
+      writeFileSync(join(root, "fixtures", "owner-explanations.json"), JSON.stringify({ provenance, entries: list })),
   };
   project.writeDeck(deck.map((c) => ({ ...c, description_approved: true })));
   project.writeEntries(entries);

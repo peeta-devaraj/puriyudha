@@ -1,6 +1,7 @@
 // Live mode is off unless every condition here holds. Each check fails closed.
-import { MAX_BUDGET_INR, MICRO_INR } from "../config.ts";
-import type { Card, Entry, RunNumber } from "../core/types.ts";
+import { MAX_BUDGET_INR, MICRO_INR, PROVENANCE_NOTES } from "../config.ts";
+import type { Card, Provenance, RunNumber } from "../core/types.ts";
+import type { Input } from "./input.ts";
 import { DEFAULT_LIMITS } from "./ledger.ts";
 import type { Limits } from "./ledger.ts";
 import { entryProblems } from "./plan.ts";
@@ -12,10 +13,18 @@ export type LiveRequest = {
   changeNote: string | undefined;
   env: Environment;
   deck: readonly Card[];
-  entries: readonly Entry[] | null; // null when the owner's file is missing or unreadable
+  input: Input | null; // null when the explanations file is missing or unreadable
 };
 
-export type LiveApproval = { run: RunNumber; key: string; limits: Limits; changeNote: string | null };
+export type LiveApproval = {
+  run: RunNumber;
+  key: string;
+  limits: Limits;
+  changeNote: string | null;
+  provenance: Provenance;
+};
+
+export const PROVENANCE_PROBLEM = `The explanations file must declare its provenance as exactly ${Object.keys(PROVENANCE_NOTES).join(" or ")}`;
 
 // The total for both runs. Plain decimals only: no "1e1", no "Infinity".
 export function approvedBudget(text: string | undefined): number | null {
@@ -25,7 +34,7 @@ export function approvedBudget(text: string | undefined): number | null {
 }
 
 export function checkLive(request: LiveRequest): { approval: LiveApproval | null; problems: string[] } {
-  const { env, deck, entries } = request;
+  const { env, deck, input } = request;
   const problems: string[] = [];
 
   const run = request.run === "1" ? 1 : request.run === "2" ? 2 : null;
@@ -40,20 +49,22 @@ export function checkLive(request: LiveRequest): { approval: LiveApproval | null
   const unapproved = deck.filter((card) => card.description_approved !== true).map((card) => card.id);
   if (deck.length === 0 || unapproved.length > 0) problems.push(`Descriptions not approved: ${unapproved.join(", ")}`);
 
-  if (entries === null) problems.push("fixtures/owner-explanations.json is missing or not in the template's shape");
-  else problems.push(...entryProblems(entries, deck));
+  if (input === null) problems.push("fixtures/owner-explanations.json is missing or not in the template's shape");
+  else problems.push(...entryProblems(input.entries, deck));
+  const provenance = input?.provenance ?? null;
+  if (input !== null && provenance === null) problems.push(PROVENANCE_PROBLEM);
 
   const changeNote = request.changeNote?.trim() || null;
   if (run === 2 && changeNote === null) problems.push('Run 2 needs --change-note "what changed"');
   if (changeNote !== null) {
     // The note goes into the receipt, which must never hold the key or an explanation.
-    const secrets = [key, ...(entries ?? []).flatMap((entry) => entry.lines)].map((s) => s.trim()).filter(Boolean);
+    const secrets = [key, ...(input?.entries ?? []).flatMap((entry) => entry.lines)].map((s) => s.trim()).filter(Boolean);
     if (secrets.some((secret) => changeNote.includes(secret))) {
       problems.push("The change note repeats the key or a line from an explanation");
     }
   }
 
-  if (problems.length > 0 || run === null || budget === null) return { approval: null, problems };
+  if (problems.length > 0 || run === null || budget === null || provenance === null) return { approval: null, problems };
   const limits = { ...DEFAULT_LIMITS, budgetMicroInr: Math.floor(budget * MICRO_INR) };
-  return { approval: { run, key, limits, changeNote }, problems };
+  return { approval: { run, key, limits, changeNote, provenance }, problems };
 }

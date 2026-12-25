@@ -1,4 +1,4 @@
-// Turns the owner's explanations into the 47 requests of one run.
+// Turns the 22 explanations into the 47 requests of one run.
 import { MAX_LINE_CHARACTERS, MAX_LINES, MIN_ENTRY_LINES, PLACEHOLDER, PLANNED_REQUESTS_PER_RUN } from "../config.ts";
 import { findForbidden, findNames } from "../core/guard.ts";
 import type { Candidate, Card, Entry, EntryKind, Language, Stage } from "../core/types.ts";

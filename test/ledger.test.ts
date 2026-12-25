@@ -16,6 +16,7 @@ import {
   takeLock,
   timeInIst,
 } from "../src/runner/ledger.ts";
+import type { Provenance } from "../src/core/types.ts";
 import type { Limits } from "../src/runner/ledger.ts";
 import { tempFolder } from "./helpers.ts";
 
@@ -26,8 +27,9 @@ const BIG = Number.MAX_SAFE_INTEGER;
 const roomy: Limits = { attemptsPerRun: BIG, attemptsTotal: BIG, budgetMicroInr: BIG };
 
 const newLedger = () => join(tempFolder(), "receipts", "ledger.jsonl");
-const begin = (path: string, run: 1 | 2 = 1, fingerprint = PRINT) => appendEvent(path, { type: "run_start", run, fingerprint }, NOW);
-const book = (path: string, limits = roomy, run: 1 | 2 = 1, bodyBytes = 1_500, sent: "smoke" | "owner" = "owner") =>
+const identity = (fingerprint = PRINT, input_sha256 = "d".repeat(64), provenance: Provenance = "human-authored") => ({ fingerprint, input_sha256, provenance });
+const begin = (path: string, run: 1 | 2 = 1, who = identity()) => appendEvent(path, { type: "run_start", run, ...who }, NOW);
+const book = (path: string, limits = roomy, run: 1 | 2 = 1, bodyBytes = 1_500, sent: "smoke" | "explanation" = "explanation") =>
   reserve(path, { run, sent, bodyBytes }, limits, NOW);
 const refusedFor = (limit: string) => (error: unknown) => error instanceof LimitReached && error.limit === limit;
 
@@ -90,13 +92,13 @@ test("the rupee limit is exact: reaching it is allowed, passing it is not", () =
   const limits = { ...roomy, budgetMicroInr: 20_000 };
   book(path, limits);
   book(path, limits);
-  assert.throws(() => book(path, limits, 1, 0), refusedFor("budget"));
+  assert.throws(() => book(path, limits, 1, 0), refusedFor("local_budget"));
   const tight = newLedger();
   begin(tight);
-  assert.throws(() => book(tight, { ...roomy, budgetMicroInr: 9_999 }), refusedFor("budget"));
+  assert.throws(() => book(tight, { ...roomy, budgetMicroInr: 9_999 }), refusedFor("local_budget"));
 });
 
-test("a run counts as used once an owner explanation is booked, not by smoke calls", () => {
+test("a run counts as used once an explanation is booked, not by smoke calls", () => {
   const path = newLedger();
   begin(path);
   book(path, roomy, 1, 1_500, "smoke");
@@ -108,7 +110,7 @@ test("a run counts as used once an owner explanation is booked, not by smoke cal
 
 test("which run may start", () => {
   const path = newLedger();
-  const may = (run: 1 | 2, print = PRINT) => runProblems(summarise(path), run, print).length === 0;
+  const may = (run: 1 | 2, print = PRINT) => runProblems(summarise(path), run, identity(print)).length === 0;
   assert.deepEqual([may(1), may(2)], [true, false]); // run 2 needs a run 1
   begin(path, 1);
   book(path, roomy, 1, 1_500, "smoke");
@@ -119,9 +121,37 @@ test("which run may start", () => {
   assert.deepEqual([may(1), may(2)], [false, true]); // crashed part way: run 2 may use the same settings
   appendEvent(path, { type: "run_end", run: 1, status: "complete" }, NOW);
   assert.deepEqual([may(1), may(2), may(2, OTHER)], [false, false, true]); // complete: settings must change
-  begin(path, 2, OTHER);
+  begin(path, 2, identity(OTHER));
   book(path, roomy, 2);
   assert.deepEqual([may(1, OTHER), may(2, "c".repeat(64))], [false, false]); // both used: no third run
+});
+
+test("run 2 must keep run 1's examples and provenance, complete or not", () => {
+  for (const status of ["complete", "incomplete"] as const) {
+    const path = newLedger();
+    begin(path);
+    book(path);
+    appendEvent(path, { type: "run_end", run: 1, status }, NOW);
+    const problems = (...who: Parameters<typeof identity>) => runProblems(summarise(path), 2, identity(...who)).join();
+    assert.equal(problems(OTHER), "");
+    assert.match(problems(OTHER, "e".repeat(64)), /same explanations as run 1/);
+    assert.match(problems(OTHER, undefined, "ai-assisted-development"), /cannot relabel/);
+  }
+});
+
+test("a measured amount above its reservation is kept as it is and counted, however large", () => {
+  for (const tokens of [2_001, 1_000_000, Number.MAX_SAFE_INTEGER, 1e20]) {
+    const path = newLedger();
+    begin(path);
+    settle(path, 1, book(path), tokens, NOW); // 2,000 tokens were reserved
+    assert.equal(summarise(path).microInr, costMicroInr(tokens));
+    assert.equal(summarise(path).overruns, 1);
+    assert.throws(() => book(path, { ...roomy, budgetMicroInr: 10_005 }), refusedFor("local_budget"));
+  }
+  const path = newLedger();
+  begin(path);
+  settle(path, 1, book(path), 2_000, NOW);
+  assert.equal(summarise(path).overruns, 0);
 });
 
 // ---- Damage ----
@@ -163,10 +193,13 @@ test("well-formed lines that make no sense are damage too", () => {
   const nonsense: Parameters<typeof appendEvent>[1][] = [
     { type: "settle", run: 1, reservation: 99, input_tokens: 1, micro_inr: 5 }, // settles nothing
     { type: "settle", run: 1, reservation: 2, input_tokens: 1, micro_inr: 5 }, // settled already
-    { type: "reserve", run: 1, sent: "owner", body_bytes: 10, micro_inr: -5 }, // money back
-    { type: "reserve", run: 2, sent: "owner", body_bytes: 10, micro_inr: 5 }, // run 2 never started
-    { type: "reserve", run: 3 as 1, sent: "owner", body_bytes: 10, micro_inr: 5 },
-    { type: "refund" as "reserve", run: 1, sent: "owner", body_bytes: 10, micro_inr: 5 },
+    { type: "reserve", run: 1, sent: "explanation", body_bytes: 10, micro_inr: -5 }, // money back
+    { type: "reserve", run: 2, sent: "explanation", body_bytes: 10, micro_inr: 5 }, // run 2 never started
+    { type: "reserve", run: 3 as 1, sent: "explanation", body_bytes: 10, micro_inr: 5 },
+    { type: "run_start", run: 2, ...identity(PRINT, "not a hash") },
+    { type: "run_start", run: 2, ...identity(PRINT, undefined, "owner-authored" as Provenance) },
+    { type: "run_start", run: 2, fingerprint: PRINT } as never, // the layout before provenance was recorded
+    { type: "refund" as "reserve", run: 1, sent: "explanation", body_bytes: 10, micro_inr: 5 },
   ];
   for (const event of nonsense) {
     const { path } = healthyLedger();

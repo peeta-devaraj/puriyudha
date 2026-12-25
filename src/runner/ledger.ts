@@ -1,5 +1,6 @@
-// The spending record. Every attempt is reserved here before it is sent, so a
-// crash can only ever overcount. The file is append only and holds no text or key.
+// The spending record. Every attempt is reserved here before it is sent, so a crash
+// never loses one. The amounts are estimates kept on this computer. Sarvam does not
+// see or enforce them. The file is append only and holds no text or key.
 import { createHash } from "node:crypto";
 import { closeSync, existsSync, fsyncSync, mkdirSync, openSync, readdirSync, readFileSync, rmSync, writeSync } from "node:fs";
 import { dirname } from "node:path";
@@ -13,11 +14,15 @@ import {
   RESERVE_EXTRA_TOKENS,
   RESERVE_MARGIN,
 } from "../config.ts";
-import type { RunNumber, RunStatus } from "../core/types.ts";
+import type { Provenance, RunNumber, RunStatus } from "../core/types.ts";
+import { isProvenance } from "./input.ts";
+
+// What a run was made of: its settings, its examples and who wrote them.
+export type RunIdentity = { fingerprint: string; input_sha256: string; provenance: Provenance };
 
 export type LedgerEvent =
-  | { type: "run_start"; run: RunNumber; fingerprint: string }
-  | { type: "reserve"; run: RunNumber; sent: "smoke" | "owner"; body_bytes: number; micro_inr: number }
+  | ({ type: "run_start"; run: RunNumber } & RunIdentity)
+  | { type: "reserve"; run: RunNumber; sent: "smoke" | "explanation"; body_bytes: number; micro_inr: number }
   | { type: "settle"; run: RunNumber; reservation: number; input_tokens: number; micro_inr: number }
   | { type: "run_end"; run: RunNumber; status: RunStatus };
 type LedgerRecord = LedgerEvent & { seq: number; at: string; prev: string };
@@ -29,8 +34,13 @@ export const DEFAULT_LIMITS: Limits = {
   budgetMicroInr: MAX_BUDGET_INR * MICRO_INR,
 };
 
-export type RunSummary = { attempts: number; used: boolean; status: RunStatus; fingerprint: string | null };
-export type LedgerSummary = { attempts: number; microInr: number; runs: Record<RunNumber, RunSummary> };
+export type RunSummary = { attempts: number; used: boolean; status: RunStatus; identity: RunIdentity | null };
+export type LedgerSummary = {
+  attempts: number;
+  microInr: number;
+  overruns: number; // replies that used more than was reserved for them
+  runs: Record<RunNumber, RunSummary>;
+};
 
 export class LedgerDamaged extends Error {
   constructor(problem: string) {
@@ -39,7 +49,7 @@ export class LedgerDamaged extends Error {
   }
 }
 
-export type LimitName = "attempts_in_run" | "attempts_in_total" | "budget";
+export type LimitName = "attempts_in_run" | "attempts_in_total" | "local_budget";
 export class LimitReached extends Error {
   readonly limit: LimitName;
   constructor(limit: LimitName) {
@@ -61,6 +71,9 @@ export function timeInIst(ms: number): string {
 const FIRST_PREV = "0".repeat(64);
 const hash = (line: string) => createHash("sha256").update(line).digest("hex");
 const isCount = (value: unknown): value is number => Number.isSafeInteger(value) && (value as number) >= 0;
+// A measured amount may be absurdly large. It is still recorded as it came.
+const isAmount = (value: unknown): value is number => Number.isInteger(value) && (value as number) >= 0;
+const isSha256 = (value: unknown) => typeof value === "string" && /^[0-9a-f]{64}$/.test(value);
 
 function checkRecord(record: LedgerRecord, earlier: readonly LedgerRecord[], settled: Set<number>): void {
   const where = `line ${earlier.length + 1}`;
@@ -70,10 +83,12 @@ function checkRecord(record: LedgerRecord, earlier: readonly LedgerRecord[], set
   }
   switch (record.type) {
     case "run_start":
-      if (!/^[0-9a-f]{64}$/.test(record.fingerprint)) throw new LedgerDamaged(`${where} has a bad fingerprint`);
+      if (!isSha256(record.fingerprint) || !isSha256(record.input_sha256) || !isProvenance(record.provenance)) {
+        throw new LedgerDamaged(`${where} does not say what the run was made of`);
+      }
       return;
     case "reserve":
-      if (!["smoke", "owner"].includes(record.sent) || !isCount(record.body_bytes) || !isCount(record.micro_inr)) {
+      if (!["smoke", "explanation"].includes(record.sent) || !isCount(record.body_bytes) || !isCount(record.micro_inr)) {
         throw new LedgerDamaged(`${where} is not a valid reservation`);
       }
       return;
@@ -82,7 +97,7 @@ function checkRecord(record: LedgerRecord, earlier: readonly LedgerRecord[], set
       if (target?.type !== "reserve" || target.run !== record.run || settled.has(record.reservation)) {
         throw new LedgerDamaged(`${where} settles nothing`);
       }
-      if (!isCount(record.input_tokens) || !isCount(record.micro_inr)) throw new LedgerDamaged(`${where} has bad amounts`);
+      if (!isAmount(record.input_tokens) || !isAmount(record.micro_inr)) throw new LedgerDamaged(`${where} has bad amounts`);
       settled.add(record.reservation);
       return;
     }
@@ -150,20 +165,22 @@ export function appendEvent(path: string, event: LedgerEvent, now: number): numb
 
 export function summarise(path: string): LedgerSummary {
   const { records } = read(path);
-  const emptyRun = (): RunSummary => ({ attempts: 0, used: false, status: "incomplete", fingerprint: null });
-  const summary: LedgerSummary = { attempts: 0, microInr: 0, runs: { 1: emptyRun(), 2: emptyRun() } };
+  const emptyRun = (): RunSummary => ({ attempts: 0, used: false, status: "incomplete", identity: null });
+  const summary: LedgerSummary = { attempts: 0, microInr: 0, overruns: 0, runs: { 1: emptyRun(), 2: emptyRun() } };
   const amounts = new Map<number, number>(); // by reservation: the reserved amount, then the settled one
   for (const record of records) {
     const run = summary.runs[record.run];
     if (record.type === "run_start") {
-      run.fingerprint = record.fingerprint;
+      const { fingerprint, input_sha256, provenance } = record;
+      run.identity = { fingerprint, input_sha256, provenance };
       run.status = "incomplete";
     } else if (record.type === "reserve") {
       run.attempts++;
       summary.attempts++;
-      if (record.sent === "owner") run.used = true;
+      if (record.sent === "explanation") run.used = true;
       amounts.set(record.seq, record.micro_inr);
     } else if (record.type === "settle") {
+      if (record.micro_inr > amounts.get(record.reservation)!) summary.overruns++;
       amounts.set(record.reservation, record.micro_inr);
     } else {
       run.status = record.status;
@@ -176,7 +193,7 @@ export function summarise(path: string): LedgerSummary {
 // Reserves one attempt, or refuses it. Returns the reservation number.
 export function reserve(
   path: string,
-  attempt: { run: RunNumber; sent: "smoke" | "owner"; bodyBytes: number },
+  attempt: { run: RunNumber; sent: "smoke" | "explanation"; bodyBytes: number },
   limits: Limits,
   now: number,
 ): number {
@@ -184,7 +201,7 @@ export function reserve(
   const amount = reservationMicroInr(attempt.bodyBytes);
   if (summary.runs[attempt.run].attempts + 1 > limits.attemptsPerRun) throw new LimitReached("attempts_in_run");
   if (summary.attempts + 1 > limits.attemptsTotal) throw new LimitReached("attempts_in_total");
-  if (summary.microInr + amount > limits.budgetMicroInr) throw new LimitReached("budget");
+  if (summary.microInr + amount > limits.budgetMicroInr) throw new LimitReached("local_budget");
   return appendEvent(
     path,
     { type: "reserve", run: attempt.run, sent: attempt.sent, body_bytes: attempt.bodyBytes, micro_inr: amount },
@@ -192,29 +209,32 @@ export function reserve(
   );
 }
 
-// After a valid answer only. Timeouts and errors keep the full reservation.
+// After a valid answer, or a failed reply that reports more than was reserved. Every
+// other failure keeps its full reservation. The measured amount is written as it is.
 export function settle(path: string, run: RunNumber, reservation: number, inputTokens: number, now: number): void {
-  appendEvent(
-    path,
-    { type: "settle", run, reservation, input_tokens: inputTokens, micro_inr: costMicroInr(inputTokens) },
-    now,
-  );
+  const measured = costMicroInr(inputTokens);
+  appendEvent(path, { type: "settle", run, reservation, input_tokens: inputTokens, micro_inr: measured }, now);
 }
 
 // Why this run may not start, judged from the ledger alone.
-export function runProblems(
-  summary: LedgerSummary,
-  run: RunNumber,
-  fingerprint: string,
-): string[] {
+export function runProblems(summary: LedgerSummary, run: RunNumber, identity: RunIdentity): string[] {
   const [first, second] = [summary.runs[1], summary.runs[2]];
   const problems: string[] = [];
   if (run > MAX_RUNS) problems.push(`Only ${MAX_RUNS} runs are allowed`);
   if (summary.runs[run].used) problems.push(`Run ${run} has already been used`);
   if (run === 1 && second.attempts > 0) problems.push("Run 2 has already started");
   if (run === 2 && !first.used) problems.push("Run 2 needs a finished or incomplete run 1");
-  if (run === 2 && first.used && first.status === "complete" && first.fingerprint === fingerprint) {
-    problems.push("Run 1 was complete, so run 2 needs changed settings, and these are unchanged");
+  if (run === 2 && first.used && first.identity) {
+    // Run 2 tunes the settings on the same examples. New examples would be a different test.
+    if (first.identity.input_sha256 !== identity.input_sha256) {
+      problems.push("Run 2 must use the same explanations as run 1, and these have changed");
+    }
+    if (first.identity.provenance !== identity.provenance) {
+      problems.push(`Run 1 was declared ${first.identity.provenance}, and run 2 cannot relabel it`);
+    }
+    if (first.status === "complete" && first.identity.fingerprint === identity.fingerprint) {
+      problems.push("Run 1 was complete, so run 2 needs changed settings, and these are unchanged");
+    }
   }
   return problems;
 }

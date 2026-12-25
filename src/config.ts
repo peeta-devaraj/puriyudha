@@ -1,6 +1,6 @@
 // Every setting, limit and pass mark lives here and nowhere else.
 import { createHash } from "node:crypto";
-import type { Candidate } from "./core/types.ts";
+import type { Candidate, Provenance } from "./core/types.ts";
 
 // What Prism is asked
 export const ENDPOINT = "https://api.sarvam.ai/v2/systemone";
@@ -38,14 +38,28 @@ export const MAX_RUNS = 2;
 export const PLANNED_REQUESTS_PER_RUN = 47;
 export const MAX_ATTEMPTS_PER_RUN = 60;
 export const MAX_ATTEMPTS_TOTAL = 120; // both runs together
-export const MAX_BUDGET_INR = 10; // both runs together
+export const MAX_BUDGET_INR = 10; // both runs together, see LOCAL_LIMIT_NOTE
 export const PRICE_INR_PER_MILLION_INPUT_TOKENS = 4; // before GST
 export const RESERVE_EXTRA_TOKENS = 500;
 export const RESERVE_MARGIN = 1.25;
 export const MICRO_INR = 1_000_000; // money is counted in whole millionths of a rupee
 export const ROUGH_BYTES_PER_TOKEN = 3; // a guess, used only for the dry run's likely cost
 
-// Owner's explanations
+// Printed and recorded wherever the rupee limit appears, so nobody takes it for a guarantee.
+export const LOCAL_LIMIT_NOTE =
+  "An estimated limit kept on this computer, from request sizes and list prices before GST. " +
+  "It is not a Sarvam billing cap, and the real bill can pass it.";
+
+// The explanations file must declare exactly one of these. The program records the
+// declaration. It has no way to check it.
+export const PROVENANCE_NOTES: Readonly<Record<Provenance, string>> = {
+  "human-authored": "Declared human-authored. The program cannot check this. Development input, not independent evidence.",
+  "ai-assisted-development":
+    "AI-assisted development input, not owner-authored. It can show that the pipeline works. " +
+    "It is not evidence about human explanations or about learning in either language.",
+};
+
+// The explanations
 export const MIN_ENTRY_LINES = 3;
 export const PLACEHOLDER = "OWNER TO WRITE";
 

@@ -10,6 +10,7 @@ import {
   MODEL,
   NOT_ENOUGH_DESCRIPTION,
   NOT_ENOUGH_ID,
+  RESERVE_EXTRA_TOKENS,
   RETRY_AFTER_MAX_SECONDS,
   RETRY_DELAY_MAX_MS,
   RETRY_DELAY_MIN_MS,
@@ -129,9 +130,16 @@ export class PrismError extends Error {
   readonly requestId: string | null;
   readonly reason: string | null;
   readonly seatBudgetExhausted: boolean;
+  readonly inputTokens: number | null; // usage that came back with the failed reply, if any
   constructor(
     kind: PrismErrorKind,
-    details: { status?: number; requestId?: string | null; reason?: string; seatBudgetExhausted?: boolean } = {},
+    details: {
+      status?: number;
+      requestId?: string | null;
+      reason?: string;
+      seatBudgetExhausted?: boolean;
+      inputTokens?: number | null;
+    } = {},
   ) {
     const status = details.status ?? null;
     const requestId = details.requestId ?? null;
@@ -143,6 +151,7 @@ export class PrismError extends Error {
     this.requestId = requestId;
     this.reason = reason;
     this.seatBudgetExhausted = details.seatBudgetExhausted ?? false;
+    this.inputTokens = details.inputTokens ?? null;
   }
 }
 
@@ -213,6 +222,12 @@ function safeRequestId(reply: Reply, json: unknown, body: string, key: string): 
   return id.includes(key) || key.includes(id) || body.includes(id) ? null : id;
 }
 
+// A reply we cannot use may still say what it cost.
+function reportedTokens(json: unknown): number | null {
+  const tokens = (json as { usage?: { input_tokens?: unknown } } | null | undefined)?.usage?.input_tokens;
+  return typeof tokens === "number" && Number.isInteger(tokens) && tokens >= 0 ? tokens : null;
+}
+
 function retryDelay(retryAfter: string | null, random: () => number): number {
   if (retryAfter !== null && /^\d+$/.test(retryAfter.trim())) {
     const seconds = Number(retryAfter);
@@ -225,6 +240,7 @@ export async function callPrism(body: string, options: CallOptions): Promise<Cal
   const { sleep = realSleep, random = Math.random, clock = () => performance.now() } = options;
   // The options we asked about are the options we must get back.
   const expectedIds = Object.keys(JSON.parse(body).questions.concept.criteria);
+  const tokensReserved = Buffer.byteLength(body, "utf8") + RESERVE_EXTRA_TOKENS;
   let firstSentAt: number | null = null;
 
   for (let attempt = 1; ; attempt++) {
@@ -240,6 +256,7 @@ export async function callPrism(body: string, options: CallOptions): Promise<Cal
     }
     const requestId = safeRequestId(reply, json, body, options.key);
     const { status } = reply;
+    const inputTokens = reportedTokens(json);
 
     if (status === 200) {
       try {
@@ -247,13 +264,14 @@ export async function callPrism(body: string, options: CallOptions): Promise<Cal
         return { answer, attempts: attempt, latencyMs: clock() - firstSentAt, requestId };
       } catch (error) {
         const reason = error instanceof InvalidResponse ? error.reason : "it could not be read";
-        throw new PrismError("invalid_response", { status, requestId, reason });
+        throw new PrismError("invalid_response", { status, requestId, reason, inputTokens });
       }
     }
 
     const seatBudgetExhausted = reply.text.includes(SEAT_BUDGET_CODE);
-    const mayRetry = attempt === 1 && !seatBudgetExhausted && (status === 503 || status === 429);
-    if (!mayRetry) throw new PrismError("http", { status, requestId, seatBudgetExhausted });
+    const overReserved = inputTokens !== null && inputTokens > tokensReserved; // then the run has to stop
+    const mayRetry = attempt === 1 && !seatBudgetExhausted && !overReserved && (status === 503 || status === 429);
+    if (!mayRetry) throw new PrismError("http", { status, requestId, seatBudgetExhausted, inputTokens });
     await sleep(retryDelay(reply.retryAfter, random));
   }
 }

@@ -37,9 +37,12 @@ test("a dry run sends nothing, reads no environment, writes nothing and reports 
   assert.match(printed, /Both runs: 94/);
   assert.match(printed, /One run: +60/);
   assert.match(printed, /Both runs: 120/);
-  assert.match(printed, /Hard limit, both runs: +₹10\.00/);
-  assert.match(printed, /Attempts left, both runs: 120 of 120/);
-  assert.match(printed, /Owner's explanations: ready/);
+  assert.match(printed, /Local limit, both runs: +₹10\.00/);
+  assert.match(printed, /not a Sarvam billing cap, and the real bill can pass it/);
+  assert.doesNotMatch(printed, /hard|guarantee/i);
+  assert.match(printed, /Attempts left, both runs: +120 of 120/);
+  assert.match(printed, /Explanations: ready/);
+  assert.match(printed, /Provenance: ai-assisted-development/);
   assert.doesNotMatch(printed, /rough estimate/);
   assert.equal(existsSync(project.ledger), false);
   assert.deepEqual(project.receipts(), []);
@@ -49,7 +52,7 @@ test("--run without --live is still a dry run", async () => {
   assert.equal((await start(fakeProject(), ["--run", "1"])).calls.length, 0);
 });
 
-test("without the owner's file, a dry run uses the template and says so", async () => {
+test("without the explanations file, a dry run uses the template and says so", async () => {
   const project = fakeProject();
   rmSync(join(project.root, "fixtures", "owner-explanations.json"));
   const { calls, exitCode } = await start(project, []);
@@ -74,7 +77,7 @@ test("a dry run after a run shows what is left, and reports a damaged ledger", a
   await start(project, RUN_1);
   project.output.length = 0;
   assert.equal((await start(project, [])).exitCode, 0);
-  assert.match(project.output.join("\n"), /Attempts left, both runs: 73 of 120/);
+  assert.match(project.output.join("\n"), /Attempts left, both runs: +73 of 120/);
   assert.match(project.output.join("\n"), /Run 1: used, complete, 47 attempts/);
   appendFileSync(project.ledger, "oops\n");
   project.output.length = 0;
@@ -117,7 +120,7 @@ test("the receipt of a full fake run", async () => {
   assert.deepEqual([receipt.attempts, receipt.retries, receipt.requests_planned], [47, 0, 47]);
   assert.equal(receipt.input_tokens_measured, 47 * 600);
   assert.ok(Math.abs(receipt.est_cost_inr_before_gst - (47 * 600 * 4) / 1e6) < 1e-12);
-  assert.ok(Math.abs(receipt.ledger_total_inr_both_runs - (47 * 600 * 5) / 1e6) < 1e-12);
+  assert.ok(Math.abs(receipt.local_budget.total_inr_both_runs - (47 * 600 * 5) / 1e6) < 1e-12);
   assert.deepEqual(receipt.latency_ms, { answers: 47, p50: 100, p95: 100 });
   assert.equal(receipt.idea.verdict, "passed");
   assert.equal(receipt.three_piles.verdict, "passed");
@@ -226,7 +229,7 @@ test("no receipt, ledger line or printed line holds the key or any explanation",
   }
 });
 
-test("forbidden words in the owner's text are listed in the receipt, and the text is sent untouched", async () => {
+test("forbidden words in the explanations are listed in the receipt, and the text is sent untouched", async () => {
   const project = fakeProject();
   const entry = project.entries.find((e) => e.kind === "clear" && e.card_id === "stack")!;
   entry.lines[1] = "zqx plates vvk";
