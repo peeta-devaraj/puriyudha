@@ -1,0 +1,14 @@
+{
+  "name": "puriyudha",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A blind classification test: can a listener tell which concept a person is describing?",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.ts\"",
+    "dry-run": "node scripts/spike.ts"
+  }
+}

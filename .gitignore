@@ -1,0 +1,9 @@
+.env
+.dev.vars
+receipts/raw/
+fixtures/owner-explanations.json
+
+# Local only: the run lock and the folders the tests create and delete
+receipts/run.lock
+.test-tmp/
+node_modules/
