@@ -13,7 +13,7 @@
       "Usually a model too complex for its data"
     ],
     "source_url": "https://en.wikipedia.org/wiki/Overfitting",
-    "description_approved": false,
+    "description_approved": true,
     "key_points_approved": false
   },
   {
@@ -30,7 +30,7 @@
       "Usually a model too simple for the pattern in the data"
     ],
     "source_url": "https://en.wikipedia.org/wiki/Overfitting",
-    "description_approved": false,
+    "description_approved": true,
     "key_points_approved": false
   },
   {
@@ -47,7 +47,7 @@
       "Performance drops when the model is used for real"
     ],
     "source_url": "https://en.wikipedia.org/wiki/Leakage_(machine_learning)",
-    "description_approved": false,
+    "description_approved": true,
     "key_points_approved": false
   },
   {
@@ -64,7 +64,7 @@
       "Falls when there are more false positives"
     ],
     "source_url": "https://en.wikipedia.org/wiki/Precision_and_recall",
-    "description_approved": false,
+    "description_approved": true,
     "key_points_approved": false
   },
   {
@@ -81,7 +81,7 @@
       "Falls when there are more false negatives"
     ],
     "source_url": "https://en.wikipedia.org/wiki/Precision_and_recall",
-    "description_approved": false,
+    "description_approved": true,
     "key_points_approved": false
   },
   {
@@ -98,7 +98,7 @@
       "Can mislead when one class is much more common than the other"
     ],
     "source_url": "https://en.wikipedia.org/wiki/Accuracy_and_precision",
-    "description_approved": false,
+    "description_approved": true,
     "key_points_approved": false
   },
   {
@@ -115,7 +115,7 @@
       "A base case stops the calls"
     ],
     "source_url": "https://en.wikipedia.org/wiki/Recursion_(computer_science)",
-    "description_approved": false,
+    "description_approved": true,
     "key_points_approved": false
   },
   {
@@ -132,7 +132,7 @@
       "It never ends if the stopping condition is never reached"
     ],
     "source_url": "https://en.wikipedia.org/wiki/Control_flow",
-    "description_approved": false,
+    "description_approved": true,
     "key_points_approved": false
   },
   {
@@ -149,7 +149,7 @@
       "Saves those answers and reuses them"
     ],
     "source_url": "https://en.wikipedia.org/wiki/Dynamic_programming",
-    "description_approved": false,
+    "description_approved": true,
     "key_points_approved": false
   },
   {
@@ -166,7 +166,7 @@
       "Used for things like undo and tracking function calls"
     ],
     "source_url": "https://en.wikipedia.org/wiki/Stack_(abstract_data_type)",
-    "description_approved": false,
+    "description_approved": true,
     "key_points_approved": false
   },
   {
@@ -183,7 +183,7 @@
       "Used for things like print jobs and waiting tasks"
     ],
     "source_url": "https://en.wikipedia.org/wiki/Queue_(abstract_data_type)",
-    "description_approved": false,
+    "description_approved": true,
     "key_points_approved": false
   },
   {
@@ -200,7 +200,7 @@
       "Reaching an item in the middle means walking there from the start"
     ],
     "source_url": "https://en.wikipedia.org/wiki/Linked_list",
-    "description_approved": false,
+    "description_approved": true,
     "key_points_approved": false
   }
 ]
