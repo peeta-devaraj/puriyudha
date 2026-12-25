@@ -4,10 +4,11 @@ Built on 25 December 2026, and corrected the same day after Dot's review. **Not 
 
 | Check | Result |
 |---|---|
-| Tests | 791 of 791 (726 before this work order) |
+| Tests | 798 of 798 (726 before this work order) |
 | Chrome, seven parts side by side | 313 of 313 in one run (263 before) |
-| Faults planted in throwaway copies | First version: 33 of 34 noticed. Corrections: 27 of 27, three of them only after tests were added |
-| Dot's own fault script against the new code | Never more than one request sent in any of its cases |
+| Faults planted in throwaway copies | First version: 33 of 34 noticed. Corrections: 27 of 27, three of them only after tests were added. Second correction: 27 of 27, two of them only after a test was added |
+| Dot's two fault scripts against the new code | Never more than one request sent in any of their cases |
+| 800 mixed runs, four visitors, messages lost, late or repeated, and restarts | Never two requests at once, and none sent while another outcome was missing |
 
 `browser-check.json` lists all 313.
 
@@ -33,6 +34,18 @@ Built on 25 December 2026, and corrected the same day after Dot's review. **Not 
 | A refused key could be recorded without closing live play | One step. Both are on record or neither is |
 | After a cost that couldn't be recorded, others could still send for up to 30 seconds | One request at a time for everybody. The next one goes out only when the last outcome is on record. If the outcome can't be recorded the normal way, live play closes at once, with the known cost on record |
 | A request of 1 MB was read to its end before it was refused | Reading stops at 8,000 bytes |
+
+**After Dot's second review**
+
+Part one passed at `c875dae`. In part two, Dot found that two faults together still broke the rule. Two visitors draw the same random number, and the reservation of the second one gets lost. Giving it up cleared the reservation of the first one, and a third visitor's request went out too early. Now:
+
+- The counter gives out the numbers, and each one once, also after a restart. Whoever gives one up can only mean their own. Nothing is drawn at random any more.
+- An outcome that doesn't fit the record closes live play, and the highest amount known counts. Both happen in one step.
+- The 800 mixed runs are a test. On the code Dot reviewed, it fails in the sixth run with two requests at once.
+
+It costs one more short message to the counter for each request.
+
+The first full Chrome run after this correction had two timing failures, in the speech part and in the tutorial, while other commands ran beside it. One check counted a late tab icon as a question and is now exact. The repeat, with nothing beside it, passed in full.
 
 Found on the way: while closed, the server answered 503 instead of 404 to addresses that don't exist. Fixed.
 

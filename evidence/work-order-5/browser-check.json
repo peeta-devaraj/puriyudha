@@ -394,7 +394,7 @@
     {
       "check": "only the three failed requests were logged",
       "passed": true,
-      "saw": "Failed to load resource: the server responded with a status of 502 (Bad Gateway) http://127.0.0.1:62663/api/believe,Failed to load resource: the server responded with a status of 429 (Too Many Requests) http://127.0.0.1:62663/api/believe,Failed to load resource: the server responded with a status of 502 (Bad Gateway) http://127.0.0.1:62663/api/believe"
+      "saw": "Failed to load resource: the server responded with a status of 502 (Bad Gateway) http://127.0.0.1:60143/api/believe,Failed to load resource: the server responded with a status of 429 (Too Many Requests) http://127.0.0.1:60143/api/believe,Failed to load resource: the server responded with a status of 502 (Bad Gateway) http://127.0.0.1:60143/api/believe"
     },
     {
       "check": "start over: back at the start with nothing kept",
@@ -479,7 +479,7 @@
     {
       "check": "recording says so, counts and shows how loud it is",
       "passed": true,
-      "saw": "Recording\n1 of 12 seconds\n\nStop\nCancel"
+      "saw": "Recording\n0 of 12 seconds\n\nStop\nCancel"
     },
     {
       "check": "the loudness bar follows the sound",
@@ -509,7 +509,7 @@
     {
       "check": "the clip has the whole recording, with nothing missing at the start",
       "passed": true,
-      "saw": "1440 ms, first beep at 418 ms"
+      "saw": "1500 ms, first beep at 398 ms"
     },
     {
       "check": "hearing alone tells her nothing",
@@ -569,7 +569,7 @@
     {
       "check": "only the failed clip was logged",
       "passed": true,
-      "saw": "Failed to load resource: the server responded with a status of 502 (Bad Gateway) http://127.0.0.1:62665/api/hear"
+      "saw": "Failed to load resource: the server responded with a status of 502 (Bad Gateway) http://127.0.0.1:60142/api/hear"
     },
     {
       "check": "waiting for permission is shown",
@@ -709,7 +709,7 @@
     {
       "check": "only the refused line was logged",
       "passed": true,
-      "saw": "Failed to load resource: the server responded with a status of 503 (Service Unavailable) http://127.0.0.1:62670/api/believe"
+      "saw": "Failed to load resource: the server responded with a status of 503 (Service Unavailable) http://127.0.0.1:60147/api/believe"
     },
     {
       "check": "the spending record has five lines paid for and no words in it",
@@ -739,7 +739,7 @@
     {
       "check": "only that one answer was logged",
       "passed": true,
-      "saw": "Failed to load resource: the server responded with a status of 503 (Service Unavailable) http://127.0.0.1:62360/api/believe"
+      "saw": "Failed to load resource: the server responded with a status of 503 (Service Unavailable) http://127.0.0.1:60270/api/believe"
     },
     {
       "check": "live: every request went to this computer's own page",
@@ -829,7 +829,7 @@
     {
       "check": "desktop: while she is torn she keeps looking from one idea to the other",
       "passed": true,
-      "saw": "0.544,0.466,0.366"
+      "saw": "0.366,0.544,0.466"
     },
     {
       "check": "desktop: what she could tell and what was explained are two separate answers",
@@ -1289,7 +1289,7 @@
     {
       "check": "reduced motion: the recorded round has no pause and she stays still",
       "passed": true,
-      "saw": "34 ms, 1 poses"
+      "saw": "23 ms, 1 poses"
     },
     {
       "check": "tutorial: every request went to this computer's own page",
@@ -1534,7 +1534,7 @@
     {
       "check": "online: only the refused line and the dead server were logged",
       "passed": true,
-      "saw": "Failed to load resource: the server responded with a status of 503 (Service Unavailable) http://127.0.0.1:62669/api/believe,Failed to load resource: the server responded with a status of 503 (Service Unavailable) http://127.0.0.1:62669/api/believe,Failed to load resource: the server responded with a status of 500 (Internal Server Error) http://127.0.0.1:62669/api/open,Failed to load resource: the server responded with a status of 500 (Internal Server Error) http://127.0.0.1:62669/api/open"
+      "saw": "Failed to load resource: the server responded with a status of 503 (Service Unavailable) http://127.0.0.1:60146/api/believe,Failed to load resource: the server responded with a status of 503 (Service Unavailable) http://127.0.0.1:60146/api/believe,Failed to load resource: the server responded with a status of 500 (Internal Server Error) http://127.0.0.1:60146/api/open,Failed to load resource: the server responded with a status of 500 (Internal Server Error) http://127.0.0.1:60146/api/open"
     },
     {
       "check": "online: every request went to this computer's own page",
