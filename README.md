@@ -46,7 +46,9 @@ Only `src/core/guard.ts` may be told which card is secret. The function that bui
 
 ## Limits of the kickoff test
 
-The speech test has its own ledger and its own limits: 60 attempts and ₹5. So does the computer-voice check: 60 attempts and ₹3. Live play has a third, with at most 300 attempts and ₹10. See `docs/PLAY.md`.
+The speech test has its own ledger and its own limits: 60 attempts and ₹5. So does the computer-voice check: 60 attempts and ₹3. Live play has a third. The owner approves its number of requests and its rupees at the start, and 10 requests and ₹0.25 are proposed for the first trial. See `docs/PLAY.md`.
+
+**None of these ledgers protects against somebody who can change the files.** They catch accidents. Whole lines removed from the end, or an older copy put back, are not noticed.
 
 | | One run | Both runs together |
 |---|---|---|
@@ -113,7 +115,7 @@ If a run is killed, `receipts/run.lock` stays behind on purpose. Check that noth
 | `src/web/` | Also the local server, the offline stand-in and the recorded round |
 | `src/client/`, `public/` | The page |
 | `src/speech/` | The speech test |
-| `src/runner/chain.ts` | The hash-chained file under both ledgers |
+| `src/runner/chain.ts` | The hash-chained file under all the ledgers |
 | `src/runner/input.ts` | Provenance and the input hash |
 | `src/runner/plan.ts` | The 47 requests of a run |
 | `src/runner/gate.ts` | The live-mode conditions |

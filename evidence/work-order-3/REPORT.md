@@ -1,5 +1,7 @@
 # Work Order 3: evidence
 
+> **Corrected by Work Order 3R.** Dot found that live play went on when the cost of a reply could not be written down. This report also claims too much below: whole lines removed from the end of the record are not noticed. See `evidence/work-order-3r/REPORT.md`.
+
 25 December 2026. Code tested: commit `b0e2913`, from a fresh clone. **No request went to Sarvam, no key was read, and nothing was installed, deployed or pushed.** Live play has never been run.
 
 | Check | Result |
