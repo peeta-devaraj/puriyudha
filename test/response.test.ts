@@ -72,6 +72,10 @@ test("rounded values are accepted and are not rescaled", () => {
   assert.equal(parse(json).probabilities.stack, 0.89);
   p.stack = 0.87; // adds up to 0.99
   assert.equal(parse(json).probabilities.stack, 0.87);
+  for (const justOutside of [0.8902, 0.8698]) {
+    p.stack = justOutside; // adds up to 1.0102, then 0.9898
+    assert.throws(() => parse(json), InvalidResponse);
+  }
 });
 
 test("a choice within 0.0001 of the highest is accepted, further away is not", () => {
