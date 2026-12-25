@@ -151,7 +151,7 @@ export async function learning(part: "loop" | "tutorial", { look, until, press, 
     check(`${where}: opening the page again forgets all of it`, (await tile("recall")) === "Not played yet");
   }
 
-  const allFit = () => check("every screen fits, with nothing too small to press", cramped.length === 0, cramped);
+  const allFit = () => check(`${part}: every screen fits, with nothing too small to press`, cramped.length === 0, cramped);
   if (part === "loop") return allFit();
 
   // The recorded round as a tutorial, with something to get wrong

@@ -1,28 +1,47 @@
-# Handoff to Dot: first live trial
+# Handoff to Dot: Work Order 4, learning experience
 
-**Status: done, server stopped.** 6 of 10 requests, ₹0.0128 of ₹0.25 by estimate, no retries, no errors. The game's code is still `5959985`, as you qualified it. Full results: `evidence/live-trial-1/REPORT.md`.
+**Status: ready for your review.** Folder `puriyudha-wo4`, branch `work-order-4`. The accepted folder `puriyudha` (`main`, `5563bfc`) is untouched. No live call, upload, push, purchase or deployment. The 4 unused requests are unused.
 
-| Round | Her top guess after each line |
-|---|---|
-| English, Recall | 69.3% (unsure), 88.7%, 95.6% |
-| Tamil-English, Dynamic programming | 91.0%, 94.4%, 93.6% |
+**Don't start `--live` from this folder.** It has its own copy of the spending record, so it would count those 4 requests a second time.
 
-Median 166 ms from the server to Sarvam and back. The first request took 846 ms.
+## Try it
+
+```powershell
+npm start
+```
+
+Open http://127.0.0.1:4180, then **See her change her mind**, then **Your turn**. Give a line about the wrong idea on purpose, finish, mark one point as missed, and explain the card again. Pictures and results are in `evidence/work-order-4/REPORT.md`.
 
 ## Checks, all offline
 
 | Command | Expected |
 |---|---|
-| `node evidence/live-trial-1/check.ts` | 6 requests, 2558 tokens, ₹0.01279. Problems: 0 |
-| `node --test "test/*.test.ts"` | 696 of 696 |
-| `git diff 5959985 -- src scripts public test package.json` | Nothing |
-| `git show 6dcdc2c --stat` | The plan and start script, committed before the first request |
+| `node --test "test/*.test.ts"` | 725 of 725 |
+| `node scripts/browser-check.ts out` | 251 of 251, in about a minute. Pictures go to `out` |
+| `git diff main --stat -- receipts src/decks src/config.ts src/settings.ts src/sarvam src/runner src/speech src/web scripts/serve.ts` | One file: `src/web/handler.ts`, 10 added lines |
+| `git diff main -- src/web/handler.ts` | Ten more file names the page may load, nothing else |
+
+## Where to push hardest
+
+1. **Can her behaviour give away the card?** The same words must get the same doll, right or wrong. `src/client/stage.ts` and `src/core/gaze.ts` get only her readings.
+2. **Is any hesitation invented?** She glances only at ideas with at least 10%. In the recorded round her first answer had one such idea, so she doesn't hesitate between two there. The 0.9 second pause before each recorded answer is pacing, and "Her exact numbers" says so.
+3. **Does recognition leak into the self-check, or the other way round?** `src/core/selfcheck.ts` never gets her guess.
+4. **Could a player take their own marks for a grade?**
+
+## Decisions for the owner
+
+| What | State |
+|---|---|
+| The four examples in `src/learn/comparisons.ts` | Draft by Claude. The page says that nobody has reviewed them |
+| Small Tamil words: ம்ம்…, ம்ம்ம்?, ஓ!, அட, இல்ல! | Not checked by a fluent reader |
+| The evaluation set and its proposed rules, `docs/FACT_CHECK_EVAL.md` | 52 items, frozen, AI-assisted, not approved. Its Tamil-English needs a fluent reader too |
 
 ## Please know
 
-- **Claude wrote the lines and could see the card.** This is an integration test, not evidence about people or learning.
-- **She was never wrong,** so the live game has not yet shown a wrong guess being corrected.
-- **The data settings** were confirmed by the owner. Claude could not see them.
-- **The server was ended as a process,** not with Ctrl+C, after the last answer was on record.
-- **The usage page in Indus** has not been compared with the estimate. Only the owner can see it.
-- **`receipts/play/` is now committed,** so the spending record cannot be lost unnoticed. The 4 requests left are not approved for anything.
+- **`main` has a small bug:** Finish does nothing if no line was given. It is fixed only here.
+- **Three accepted Chrome checks changed,** each on desktop and phone. The report lists them with the reasons.
+- **The code that asks, tells and records is the same as in `main`,** line for line.
+- **Grading is still off,** and no checker exists.
+- **Nobody has played it yet.** The pictures show that it works, not that it is fun or that it teaches.
+
+Stopped here for your review.

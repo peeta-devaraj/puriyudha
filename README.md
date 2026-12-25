@@ -11,10 +11,12 @@ You explain a concept without naming it. A listener holds a probability for ever
 | Kickoff test of Sarvam Prism | Run 1 done on 25 December 2026: 47 of 47 answered, all six marks passed. The explanations were AI-assisted, so this shows the pipeline works and nothing about learning |
 | Typed round in the browser, English, Tamil or both | A complete round works offline, with a stand-in under a TEST DATA banner. **Two short rounds also ran live with Sarvam Prism on 25 December 2026,** one in English and one in Tamil-English, with lines written by Claude: `evidence/live-trial-1/REPORT.md` |
 | Speaking a line, English only | Optional and experimental. You check the words before she gets them. No person's voice has been tested with it |
-| Recorded round | Real Prism replies from Run 1, labelled as recorded |
+| Recorded round | Real Prism replies from Run 1, labelled as recorded, now told as a short tutorial |
+| Looking back | You check the three approved points yourself, with your own lines as proof, and can explain the card again. Your marks are not grades |
+| Four confusing pairs | A small example for each. **Draft by Claude, not reviewed.** The page says so |
 | Speech test with people | Prepared, never run. No recordings exist |
 | Computer-voice check | A separate technical check with computer-made clips, run once and closed. It works and is fast. English kept its meaning in 8 of 8 transcripts, Tamil-English in 7 of 8 in each mode. It says nothing about how well people are understood. See `docs/COMPUTER_VOICES_RESULTS.md` |
-| Fact checking | Not built. The key points are approved as content, but nothing grades with them, so every fact says "Not checked" |
+| Fact checking | Not built. The key points are approved as content, but nothing grades with them. A frozen, AI-assisted test set for a later checker is in `docs/FACT_CHECK_EVAL.md`, and nothing uses it |
 
 A guess means that the words pointed to one option on a list. It does not show human-like understanding, true facts or language ability.
 
@@ -31,7 +33,7 @@ Then open http://127.0.0.1:4180. Only this computer can reach it. It plays offli
 | Command | What it does |
 |---|---|
 | `node --test "test/*.test.ts"` | All tests, offline |
-| `node scripts/browser-check.ts` | Plays the page in the installed Chrome, offline, and saves screenshots. Takes about 40 seconds |
+| `node scripts/browser-check.ts` | Plays the page in the installed Chrome, offline, and saves screenshots. Takes about a minute |
 | `node scripts/spike.ts` | Dry run of the kickoff test |
 | `node scripts/speech.ts` | Dry run of the speech test. See `docs/SPEECH_TEST.md` |
 | `node scripts/speech.ts --computer-voices` | Dry run of the computer-voice check. See `docs/COMPUTER_VOICES.md` |
@@ -102,6 +104,9 @@ If a run is killed, `receipts/run.lock` stays behind on purpose. Check that noth
 | `src/core/round.ts` | One round as plain data: lines, readings and states |
 | `src/core/doll.ts` | How she reacts, from her readings alone |
 | `src/core/debrief.ts` | Recognition and facts, kept apart |
+| `src/core/gaze.ts` | Where she looks, from her readings alone |
+| `src/core/selfcheck.ts` | The player's own check and the second try. It never gets her guess |
+| `src/learn/` | The four comparisons, the sums behind their pictures, and the tutorial's captions |
 | `src/core/instructions.ts` | Spots orders to the listener |
 | `src/core/lines.ts` | Tidies any text into a line |
 | `src/core/baseline.ts` | The non-AI comparison (TF-IDF similarity) |

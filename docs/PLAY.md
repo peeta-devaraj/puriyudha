@@ -10,13 +10,26 @@ Open http://127.0.0.1:4180. A small stand-in on this computer answers, under a r
 
 ## One round
 
-1. She draws a card at random. Only the page knows which one.
-2. You describe it without the three forbidden words, in English, Tamil or both. Five lines at most.
-3. After each line she shows how likely each of the 12 concepts is, plus "not enough yet". From 80% she names one.
-4. A guess is never the end. Your next line can change it, and only you finish the round.
-5. The look back shows which line moved her most, and lists the facts of the card as "Not checked".
+**See her change her mind** plays the recorded round first, one press at a time. You choose the line that tells the two ideas apart. Everything she says there is a saved Prism reply, and the banner says so throughout.
 
-**Recognising the topic and getting the facts right are two different things.** She can guess the card from a description that is wrong. Nothing in this version checks facts.
+1. **Read.** Take a random card, or choose one from the steps. She covers her eyes. "Remind me what it means" shows the three approved points, and they go away when you start.
+2. **Explain** without the three forbidden words, in English, Tamil or both. Five lines at most. Each idea is a lamp, and its flame and name grow with her belief. From 80% she names one.
+3. **Discover the mix-up.** When she has another idea in mind, the page asks what is true of yours and not of that one. Four pairs also have a small example to try. A guess is never the end, and only you finish the round.
+4. **Look back.** The wall says what she could tell. Below, you go through the three points: "I explained it", "I missed it" or "I'm not sure". "I explained it" needs one of your lines as proof.
+5. **Explain it again.** The card shows only what you missed or were unsure of. Afterwards both tries stand side by side.
+
+Your marks stay on the steps until you close the page. They are not saved or sent.
+
+**Recognising the topic and getting the facts right are two different things.** She can guess the card from a description that is wrong. The marks are your own, and nothing in this version checks facts.
+
+| What moves | What it comes from |
+|---|---|
+| How far she sways | How spread out her numbers are |
+| Which ideas she glances at | Every idea with at least 10%, weakest first, at most three |
+| How far she turns, how bright the light is | How strongly she believes it |
+| Nodding, or shaking her head first | She names an idea, or names a different one than before |
+
+None of it depends on whether she is right. The pause before each answer in the recorded round is only pacing. With reduced motion she stays still, and the words say it all.
 
 ## Speaking, in English only
 
