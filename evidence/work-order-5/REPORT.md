@@ -31,7 +31,7 @@ Built on 25 December 2026. **Not online, and nothing was sent to Sarvam or Cloud
 |---|---|
 | `phone-consent.png`, `desktop-consent.png` | The question before the first line |
 | `mocked-online-limit-reached.png` | The limit is reached in the middle of a round |
-| `mocked-online-server-down.png` | The server is down, and the recorded round is offered |
+| `mocked-online-server-down.png` | The server is down, and the recorded round still plays |
 
 ## What this doesn't show
 
