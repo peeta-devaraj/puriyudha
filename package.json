@@ -8,7 +8,9 @@
     "node": ">=24"
   },
   "scripts": {
+    "start": "node scripts/serve.ts",
     "test": "node --test \"test/*.test.ts\"",
-    "dry-run": "node scripts/spike.ts"
+    "dry-run": "node scripts/spike.ts",
+    "speech-plan": "node scripts/speech.ts"
   }
 }

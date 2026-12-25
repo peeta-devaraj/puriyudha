@@ -1,0 +1,16 @@
+{
+  "note": "One of the 22 AI-assisted development explanations, made public here so the recorded round can be replayed. The numbers come from the receipt, not from this file.",
+  "card_id": "dynamic_programming",
+  "provenance": "ai-assisted-development",
+  "receipt": "run-1-20261225105059198.json",
+  "request_numbers": [
+    26,
+    27,
+    28
+  ],
+  "lines": [
+    "We break a bigger problem into smaller problems that are easier to handle.",
+    "When the same smaller problem comes up again, we save its answer instead of solving it all over again.",
+    "So we avoid doing the same work repeatedly and can make the solution faster."
+  ]
+}

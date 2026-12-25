@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puriyudha?</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/src/client/app.ts"></script>
+</head>
+<body data-view="loading">
+<p id="banner" class="banner"></p>
+<header><h1>Puriyudha?</h1><p>Did she get it?</p></header>
+<main>
+  <section id="card" class="card" aria-labelledby="card-name" hidden>
+    <p class="label">Your card</p>
+    <h2 id="card-name"></h2>
+    <p class="avoid"><span class="label">Don't say</span> <span id="card-avoid"></span></p>
+  </section>
+
+  <section class="stage" aria-label="The listener">
+    <div id="words-left" class="words"></div>
+    <div class="listener">
+      <p id="bubble" class="bubble"></p>
+      <svg id="doll" class="doll" viewBox="0 0 200 236" role="img" aria-label="A bobblehead doll">
+        <ellipse class="shade" cx="100" cy="226" rx="74" ry="8"/>
+        <g class="body">
+          <path class="red" d="M100 118c-14 0-24 8-28 22-8 30-28 50-36 80h128c-8-30-28-50-36-80-4-14-14-22-28-22z"/>
+          <path class="gold" d="M58 176c26 10 58 10 84 0l5 9c-30 12-64 12-94 0zM41 210c38 9 80 9 118 0l3 10H38z"/>
+          <path class="gold" d="M80 128c10 12 30 12 40 0l4 7c-12 15-36 15-48 0z"/>
+          <path class="arm" d="M73 142c-16 10-20 26-10 32 8 4 20-2 26-8M127 142c16 10 20 26 10 32-8 4-20-2-26-8"/>
+        </g>
+        <g class="head">
+          <path class="hair" d="M100 22c-31 0-47 21-45 49 1 17 8 30 16 36h58c8-6 15-19 16-36 2-28-14-49-45-49z"/>
+          <path class="skin" d="M100 40c-23 0-35 14-35 35 0 25 16 43 35 43s35-18 35-43c0-21-12-35-35-35z"/>
+          <path class="gold" d="M66 52c8-22 60-22 68 0-20-10-48-10-68 0zM100 6l9 17H91z"/>
+          <circle class="gold" cx="62" cy="88" r="6"/><circle class="gold" cx="138" cy="88" r="6"/>
+          <circle class="red" cx="100" cy="60" r="4"/>
+          <path class="line" d="M76 68q9-6 17 0M107 68q8-6 17 0"/>
+          <ellipse class="eye" cx="85" cy="79" rx="7" ry="6"/><ellipse class="eye" cx="115" cy="79" rx="7" ry="6"/>
+          <g class="pupils"><circle cx="85" cy="79" r="3.4"/><circle cx="115" cy="79" r="3.4"/></g>
+          <path class="line" d="M100 82q-4 9 1 10M90 102q10 7 20 0"/>
+          <g class="hands"><ellipse class="skin" cx="61" cy="80" rx="11" ry="15"/><ellipse class="skin" cx="139" cy="80" rx="11" ry="15"/></g>
+        </g>
+      </svg>
+      <p id="not-enough" class="word not-enough"></p>
+    </div>
+    <div id="words-right" class="words"></div>
+  </section>
+
+  <section id="intro" class="intro" hidden>
+    <p class="lead">Explain it to her. She nods only when she can tell what you mean.</p>
+    <p>You get a card and a few words you can't say. She has a list of twelve ideas and can't see which one is yours. She can guess wrong, so keep going.</p>
+    <div class="buttons">
+      <button id="take-card" class="main">Take a card</button>
+      <button id="watch">Watch a recorded round</button>
+    </div>
+    <p class="small">Lines are typed in this version. They go to a small program on this computer and nowhere else.</p>
+  </section>
+
+  <section id="round" class="round" aria-label="Your round" hidden>
+    <div id="state" class="state"><p id="state-name" class="chip"></p><p id="state-text"></p></div>
+    <form id="form" novalidate>
+      <label for="line">Describe your card</label>
+      <div class="entry">
+        <textarea id="line" rows="2" autocomplete="off" aria-describedby="problem left"></textarea>
+        <button class="main" id="tell">Tell her</button>
+      </div>
+    </form>
+    <div id="recorded" class="recorded" hidden>
+      <p class="label">Next recorded line</p>
+      <p id="recorded-line"></p>
+      <button class="main" id="next">Play this line</button>
+    </div>
+    <p id="problem" class="problem"></p>
+    <div class="buttons">
+      <button id="again" hidden>Try again</button>
+      <button id="take-back" hidden>Take it back</button>
+      <button id="finish">Finish the round</button>
+      <button id="reset" class="quiet">Start over</button>
+      <span id="left" class="small"></span>
+    </div>
+    <h3 id="lines-title">Lines so far</h3>
+    <ol id="lines" class="lines" aria-labelledby="lines-title"></ol>
+  </section>
+
+  <section id="debrief" class="debrief" hidden>
+    <h2 id="debrief-title" tabindex="-1">Looking back</h2>
+    <div class="answers">
+      <section aria-labelledby="recognition-title">
+        <h3 id="recognition-title">Could she tell which card it was?</h3>
+        <p id="recognition" class="lead"></p>
+        <ol id="debrief-lines" class="lines"></ol>
+        <p class="small">This shows which of twelve ideas your words pointed to. It doesn't show that you understand it, that what you said is true, or how good your English is.</p>
+      </section>
+      <section aria-labelledby="facts-title">
+        <h3 id="facts-title">Were the facts right?</h3>
+        <p class="lead">Not checked.</p>
+        <p id="facts-why"></p>
+        <ul id="facts" class="facts"></ul>
+        <p><a id="source" target="_blank" rel="noreferrer noopener">Read about it and check for yourself</a></p>
+      </section>
+    </div>
+    <div class="buttons">
+      <button id="same-card" class="main"></button>
+      <button id="new-card">Take a new card</button>
+      <button id="home" class="quiet">Back to the start</button>
+    </div>
+  </section>
+
+  <details id="numbers" class="numbers" hidden>
+    <summary>Her exact numbers</summary>
+    <p class="small" id="numbers-note"></p>
+    <table><thead><tr><th scope="col">Option</th><th scope="col">Probability</th></tr></thead><tbody id="numbers-rows"></tbody></table>
+  </details>
+</main>
+<footer><p class="small">The doll is an original drawing, inspired by the bobblehead dolls of Thanjavur.</p></footer>
+<p id="live" class="unseen" role="status" aria-live="polite"></p>
+</body>
+</html>
