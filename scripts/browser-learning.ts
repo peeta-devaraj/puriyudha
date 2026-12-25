@@ -214,7 +214,8 @@ export async function learning(part: "loop" | "tutorial", { look, until, press, 
   await click("same-card");
   check("tutorial: it can be watched again from the start", (await view()) === "round" && (await texts("#lines li")).length === 0 && (await focused()) === "next" && (await text("caption")).startsWith("The card says"), await focused());
   await click("reset");
-  check("tutorial: it leaves no marks on the steps and asked nobody anything", (await texts("#steps .unseen")).every((t) => t === "Not played yet") && heard.length === quiet[0] && requests.length === quiet[1], [await texts("#steps .unseen"), heard.length - quiet[0], requests.slice(quiet[1]).map((r) => r.url)]);
+  // Chrome fetches the icon for the tab when it finds the time. That asks nobody anything.
+  check("tutorial: it leaves no marks on the steps and asked nobody anything", (await texts("#steps .unseen")).every((t) => t === "Not played yet") && heard.length === quiet[0] && requests.slice(quiet[1]).every((r) => new URL(r.url).pathname === "/icon.svg"), [await texts("#steps .unseen"), heard.length - quiet[0], requests.slice(quiet[1]).map((r) => r.url)]);
 
   // She can't know which card it is: the same line gets the same doll, right or wrong
   const dolls: string[] = [];
