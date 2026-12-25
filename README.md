@@ -9,10 +9,11 @@ You explain a concept without naming it. A listener holds a probability for ever
 | Part | State |
 |---|---|
 | Kickoff test of Sarvam Prism | Run 1 done on 25 December 2026: 47 of 47 answered, all six marks passed. The explanations were AI-assisted, so this shows the pipeline works and nothing about learning |
-| Typed round in the browser | Works offline with a stand-in under a TEST DATA banner. **It does not call Sarvam yet** |
+| Typed round in the browser, English, Tamil or both | A complete round works offline, with a stand-in under a TEST DATA banner. The server part that asks Sarvam Prism is built and was tested against a pretend Sarvam. **It has never been run live** |
+| Speaking a line, English only | Optional and experimental. You check the words before she gets them. No person's voice has been tested with it |
 | Recorded round | Real Prism replies from Run 1, labelled as recorded |
-| Speech test | Prepared and tested against a pretend Sarvam. Nothing sent, and no recordings exist |
-| Computer-voice check | A separate technical check with computer-made clips, run once. It works and is fast. English kept its meaning in 8 of 8 transcripts, Tamil-English in 7 of 8 in each mode. It says nothing about how well people are understood. See `docs/COMPUTER_VOICES_RESULTS.md` |
+| Speech test with people | Prepared, never run. No recordings exist |
+| Computer-voice check | A separate technical check with computer-made clips, run once and closed. It works and is fast. English kept its meaning in 8 of 8 transcripts, Tamil-English in 7 of 8 in each mode. It says nothing about how well people are understood. See `docs/COMPUTER_VOICES_RESULTS.md` |
 | Fact checking | Not built. The key points are approved as content, but nothing grades with them, so every fact says "Not checked" |
 
 A guess means that the words pointed to one option on a list. It does not show human-like understanding, true facts or language ability.
@@ -25,12 +26,12 @@ You need Node 24 or newer. There is nothing to install.
 npm start
 ```
 
-Then open http://127.0.0.1:4180. Only this computer can reach it.
+Then open http://127.0.0.1:4180. Only this computer can reach it. It plays offline and reads no key. `docs/PLAY.md` explains a round, the microphone, and what live play would need.
 
 | Command | What it does |
 |---|---|
 | `node --test "test/*.test.ts"` | All tests, offline |
-| `node scripts/browser-check.ts` | Plays the page in the installed Chrome and saves screenshots |
+| `node scripts/browser-check.ts` | Plays the page in the installed Chrome, offline, and saves screenshots. Takes about 40 seconds |
 | `node scripts/spike.ts` | Dry run of the kickoff test |
 | `node scripts/speech.ts` | Dry run of the speech test. See `docs/SPEECH_TEST.md` |
 | `node scripts/speech.ts --computer-voices` | Dry run of the computer-voice check. See `docs/COMPUTER_VOICES.md` |
@@ -45,7 +46,7 @@ Only `src/core/guard.ts` may be told which card is secret. The function that bui
 
 ## Limits of the kickoff test
 
-The speech test has its own ledger and its own limits: 60 attempts and ₹5. So does the computer-voice check: 60 attempts and ₹3.
+The speech test has its own ledger and its own limits: 60 attempts and ₹5. So does the computer-voice check: 60 attempts and ₹3. Live play has a third, with at most 300 attempts and ₹10. See `docs/PLAY.md`.
 
 | | One run | Both runs together |
 |---|---|---|
@@ -104,7 +105,12 @@ If a run is killed, `receipts/run.lock` stays behind on purpose. Check that noth
 | `src/core/baseline.ts` | The non-AI comparison (TF-IDF similarity) |
 | `src/sarvam/prism.ts` | Builds the request, checks the reply, sends it |
 | `src/sarvam/transport.ts` | Deadline, retry rule and safe errors, shared with Saaras |
-| `src/web/` | The local server, the offline stand-in and the recorded round |
+| `src/core/voice.ts`, `src/core/sound.ts` | The steps of speaking one line, and the sound file that is sent |
+| `src/web/handler.ts` | Answers the page: what she believes, and what was said |
+| `src/web/budget.ts` | The spending record of live play |
+| `src/web/gate.ts` | The conditions for live play |
+| `src/web/limiter.ts` | How often one player may ask |
+| `src/web/` | Also the local server, the offline stand-in and the recorded round |
 | `src/client/`, `public/` | The page |
 | `src/speech/` | The speech test |
 | `src/runner/chain.ts` | The hash-chained file under both ledgers |
