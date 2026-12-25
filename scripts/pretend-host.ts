@@ -26,12 +26,13 @@ export function pretendHost(origin: string, deck: readonly Card[], settings: Onl
     reports: [] as string[],
     afterwards: [] as Promise<unknown>[], // what the host was asked to finish
     brokenDisk: false,
+    writesLeft: Infinity, // before the disk breaks
   };
   const storage = {
     kv: {
       get: (key: string) => structuredClone(saved.get(key)),
       put: (key: string, value: unknown) => {
-        if (world.brokenDisk) throw new Error("The disk is full");
+        if (world.brokenDisk || world.writesLeft-- <= 0) throw new Error("The disk is full");
         saved.set(key, structuredClone(value));
       },
     },
@@ -76,7 +77,7 @@ export function pretendHost(origin: string, deck: readonly Card[], settings: Onl
     world.headers.push(init.headers as Record<string, string>);
     return behave(String(init.body), world.sent.length);
   }) as unknown as typeof fetch;
-  const site = createSite({ deck, fetchImpl, report: (problem) => void world.reports.push(problem), sleep: async () => {}, now: () => Date.now() });
+  const site = createSite({ deck, fetchImpl, report: (problem) => void world.reports.push(problem), sleep: () => new Promise((done) => setImmediate(done)), now: () => Date.now() });
   const call = (request: Request) => site(request, { ...world.env, COUNTER }, { waitUntil: (work) => void world.afterwards.push(work) });
 
   return Object.assign(world, {

@@ -11,8 +11,9 @@ export type Budget = {
   settle: (reservation: number, inputTokens: number) => Promise<void>; // what it really used
   keep: (reservation: number, because: KeptBecause) => Promise<void>; // use unknown: the full reservation counts
   isOpen: () => Promise<boolean>; // whether one more typed line of any size would fit
-  // Sarvam refused the key or the account. Only needed where a restart doesn't end the server's memory.
-  stop?: () => Promise<void>;
+  // The same as keep, and closes play for good in the same step: Sarvam refused the key or
+  // the account. Only needed where the server doesn't remember it by itself.
+  refuse?: (reservation: number) => Promise<void>;
 };
 // Offline nothing is spent, so nothing is counted.
 export const NOTHING_TO_SPEND: Budget = { reserve: async () => 0, settle: async () => {}, keep: async () => {}, isOpen: async () => true };

@@ -29,7 +29,7 @@ const FAILURES: Record<FailureKind, string> = {
   timeout: "She took too long to answer. Your line is still here, and nothing was scored.",
   unreachable: "She couldn't be reached. Your line is still here, and nothing was scored.",
   bad_reply: "Her answer made no sense, so it was thrown away. Your line is still here, and nothing was scored.",
-  busy: "Too many questions at once. Wait a few seconds and try again. Your line is still here, and nothing was scored.",
+  busy: "She is busy right now. Others may be asking too, perhaps on your network. Wait a few seconds and try again. Your line is still here, and nothing was scored.",
   used_up: "The spending limit for this game is used up, so she can't answer any more. Nothing was scored for your last line. You can still finish the round.",
   closed: "Live play is closed, so she can't answer any more. Nothing was scored for your last line. You can still finish the round.",
 };

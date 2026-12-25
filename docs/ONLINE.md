@@ -30,8 +30,11 @@ The rules for answering are the ones used on this computer (`src/web/answers.ts`
 | Money in total | What you approve, at most ₹10 | `APPROVED_ONLINE_BUDGET_INR` |
 | Requests in total, retries included | What you approve, at most 3,000 | `APPROVED_ONLINE_ATTEMPTS` |
 | Requests in a day, by the clock in India | What you approve | `APPROVED_ONLINE_ATTEMPTS_PER_DAY` |
+| Requests at the same moment, everybody together | 1. Others wait their turn for up to 5 seconds, then hear that she is busy | `src/online/counter.ts` |
 | Requests in a minute, everybody together | 30 | `src/settings.ts` |
-| One visitor | 2 at once, 20 a minute, 120 an hour | `src/settings.ts` |
+| One address | 20 a minute, 120 an hour | `src/settings.ts` |
+
+**One address is not one person.** Everybody on a campus or office network may share one, and then they share its 20 a minute. Whoever is over the limit hears that she is busy and can try again a little later, or watch the recorded round.
 
 The totals count over every opening and never go back to zero. This record is separate from the one on this computer, so its limits come on top of those.
 
@@ -45,8 +48,11 @@ The totals count over every opening and never go back to zero. This record is se
 | A total is reached | You approve a higher total |
 | Sarvam refuses the key, or there is no credit | You give a new `ONLINE_OPENING` |
 | A reply cost more than was set aside for it | You give a new `ONLINE_OPENING` |
-| A request has had no outcome for 30 seconds | You give a new `ONLINE_OPENING`, or the outcome arrives after all. The full amount stays counted |
+| The outcome of a request couldn't be recorded the normal way | You give a new `ONLINE_OPENING`. It is recorded with the higher of the two amounts, what it cost or what was set aside |
+| Not even that got through, and 30 seconds have passed | You give a new `ONLINE_OPENING`, or the outcome arrives after all. The full amount stays counted |
 | The spending record can't be reached or read | It works again. Nothing is sent without it |
+
+**While the outcome of a request is missing, nobody else's is sent.** So whatever goes wrong, at most one cost is unknown. A refused key and the closing are recorded in the same step, so one can't be there without the other.
 
 Before you reopen it, compare the usage in your Sarvam account with what you approved. The recorded round goes on in every case.
 

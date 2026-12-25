@@ -1,16 +1,42 @@
 # Work Order 5: the online version
 
-Built on 25 December 2026. **Not online, and nothing was sent to Sarvam or Cloudflare.** Every answer in these checks and pictures is pretended.
+Built on 25 December 2026, and corrected the same day after Dot's review. **Not online, and nothing was sent to Sarvam or Cloudflare.** Every answer in these checks and pictures is pretended.
 
 | Check | Result |
 |---|---|
-| Tests | 773 of 773 (726 before, 47 new) |
-| Chrome, seven parts side by side | 290 of 290 (263 before, 27 new) |
-| Faults planted in throwaway copies | 33 of 34 noticed |
+| Tests | TESTS of TESTS (726 before this work order) |
+| Chrome, seven parts side by side | CHROME of CHROME in one run (263 before) |
+| Faults planted in throwaway copies | 60 of 61 noticed |
+| Dot's own fault script against the new code | One request sent in each case |
 
-`browser-check.json` lists all 290.
+`browser-check.json` lists all CHROME.
 
-**The fault that wasn't noticed** removes one of two locks: the Worker's own check for an approval. The counter has the same check, so still nothing was sent.
+**The fault that wasn't noticed** removes one of two locks: the Worker's own check for an approval. The counter has the same check, so still nothing was sent. Three others were missed at first. Tests were added, and the three were planted again.
+
+## Corrected after Dot's review
+
+**Part one, before anything goes online**
+
+| Dot's finding | Now |
+|---|---|
+| The closed page said "LIVE. Sarvam Prism is guessing", also with the server down or hanging | "RECORDED DEMO ONLY. Live play is closed." No text says that lines are sent. If live play closes in the middle of a round, the strip says so |
+| An error reply with `open: true` in it opened live play | Only a proper reply does |
+| The first screen could wait four seconds for the server | The recorded round is there at once. Live play is offered later, if it is open |
+| "This game doesn't keep your lines" and "for up to an hour" said too much | The page says what stays in the tab and how addresses are counted |
+| `main` is older than this work, and every push would have gone online | The site follows its own branch `online`, which moves only to a commit the owner approved. `inventory.txt` lists its files |
+
+**Part two, before live play could ever open**
+
+| Dot's finding | Now |
+|---|---|
+| A reservation number that was used before was let through again | Refused, whatever became of the first one |
+| A refused key could be recorded without closing live play | One step. Both are on record or neither is |
+| After a cost that couldn't be recorded, others could still send for up to 30 seconds | One request at a time for everybody. The next one goes out only when the last outcome is on record. If the outcome can't be recorded the normal way, live play closes at once, with the known cost on record |
+| A request of 1 MB was read to its end before it was refused | Reading stops at 8,000 bytes |
+
+Found on the way: while closed, the server answered 503 instead of 404 to addresses that don't exist. Fixed.
+
+**What it costs:** players now wait for each other. A visitor waits up to 5 seconds for a turn and then hears that she is busy. And a connection that fails several times in a row closes live play for everybody until the owner has looked.
 
 ## What was checked
 
@@ -29,6 +55,7 @@ Built on 25 December 2026. **Not online, and nothing was sent to Sarvam or Cloud
 
 | File | Shows |
 |---|---|
+| `phone-closed-demo.png`, `desktop-closed-demo.png` | The first screen as it would go online first, with live play closed |
 | `phone-consent.png`, `desktop-consent.png` | The question before the first line |
 | `mocked-online-limit-reached.png` | The limit is reached in the middle of a round |
 | `mocked-online-server-down.png` | The server is down, and the recorded round still plays |
@@ -36,5 +63,5 @@ Built on 25 December 2026. **Not online, and nothing was sent to Sarvam or Cloud
 ## What this doesn't show
 
 - **How it behaves on Cloudflare.** The Worker and the counter are the real code, but the host around them is a stand-in of about 90 lines, `scripts/pretend-host.ts`. The first real run is step 1 in `docs/ONLINE.md`.
-- Whether 120 requests an hour is right for a class behind one address.
+- Whether 20 requests a minute are enough for a class behind one address, and how long players wait for each other with real replies.
 - Anything about how well she guesses, or whether people learn from it.
