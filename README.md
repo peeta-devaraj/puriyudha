@@ -13,7 +13,7 @@ You explain a concept without naming it. A listener holds a probability for ever
 | Recorded round | Real Prism replies from Run 1, labelled as recorded |
 | Speech test | Prepared and tested against a pretend Sarvam. Nothing sent, and no recordings exist |
 | Computer-voice check | A separate technical check with computer-made clips. Ready, nothing sent. It says nothing about how well people are understood |
-| Fact checking | Not built. The key points are a draft waiting for approval, so every fact says "Not checked" |
+| Fact checking | Not built. The key points are approved as content, but nothing grades with them, so every fact says "Not checked" |
 
 A guess means that the words pointed to one option on a list. It does not show human-like understanding, true facts or language ability.
 

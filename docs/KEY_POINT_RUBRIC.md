@@ -1,6 +1,6 @@
-# Key point rubric: draft 2, waiting for the owner
+# Key point rubric: content approved, grading off
 
-**Status: not approved.** Claude (AI) drafted this on 25 December 2026, and corrected it the same day after Dot's review. All 36 points have `key_points_approved: false` in `src/decks/cs-ml.json`, and the page shows every fact as "Not checked" until the owner approves them. Approving the rubric does not build a checker. That is a later step.
+**Status: the owner approved the content on 25 December 2026. Nothing grades with it.** Claude (AI) drafted it and corrected it after Dot's review. All 36 points now have `key_points_approved: true` in `src/decks/cs-ml.json`. No checker exists, and the page still shows every fact as "Not checked". Grading stays off until a checker has been qualified independently.
 
 ## What this is for
 
@@ -12,16 +12,16 @@ She can recognise a card from an explanation that is false. "It scores badly on 
 | **Contradicted** | A line says the opposite. The line must be shown |
 | **Not said** | Nothing about it. This is a missing detail, not a mistake |
 | **Not sure** | Unclear, or the check failed. Never counted as right or wrong |
-| **Not checked** | The point isn't approved, or no check was run. **The only label in use today** |
+| **Not checked** | No check was run. **The only label in use today** |
 
 - Lines she never heard (a forbidden word, or an order to her) are not evidence for anything.
 - No label ever comes from her guess or its probability.
 - Three points don't cover a topic. A false claim about something else stays "not checked".
 - Every point can be made without the card's forbidden words.
 
-## Decisions for you
+## Decisions made
 
-**1. Three points need a second source,** because the page linked from the card does not support them. Dot recommends accepting all three, with the stronger sources below.
+**1. Three points have a second source,** because the page linked from the card does not support them.
 
 | Card | Point | Problem | Second source |
 |---|---|---|---|
@@ -40,6 +40,14 @@ She can recognise a card from an explanation that is false. "It scores badly on 
 | Loop | The same block of code runs more than once | The same block of code can repeat, though it may also run once or not at all |
 
 The other sources are Wikipedia pages. Everything was read as plain text on 25 December 2026. That is good enough for checking a definition, but these are not textbooks. "Source says" is a paraphrase.
+
+## Approval record
+
+| Date | Who | Decision |
+|---|---|---|
+| 25 December 2026 | Owner | "I approve the revised key-point rubric as content, but do not enable factual grading until independently qualified." |
+
+A change to any point needs a new approval.
 
 ## The cards
 
@@ -164,7 +172,3 @@ Source: [Linked list](https://en.wikipedia.org/wiki/Linked_list), revision 13915
 | Each item holds a reference to the next item | Each clue tells you where the next clue is | The items know nothing about each other | Introduction: each element holds data and a link to the next |
 | Items do not have to sit side by side in memory | The clues can be hidden all over town | They must sit in one unbroken row | Introduction: the order is not given by where items are in memory |
 | Reaching an item in the middle means walking there from the start | To reach the tenth clue you follow the nine before it | You can jump straight to any item | Introduction: access time grows with the length of the list |
-
-## How to approve
-
-Reply with "Approve the rubric", or list what to change by card and point. That accepts the three second sources and the five new wordings, unless you say otherwise. Claude then sets `key_points_approved` for those cards and records your decision here. Nothing is approved by silence.

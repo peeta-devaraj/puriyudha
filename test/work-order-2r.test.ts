@@ -103,10 +103,10 @@ test("before anything was sent, a recording may still be replaced", async () => 
   assert.deepEqual([exitCode, calls.length], [0, 36]);
 });
 
-test("approving the key points between two stages stops nothing", async () => {
+test("a change of mind about the key points between two stages stops nothing", async () => {
   const project = speechProject();
   await startSpeech(project, HEAR);
-  writeFileSync(project.paths.deck, JSON.stringify(deck.map((c) => ({ ...c, key_points_approved: true }))));
+  writeFileSync(project.paths.deck, JSON.stringify(deck.map((c) => ({ ...c, key_points_approved: !c.key_points_approved }))));
   assert.equal((await startSpeech(project, CORRECTED)).exitCode, 0);
 });
 

@@ -207,10 +207,10 @@ test("the replayed lines pass the same guard as typed ones", () => {
 
 // ---- The rubric ----
 
-test("the rubric covers every key point, and nothing is approved yet", () => {
+test("the rubric covers every key point, and the owner approved the content", () => {
   const cards = readFileSync(join(PROJECT, "docs", "KEY_POINT_RUBRIC.md"), "utf8").split("## The cards")[1];
   for (const c of deck) {
-    assert.equal(c.key_points_approved, false, c.id);
+    assert.equal(c.key_points_approved, true, c.id);
     const part = cards.split(`(\`${c.id}\`)`)[1].split("\n### ")[0];
     assert.ok(part.includes(c.source_url), c.id);
     const rows = part.split("\n").filter((l) => l.startsWith("| ") && !l.startsWith("| Key")).map((l) => l.split("|").map((s) => s.trim()));

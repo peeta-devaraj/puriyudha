@@ -14,7 +14,7 @@
     ],
     "source_url": "https://en.wikipedia.org/wiki/Overfitting",
     "description_approved": true,
-    "key_points_approved": false
+    "key_points_approved": true
   },
   {
     "id": "underfitting",
@@ -31,7 +31,7 @@
     ],
     "source_url": "https://en.wikipedia.org/wiki/Overfitting",
     "description_approved": true,
-    "key_points_approved": false
+    "key_points_approved": true
   },
   {
     "id": "data_leakage",
@@ -48,7 +48,7 @@
     ],
     "source_url": "https://en.wikipedia.org/wiki/Leakage_(machine_learning)",
     "description_approved": true,
-    "key_points_approved": false
+    "key_points_approved": true
   },
   {
     "id": "precision",
@@ -65,7 +65,7 @@
     ],
     "source_url": "https://en.wikipedia.org/wiki/Precision_and_recall",
     "description_approved": true,
-    "key_points_approved": false
+    "key_points_approved": true
   },
   {
     "id": "recall",
@@ -82,7 +82,7 @@
     ],
     "source_url": "https://en.wikipedia.org/wiki/Precision_and_recall",
     "description_approved": true,
-    "key_points_approved": false
+    "key_points_approved": true
   },
   {
     "id": "accuracy",
@@ -99,7 +99,7 @@
     ],
     "source_url": "https://en.wikipedia.org/wiki/Accuracy_and_precision",
     "description_approved": true,
-    "key_points_approved": false
+    "key_points_approved": true
   },
   {
     "id": "recursion",
@@ -116,7 +116,7 @@
     ],
     "source_url": "https://en.wikipedia.org/wiki/Recursion_(computer_science)",
     "description_approved": true,
-    "key_points_approved": false
+    "key_points_approved": true
   },
   {
     "id": "loop",
@@ -133,7 +133,7 @@
     ],
     "source_url": "https://en.wikipedia.org/wiki/Control_flow",
     "description_approved": true,
-    "key_points_approved": false
+    "key_points_approved": true
   },
   {
     "id": "dynamic_programming",
@@ -150,7 +150,7 @@
     ],
     "source_url": "https://en.wikipedia.org/wiki/Dynamic_programming",
     "description_approved": true,
-    "key_points_approved": false
+    "key_points_approved": true
   },
   {
     "id": "stack",
@@ -167,7 +167,7 @@
     ],
     "source_url": "https://en.wikipedia.org/wiki/Stack_(abstract_data_type)",
     "description_approved": true,
-    "key_points_approved": false
+    "key_points_approved": true
   },
   {
     "id": "queue",
@@ -184,7 +184,7 @@
     ],
     "source_url": "https://en.wikipedia.org/wiki/Queue_(abstract_data_type)",
     "description_approved": true,
-    "key_points_approved": false
+    "key_points_approved": true
   },
   {
     "id": "linked_list",
@@ -201,6 +201,6 @@
     ],
     "source_url": "https://en.wikipedia.org/wiki/Linked_list",
     "description_approved": true,
-    "key_points_approved": false
+    "key_points_approved": true
   }
 ]
