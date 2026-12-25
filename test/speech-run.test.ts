@@ -124,6 +124,16 @@ test("running a stage again pays only for what is missing", async () => {
   assert.equal(summariseSpeech(project.paths.ledger).attempts, 37); // 24 and 11, then 1 and 1
 });
 
+test("every transcript is saved before the next clip is sent", async () => {
+  const project = speechProject();
+  const saved: number[] = [];
+  await startSpeech(project, HEAR, (call, n) => {
+    saved.push(existsSync(project.paths.store) ? readJson(project.paths.store).heard.length : 0);
+    return hearWell(call, n);
+  });
+  assert.deepEqual(saved, Array.from({ length: 24 }, (_, i) => i));
+});
+
 test("the approved amount stops the stage part-way", async () => {
   const project = speechProject();
   project.env.APPROVED_SPEECH_BUDGET_INR = "0.05"; // two clips of 2 s cost ₹0.0409
@@ -205,6 +215,7 @@ test("silence is a miss, and the name of the card is never sent on", async () =>
   for (const call of decides) assert.equal(names.test(call.lines.join(" ")), false);
   const rows = receiptOf(project).results.takes.filter((t: { language: string }) => t.language === "en");
   assert.deepEqual(rows.map((r: { as_heard: { dropped_clips: number; silent_clips: number; outcome: string } }) => [r.as_heard.dropped_clips, r.as_heard.silent_clips, r.as_heard.outcome]), [[1, 0, "right_locked"], [1, 0, "right_locked"], [1, 0, "right_locked"], [0, 2, "nothing_to_send"]]);
+  assert.equal(rows[3].as_heard.right_first, false); // a miss, not an unknown
 });
 
 test("a reply that used more than was reserved stops everything", async () => {

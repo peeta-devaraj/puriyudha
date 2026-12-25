@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { appendFileSync, existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -88,6 +89,12 @@ test("a name that only the translator used is masked, for any card in the deck",
   assert.equal(maskNames("this is Recursion, not a linked  list", "function thannaiye koopidum", deck), "this is [term], not a [term]");
   assert.equal(maskNames("a queue is a line", "queue oru line maadhiri", deck), "a queue is a line");
   assert.equal(maskNames("nothing to hide", "edhuvum illa", deck), "nothing to hide");
+});
+
+test("the mask is applied to a translation, judged by what the speaker said", () => {
+  const take = { concept: "recursion", language: "ta-en", mode: "translate" } as const;
+  assert.deepEqual(linesOfTake(take, ["that is recursion, not a loop"], ["loop illa, adhe velai"], deck).lines, ["that is [term], not a loop"]);
+  assert.deepEqual(linesOfTake({ ...take, mode: "codemix" }, ["loop illa"], ["loop illa"], deck).lines, ["loop illa"]);
 });
 
 test("a speaker who says the name is not sent, and is told apart from silence", () => {
@@ -180,6 +187,14 @@ test("a changed or lost speech ledger is not trusted", () => {
   writeFileSync(join(path, "..", "speech-hear-20261225120000000.json"), "{}");
   assert.throws(() => summariseSpeech(path), /it is missing/);
   assert.equal(existsSync(path), false);
+});
+
+test("a line with a good hash but the wrong number is not trusted", () => {
+  const path = newLedger();
+  const [first] = readFileSync(path, "utf8").split("\n");
+  const prev = createHash("sha256").update(first).digest("hex");
+  appendFileSync(path, `${JSON.stringify({ seq: 3, at: "x", type: "stage_end", stage: "hear", status: "complete", prev })}\n`);
+  assert.throws(() => summariseSpeech(path), /line 2 was changed, moved or follows a missing line/);
 });
 
 // ---- Gate ----
