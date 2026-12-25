@@ -1,0 +1,145 @@
+{
+  "date": "2026-12-25",
+  "source": "ai-assisted-development",
+  "note": "Lines by Claude, who could see the card. Replies as the page received them from the local server.",
+  "rounds": [
+    {
+      "language": "English",
+      "card": "recall",
+      "lines": [
+        {
+          "line": "I drop a box of 20 pins on the carpet. I pick up 15 of them, and 5 are still hiding in there.",
+          "page": "Recall 69.3%",
+          "said": "Maybe Recall? I'm not sure enough to say.",
+          "browser_ms": 866,
+          "reply": {
+            "accuracy": 0.06327518820762634,
+            "data_leakage": 0.006630066782236099,
+            "dynamic_programming": 0.00287352642044425,
+            "linked_list": 0.013352800160646439,
+            "loop": 0.034750595688819885,
+            "not_enough_yet": 0.011908073909580708,
+            "overfitting": 0.004603562876582146,
+            "precision": 0.14297300577163696,
+            "queue": 0.005321497097611427,
+            "recall": 0.693800687789917,
+            "recursion": 0.0075761363841593266,
+            "stack": 0.008357849903404713,
+            "underfitting": 0.004576999228447676
+          }
+        },
+        {
+          "line": "The question is: out of everything that was really there to get, how much did I actually catch?",
+          "page": "Recall 88.7%",
+          "said": "Is it Recall?",
+          "browser_ms": 171,
+          "reply": {
+            "accuracy": 0.033339135348796844,
+            "data_leakage": 0.0024070218205451965,
+            "dynamic_programming": 0.0020941304974257946,
+            "linked_list": 0.0020784682128578424,
+            "loop": 0.002204665681347251,
+            "not_enough_yet": 0.0033478413242846727,
+            "overfitting": 0.0026902712415903807,
+            "precision": 0.05502987653017044,
+            "queue": 0.002113616792485118,
+            "recall": 0.8874193429946899,
+            "recursion": 0.002386723877862096,
+            "stack": 0.002163937781006098,
+            "underfitting": 0.0027249755803495646
+          }
+        },
+        {
+          "line": "It doesn't matter if I also picked up some fluff by mistake. Only the pins I left behind bring this number down.",
+          "page": "Recall 95.6%",
+          "said": "I still think it's Recall.",
+          "browser_ms": 180,
+          "reply": {
+            "accuracy": 0.011334574781358242,
+            "data_leakage": 0.0024189844261854887,
+            "dynamic_programming": 0.0025141946971416473,
+            "linked_list": 0.002615266712382436,
+            "loop": 0.002729673869907856,
+            "not_enough_yet": 0.0027271760627627373,
+            "overfitting": 0.0023287294898182154,
+            "precision": 0.006939054466784,
+            "queue": 0.0025081788189709187,
+            "recall": 0.9563556909561157,
+            "recursion": 0.002751125255599618,
+            "stack": 0.002367640845477581,
+            "underfitting": 0.0024097375571727753
+          }
+        }
+      ]
+    },
+    {
+      "language": "Tamil-English",
+      "card": "dynamic_programming",
+      "lines": [
+        {
+          "line": "Exam hall-ல 17 × 23 ஒரு தடவை போட்டு answer-ஐ margin-ல எழுதி வெச்சேன். அடுத்த question-லயும் அதே sum வந்துச்சு. மறுபடி போடல, margin-ஐ பார்த்தேன்.",
+          "page": "Dynamic programming 91.0%",
+          "said": "Is it Dynamic programming?",
+          "browser_ms": 159,
+          "reply": {
+            "accuracy": 0.005930772051215172,
+            "data_leakage": 0.005790955387055874,
+            "dynamic_programming": 0.9108793139457703,
+            "linked_list": 0.009050249122083187,
+            "loop": 0.007353675551712513,
+            "not_enough_yet": 0.015131880529224873,
+            "overfitting": 0.009455427527427673,
+            "precision": 0.0041165342554450035,
+            "queue": 0.00591055816039443,
+            "recall": 0.004775554873049259,
+            "recursion": 0.007163270376622677,
+            "stack": 0.009993437677621841,
+            "underfitting": 0.004448454827070236
+          }
+        },
+        {
+          "line": "ஒரு பெரிய problem-ஐ சின்ன சின்ன pieces-ஆ பிரிச்சு, ஒவ்வொரு piece-ஐயும் ஒரே ஒரு தடவை மட்டும் solve பண்ணுவேன்.",
+          "page": "Dynamic programming 94.4%",
+          "said": "I still think it's Dynamic programming.",
+          "browser_ms": 207,
+          "reply": {
+            "accuracy": 0.00421257084235549,
+            "data_leakage": 0.004798956215381622,
+            "dynamic_programming": 0.9442405104637146,
+            "linked_list": 0.004602101631462574,
+            "loop": 0.004534002859145403,
+            "not_enough_yet": 0.005366626661270857,
+            "overfitting": 0.0045106797479093075,
+            "precision": 0.004588569048792124,
+            "queue": 0.004966122098267078,
+            "recall": 0.0039152405224740505,
+            "recursion": 0.004956583026796579,
+            "stack": 0.004478719551116228,
+            "underfitting": 0.0048293680883944035
+          }
+        },
+        {
+          "line": "சும்மா தன்னையே திரும்ப திரும்ப கூப்பிட்டா, அதே piece-ஐ பல தடவை செய்யணும். இங்க பழைய answer-ஐ reuse பண்றதால time மிச்சம்.",
+          "page": "Dynamic programming 93.6%",
+          "said": "I still think it's Dynamic programming.",
+          "browser_ms": 180,
+          "reply": {
+            "accuracy": 0.0052877627313137054,
+            "data_leakage": 0.005415801890194416,
+            "dynamic_programming": 0.9367605447769165,
+            "linked_list": 0.00478731095790863,
+            "loop": 0.004920320585370064,
+            "not_enough_yet": 0.00558226415887475,
+            "overfitting": 0.005279378034174442,
+            "precision": 0.005518912337720394,
+            "queue": 0.0053497664630413055,
+            "recall": 0.00527583435177803,
+            "recursion": 0.005316564347594976,
+            "stack": 0.00479052634909749,
+            "underfitting": 0.0057151662185788155
+          }
+        }
+      ]
+    }
+  ]
+}

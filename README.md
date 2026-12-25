@@ -9,7 +9,7 @@ You explain a concept without naming it. A listener holds a probability for ever
 | Part | State |
 |---|---|
 | Kickoff test of Sarvam Prism | Run 1 done on 25 December 2026: 47 of 47 answered, all six marks passed. The explanations were AI-assisted, so this shows the pipeline works and nothing about learning |
-| Typed round in the browser, English, Tamil or both | A complete round works offline, with a stand-in under a TEST DATA banner. The server part that asks Sarvam Prism is built and was tested against a pretend Sarvam. **It has never been run live** |
+| Typed round in the browser, English, Tamil or both | A complete round works offline, with a stand-in under a TEST DATA banner. **Two short rounds also ran live with Sarvam Prism on 25 December 2026,** one in English and one in Tamil-English, with lines written by Claude: `evidence/live-trial-1/REPORT.md` |
 | Speaking a line, English only | Optional and experimental. You check the words before she gets them. No person's voice has been tested with it |
 | Recorded round | Real Prism replies from Run 1, labelled as recorded |
 | Speech test with people | Prepared, never run. No recordings exist |

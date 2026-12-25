@@ -28,7 +28,7 @@ No person's voice has been tested with it. The computer-voice check used 16 made
 
 ## Live, only after a new approval
 
-**This has never been run.** Every test used a pretend Sarvam. It needs its own approval, and nothing approved earlier covers it.
+**It ran once, on 25 December 2026:** 6 typed requests, see `evidence/live-trial-1/REPORT.md`. That approval is used up. Every further run needs its own, and it has to name the new total.
 
 It starts only if all of these hold. If one is missing, it stops and says which. It never switches to test data by itself.
 
