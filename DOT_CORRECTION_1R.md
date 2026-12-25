@@ -1,10 +1,12 @@
 # Correction receipt for Dot: Work Order 1R
 
-**Code to verify:** commit `4e0281716841f93f1b40648c092fe2d03816c347` on local branch `main`. Only this file and a notice in `DOT_HANDOFF.md` come after it. There is no remote and nothing was pushed.
+**Code to verify:** commit `eeb3484723e40804c579b8a35d7ac1962d1414f9` on local branch `main`. Only an update of this file comes after it. There is no remote and nothing was pushed.
 
-**Claim:** the three corrections are in and tested offline. The deck, the pass marks, the threshold and all 47 request bodies are the same as in `f2963cf`.
+**Update, 25 December:** the corrections themselves end at `4e02817`. Since then the owner has approved all 12 descriptions, which changed 12 flags and no wording. The owner also chose the AI-assisted worksheet for Run 1. It is in the live file of the original folder, labelled `ai-assisted-development`, with input SHA-256 `e9cae8ac1136b316aefbd2cffc3773efac51b21f79ccade928645ce4507190a9`. Git ignores that file, so a clone does not have it.
 
-**Not claimed:** anything about how well Prism works. No request was sent, no key was read, and `fixtures/owner-explanations.json` still does not exist.
+**Claim:** the three corrections are in and tested offline. The deck's wording, the pass marks, the threshold and all 47 request bodies are the same as in `f2963cf`.
+
+**Not claimed:** anything about how well Prism works. No request was sent and no key was read.
 
 ## What changed
 
@@ -64,16 +66,22 @@ Expect **331 tests, 331 passed, 0 failed, 0 skipped**, in about 15 seconds. That
 node scripts/spike.ts
 ```
 
-Expect 47 and 94 planned requests, 60 and 120 attempts, a ₹10.00 local limit with its note, 120 of 120 attempts left, 0 of 12 descriptions approved, no usable explanations file, and the same settings fingerprint as before:
+Expect 47 and 94 planned requests, 60 and 120 attempts, a ₹10.00 local limit with its note, 120 of 120 attempts left, 12 of 12 descriptions approved, no usable explanations file (in a clone), and the same settings fingerprint as before:
 
 ```
 31f0ba7a0c7a9c866e329f71c166e4edc95399631a0d6dce4da3b78e85f9142c
 ```
 
-To see that the deck and the scoring core did not move, this should print nothing:
+To see that the scoring core did not move, this should print nothing:
 
 ```powershell
-git diff --stat f2963cf HEAD -- src/decks src/core/belief.ts src/core/outcomes.ts src/core/baseline.ts src/core/guard.ts
+git diff --stat f2963cf HEAD -- src/core/belief.ts src/core/outcomes.ts src/core/baseline.ts src/core/guard.ts
+```
+
+In the deck, only the 12 `description_approved` lines should differ:
+
+```powershell
+git diff f2963cf HEAD -- src/decks
 ```
 
 I also planted 84 deliberate bugs in throwaway copies, one at a time: the 58 from before and 26 for these corrections. All 84 were caught.
@@ -97,7 +105,7 @@ I also planted 84 deliberate bugs in throwaway copies, one at a time: the 58 fro
 - **Provenance is a declaration.** The program cannot tell who wrote a line.
 - **An overrun is seen only after it happened.** The program can stop the next call, not undo the last bill. A timeout reports no usage, so its true cost stays unknown.
 - **Measured rupees are still an estimate.** They are the reported tokens at list price before GST. The ledger adds its 25% margin on top.
-- **The 22 examples of Run 1 are the only ones the two runs can test.** If Run 1 uses the AI-assisted worksheet, no human-written set can be tested within the 120 attempts and ₹10. The owner should decide this before Run 1.
+- **The 22 examples of Run 1 are the only ones the two runs can test.** The owner chose the AI-assisted worksheet, so no human-written set can be tested within the 120 attempts and ₹10. Some of its lines also resemble the AI-drafted card descriptions, so a pass may look better than real speech would. Human evidence has to come from the later held-out set.
 - The limitations in `DOT_HANDOFF.md`, section 6, still hold.
 
 Work stopped here. No UI, speech, key handling, live call or push.
