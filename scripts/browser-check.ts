@@ -205,6 +205,37 @@ async function playMixed(where: string): Promise<void> {
   await shoot(`${where}-tamil-english`, true);
 }
 
+// Keys and nothing else: the check never places the cursor or clicks.
+async function playByKeyboard(): Promise<void> {
+  await open();
+  await pick("dynamic_programming");
+  const say = async (line: string, expected: string) => {
+    if ((await focused()) !== "line") throw new Error(`The line box doesn't have the focus, ${await focused()} does`);
+    await cdp("Input.insertText", { text: line });
+    await press("Enter");
+    await until(`document.getElementById("state").dataset.state === "${expected}"`, `keyboard: ${expected}`);
+  };
+  await tabTo("take-card");
+  await press("Enter");
+  await say("It is a useful idea.", "uncertain");
+  await say(WRONG_FIRST, "wrong");
+  await say(THEN_RIGHT, "revised");
+  await tabTo("finish");
+  await press("Enter");
+  check("keyboard only: a whole round, corrected guess included", (await text("recognition")).startsWith("Yes. She ended on your card"), await text("recognition"));
+  await tabTo("same-card");
+  await press("Space");
+  check("keyboard only: the next round starts in the line box", (await focused()) === "line" && (await state()) === "ready", await focused());
+  await tabTo("reset");
+  await press("Enter");
+  await tabTo("watch");
+  await press("Enter");
+  let pressed = 0;
+  while ((await focused()) === "next" && pressed < 9) await press("Enter"), await settle(), pressed++;
+  await press("Enter");
+  check("keyboard only: the recorded round, by pressing Enter", pressed === 3 && (await look("document.body.dataset.view")) === "debrief", `${pressed} lines, then ${await look("document.body.dataset.view")}`);
+}
+
 async function trouble(): Promise<void> {
   await open();
   await pick("dynamic_programming");
@@ -512,6 +543,7 @@ try {
     await playReplay("desktop");
     check("desktop: the doll sways", (await headMotion()).includes("sway"), await headMotion());
     await playMixed("desktop");
+    await playByKeyboard();
   } else if (part === "phone") {
     await size(390, 844, true);
     await playRound("phone");
