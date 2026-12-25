@@ -67,7 +67,7 @@ export async function startBrowser(shots: string) {
     }
     throw new Error(`Timed out: ${what}. The page says: ${await look('document.querySelector("main").innerText.slice(0, 900)')}`);
   };
-  const KEYS: Record<string, [number, string?]> = { Tab: [9], Enter: [13, "\r"], Space: [32, " "], Escape: [27] };
+  const KEYS: Record<string, [number, string?]> = { Tab: [9], Enter: [13, "\r"], Space: [32, " "], Escape: [27], ArrowDown: [40] };
   const press = async (key: string, modifiers = 0) => {
     const [windowsVirtualKeyCode, text] = KEYS[key];
     const event = { key: key === "Space" ? " " : key, code: key, windowsVirtualKeyCode, modifiers };
@@ -102,6 +102,11 @@ export async function startBrowser(shots: string) {
     const { data } = await cdp("Page.captureScreenshot", { format: "png", captureBeyondViewport: wholePage });
     writeFileSync(join(shots, `${name}.png`), Buffer.from(data, "base64"));
   };
+  // At once, without waiting for a movement to end: for pictures of the movement.
+  const snap = async (name: string) => {
+    const { data } = await cdp("Page.captureScreenshot", { format: "png" });
+    writeFileSync(join(shots, `${name}.png`), Buffer.from(data, "base64"));
+  };
   const size = (width: number, height: number, mobile = false) => cdp("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile });
   const motion = (value: "reduce" | "no-preference") => cdp("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value }] });
 
@@ -134,5 +139,5 @@ export async function startBrowser(shots: string) {
     chrome.kill();
     await removeFolder(profile);
   }
-  return { cdp, look, until, press, text, focused, tabTo, click, state, tell, shoot, size, motion, results, check, requests, troubles, allowMicrophone, close };
+  return { cdp, look, until, press, text, focused, tabTo, click, state, tell, shoot, snap, size, motion, results, check, requests, troubles, allowMicrophone, close };
 }

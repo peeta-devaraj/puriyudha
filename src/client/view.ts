@@ -67,11 +67,8 @@ export const inWords = (p: Probabilities, nameOf: (id: string) => string): strin
 
 function stateText({ name, reaction, isCard }: RoundState, round: Round, nameOf: (id: string) => string, isReplay: boolean): string {
   const last = readings(round).at(-1);
-  const verdict = isReplay
-    ? "" // the caption says it
-    : isCard
-      ? "That's your card. Add a line or finish."
-      : `Your card is ${round.card.name_en}. Add a line to change her mind.`;
+  const verdict = isCard && !isReplay ? "That's your card. Add a line or finish." : ""; // otherwise the question below, or the caption, says it
+  if (name === "finished") return ""; // the look back says it, and there may be no reading at all
   if (name === "ready") return "She hasn't heard anything yet.";
   if (name === "thinking") return "One moment.";
   if (name === "failed") return FAILURES[round.failure!];
@@ -99,12 +96,11 @@ export function mixUpIn(round: Round, state: RoundState): string | null {
   return state.reaction.guess ?? tornPair(last)?.find((id) => id !== round.card.id) ?? null;
 }
 function drawNudge(round: Round, state: RoundState, nameOf: (id: string) => string, isReplay: boolean): Comparison | null {
-  const other = isReplay ? null : mixUpIn(round, state);
-  $("nudge").hidden = other === null || linesLeft(round) === 0;
-  if (other === null) return null;
-  say("nudge-text", `What is true of ${round.card.name_en} but not of ${nameOf(other)}?`);
+  const other = isReplay || linesLeft(round) === 0 ? null : mixUpIn(round, state);
+  say("nudge", other === null ? "" : `What is true of ${round.card.name_en} but not of ${nameOf(other)}?`);
+  $("nudge").hidden = other === null;
   const pair = exactPair(round.card.id, other);
-  $("hint").hidden = pair === null;
+  $("difference").hidden = pair === null;
   return pair;
 }
 
@@ -133,8 +129,9 @@ export function drawRound(round: Round, nameOf: (id: string) => string, isNewRea
   $("lines").replaceChildren(...round.lines.map((line) => lineItem(line, nameOf)));
   $("lines-title").hidden = round.lines.length === 0;
   // One spoken summary for a screen reader, instead of thirteen changing numbers.
-  if (state.name !== "thinking") say("live", problem || `${STATE_NAMES[state.name]}. She says: ${state.reaction.says} ${text}`);
-  return drawNudge(round, state, nameOf, isReplay);
+  const pair = drawNudge(round, state, nameOf, isReplay);
+  if (state.name !== "thinking" && state.name !== "finished") say("live", problem || `${STATE_NAMES[state.name]}. She says: ${state.reaction.says} ${text} ${$("nudge").textContent}`.trim());
+  return pair;
 }
 
 // `offered` is false while there is nothing to say a line about: she is thinking, or has heard five.

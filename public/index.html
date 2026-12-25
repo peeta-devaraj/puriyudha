@@ -119,7 +119,8 @@
         <div id="points" class="points" hidden>
           <h3 id="points-title"></h3>
           <ul id="points-list"></ul>
-          <p class="small">Read them, then explain in your own words. They go away when you start. <a id="learn-source" target="_blank" rel="noreferrer noopener">Read more</a></p>
+          <p class="small">Read them, then explain in your own words. They go away when you start.</p>
+          <a id="learn-source" class="small" target="_blank" rel="noreferrer noopener">Read more about it</a>
         </div>
       </div>
       <div class="buttons">
@@ -132,12 +133,7 @@
 
     <section id="round" class="round" aria-label="Your round" hidden>
       <div class="play">
-        <div id="state" class="state"><p id="state-name" class="chip"></p><p id="state-text"></p></div>
-        <div id="nudge" class="nudge" hidden>
-          <p id="nudge-text"></p>
-          <button id="hint" type="button" aria-expanded="false" aria-controls="hint-box">Show me the difference</button>
-          <div id="hint-box" class="compare" hidden></div>
-        </div>
+        <div id="state" class="state"><p id="state-name" class="chip"></p><p id="state-text"></p><p id="nudge" class="nudge" hidden></p></div>
         <form id="form" novalidate>
           <label for="line">Describe your card</label> <span id="languages" class="small">in English, <span lang="ta">தமிழ்</span> or both</span>
           <div class="entry">
@@ -152,7 +148,6 @@
             <button type="button" id="decoy" class="leaf-button"></button>
             <button type="button" id="real" class="leaf-button"></button>
           </div>
-          <p id="decoy-note" class="problem"></p>
           <button class="main" id="next"></button>
           <button class="main" id="your-turn">Your turn: take a card</button>
         </div>
@@ -168,6 +163,10 @@
           </form>
         </div>
         <p id="problem" class="problem"></p>
+        <div id="difference" hidden>
+          <button id="hint" type="button" aria-expanded="false" aria-controls="hint-box">Show me the difference</button>
+          <div id="hint-box" class="compare" hidden></div>
+        </div>
         <div id="speaking" class="speaking" hidden>
           <div id="speak-offer">
             <button type="button" id="speak">Speak in English</button>
@@ -197,9 +196,9 @@
           <p class="small" id="facts-why"></p>
           <fieldset id="mark-choice">
             <legend><span id="point-count" class="label"></span> <span id="point-text" class="point-text"></span></legend>
-            <label class="answer"><input type="radio" name="mark" value="explained"><span id="say-explained"></span></label>
-            <label class="answer"><input type="radio" name="mark" value="missed"><span id="say-missed"></span></label>
-            <label class="answer"><input type="radio" name="mark" value="unsure"><span>I'm not sure</span></label>
+            <label class="answer"><input type="radio" name="mark" id="mark-explained" value="explained"><span id="say-explained"></span></label>
+            <label class="answer"><input type="radio" name="mark" id="mark-missed" value="missed"><span id="say-missed"></span></label>
+            <label class="answer"><input type="radio" name="mark" id="mark-unsure" value="unsure"><span>I'm not sure</span></label>
           </fieldset>
         </div>
         <div class="proof">

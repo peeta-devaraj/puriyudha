@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { react } from "../src/core/doll.ts";
+import { findForbidden } from "../src/core/guard.ts";
 import { contenders, lean, moodOf } from "../src/core/gaze.ts";
 import { finish, newRound, offerLine, takeFailure, takeReading } from "../src/core/round.ts";
 import type { Round } from "../src/core/round.ts";
@@ -11,7 +12,10 @@ import { addTry, lastTry, linesHeard, marksOf, newSelfCheck, setMark, settledMar
 import type { Mark, SelfCheck } from "../src/core/selfcheck.ts";
 import type { Probabilities } from "../src/core/types.ts";
 import { COMPARISONS, comparisonFor, exactPair } from "../src/learn/comparisons.ts";
+import { BEATS, DECOY } from "../src/learn/tutorial.ts";
 import { averageMiss, climbs, haul, isCaught, leavingOrder, NEW_DOTS, POND, SEEN } from "../src/learn/worked.ts";
+import { toCandidates } from "../src/sarvam/prism.ts";
+import { loadReplay } from "../src/web/replay.ts";
 import { card, deck, optionIds, PROJECT, reply } from "./helpers.ts";
 
 const RECALL = card("recall");
@@ -161,4 +165,24 @@ test("the lines: wobbly is perfect on old days and worst on new ones, straight i
 test("bangles and people leave in the order the text says", () => {
   assert.deepEqual([leavingOrder("stack", [1, 2, 3, 4])[0], leavingOrder("queue", [1, 2, 3, 4])[0]], [4, 1]);
   assert.equal(texts("order").right.text, "Bangle 4 and person 1");
+});
+
+// ---- The recorded round as a tutorial ----
+
+const replay = loadReplay(PROJECT, toCandidates(deck));
+test("the tutorial has one caption before the first line and one after each", () => {
+  assert.equal(BEATS.length, replay.steps.length + 1);
+  assert.deepEqual(BEATS.map((beat) => [beat.next !== null, beat.isChoice]), [[true, false], [false, true], [true, false], [false, false]]);
+});
+test("its captions say what the receipt says: sure and wrong, then changed, then the same", () => {
+  assert.equal(replay.card_id, "dynamic_programming");
+  const seen = replay.steps.map((_, i) => react(replay.steps.slice(0, i + 1).map((s) => s.probabilities), nameOf));
+  assert.deepEqual(seen.map(({ guess, revised }) => [guess, revised]), [["recursion", false], ["dynamic_programming", true], ["dynamic_programming", false]]);
+  assert.match(BEATS[1].caption, /sure, and she's wrong.*recursion/);
+  assert.match(BEATS[2].caption, /changed her mind/);
+});
+test("the line to get wrong is not in the recording, and the page says so", () => {
+  assert.ok(replay.steps.every((step) => step.line !== DECOY.line));
+  assert.match(DECOY.why, /isn't in the recording/);
+  assert.deepEqual(findForbidden(DECOY.line, card("dynamic_programming")), []); // a line a player could have used
 });

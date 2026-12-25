@@ -42,14 +42,14 @@ footer { max-width: 78rem; margin: 0 auto; padding: 1.5rem 1.25rem; color: var(-
     var(--turmeric); }
 .stage { position: relative; display: grid; grid-template-columns: 1fr 18rem 1fr; align-items: center; gap: 1rem; }
 .glow { --p: 0; position: absolute; z-index: -1; left: -15rem; top: -15rem; width: 30rem; height: 30rem; border-radius: 50%; pointer-events: none;
-  background: radial-gradient(closest-side, #F2B70599, #F2B70540 45%, transparent); opacity: var(--p); transition: translate .7s ease-in-out var(--after), opacity .7s ease-in-out var(--after); }
+  background: radial-gradient(closest-side, #F2B70566, #F2B70530 45%, transparent); opacity: var(--p); transition: translate .7s ease-in-out var(--after), opacity .7s ease-in-out var(--after); }
 .listener { display: grid; justify-items: center; }
 .speech { position: relative; width: 100%; max-width: 22rem; }
 .bubble { min-height: 3.6em; display: grid; align-content: center; text-align: center; padding: .5rem 1rem; border-radius: 1.1rem; background: var(--rice); color: var(--deep); font-weight: 600; line-height: 1.25; position: relative; }
 .bubble::after { content: ""; position: absolute; bottom: -.55rem; left: 50%; border: .6rem solid transparent; border-top-color: var(--rice); border-bottom: 0; translate: -50% 0; }
 .aside { position: absolute; z-index: 1; right: 1.1rem; top: calc(100% + .35rem); color: var(--turmeric); font-weight: 700; font-size: 1.15rem; rotate: 6deg; white-space: nowrap; }
 .aside:empty { display: none; }
-.words h3 { font-size: .85rem; font-weight: 400; color: var(--soft); }
+.words h3 { font-size: .85rem; font-weight: 400; color: #D5E4E3; }
 .words ul { margin-bottom: .5rem; }
 .words#words-left { text-align: right; }
 
@@ -183,7 +183,7 @@ textarea { flex: 1; min-width: 0; padding: .6rem .8rem; border-radius: .5rem; bo
 .points h3 { font-size: 1rem; color: var(--maroon); }
 .points li { padding-left: 1.2rem; position: relative; }
 .points li::before { content: ""; position: absolute; left: .15rem; top: .55em; width: .42rem; height: .42rem; border-radius: 50%; background: var(--maroon); }
-.points a { min-height: 0; color: inherit; }
+.points a { color: var(--maroon); justify-self: start; margin-block: -.5rem; }
 
 /* ---- A round ---- */
 .tag { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: .1rem 1rem; width: fit-content; margin: 0 auto .6rem; padding: .3rem 1.3rem; background: var(--turmeric); color: var(--maroon); border-radius: .25rem; }
@@ -199,8 +199,9 @@ textarea { flex: 1; min-width: 0; padding: .6rem .8rem; border-radius: .5rem; bo
 .state #state-text { flex: 1 1 18rem; }
 .state.is-card .chip { background: var(--leaf); color: #08301A; }
 .state.is-other .chip { background: var(--turmeric); color: var(--ink); }
-.nudge { display: grid; gap: .6rem; justify-items: start; padding: .7rem 1rem; border-radius: .5rem; background: var(--floor-deep); }
-.nudge > p { font: 700 1.2rem/1.3 var(--serif); }
+.nudge { flex-basis: 100%; margin-top: .25rem; font: 700 1.3rem/1.25 var(--serif); text-wrap: balance; }
+#hint-box { margin-top: .6rem; padding: 1rem; border-radius: .5rem; background: var(--floor-deep); }
+#hint-box .verdict { background: var(--floor); }
 .entry { display: flex; gap: .6rem; margin-top: .3rem; }
 form label { font-weight: 600; }
 .said { display: grid; gap: .5rem; }
@@ -372,8 +373,7 @@ th[scope="col"] { color: var(--sand); }
   .told .lead { font-size: 1.05rem; }
   .proof .kolam.big { display: none; }
   footer { padding-inline: 1rem; }
-  .nudge { padding: .5rem .8rem; gap: .4rem; }
-  .nudge > p { font-size: 1.05rem; }
+  .nudge { font-size: 1.1rem; }
 }
 /* No sway, no glances and no drawing: one still tilt, and the words already say it all. */
 @media (prefers-reduced-motion: reduce) {

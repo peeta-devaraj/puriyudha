@@ -159,7 +159,6 @@ function begin(next: Card, replay: boolean): void {
   round = newRound(next, game.deck);
   isReplay = replay;
   step = 0;
-  say("decoy-note", "");
   $("decoy").removeAttribute("aria-disabled");
   $<HTMLDetailsElement>("numbers").open = false;
   show("round");
@@ -322,7 +321,6 @@ async function playNext(): Promise<void> {
   const next = game.replay.steps[step];
   if (!round || !isReplay || !next || round.phase !== "listening") return;
   step++;
-  say("decoy-note", "");
   $("caption").focus({ preventScroll: true });
   const beat = wantsStillness() ? 0 : THINKING_BEAT_MS;
   const playing = play(offerLine(round, { text: next.line, origin: "recorded" }), async () => {
@@ -353,7 +351,7 @@ function end(): void {
   });
   show("reflect");
   scrollTo(0, 0);
-  say("live", drawTold(round, nameOf));
+  say("live", `Finished. ${drawTold(round, nameOf)}`);
   $("told-title").focus({ preventScroll: true });
 }
 
@@ -392,7 +390,7 @@ $("next").addEventListener("click", () => void playNext());
 $("real").addEventListener("click", () => void playNext());
 $("decoy").addEventListener("click", () => {
   $("decoy").setAttribute("aria-disabled", "true");
-  say("decoy-note", DECOY.why);
+  say("caption", DECOY.why); // the question has done its work, and one line is left
   say("live", DECOY.why);
 });
 $("hint").addEventListener("click", () => {

@@ -1,6 +1,6 @@
 // Plays the page in the installed Chrome, offline, and checks what a player sees:
 //   node scripts/browser-check.ts [folder for screenshots]
-// The four parts run side by side, each with its own Chrome and its own server.
+// The six parts run side by side, each with its own Chrome and its own server.
 import { spawn } from "node:child_process";
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -12,14 +12,15 @@ import { createHandler } from "../src/web/handler.ts";
 import { listen } from "../src/web/listen.ts";
 import type { Running } from "../src/web/listen.ts";
 import { standIn } from "../src/web/standin.ts";
+import { learning } from "./browser-learning.ts";
 import { removeFolder, startBrowser, wait } from "./browser.ts";
 import type { Result } from "./browser.ts";
 import { serve } from "./serve.ts";
 
-const PARTS = ["desktop", "phone", "speech", "live"] as const;
+const PARTS = ["desktop", "phone", "speech", "live", "loop", "tutorial"] as const;
 type Part = (typeof PARTS)[number];
 const root = resolve(import.meta.dirname, "..");
-const shots = resolve(process.argv[2] ?? join(root, "evidence", "work-order-3r"));
+const shots = resolve(process.argv[2] ?? join(root, "evidence", "work-order-4"));
 const part = process.argv[3] as Part | undefined;
 mkdirSync(shots, { recursive: true });
 
@@ -32,9 +33,10 @@ if (part === undefined) {
       child.on("close", () => done({ name, output }));
     })),
   );
+  const quiet = /^RESULT|ExperimentalWarning|--trace-warnings/;
   const parts = outputs.map(({ name, output }) => {
     const saved = /^RESULT (.*)$/m.exec(output);
-    console.log(output.split("\n").filter((line) => !line.startsWith("RESULT") && line.trim()).join("\n"));
+    console.log(output.split("\n").filter((line) => !quiet.test(line) && line.trim()).join("\n"));
     if (!saved) console.log(`FAIL ${name}: this part died. ${output.slice(-1_500)}`);
     return saved ? (JSON.parse(saved[1]) as { finished: boolean; results: Result[] }) : { finished: false, results: [{ check: `${name}: this part ran`, passed: false, saw: output.slice(-300) }] };
   });
@@ -102,7 +104,8 @@ if (part === "live") {
   web = await listen((origin) => createHandler({ root, deck, origin, source: "test_data", microphone: true, limiter, transport: { fetchImpl, key: "offline-stand-in" } }), 0);
 }
 
-const { cdp, look, until, press, text, focused, tabTo, click, state, tell, shoot, size, motion, results, check, requests, troubles, allowMicrophone, close } = await startBrowser(shots);
+const browser = await startBrowser(shots);
+const { cdp, look, until, press, text, focused, tabTo, click, state, tell, shoot, size, motion, results, check, requests, troubles, allowMicrophone, close } = browser;
 const origins = [web.origin];
 const headMotion = () => look('getComputedStyle(document.querySelector(".head")).animationName');
 const wordSize = (name: string) =>
@@ -115,7 +118,19 @@ const THEN_RIGHT = "Each answer is saved, so we reuse it, solve it only once, lo
 
 async function open(): Promise<void> {
   await cdp("Page.navigate", { url: web.origin });
-  await until('document.body?.dataset.view === "intro"', "the first screen");
+  await until('document.body?.dataset.view === "home"', "the first screen");
+}
+const lookBack = () => until('document.body.dataset.view === "reflect"', "the look back");
+// A card is read first, and explained when the player says so.
+async function takeCard(): Promise<void> {
+  await click("take-card");
+  await click("explain");
+}
+// The same card again, past the player's own check, which has its own part.
+async function sameCard(): Promise<void> {
+  if (await look('document.getElementById("check-skip").checkVisibility()')) await click("check-skip");
+  await click("same-card");
+  await click("explain");
 }
 
 async function playRound(where: string): Promise<void> {
@@ -125,7 +140,10 @@ async function playRound(where: string): Promise<void> {
   await pick("dynamic_programming");
   await tabTo("take-card");
   await press("Enter");
-  check(`${where}: Enter draws a card and moves to the line`, (await focused()) === "line" && (await text("card-name")) === "Dynamic programming", await focused());
+  check(`${where}: Enter draws a card and moves to it`, (await focused()) === "learn-name" && (await text("learn-name")) === "Dynamic programming", await focused());
+  await tabTo("explain");
+  await press("Enter");
+  check(`${where}: Enter starts the round and moves to the line`, (await focused()) === "line" && (await text("card-name")) === "Dynamic programming", await focused());
   check(`${where}: nothing is sent before a line`, heard.length === 0 || where !== "desktop", heard.length);
 
   await tell("It is a useful idea.", "uncertain");
@@ -164,11 +182,11 @@ async function playRound(where: string): Promise<void> {
 
   await tabTo("finish");
   await press("Space");
-  await until('document.body.dataset.view === "debrief"', "the debrief");
-  check(`${where}: finishing moves to the look back`, (await focused()) === "debrief-title", await focused());
-  const page = await text("debrief");
+  await lookBack();
+  check(`${where}: finishing moves to the look back`, (await focused()) === "told-title", await focused());
+  const page = `${await text("told")} ${await text("reflect")}`;
   check(`${where}: recognition is reported`, page.includes("Yes. She ended on your card, Dynamic programming. On the way she guessed Recursion."), page.slice(0, 200));
-  check(`${where}: facts say not checked, three times over`, (await look('[...document.querySelectorAll("#facts .status")].map((e) => e.textContent).join()')) === "Not checked,Not checked,Not checked");
+  check(`${where}: it says that nothing compared the lines with the facts`, page.includes("Nothing in this version compares your lines with these points."), page.slice(-300));
   check(`${where}: nothing claims the facts are right`, !/correct|well done|mastered|(?<!doesn't show that )you understand/i.test(page), page);
   const smallHere = await look('[...document.querySelectorAll("button, summary, a")].filter((e) => e.checkVisibility() && e.getBoundingClientRect().height < 44).map((e) => e.id || e.tagName)');
   check(`${where}: the same is true in the look back`, smallHere.length === 0 && (await look("document.scrollingElement.scrollWidth <= innerWidth")), smallHere);
@@ -183,8 +201,10 @@ async function playReplay(where: string): Promise<void> {
   const banner = async () => (await text("banner")).startsWith("RECORDED ROUND, 25 December 2026");
   const seen: string[] = [];
   let labelled = await banner();
+  const expected = ["wrong", "revised", "likely"];
   for (let i = 0; i < 3; i++) {
-    await click("next");
+    await click(i === 1 ? "real" : "next");
+    await until(`document.getElementById("state").dataset.state === "${expected[i]}"`, `recorded line ${i + 1}`);
     await settle();
     labelled &&= await banner();
     seen.push(`${await state()}: ${await text("state-text")}`);
@@ -192,9 +212,10 @@ async function playReplay(where: string): Promise<void> {
   }
   check(`${where}: the replay shows Prism's saved numbers`, seen[0].includes("Recursion 89.0%") && seen[1].includes("Dynamic programming 93.6%") && seen[2].includes("Dynamic programming 95.4%"), seen);
   check(`${where}: the replay goes wrong, revised, likely`, seen.map((s) => s.split(":")[0]).join() === "wrong,revised,likely", seen);
-  check(`${where}: the replay does not end by itself`, (await look("document.body.dataset.view")) === "round" && (await focused()) === "finish", await focused());
+  check(`${where}: the replay does not end by itself`, (await look("document.body.dataset.view")) === "round" && (await focused()) === "your-turn", await focused());
+  await tabTo("finish");
   await press("Enter");
-  await until('document.body.dataset.view === "debrief"', "the debrief");
+  await lookBack();
   check(`${where}: the recorded label is there from start to end`, labelled && (await banner()), await text("banner"));
   check(`${where}: the replay asks nobody anything`, heard.length === sent && requests.length === asked, `${heard.length - sent} and ${requests.length - asked}`);
 }
@@ -203,7 +224,7 @@ async function playReplay(where: string): Promise<void> {
 async function playMixed(where: string): Promise<void> {
   await open();
   await pick("queue");
-  await click("take-card");
+  await takeCard();
   check(`${where}: the page says which languages she takes`, (await text("form")).includes("in English, தமிழ் or both"), await text("form"));
   await tell("Ticket counter-ல எல்லாரும் wait பண்றாங்க.", "uncertain");
   await tell("புதுசா வர்றவங்க பின்னாடி நிக்கணும், முன்னாடி இருக்கிறவங்க அடுத்து போவாங்க.", "likely");
@@ -213,7 +234,7 @@ async function playMixed(where: string): Promise<void> {
   const expected = Object.values(lastAnswer).sort((a, b) => b - a);
   check(`${where}: all 13 numbers are shown exactly as received`, rows.length === 13 && rows.every((n: number, i: number) => n === expected[i]), rows);
   const shown = await look('[...document.querySelectorAll(".word .number")].map((e) => e.textContent).filter(Boolean).length');
-  check(`${where}: each of the 13 options has its number beside it`, shown === 13, shown);
+  check(`${where}: every idea she gives at least 5% has its number beside it`, shown > 0 && shown === expected.filter((p) => p >= 0.05).length, shown);
   await click("numbers");
   await shoot(`${where}-tamil-english`, true);
 }
@@ -230,13 +251,19 @@ async function playByKeyboard(): Promise<void> {
   };
   await tabTo("take-card");
   await press("Enter");
+  await tabTo("explain");
+  await press("Enter");
   await say("It is a useful idea.", "uncertain");
   await say(WRONG_FIRST, "wrong");
   await say(THEN_RIGHT, "revised");
   await tabTo("finish");
   await press("Enter");
   check("keyboard only: a whole round, corrected guess included", (await text("recognition")).startsWith("Yes. She ended on your card"), await text("recognition"));
+  await tabTo("check-skip");
+  await press("Enter");
   await tabTo("same-card");
+  await press("Space");
+  await tabTo("explain");
   await press("Space");
   check("keyboard only: the next round starts in the line box", (await focused()) === "line" && (await state()) === "ready", await focused());
   await tabTo("reset");
@@ -244,15 +271,21 @@ async function playByKeyboard(): Promise<void> {
   await tabTo("watch");
   await press("Enter");
   let pressed = 0;
-  while ((await focused()) === "next" && pressed < 9) await press("Enter"), await settle(), pressed++;
+  while (["next", "decoy"].includes(await focused()) && pressed < 9) {
+    if ((await focused()) === "decoy") await tabTo("real");
+    await press("Enter");
+    await until('["next", "decoy", "your-turn"].includes(document.activeElement.id)', "the next step has the focus");
+    pressed++;
+  }
+  await tabTo("finish");
   await press("Enter");
-  check("keyboard only: the recorded round, by pressing Enter", pressed === 3 && (await look("document.body.dataset.view")) === "debrief", `${pressed} lines, then ${await look("document.body.dataset.view")}`);
+  check("keyboard only: the recorded round, by pressing Enter", pressed === 3 && (await look("document.body.dataset.view")) === "reflect", `${pressed} lines, then ${await look("document.body.dataset.view")}`);
 }
 
 async function trouble(): Promise<void> {
   await open();
   await pick("dynamic_programming");
-  await click("take-card");
+  await takeCard();
   await tell(WRONG_FIRST, "wrong");
 
   // Trouble. Browsers log every failed request, so what they log here is expected.
@@ -283,8 +316,8 @@ async function trouble(): Promise<void> {
   behave = "slow";
   await tell("Something slow.", "thinking");
   await click("reset");
-  check("start over: back at the start with nothing kept", (await look("document.body.dataset.view")) === "intro" && (await look('document.getElementById("line").value')) === "");
-  await click("take-card");
+  check("start over: back at the start with nothing kept", (await look("document.body.dataset.view")) === "home" && (await look('document.getElementById("line").value')) === "");
+  await takeCard();
   behave = "well";
   letGo();
   await settle();
@@ -303,12 +336,12 @@ async function trouble(): Promise<void> {
   await click("finish");
   const verdict = await text("recognition");
   check("an unanswered clue: the look back says last successful guess, not where she ended", verdict.startsWith("Her last successful guess was your card, Dynamic programming. She never answered the clue you gave after that") && !verdict.includes("She ended"), verdict);
-  check("an unanswered clue: the line itself says so too", (await text("debrief-lines")).includes("hasn't answered this line"));
+  check("an unanswered clue: the line itself says so too", (await text("trail")).includes("hasn't answered this line"));
   await shoot("phone-unanswered-clue");
   troubles.splice(before);
 
   // Finishing while she is still thinking
-  await click("same-card");
+  await sameCard();
   await tell("It is a useful idea.", "uncertain");
   behave = "slow";
   await tell("Too late to count.", "thinking");
@@ -316,7 +349,7 @@ async function trouble(): Promise<void> {
   behave = "well";
   letGo();
   await settle();
-  const [spoken, after] = [await text("live"), await text("debrief-lines")];
+  const [spoken, after] = [await text("live"), await text("trail")];
   check("finish while she is thinking: a late answer changes nothing", spoken.startsWith("Finished.") && (await state()) !== "failed" && after.includes("hasn't answered this line"), `${await state()}: ${spoken}`);
 }
 
@@ -324,7 +357,7 @@ async function reducedMotion(): Promise<void> {
   await motion("reduce");
   await open();
   await pick("dynamic_programming");
-  await click("take-card");
+  await takeCard();
   await tell("It is a useful idea.", "uncertain");
   const still = await headMotion();
   const tilt = await look('getComputedStyle(document.querySelector(".head")).rotate');
@@ -355,7 +388,7 @@ async function speak(): Promise<void> {
   await size(1280, 800);
   await open();
   await pick("queue");
-  await click("take-card");
+  await takeCard();
   const offer = await text("speaking");
   check("speech is offered as experimental, untested and English only", offer.includes("Speak in English") && offer.includes("Experimental, and not tested with real voices yet"), offer);
   check("the microphone is off until it is asked for", (await look("window.__streams.length")) === 0);
@@ -474,18 +507,18 @@ async function speak(): Promise<void> {
   await click("speak");
   await untilPhase("recording");
   await click("finish");
-  await until('document.body.dataset.view === "debrief"', "the look back");
+  await lookBack();
   check("finishing while recording turns the microphone off", (await microphonesOn()) === 0);
-  await click("same-card");
+  await sameCard();
   await click("speak");
   await untilPhase("recording");
   await click("reset");
-  check("starting over while recording turns the microphone off", (await microphonesOn()) === 0 && (await look("document.body.dataset.view")) === "intro");
+  check("starting over while recording turns the microphone off", (await microphonesOn()) === 0 && (await look("document.body.dataset.view")) === "home");
 
   await size(390, 844, true);
   await open();
   await pick("queue");
-  await click("take-card");
+  await takeCard();
   words = "People wait and whoever came first goes first.";
   await click("speak");
   await untilPhase("recording");
@@ -514,16 +547,16 @@ async function live(): Promise<void> {
   check("live: the page says that lines go to Sarvam before any is written", (await text("where")).includes("goes to Sarvam, an outside service"), await text("where"));
   check("live: the banner says who is guessing and what a guess doesn't show", (await text("banner")).startsWith("LIVE. Sarvam Prism is guessing") && !(await text("banner")).includes("TEST DATA"), await text("banner"));
   await pick("dynamic_programming");
-  await click("take-card");
+  await takeCard();
   check("live: typed only, no microphone is offered", !(await look('document.getElementById("speaking").checkVisibility()')) && (await typing()));
   await tell("It is a useful idea.", "uncertain");
   await tell(WRONG_FIRST, "wrong");
   await tell(THEN_RIGHT, "revised");
   check("live: a wrong guess is changed by the next clue", (await text("bubble")) === "No, wait. Is it Dynamic programming?", await text("bubble"));
   await click("finish");
-  await until('document.body.dataset.view === "debrief"', "the look back");
-  check("live: facts are still not checked", (await text("debrief")).includes("Not checked."));
-  await click("same-card");
+  await lookBack();
+  check("live: facts are still not checked", (await text("reflect")).includes("Nothing in this version compares your lines with these points."));
+  await sameCard();
   await tell("It is a useful idea.", "uncertain");
   await tell("More about it.", "uncertain");
   const quiet = troubles.length;
@@ -537,7 +570,7 @@ async function live(): Promise<void> {
   await click("watch-instead");
   check("the recorded round still plays, under its own label", (await text("banner")).startsWith("RECORDED ROUND"), await text("banner"));
   await click("next");
-  await settle();
+  await until('document.getElementById("state").dataset.state === "wrong"', "the first recorded line");
   check("and it shows the saved numbers", (await text("state-text")).includes("Recursion 89.0%"), await text("state-text"));
   await click("reset");
   check("after that no new round is offered, only the recorded one", !(await look('document.getElementById("take-card").checkVisibility()')) && (await text("shut")).startsWith("Live play is closed right now") && (await focused()) === "watch", await focused());
@@ -559,7 +592,7 @@ async function losesTrack(): Promise<void> {
   const { lock, stopped } = playPaths(started.copy);
   await open();
   await pick("queue");
-  await click("take-card");
+  await takeCard();
   await tell("It is a useful idea.", "uncertain");
   const quiet = troubles.length;
   const sent = heard.length;
@@ -598,6 +631,7 @@ try {
     await reducedMotion();
     await trouble();
   } else if (part === "speech") await speak();
+  else if (part === "loop" || part === "tutorial") await learning(part, { ...browser, deck, open, heard });
   else {
     await live();
     await losesTrack();
@@ -608,7 +642,7 @@ try {
   check(`${part}: every request went to this computer's own page`, outside.length === 0, outside.map((r) => r.url));
   const posts = requests.filter((r) => r.url.endsWith("/api/believe"));
   check(`${part}: the page sends lines and nothing else`, posts.length > 0 && posts.every((r) => Object.keys(JSON.parse(r.postData!)).join() === "lines"), posts.length);
-  check(`${part}: no question names the card`, posts.every((r) => !/dynamic|programming|queue/i.test(r.postData!)));
+  check(`${part}: no question names the card`, posts.every((r) => !/dynamic|programming|queue|recall/i.test(r.postData!)));
   check(`${part}: Prism is asked about all 13 options and told nothing else`, heard.every((body) => { const { model, state: s, questions, ...rest } = JSON.parse(body); return model === "sarvam-prism" && Object.keys(s).join() === "heard_so_far" && Object.keys(questions.concept.criteria).length === 13 && NOT_ENOUGH_ID in questions.concept.criteria && Object.keys(rest).length === 0; }));
   check(`${part}: nothing is stored in the browser`, (await look("localStorage.length + sessionStorage.length + document.cookie.length")) === 0);
   check(`${part}: no errors in the console`, troubles.length === 0, troubles);
