@@ -4,12 +4,12 @@ Built on 25 December 2026, and corrected the same day after Dot's review. **Not 
 
 | Check | Result |
 |---|---|
-| Tests | TESTS of TESTS (726 before this work order) |
-| Chrome, seven parts side by side | CHROME of CHROME in one run (263 before) |
+| Tests | 791 of 791 (726 before this work order) |
+| Chrome, seven parts side by side | 313 of 313 in one run (263 before) |
 | Faults planted in throwaway copies | 60 of 61 noticed |
 | Dot's own fault script against the new code | One request sent in each case |
 
-`browser-check.json` lists all CHROME.
+`browser-check.json` lists all 313.
 
 **The fault that wasn't noticed** removes one of two locks: the Worker's own check for an approval. The counter has the same check, so still nothing was sent. Three others were missed at first. Tests were added, and the three were planted again.
 

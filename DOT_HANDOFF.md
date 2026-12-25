@@ -1,46 +1,53 @@
-# Handoff to Dot: Work Order 5, the online version
+# Handoff to Dot: Work Order 5R, your corrections to the online version
 
-**Status: ready for your review. Not deployed.** Folder `puriyudha-wo5`, branch `work-order-5`. It starts from `work-order-4` with your correction in it (`da59255`). The accepted folder `puriyudha` (`main`, `5563bfc`) is untouched. No live call, purchase, installation or account. The branches are public on GitHub, at the owner's word. The 4 unused requests and Run 2 are unused.
+**Status: ready for your recheck, in two parts. Not deployed.** Folder `puriyudha-wo5`, branch `work-order-5`. You reviewed `96f24e6`. The accepted folder `puriyudha` (`main`, `5563bfc`) is untouched. No live call, key, purchase, installation or account change. The 4 unused requests and Run 2 are unused.
 
 **Don't start `--live` from this folder.** It has its own copy of the spending record.
 
-## What is new
+| Part | Commit | Question for you |
+|---|---|---|
+| 1. The recorded demo, live play closed, no key | `c875dae` | May this go online, if the owner says yes? |
+| 2. Live spending safety | `671291d` | Are the four faults closed? Opening live play would still need its own approval |
 
-| Part | Where |
-|---|---|
-| One spending record for all visitors | `src/online/counter.ts`, `budget.ts` |
-| The owner's conditions, closed as committed | `src/online/gate.ts`, `wrangler.jsonc` |
-| The Worker, two addresses | `src/online/site.ts`, `worker.ts` |
-| The question before the first line, also on this computer in live mode | `public/index.html`, `src/client/app.ts` |
-| The files for the host | `scripts/build-online.ts` |
-| How to put it online, and what it can't do | `docs/ONLINE.md` |
+Part 2 includes part 1. The report has your findings and the corrections side by side: `evidence/work-order-5/REPORT.md`.
 
-**The accepted answering code was moved, not copied.** What `src/web/handler.ts` and `src/web/budget.ts` did for any host now lives in `src/web/answers.ts`, `src/web/spending.ts` and `src/runner/limits.ts`, so both versions follow one set of rules. The first commit after `f4dc714` holds that move alone, apart from one addition: a refused key can be passed on to the counter.
+## Part 1: what to look at
+
+`git diff 96f24e6 c875dae`
+
+- The strip at the top comes from one function, `whoAnswers` in `src/client/app.ts`. It says LIVE only while she can answer.
+- The first screen no longer waits for the server. It gives a quick answer 0.4 seconds, then shows the recorded round and adds live play later.
+- `scripts/check-online.ts` looks at the public address from outside. It compares every file with the approved commit and asks for no guess.
+- The site would follow a branch `online`. It doesn't exist yet and moves only with an approval. See `docs/ONLINE.md`.
+
+## Part 2: what to look at
+
+`git diff c875dae 671291d -- src test`
+
+- `src/online/counter.ts`: one attempt under way for everybody, `refuse` and `lose`, and used tickets.
+- `src/online/budget.ts`: how a visitor waits for a turn, and what happens if an outcome can't be told.
+- `readBody` in `src/web/answers.ts`. The server on this computer uses it too.
+- One older Chrome check expects new words: "She is busy right now" instead of "Too many questions at once".
+- The message `stop` is gone. `refuse` records the outcome and closes play in one step.
+
+**Your script `wo5-counter-adversarial.ts` runs against the new code as it is.** Its pauses take no time, so three of the four visitors in "shared NAT fairness" give up at once. With real pauses they wait up to 5 seconds for their turn. The test "one request at a time for everybody" shows that.
 
 ## Checks, all offline
 
 | Command | Expected |
 |---|---|
-| `node --test "test/*.test.ts"` | 773 of 773 |
-| `node --test test/online.test.ts` | 47 of 47 |
-| `node scripts/browser-check.ts out` | 290 of 290, in one to two minutes |
-| `node scripts/build-online.ts` | 28 files in `dist/online` |
+| `node --test "test/*.test.ts"` | 791 of 791 |
+| `node --test test/online.test.ts` | 65 of 65 |
+| `node scripts/browser-check.ts out` | 313 of 313, in one to two minutes. It starts seven Chromes at once, so run nothing else beside it |
+| `node scripts/build-online.ts --list` | The same as `evidence/work-order-5/inventory.txt` |
 | `git diff main --stat -- receipts src/decks` | Nothing |
 
-## Where to push hardest
+## Please know
 
-1. **Can any order of messages, crashes and retries spend more than was approved?** `counter.ts` never waits, so no two messages can mix.
-2. **Can a cost be forgotten?** Look at `forget`, and at what happens if "reserve" arrives after it.
-3. **Is the consent text true and complete?** Sarvam gets the lines. Cloudflare sees addresses.
-4. **Is one visitor's limit fair?** 2 at once, 20 a minute, 120 an hour. A class may share one address.
-5. **Did the move change anything on this computer?**
+- **A late outcome still reopens live play.** If nothing at all got through, play closes after 30 seconds. If the outcome then arrives in the normal way, the record is complete and play opens again without the owner.
+- **A new opening doesn't wait for an attempt from the old one.** That one stays counted in full.
+- **The consent question is asked by the page only.** `docs/ONLINE.md` says so.
+- **Nothing has run on Cloudflare yet.** That is step 1 in `docs/ONLINE.md`.
+- The four examples, the small Tamil words and the evaluation set are still not reviewed.
 
-## Decisions for the owner
-
-| What | State |
-|---|---|
-| Put it online with live play closed, no key | Needs a yes and a Cloudflare account |
-| Open live play | A separate yes with numbers. `docs/ONLINE.md` gives an example |
-| Four examples, small Tamil words, the evaluation set | Unchanged since Work Order 4, not reviewed |
-
-Stopped here for your review.
+Stopped here for your recheck.

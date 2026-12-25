@@ -379,7 +379,7 @@
     {
       "check": "too many questions: she says to wait, and the line is kept",
       "passed": true,
-      "saw": "Too many questions at once. Wait a few seconds and try again. Your line is still here, and nothing was scored."
+      "saw": "She is busy right now. Others may be asking too, perhaps on your network. Wait a few seconds and try again. Your line is still here, and nothing was scored."
     },
     {
       "check": "a senseless answer is thrown away",
@@ -394,7 +394,7 @@
     {
       "check": "only the three failed requests were logged",
       "passed": true,
-      "saw": "Failed to load resource: the server responded with a status of 502 (Bad Gateway) http://127.0.0.1:56237/api/believe,Failed to load resource: the server responded with a status of 429 (Too Many Requests) http://127.0.0.1:56237/api/believe,Failed to load resource: the server responded with a status of 502 (Bad Gateway) http://127.0.0.1:56237/api/believe"
+      "saw": "Failed to load resource: the server responded with a status of 502 (Bad Gateway) http://127.0.0.1:62663/api/believe,Failed to load resource: the server responded with a status of 429 (Too Many Requests) http://127.0.0.1:62663/api/believe,Failed to load resource: the server responded with a status of 502 (Bad Gateway) http://127.0.0.1:62663/api/believe"
     },
     {
       "check": "start over: back at the start with nothing kept",
@@ -509,7 +509,7 @@
     {
       "check": "the clip has the whole recording, with nothing missing at the start",
       "passed": true,
-      "saw": "1440 ms, first beep at 368 ms"
+      "saw": "1440 ms, first beep at 418 ms"
     },
     {
       "check": "hearing alone tells her nothing",
@@ -569,7 +569,7 @@
     {
       "check": "only the failed clip was logged",
       "passed": true,
-      "saw": "Failed to load resource: the server responded with a status of 502 (Bad Gateway) http://127.0.0.1:56239/api/hear"
+      "saw": "Failed to load resource: the server responded with a status of 502 (Bad Gateway) http://127.0.0.1:62665/api/hear"
     },
     {
       "check": "waiting for permission is shown",
@@ -644,7 +644,7 @@
     {
       "check": "live: the page says that lines go to Sarvam before any is written",
       "passed": true,
-      "saw": "What you tell her goes to Sarvam, an outside service, to get her guess, so leave out anything private. This game keeps none of it."
+      "saw": "What you tell her goes to Sarvam, an outside service, to get her guess, so leave out anything private. It stays in this tab until you close it, and this game's server doesn't save it."
     },
     {
       "check": "live: the banner says who is guessing and what a guess doesn't show",
@@ -709,7 +709,7 @@
     {
       "check": "only the refused line was logged",
       "passed": true,
-      "saw": "Failed to load resource: the server responded with a status of 503 (Service Unavailable) http://127.0.0.1:56242/api/believe"
+      "saw": "Failed to load resource: the server responded with a status of 503 (Service Unavailable) http://127.0.0.1:62670/api/believe"
     },
     {
       "check": "the spending record has five lines paid for and no words in it",
@@ -739,7 +739,7 @@
     {
       "check": "only that one answer was logged",
       "passed": true,
-      "saw": "Failed to load resource: the server responded with a status of 503 (Service Unavailable) http://127.0.0.1:59553/api/believe"
+      "saw": "Failed to load resource: the server responded with a status of 503 (Service Unavailable) http://127.0.0.1:62360/api/believe"
     },
     {
       "check": "live: every request went to this computer's own page",
@@ -829,7 +829,7 @@
     {
       "check": "desktop: while she is torn she keeps looking from one idea to the other",
       "passed": true,
-      "saw": "0.366,0.544,0.466"
+      "saw": "0.544,0.466,0.366"
     },
     {
       "check": "desktop: what she could tell and what was explained are two separate answers",
@@ -1289,7 +1289,7 @@
     {
       "check": "reduced motion: the recorded round has no pause and she stays still",
       "passed": true,
-      "saw": "52 ms, 1 poses"
+      "saw": "34 ms, 1 poses"
     },
     {
       "check": "tutorial: every request went to this computer's own page",
@@ -1329,7 +1329,12 @@
     {
       "check": "online: before the first line it says where lines go and who may keep them",
       "passed": true,
-      "saw": "Before she listens\n\nEvery line you tell her goes to Sarvam, an AI company, to get her guess. This game doesn't keep your lines. Sarvam may keep a copy, so leave out names and anything private.\n\nThis website runs on Cloudflare, which sees your internet address, as every website's host does. The game uses the address for up to an hour to share her time out fairly. It is never written down.\n\nI'm 18 or over and I agree\nNo, show me the recorded round\nBack to the start"
+      "saw": "Before she listens\n\nEvery line you tell her goes to Sarvam, an AI company, to get her guess. Sarvam may keep a copy, so leave out names and anything private.\n\nYour lines stay in this tab until you close it, so that you can look back at them. This game's server passes them on and doesn't save them.\n\nThis website runs on Cloudflare, which sees your internet address, as every website's host does. To share her time out fairly, the game counts the questions from each address, or from its first part, over the last hour. It keeps that count in memory only, not in its records. Old counts are cleared when somebody asks later, or when the server restarts.\n\nI'm 18 or over and I agree\nNo, show me the recorded round\nBack to the start"
+    },
+    {
+      "check": "online: it says what stays in the tab, and promises nothing about addresses that isn't so",
+      "passed": true,
+      "saw": "Before she listens\n\nEvery line you tell her goes to Sarvam, an AI company, to get her guess. Sarvam may keep a copy, so leave out names and anything private.\n\nYour lines stay in this tab until you close it, so that you can look back at them. This game's server passes them on and doesn't save them.\n\nThis website runs on Cloudflare, which sees your internet address, as every website's host does. To share her time out fairly, the game counts the questions from each address, or from its first part, over the last hour. It keeps that count in memory only, not in its records. Old counts are cleared when somebody asks later, or when the server restarts.\n\nI'm 18 or over and I agree\nNo, show me the recorded round\nBack to the start"
     },
     {
       "check": "online: nothing can be typed yet, nothing is ticked, and the question has the focus",
@@ -1354,7 +1359,7 @@
     {
       "check": "online: the question fits 1280 px",
       "passed": true,
-      "saw": "0"
+      "saw": "-15"
     },
     {
       "check": "online: saying no starts the recorded round, and nothing was sent",
@@ -1397,29 +1402,139 @@
       "saw": "The spending limit for this game is used up, so she can't answer any more. Nothing was scored for your last line. You can still finish the round."
     },
     {
-      "check": "online, the limit is reached: no round is offered, the page says so, and the recorded round plays",
+      "check": "online: the strip at the top stops saying LIVE in the middle of the round",
+      "passed": true,
+      "saw": "LIVE PLAY HAS CLOSED. Nothing more is sent. Any guess in this round came from Sarvam Prism."
+    },
+    {
+      "check": "online, the limit is reached: the strip says recorded, never live",
+      "passed": true,
+      "saw": "RECORDED DEMO ONLY. Live play is closed. Watch a saved Sarvam Prism round."
+    },
+    {
+      "check": "online, the limit is reached: nothing says that she is guessing or that lines are sent",
+      "passed": true,
+      "saw": "RECORDED DEMO ONLY. Live play is closed. Watch a saved Sarvam Prism round.\n\nபுரியுதா?\nPuriyudha? Do you get it?\n\nExplain an idea without naming it, and watch her work out which one you mean.\n\nSee her change her mind\n\nLive play is closed right now. You can still watch the recorded round.\n\nNothing is sent to Sarvam while you watch. The recorded round is made of replies that were saved earlier.\n\nWatc"
+    },
+    {
+      "check": "online, the limit is reached: no round is offered, and the page says so",
       "passed": true,
       "saw": "Live play is closed right now. You can still watch the recorded round."
     },
     {
-      "check": "online, the server is down: no round is offered, the page says so, and the recorded round plays",
+      "check": "online, the limit is reached: the recorded round plays to its end and asks nobody",
+      "passed": true,
+      "saw": "She thinks it's Recursion 89.0%.,She changed from Recursion to Dynamic programming 93.6%.,She thinks it's Dynamic programming 95.4%.,RECORDED ROUND, 25 December 2026. Saved replies from sarvam-prism, nothing is live. The lines were written with AI help."
+    },
+    {
+      "check": "online, as committed, without a key: the strip says recorded, never live",
+      "passed": true,
+      "saw": "RECORDED DEMO ONLY. Live play is closed. Watch a saved Sarvam Prism round."
+    },
+    {
+      "check": "online, as committed, without a key: nothing says that she is guessing or that lines are sent",
+      "passed": true,
+      "saw": "RECORDED DEMO ONLY. Live play is closed. Watch a saved Sarvam Prism round.\n\nபுரியுதா?\nPuriyudha? Do you get it?\n\nExplain an idea without naming it, and watch her work out which one you mean.\n\nSee her change her mind\n\nLive play is closed right now. You can still watch the recorded round.\n\nNothing is sent to Sarvam while you watch. The recorded round is made of replies that were saved earlier.\n\nWatc"
+    },
+    {
+      "check": "online, as committed, without a key: no round is offered, and the page says so",
       "passed": true,
       "saw": "Live play is closed right now. You can still watch the recorded round."
     },
     {
-      "check": "online, the server hangs: the page waits about four seconds and goes on",
+      "check": "online, as committed, without a key: the recorded round plays to its end and asks nobody",
       "passed": true,
-      "saw": "5570"
+      "saw": "She thinks it's Recursion 89.0%.,She changed from Recursion to Dynamic programming 93.6%.,She thinks it's Dynamic programming 95.4%.,RECORDED ROUND, 25 December 2026. Saved replies from sarvam-prism, nothing is live. The lines were written with AI help."
     },
     {
-      "check": "online, the server hangs: no round is offered, the page says so, and the recorded round plays",
+      "check": "online, as committed: the server refuses a line as well",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "online, an error that claims to be open: the strip says recorded, never live",
+      "passed": true,
+      "saw": "RECORDED DEMO ONLY. Live play is closed. Watch a saved Sarvam Prism round."
+    },
+    {
+      "check": "online, an error that claims to be open: nothing says that she is guessing or that lines are sent",
+      "passed": true,
+      "saw": "RECORDED DEMO ONLY. Live play is closed. Watch a saved Sarvam Prism round.\n\nபுரியுதா?\nPuriyudha? Do you get it?\n\nExplain an idea without naming it, and watch her work out which one you mean.\n\nSee her change her mind\n\nLive play is closed right now. You can still watch the recorded round.\n\nNothing is sent to Sarvam while you watch. The recorded round is made of replies that were saved earlier.\n\nWatc"
+    },
+    {
+      "check": "online, an error that claims to be open: no round is offered, and the page says so",
       "passed": true,
       "saw": "Live play is closed right now. You can still watch the recorded round."
+    },
+    {
+      "check": "online, an error that claims to be open: the recorded round plays to its end and asks nobody",
+      "passed": true,
+      "saw": "She thinks it's Recursion 89.0%.,She changed from Recursion to Dynamic programming 93.6%.,She thinks it's Dynamic programming 95.4%.,RECORDED ROUND, 25 December 2026. Saved replies from sarvam-prism, nothing is live. The lines were written with AI help."
+    },
+    {
+      "check": "online, the server is down: the strip says recorded, never live",
+      "passed": true,
+      "saw": "RECORDED DEMO ONLY. Live play is closed. Watch a saved Sarvam Prism round."
+    },
+    {
+      "check": "online, the server is down: nothing says that she is guessing or that lines are sent",
+      "passed": true,
+      "saw": "RECORDED DEMO ONLY. Live play is closed. Watch a saved Sarvam Prism round.\n\nபுரியுதா?\nPuriyudha? Do you get it?\n\nExplain an idea without naming it, and watch her work out which one you mean.\n\nSee her change her mind\n\nLive play is closed right now. You can still watch the recorded round.\n\nNothing is sent to Sarvam while you watch. The recorded round is made of replies that were saved earlier.\n\nWatc"
+    },
+    {
+      "check": "online, the server is down: no round is offered, and the page says so",
+      "passed": true,
+      "saw": "Live play is closed right now. You can still watch the recorded round."
+    },
+    {
+      "check": "online, the server is down: the recorded round plays to its end and asks nobody",
+      "passed": true,
+      "saw": "She thinks it's Recursion 89.0%.,She changed from Recursion to Dynamic programming 93.6%.,She thinks it's Dynamic programming 95.4%.,RECORDED ROUND, 25 December 2026. Saved replies from sarvam-prism, nothing is live. The lines were written with AI help."
+    },
+    {
+      "check": "online, the server hangs: the recorded round is there before the answer is, under its own label",
+      "passed": true,
+      "saw": "RECORDED ROUND READY. Checking whether live play is open."
+    },
+    {
+      "check": "online, the server hangs: the recorded round plays to its end and asks nobody",
+      "passed": true,
+      "saw": "She thinks it's Recursion 89.0%.,She changed from Recursion to Dynamic programming 93.6%.,She thinks it's Dynamic programming 95.4%.,RECORDED ROUND, 25 December 2026. Saved replies from sarvam-prism, nothing is live. The lines were written with AI help."
+    },
+    {
+      "check": "online, the server hung: the strip says recorded, never live",
+      "passed": true,
+      "saw": "RECORDED DEMO ONLY. Live play is closed. Watch a saved Sarvam Prism round."
+    },
+    {
+      "check": "online, the server hung: nothing says that she is guessing or that lines are sent",
+      "passed": true,
+      "saw": "RECORDED DEMO ONLY. Live play is closed. Watch a saved Sarvam Prism round.\n\nபுரியுதா?\nPuriyudha? Do you get it?\n\nExplain an idea without naming it, and watch her work out which one you mean.\n\nSee her change her mind\n\nLive play is closed right now. You can still watch the recorded round.\n\nNothing is sent to Sarvam while you watch. The recorded round is made of replies that were saved earlier.\n\nWatc"
+    },
+    {
+      "check": "online, the server hung: no round is offered, and the page says so",
+      "passed": true,
+      "saw": "Live play is closed right now. You can still watch the recorded round."
+    },
+    {
+      "check": "online, the server hung: the recorded round plays to its end and asks nobody",
+      "passed": true,
+      "saw": "She thinks it's Recursion 89.0%.,She changed from Recursion to Dynamic programming 93.6%.,She thinks it's Dynamic programming 95.4%.,RECORDED ROUND, 25 December 2026. Saved replies from sarvam-prism, nothing is live. The lines were written with AI help."
+    },
+    {
+      "check": "online, a slow answer: the first screen doesn't wait for it",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "online, a slow answer: then a card is offered, and only then it says LIVE",
+      "passed": true,
+      "saw": "LIVE. Sarvam Prism is guessing. It can be wrong, and a right guess doesn't show that your facts are right."
     },
     {
       "check": "online: only the refused line and the dead server were logged",
       "passed": true,
-      "saw": "Failed to load resource: the server responded with a status of 503 (Service Unavailable) http://127.0.0.1:56243/api/believe,Failed to load resource: the server responded with a status of 500 (Internal Server Error) http://127.0.0.1:56243/api/open"
+      "saw": "Failed to load resource: the server responded with a status of 503 (Service Unavailable) http://127.0.0.1:62669/api/believe,Failed to load resource: the server responded with a status of 503 (Service Unavailable) http://127.0.0.1:62669/api/believe,Failed to load resource: the server responded with a status of 500 (Internal Server Error) http://127.0.0.1:62669/api/open,Failed to load resource: the server responded with a status of 500 (Internal Server Error) http://127.0.0.1:62669/api/open"
     },
     {
       "check": "online: every request went to this computer's own page",
@@ -1429,7 +1544,7 @@
     {
       "check": "online: the page sends lines and nothing else",
       "passed": true,
-      "saw": "4"
+      "saw": "5"
     },
     {
       "check": "online: no question names the card",
