@@ -9,16 +9,15 @@ import {
   MAX_BUDGET_INR,
   MAX_RUNS,
   MICRO_INR,
-  PRICE_INR_PER_MILLION_INPUT_TOKENS,
-  RESERVE_EXTRA_TOKENS,
-  RESERVE_MARGIN,
 } from "../config.ts";
 import type { Provenance, RunNumber, RunStatus } from "../core/types.ts";
 import { appendChain, LedgerDamaged, readChain, timeInIst } from "./chain.ts";
+import { costMicroInr, LimitReached, reservationMicroInr } from "./limits.ts";
 import type { Chained, ChainRules } from "./chain.ts";
 import { isProvenance } from "./input.ts";
 
-export { LedgerDamaged, timeInIst } from "./chain.ts";
+export { costMicroInr, LedgerDamaged, LimitReached, reservationMicroInr, timeInIst } from "./limits.ts";
+export type { LimitName } from "./limits.ts";
 
 // What a run was made of: its settings, its examples and who wrote them.
 export type RunIdentity = { fingerprint: string; input_sha256: string; provenance: Provenance };
@@ -44,21 +43,6 @@ export type LedgerSummary = {
   overruns: number; // replies that used more than was reserved for them
   runs: Record<RunNumber, RunSummary>;
 };
-
-export type LimitName = "attempts_in_run" | "attempts_in_total" | "local_budget";
-export class LimitReached extends Error {
-  readonly limit: LimitName;
-  constructor(limit: LimitName) {
-    super(`Limit reached: ${limit}`);
-    this.name = "LimitReached";
-    this.limit = limit;
-  }
-}
-
-// Rupees per million tokens is the same number as millionths of a rupee per token.
-export const costMicroInr = (tokens: number) =>
-  Math.max(0, Math.ceil(tokens * PRICE_INR_PER_MILLION_INPUT_TOKENS * RESERVE_MARGIN - 1e-9));
-export const reservationMicroInr = (bodyBytes: number) => costMicroInr(bodyBytes + RESERVE_EXTRA_TOKENS);
 
 const isCount = (value: unknown): value is number => Number.isSafeInteger(value) && (value as number) >= 0;
 // A measured amount may be absurdly large. It is still recorded as it came.

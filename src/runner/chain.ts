@@ -6,13 +6,9 @@
 import { createHash } from "node:crypto";
 import { closeSync, existsSync, fsyncSync, mkdirSync, openSync, readdirSync, readFileSync, writeSync } from "node:fs";
 import { dirname } from "node:path";
+import { LedgerDamaged, timeInIst } from "./limits.ts";
 
-export class LedgerDamaged extends Error {
-  constructor(problem: string) {
-    super(`The ledger cannot be trusted: ${problem}`);
-    this.name = "LedgerDamaged";
-  }
-}
+export { LedgerDamaged, timeInIst } from "./limits.ts";
 
 export type Chained = { seq: number; at: string; prev: string };
 export type ChainRules<R extends Chained> = {
@@ -21,10 +17,6 @@ export type ChainRules<R extends Chained> = {
   // If a file with such a name exists, a missing ledger was lost and is not new.
   receiptName: RegExp;
 };
-
-export function timeInIst(ms: number): string {
-  return new Date(ms + 5.5 * 3_600_000).toISOString().replace("Z", "+05:30");
-}
 
 const FIRST_PREV = "0".repeat(64);
 const hash = (line: string) => createHash("sha256").update(line).digest("hex");
