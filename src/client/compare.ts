@@ -1,6 +1,7 @@
 // One small example for a pair that is easy to mix up: a picture, a question, and
 // something to try. The pictures are drawn from the sums in learn/worked.ts.
 import type { Comparison } from "../learn/comparisons.ts";
+import { t } from "../core/words.ts";
 import { averageMiss, climbs, fitted, haul, isCaught, leavingOrder, LINES, NETS, NEW_DOTS, POND, SEEN } from "../learn/worked.ts";
 import type { Climb, LineName } from "../learn/worked.ts";
 import { make, shape } from "./dom.ts";
@@ -14,7 +15,7 @@ const svgIn = (box: HTMLElement, viewBox: string, label: string) => {
 };
 
 function net(box: HTMLElement): Picture {
-  const svg = svgIn(box, "-182 -92 364 184", "A pond with ten fish and some slippers, and a net");
+  const svg = svgIn(box, "-182 -92 364 184", t("A pond with ten fish and some slippers, and a net"));
   const circle = shape("ellipse", { class: "net", cx: 0, cy: 0, rx: NETS.small * 1.5, ry: NETS.small });
   const things = POND.map((thing) => {
     const drawn = thing.kind === "fish"
@@ -24,19 +25,19 @@ function net(box: HTMLElement): Picture {
   });
   svg.append(shape("ellipse", { class: "pond", cx: 0, cy: 0, rx: 180, ry: 90 }), circle, ...things.map(({ holder }) => holder));
   return {
-    views: [{ name: "small", label: "Small net" }, { name: "big", label: "Big net" }],
+    views: [{ name: "small", label: t("Small net") }, { name: "big", label: t("Big net") }],
     show: (view) => {
       const size = view as keyof typeof NETS;
       circle.style.scale = String(NETS[size] / NETS.small);
       for (const { thing, drawn } of things) drawn.classList.toggle("caught", isCaught(thing, size));
       const { fish, slippers, allFish, precision, recall } = haul(size);
-      return `Precision: ${fish} of the ${fish + slippers} things in the net are fish, ${whole(precision)}. Recall: ${fish} of the ${allFish} fish are in the net, ${whole(recall)}.`;
+      return `${t("Precision: {fish} of the {things} things in the net are fish, {share}.", { fish, things: fish + slippers, share: whole(precision) })} ${t("Recall: {fish} of the {all} fish are in the net, {share}.", { fish, all: allFish, share: whole(recall) })}`;
     },
   };
 }
 
 function climb(box: HTMLElement): Picture {
-  const svg = svgIn(box, "0 0 364 190", "The climb of four steps, split into smaller climbs");
+  const svg = svgIn(box, "0 0 364 190", t("The climb of four steps, split into smaller climbs"));
   const draw = (tree: Climb) => {
     let column = 0;
     const [lines, nodes]: [SVGElement[], SVGElement[]] = [[], []];
@@ -55,25 +56,25 @@ function climb(box: HTMLElement): Picture {
     svg.replaceChildren(...lines, ...nodes);
   };
   return {
-    views: [{ name: "plain", label: "Plain recursion" }, { name: "kept", label: "Answers kept" }],
+    views: [{ name: "plain", label: t("Plain recursion") }, { name: "kept", label: t("Answers kept") }],
     show: (view) => {
       const { tree, workedOut, lookedUp } = climbs(4, view === "kept");
       draw(tree);
       return view === "kept"
-        ? `${workedOut} climbs worked out. ${lookedUp} were already known, so they were only looked up, and nothing below them was needed.`
-        : `Each circle is a climb of that many steps. ${workedOut} climbs worked out, some of them more than once.`;
+        ? t("{worked_out} climbs worked out. {known} were already known, so they were only looked up, and nothing below them was needed.", { worked_out: workedOut, known: lookedUp })
+        : t("Each circle is a climb of that many steps. {worked_out} climbs worked out, some of them more than once.", { worked_out: workedOut });
     },
   };
 }
 
 function line(box: HTMLElement): Picture {
-  const svg = svgIn(box, "0 0 364 190", "Tea sold on cold and warm days, with a line drawn through the dots");
+  const svg = svgIn(box, "0 0 364 190", t("Tea sold on cold and warm days, with a line drawn through the dots"));
   const at = (x: number, y: number) => [22 + x * 45.7, 178 - y * 15.5] as const;
   const path = shape("path", { class: "fit" });
   const dot = (kind: string) => ([x, y]: readonly [number, number]) => shape("circle", { class: kind, cx: at(x, y)[0], cy: at(x, y)[1], r: 5.5 });
   const fresh = NEW_DOTS.map(dot("new"));
   svg.append(shape("path", { class: "axis", d: "M12 8V182H356" }), path, ...SEEN.map(dot("seen")), ...fresh);
-  const names: Record<LineName, string> = { straight: "Straight", gentle: "Gentle", wobbly: "Wobbly" };
+  const names: Record<LineName, string> = { straight: t("Straight"), gentle: t("Gentle"), wobbly: t("Wobbly") };
   return {
     views: (["wobbly", "gentle", "straight"] as const).map((name) => ({ name, label: names[name] })),
     show: (view, isAnswered) => {
@@ -81,14 +82,16 @@ function line(box: HTMLElement): Picture {
       const f = fitted(name);
       path.setAttribute("d", `M${Array.from({ length: 141 }, (_, i) => at(i / 20, f(i / 20)).map((n) => n.toFixed(1)).join(" ")).join("L")}`);
       for (const node of fresh) node.classList.toggle("unseen-yet", !isAnswered);
-      const old = `Off by ${averageMiss(name, SEEN).toFixed(1)} on average for the old days`;
-      return isAnswered ? `${old}, and by ${averageMiss(name, NEW_DOTS).toFixed(1)} for the new ones (hollow dots).` : `${old}.`;
+      const old = averageMiss(name, SEEN).toFixed(1);
+      return isAnswered
+        ? t("Off by {old} on average for the old days, and by {fresh} for the new ones (hollow dots).", { old, fresh: averageMiss(name, NEW_DOTS).toFixed(1) })
+        : t("Off by {old} on average for the old days.", { old });
     },
   };
 }
 
 function order(box: HTMLElement): Picture {
-  const svg = svgIn(box, "0 0 364 190", "Four bangles on an arm, and four people at a ticket counter");
+  const svg = svgIn(box, "0 0 364 190", t("Four bangles on an arm, and four people at a ticket counter"));
   const items = [1, 2, 3, 4];
   const label = (text: number, x: number, y: number) => {
     const node = shape("text", { x, y, "text-anchor": "middle" });
@@ -103,14 +106,14 @@ function order(box: HTMLElement): Picture {
   );
   const [offArm, served] = [leavingOrder("stack", items), leavingOrder("queue", items)];
   return {
-    views: items.map((n) => ({ name: String(n), label: n === 1 ? "Take one from each" : "And the next" })),
+    views: items.map((n) => ({ name: String(n), label: n === 1 ? t("Take one from each") : t("And the next") })),
     show: (view, isAnswered) => {
       const gone = isAnswered ? Number(view) : 0;
       for (const n of items) {
         bangles[n - 1].classList.toggle("gone", offArm.indexOf(n) < gone);
         people[n - 1].classList.toggle("gone", served.indexOf(n) < gone);
       }
-      return gone === 0 ? "Bangle 4 went on last. Person 4 came last." : `Gone so far: bangles ${offArm.slice(0, gone).join(", ")}, and people ${served.slice(0, gone).join(", ")}.`;
+      return gone === 0 ? t("Bangle 4 went on last. Person 4 came last.") : t("Gone so far: bangles {bangles}, and people {people}.", { bangles: offArm.slice(0, gone).join(", "), people: served.slice(0, gone).join(", ") });
     },
   };
 }
@@ -137,7 +140,7 @@ export function buildComparison(box: HTMLElement, comparison: Comparison, lead: 
       step.addEventListener("click", () => {
         const next = picture.views[picture.views.findIndex((view) => view.name === now) + 1] ?? picture.views[0];
         show(next.name, true);
-        step.textContent = next === picture.views.at(-1) ? "Start again" : "And the next";
+        step.textContent = next === picture.views.at(-1) ? t("Start again") : t("And the next");
       });
       tries.replaceChildren(step);
     } else {
@@ -149,23 +152,23 @@ export function buildComparison(box: HTMLElement, comparison: Comparison, lead: 
         return button;
       }));
     }
-    rule.replaceChildren(...cards.flatMap((card, i) => [make("dt", nameOf(card)), make("dd", rules[i])]));
+    rule.replaceChildren(...cards.flatMap((card, i) => [make("dt", nameOf(card)), make("dd", t(rules[i]))]));
     show(id === "net" ? "big" : id === "climb" ? "kept" : picture.views[0].name, true);
   };
   for (const option of options) {
-    const button = make("button", option.text, "option") as HTMLButtonElement;
+    const button = make("button", t(option.text), "option") as HTMLButtonElement;
     button.type = "button";
     button.addEventListener("click", () => {
       button.dataset.answer = option.isRight ? "right" : "wrong";
       feedback.dataset.answer = button.dataset.answer;
-      feedback.textContent = `${option.isRight ? "Yes." : "Not quite."} ${option.why}`;
+      feedback.textContent = `${option.isRight ? t("Yes.") : t("Not quite.")} ${t(option.why)}`;
       if (option.isRight && rule.childElementCount === 0) answered();
     });
     asked.append(button);
   }
   box.replaceChildren(
-    ...(lead ? [make("p", lead, "label")] : []), make("h3", title), make("p", scene), frame, caption, tries, make("p", question, "question"), asked, feedback, rule,
-    make("p", `${approved ? "" : "A draft example that nobody has reviewed yet. "}It asks about the example only and doesn't grade your explanation.`, "small"),
+    ...(lead ? [make("p", lead, "label")] : []), make("h3", t(title)), make("p", t(scene)), frame, caption, tries, make("p", t(question), "question"), asked, feedback, rule,
+    make("p", `${approved ? "" : `${t("A draft example that nobody has reviewed yet.")} `}${t("It asks about the example only and doesn't grade your explanation.")}`, "small"),
   );
   show(now, false);
 }

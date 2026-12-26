@@ -7,6 +7,7 @@ import { findForbidden } from "./guard.ts";
 import { looksLikeInstruction } from "./instructions.ts";
 import { isTooLong, tidyLine } from "./lines.ts";
 import type { Card, Probabilities } from "./types.ts";
+import { inARow, t } from "./words.ts";
 
 export type Origin = "typed" | "confirmed_transcript" | "recorded";
 export type FailureKind = "timeout" | "unreachable" | "bad_reply" | "busy" | "used_up" | "closed";
@@ -40,17 +41,17 @@ export type Offer = {
 export function offerLine(round: Round, given: { text: string; origin: Origin }): Offer {
   const stay = (problem: string): Offer => ({ round, send: null, problem });
   const text = tidyLine(given.text);
-  if (round.phase === "finished") return stay("This round is finished.");
-  if (round.phase === "thinking") return stay("She is still thinking about your last line.");
-  if (round.phase === "failed") return stay("She hasn't answered your last line. Try it again or take it back.");
-  if (text === "") return stay("Write something about your card first.");
-  if (isTooLong(text)) return stay(`Keep a line to ${MAX_LINE_CHARACTERS} characters. You can add another one after it.`);
-  if (linesLeft(round) === 0) return stay(`She has heard all ${MAX_LINES} lines. Finish the round to look back at it.`);
+  if (round.phase === "finished") return stay(t("This round is finished."));
+  if (round.phase === "thinking") return stay(t("She is still thinking about your last line."));
+  if (round.phase === "failed") return stay(t("She hasn't answered your last line. Try it again or take it back."));
+  if (text === "") return stay(t("Write something about your card first."));
+  if (isTooLong(text)) return stay(t("Keep a line to {most} characters. You can add another one after it.", { most: MAX_LINE_CHARACTERS }));
+  if (linesLeft(round) === 0) return stay(t("She has heard all {most} lines. Finish the round to look back at it.", { most: MAX_LINES }));
 
   const said = findForbidden(text, round.card);
   const struck =
-    said.length > 0 ? `You said ${said.map((word) => `"${word}"`).join(" and ")}, so she didn't hear this line.`
-    : looksLikeInstruction(text, round.deck) ? "This tells her what to answer instead of describing your card, so she didn't hear it."
+    said.length > 0 ? t("You said {words}, so she didn't hear this line.", { words: inARow(said.map((word) => `"${word}"`)) })
+    : looksLikeInstruction(text, round.deck) ? t("This tells her what to answer instead of describing your card, so she didn't hear it.")
     : null;
   const lines = [...round.lines, { text, origin: given.origin, struck, reading: null }];
   if (struck !== null) return { round: { ...round, lines }, send: null, problem: struck };
@@ -60,7 +61,7 @@ export function offerLine(round: Round, given: { text: string; origin: Origin })
 
 // A transcript becomes a line only after the speaker has confirmed or corrected it.
 export function offerTranscript(round: Round, transcript: { text: string; confirmed: boolean }): Offer {
-  if (transcript.confirmed !== true) return { round, send: null, problem: "Check what was heard before she gets it." };
+  if (transcript.confirmed !== true) return { round, send: null, problem: t("Check what was heard before she gets it.") };
   return offerLine(round, { text: transcript.text, origin: "confirmed_transcript" });
 }
 

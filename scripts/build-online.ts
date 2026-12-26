@@ -11,6 +11,7 @@ import { headersFor } from "../src/web/answers.ts";
 import { CLIENT_FILES } from "../src/web/handler.ts";
 import { loadReplay } from "../src/web/replay.ts";
 import { herVoice } from "../src/speech/her-voice.ts";
+import { translations } from "../src/words/store.ts";
 
 // A host picks the type of a file by its ending, and .ts often means a video.
 const asJavaScript = (code: string) => stripTypeScriptTypes(code).replace(/(\bfrom\s*|\bimport\s*)"(\.{1,2}\/[^"]+)\.ts"/g, '$1"$2.js"');
@@ -23,13 +24,15 @@ export function onlineFiles(root: string): Map<string, string | Buffer> {
   const page = read("public/index.html");
   if (!page.includes(start)) throw new Error("The page starts another script than expected");
   const clips = herVoice(root, deck);
+  const languages = translations(root, deck, CLIENT_FILES);
   return new Map<string, string | Buffer>([
     ["index.html", page.replace(start, start.replace(".ts", ".js"))],
     ["icon.svg", read("public/icon.svg")],
     ["style.css", read("public/style.css")],
     // "ask" means that the page asks the server whether a round can be played.
-    ["game.json", JSON.stringify({ source: "live", microphone: false, open: "ask", deck, voice: [...clips.keys()], replay: loadReplay(root, toCandidates(deck)) })],
+    ["game.json", JSON.stringify({ source: "live", microphone: false, open: "ask", deck, voice: [...clips.keys()], languages: [...languages.keys()], replay: loadReplay(root, toCandidates(deck)) })],
     ...[...clips].map(([clip, bytes]): [string, Buffer] => [`voice/${clip}.mp3`, bytes]),
+    ...[...languages].map(([id, translation]): [string, string] => [`words/${id}.json`, JSON.stringify(translation)]),
     ...CLIENT_FILES.map((path): [string, string] => [path.replace(/\.ts$/, ".js"), asJavaScript(read(path))]),
     ["_headers", `/*\n${Object.entries(headers).map(([name, value]) => `  ${name}: ${value}\n`).join("")}`],
   ]);

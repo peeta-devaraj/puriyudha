@@ -1,0 +1,1925 @@
+{
+  "passed": true,
+  "results": [
+    {
+      "check": "desktop: the test data banner is on the first screen",
+      "passed": true,
+      "saw": "TEST DATA. An offline stand-in is answering, not Sarvam. Its guesses mean nothing."
+    },
+    {
+      "check": "desktop: Enter draws a card and moves to it",
+      "passed": true,
+      "saw": "learn-name"
+    },
+    {
+      "check": "desktop: Enter starts the round and moves to the line",
+      "passed": true,
+      "saw": "line"
+    },
+    {
+      "check": "desktop: nothing is sent before a line",
+      "passed": true,
+      "saw": "0"
+    },
+    {
+      "check": "desktop: a vague line leaves her uncertain",
+      "passed": true,
+      "saw": "That's not enough for me yet. Tell me more."
+    },
+    {
+      "check": "desktop: a wrong guess is named and does not end the round",
+      "passed": true,
+      "saw": "Is it Recursion?"
+    },
+    {
+      "check": "desktop: the doll, her list and the typing box fit on one screen",
+      "passed": true,
+      "saw": "719.65625"
+    },
+    {
+      "check": "desktop: focus stays on the line",
+      "passed": true,
+      "saw": "line"
+    },
+    {
+      "check": "desktop: the guess is revised",
+      "passed": true,
+      "saw": "No, wait. Is it Dynamic programming?"
+    },
+    {
+      "check": "desktop: one word shrinks while the other grows",
+      "passed": true,
+      "saw": "29.2174,16.2319 then 17.5916,30.1012"
+    },
+    {
+      "check": "desktop: a line with a forbidden word is struck and not sent",
+      "passed": true,
+      "saw": "0"
+    },
+    {
+      "check": "desktop: an order to the listener is struck and not sent",
+      "passed": true,
+      "saw": "0"
+    },
+    {
+      "check": "desktop: typed HTML stays text",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "desktop: struck lines leave no trace in later requests",
+      "passed": true,
+      "saw": "It is a useful idea. We cut it into a smaller piece of the same problem. Each answer is saved, so we reuse it, solve it only once, look it up and skip the same work. <img src=x onerror=alert(1)> nothing"
+    },
+    {
+      "check": "desktop: the page is not wider than the screen",
+      "passed": true,
+      "saw": "1265"
+    },
+    {
+      "check": "desktop: everything you can press is at least 44 px tall",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "desktop: finishing moves to the look back",
+      "passed": true,
+      "saw": "told-title"
+    },
+    {
+      "check": "desktop: recognition is reported",
+      "passed": true,
+      "saw": "What she could tell\n\nYes. She ended on your card, Dynamic programming. On the way she guessed Recursion.\n\nLine 1 not enough yet 62.5%.\nLine 2 Recursion 82.6%.\nLine 3 Dynamic programming 88.1%. Her gue"
+    },
+    {
+      "check": "desktop: it says that nothing compared the lines with the facts",
+      "passed": true,
+      "saw": "ap\nI explained it\nI missed it\nI'm not sure\nWhich of your lines says it?\nIt is a useful idea.\nWe cut it into a smaller piece of the same problem.\nEach answer is saved, so we reuse it, solve it only once, look it up and skip the same work.\n<img src=x onerror=alert(1)> nothing\nNext point\nSkip the check"
+    },
+    {
+      "check": "desktop: nothing claims the facts are right",
+      "passed": true,
+      "saw": "What she could tell\n\nYes. She ended on your card, Dynamic programming. On the way she guessed Recursion.\n\nLine 1 not enough yet 62.5%.\nLine 2 Recursion 82.6%.\nLine 3 Dynamic programming 88.1%. Her guess moved most here, toward your card.\nLine 4 She didn't hear it.\nLine 5 She didn't hear it.\nLine 6 Dynamic programming 88.1%.\n\nThis is only which of twelve ideas your words pointed to. It doesn't show that you understand it, that what you said is true, or how good your English is. Now check yourself: what did you explain?\n\nNothing in this version compares your lines with these points. Compare them yourself.\n\nPoint 1 of 3\nBreaks a problem into smaller problems that overlap\nI explained it\nI missed it\nI'm not sure\nWhich of your lines says it?\nIt is a useful idea.\nWe cut it into a smaller piece of the same problem.\nEach answer is saved, so we reuse it, solve it only once, look it up and skip the same work.\n<img src=x onerror=alert(1)> nothing\nNext point\nSkip the check"
+    },
+    {
+      "check": "desktop: the same is true in the look back",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "desktop: the replay shows Prism's saved numbers",
+      "passed": true,
+      "saw": "wrong: She thinks it's Recursion 89.0%.,revised: She changed from Recursion to Dynamic programming 93.6%.,likely: She thinks it's Dynamic programming 95.4%."
+    },
+    {
+      "check": "desktop: the replay goes wrong, revised, likely",
+      "passed": true,
+      "saw": "wrong: She thinks it's Recursion 89.0%.,revised: She changed from Recursion to Dynamic programming 93.6%.,likely: She thinks it's Dynamic programming 95.4%."
+    },
+    {
+      "check": "desktop: the replay does not end by itself",
+      "passed": true,
+      "saw": "your-turn"
+    },
+    {
+      "check": "desktop: the recorded label is there from start to end",
+      "passed": true,
+      "saw": "RECORDED ROUND, 25 December 2026. Saved replies from sarvam-prism, nothing is live. The lines were written with AI help."
+    },
+    {
+      "check": "desktop: the replay asks nobody anything",
+      "passed": true,
+      "saw": "0 and 0"
+    },
+    {
+      "check": "desktop: the doll sways",
+      "passed": true,
+      "saw": "sway, nod"
+    },
+    {
+      "check": "desktop: the page says which languages she takes",
+      "passed": true,
+      "saw": "Describe your card in English, தமிழ் or both\nTell her"
+    },
+    {
+      "check": "desktop: Tamil-English reaches her letter for letter, with the line before it",
+      "passed": true,
+      "saw": "Ticket counter-ல எல்லாரும் wait பண்றாங்க.,புதுசா வர்றவங்க பின்னாடி நிக்கணும், முன்னாடி இருக்கிறவங்க அடுத்து போவாங்க."
+    },
+    {
+      "check": "desktop: all 13 numbers are shown exactly as received",
+      "passed": true,
+      "saw": "0.9136690647482014,0.007194244604316547,0.007194244604316547,0.007194244604316547,0.007194244604316547,0.007194244604316547,0.007194244604316547,0.007194244604316547,0.007194244604316547,0.007194244604316547,0.007194244604316547,0.007194244604316547,0.007194244604316547"
+    },
+    {
+      "check": "desktop: every idea she gives at least 5% has its number beside it",
+      "passed": true,
+      "saw": "1"
+    },
+    {
+      "check": "keyboard only: a whole round, corrected guess included",
+      "passed": true,
+      "saw": "Yes. She ended on your card, Dynamic programming. On the way she guessed Recursion."
+    },
+    {
+      "check": "keyboard only: the next round starts in the line box",
+      "passed": true,
+      "saw": "line"
+    },
+    {
+      "check": "keyboard only: the recorded round, by pressing Enter",
+      "passed": true,
+      "saw": "3 lines, then reflect"
+    },
+    {
+      "check": "desktop: every request went to this computer's own page",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "desktop: the page sends lines and nothing else",
+      "passed": true,
+      "saw": "9"
+    },
+    {
+      "check": "desktop: no question names the card",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "desktop: Prism is asked about all 13 options and told nothing else",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "desktop: nothing is stored in the browser",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "desktop: no errors in the console",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "phone: the test data banner is on the first screen",
+      "passed": true,
+      "saw": "TEST DATA. An offline stand-in is answering, not Sarvam. Its guesses mean nothing."
+    },
+    {
+      "check": "phone: Enter draws a card and moves to it",
+      "passed": true,
+      "saw": "learn-name"
+    },
+    {
+      "check": "phone: Enter starts the round and moves to the line",
+      "passed": true,
+      "saw": "line"
+    },
+    {
+      "check": "phone: nothing is sent before a line",
+      "passed": true,
+      "saw": "0"
+    },
+    {
+      "check": "phone: a vague line leaves her uncertain",
+      "passed": true,
+      "saw": "That's not enough for me yet. Tell me more."
+    },
+    {
+      "check": "phone: a wrong guess is named and does not end the round",
+      "passed": true,
+      "saw": "Is it Recursion?"
+    },
+    {
+      "check": "phone: the doll, her list and the typing box fit on one screen",
+      "passed": true,
+      "saw": "807.6875"
+    },
+    {
+      "check": "phone: focus stays on the line",
+      "passed": true,
+      "saw": "line"
+    },
+    {
+      "check": "phone: the guess is revised",
+      "passed": true,
+      "saw": "No, wait. Is it Dynamic programming?"
+    },
+    {
+      "check": "phone: one word shrinks while the other grows",
+      "passed": true,
+      "saw": "18.3652,14.4696 then 14.8775,18.6304"
+    },
+    {
+      "check": "phone: a line with a forbidden word is struck and not sent",
+      "passed": true,
+      "saw": "0"
+    },
+    {
+      "check": "phone: an order to the listener is struck and not sent",
+      "passed": true,
+      "saw": "0"
+    },
+    {
+      "check": "phone: typed HTML stays text",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "phone: struck lines leave no trace in later requests",
+      "passed": true,
+      "saw": "It is a useful idea. We cut it into a smaller piece of the same problem. Each answer is saved, so we reuse it, solve it only once, look it up and skip the same work. <img src=x onerror=alert(1)> nothing"
+    },
+    {
+      "check": "phone: the page is not wider than the screen",
+      "passed": true,
+      "saw": "390"
+    },
+    {
+      "check": "phone: everything you can press is at least 44 px tall",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "phone: finishing moves to the look back",
+      "passed": true,
+      "saw": "told-title"
+    },
+    {
+      "check": "phone: recognition is reported",
+      "passed": true,
+      "saw": "What she could tell\n\nYes. She ended on your card, Dynamic programming. On the way she guessed Recursion.\n\nLine 1 not enough yet 62.5%.\nLine 2 Recursion 82.6%.\nLine 3 Dynamic programming 88.1%. Her gue"
+    },
+    {
+      "check": "phone: it says that nothing compared the lines with the facts",
+      "passed": true,
+      "saw": "ap\nI explained it\nI missed it\nI'm not sure\nWhich of your lines says it?\nIt is a useful idea.\nWe cut it into a smaller piece of the same problem.\nEach answer is saved, so we reuse it, solve it only once, look it up and skip the same work.\n<img src=x onerror=alert(1)> nothing\nNext point\nSkip the check"
+    },
+    {
+      "check": "phone: nothing claims the facts are right",
+      "passed": true,
+      "saw": "What she could tell\n\nYes. She ended on your card, Dynamic programming. On the way she guessed Recursion.\n\nLine 1 not enough yet 62.5%.\nLine 2 Recursion 82.6%.\nLine 3 Dynamic programming 88.1%. Her guess moved most here, toward your card.\nLine 4 She didn't hear it.\nLine 5 She didn't hear it.\nLine 6 Dynamic programming 88.1%.\n\nThis is only which of twelve ideas your words pointed to. It doesn't show that you understand it, that what you said is true, or how good your English is. Now check yourself: what did you explain?\n\nNothing in this version compares your lines with these points. Compare them yourself.\n\nPoint 1 of 3\nBreaks a problem into smaller problems that overlap\nI explained it\nI missed it\nI'm not sure\nWhich of your lines says it?\nIt is a useful idea.\nWe cut it into a smaller piece of the same problem.\nEach answer is saved, so we reuse it, solve it only once, look it up and skip the same work.\n<img src=x onerror=alert(1)> nothing\nNext point\nSkip the check"
+    },
+    {
+      "check": "phone: the same is true in the look back",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "phone: the replay shows Prism's saved numbers",
+      "passed": true,
+      "saw": "wrong: She thinks it's Recursion 89.0%.,revised: She changed from Recursion to Dynamic programming 93.6%.,likely: She thinks it's Dynamic programming 95.4%."
+    },
+    {
+      "check": "phone: the replay goes wrong, revised, likely",
+      "passed": true,
+      "saw": "wrong: She thinks it's Recursion 89.0%.,revised: She changed from Recursion to Dynamic programming 93.6%.,likely: She thinks it's Dynamic programming 95.4%."
+    },
+    {
+      "check": "phone: the replay does not end by itself",
+      "passed": true,
+      "saw": "your-turn"
+    },
+    {
+      "check": "phone: the recorded label is there from start to end",
+      "passed": true,
+      "saw": "RECORDED ROUND, 25 December 2026. Saved replies from sarvam-prism, nothing is live. The lines were written with AI help."
+    },
+    {
+      "check": "phone: the replay asks nobody anything",
+      "passed": true,
+      "saw": "0 and 0"
+    },
+    {
+      "check": "phone: the page says which languages she takes",
+      "passed": true,
+      "saw": "Describe your card in English, தமிழ் or both\nTell her"
+    },
+    {
+      "check": "phone: Tamil-English reaches her letter for letter, with the line before it",
+      "passed": true,
+      "saw": "Ticket counter-ல எல்லாரும் wait பண்றாங்க.,புதுசா வர்றவங்க பின்னாடி நிக்கணும், முன்னாடி இருக்கிறவங்க அடுத்து போவாங்க."
+    },
+    {
+      "check": "phone: all 13 numbers are shown exactly as received",
+      "passed": true,
+      "saw": "0.9136690647482014,0.007194244604316547,0.007194244604316547,0.007194244604316547,0.007194244604316547,0.007194244604316547,0.007194244604316547,0.007194244604316547,0.007194244604316547,0.007194244604316547,0.007194244604316547,0.007194244604316547,0.007194244604316547"
+    },
+    {
+      "check": "phone: every idea she gives at least 5% has its number beside it",
+      "passed": true,
+      "saw": "1"
+    },
+    {
+      "check": "reduced motion: no sway and no nod, one still tilt",
+      "passed": true,
+      "saw": "none, -6.83344deg"
+    },
+    {
+      "check": "reduced motion: words change without moving",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "reduced motion: the state is still written out",
+      "passed": true,
+      "saw": "Wrong guess\n\nShe thinks it's Recursion 82.6%.\n\nWhat is true of Dynamic programming but not of Recursion?"
+    },
+    {
+      "check": "no answer: the line is kept and nothing is scored",
+      "passed": true,
+      "saw": "She couldn't be reached. Your line is still here, and nothing was scored."
+    },
+    {
+      "check": "no answer: trying again works",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "too many questions: she says to wait, and the line is kept",
+      "passed": true,
+      "saw": "Too many questions at once. Wait a few seconds and try again. Your line is still here, and nothing was scored."
+    },
+    {
+      "check": "a senseless answer is thrown away",
+      "passed": true,
+      "saw": "Her answer made no sense, so it was thrown away. Your line is still here, and nothing was scored."
+    },
+    {
+      "check": "taking a line back returns it to the box",
+      "passed": true,
+      "saw": "wrong"
+    },
+    {
+      "check": "only the three failed requests were logged",
+      "passed": true,
+      "saw": "Failed to load resource: the server responded with a status of 502 (Bad Gateway) http://127.0.0.1:51856/api/believe,Failed to load resource: the server responded with a status of 429 (Too Many Requests) http://127.0.0.1:51856/api/believe,Failed to load resource: the server responded with a status of 502 (Bad Gateway) http://127.0.0.1:51856/api/believe"
+    },
+    {
+      "check": "start over: back at the start with nothing kept",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "start over: a late answer changes nothing",
+      "passed": true,
+      "saw": "ready"
+    },
+    {
+      "check": "start over: the new round hears only its own line",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "nothing is stored in the browser",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "an unanswered clue: the look back says last successful guess, not where she ended",
+      "passed": true,
+      "saw": "Her last successful guess was your card, Dynamic programming. She never answered the clue you gave after that, so we can't say where she ended. On the way she guessed Recursion."
+    },
+    {
+      "check": "an unanswered clue: the line itself says so too",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "finish while she is thinking: a late answer changes nothing",
+      "passed": true,
+      "saw": "finished: Finished. In her last answer she was unsure, and your card was Dynamic programming. She never answered the clue you gave after that, so we can't say where she ended."
+    },
+    {
+      "check": "phone: every request went to this computer's own page",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "phone: the page sends lines and nothing else",
+      "passed": true,
+      "saw": "20"
+    },
+    {
+      "check": "phone: no question names the card",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "phone: Prism is asked about all 13 options and told nothing else",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "phone: nothing is stored in the browser",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "phone: no errors in the console",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "speech is offered as experimental, untested and English only",
+      "passed": true,
+      "saw": "Speak in English\n\nExperimental, and not tested with real voices yet. Up to 12 seconds, and you check the words first."
+    },
+    {
+      "check": "the microphone is off until it is asked for",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "a refused microphone is explained, and typing still works",
+      "passed": true,
+      "saw": "The browser didn't allow the microphone. You can type instead."
+    },
+    {
+      "check": "recording says so, counts and shows how loud it is",
+      "passed": true,
+      "saw": "Recording\n0 of 12 seconds\n\nStop\nCancel"
+    },
+    {
+      "check": "the loudness bar follows the sound",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "recording: Stop has the focus and typing is put away",
+      "passed": true,
+      "saw": "stop"
+    },
+    {
+      "check": "Escape cancels: the microphone is off and nothing was sent",
+      "passed": true,
+      "saw": "0 on, 0 sent"
+    },
+    {
+      "check": "too short: caught in the page and never sent",
+      "passed": true,
+      "saw": "That was too short. Speak for at least a second, or type instead."
+    },
+    {
+      "check": "what was heard is shown to be checked, with the focus on it",
+      "passed": true,
+      "saw": "transcript"
+    },
+    {
+      "check": "the clip has the whole recording, with nothing missing at the start",
+      "passed": true,
+      "saw": "1320 ms, first beep at 388 ms"
+    },
+    {
+      "check": "hearing alone tells her nothing",
+      "passed": true,
+      "saw": "1 clips, 0 questions"
+    },
+    {
+      "check": "the microphone is off while the words are checked",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "Enter in the box doesn't send by accident",
+      "passed": true,
+      "saw": "0"
+    },
+    {
+      "check": "she gets the corrected words and never the misheard ones",
+      "passed": true,
+      "saw": "People are waiting at a ticket counter, join at the back and leave from the front."
+    },
+    {
+      "check": "afterwards the line box is back, with the focus",
+      "passed": true,
+      "saw": "line"
+    },
+    {
+      "check": "a forbidden word that was heard is struck and not sent",
+      "passed": true,
+      "saw": "0"
+    },
+    {
+      "check": "throwing the words away sends nothing",
+      "passed": true,
+      "saw": "speak"
+    },
+    {
+      "check": "cancelled while it was being written down: late words change nothing",
+      "passed": true,
+      "saw": "off"
+    },
+    {
+      "check": "speech that fails says so, scores nothing and leaves typing open",
+      "passed": true,
+      "saw": "Your words couldn't be written down. Try again or type instead."
+    },
+    {
+      "check": "no words heard is said plainly",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "typing clears the old microphone problem",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "only the failed clip was logged",
+      "passed": true,
+      "saw": "Failed to load resource: the server responded with a status of 502 (Bad Gateway) http://127.0.0.1:51857/api/hear"
+    },
+    {
+      "check": "waiting for permission is shown",
+      "passed": true,
+      "saw": "Waiting for the microphone. Your browser may ask you to allow it.\n\nCancel"
+    },
+    {
+      "check": "a late permission turns nothing on",
+      "passed": true,
+      "saw": "0"
+    },
+    {
+      "check": "recording stops by itself at 12 seconds",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "finishing while recording turns the microphone off",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "starting over while recording turns the microphone off",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "phone: both speech steps fit, with buttons big enough to press",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "speech is not offered in the recorded round",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "a clip goes out as sound and nothing else",
+      "passed": true,
+      "saw": "7 and 7"
+    },
+    {
+      "check": "speech: every request went to this computer's own page",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "speech: the page sends lines and nothing else",
+      "passed": true,
+      "saw": "2"
+    },
+    {
+      "check": "speech: no question names the card",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "speech: Prism is asked about all 13 options and told nothing else",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "speech: nothing is stored in the browser",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "speech: no errors in the console",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "live: the page says that lines go to Sarvam before any is written",
+      "passed": true,
+      "saw": "What you tell her goes to Sarvam, an outside service, to get her guess, so leave out anything private. It stays in this tab until you close it, and this game's server doesn't save it."
+    },
+    {
+      "check": "live: the banner says who is guessing and what a guess doesn't show",
+      "passed": true,
+      "saw": "LIVE. Sarvam Prism is guessing. It can be wrong, and a right guess doesn't show that your facts are right."
+    },
+    {
+      "check": "live: she asks first, and there is nowhere to type yet",
+      "passed": true,
+      "saw": "consent"
+    },
+    {
+      "check": "live: typed only, no microphone is offered",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "live: a wrong guess is changed by the next clue",
+      "passed": true,
+      "saw": "No, wait. Is it Dynamic programming?"
+    },
+    {
+      "check": "live: facts are still not checked",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "the budget runs out: nothing is sent, the line is kept, nothing is scored",
+      "passed": true,
+      "saw": "The spending limit for this game is used up, so she can't answer any more. Nothing was scored for your last line. You can still finish the round."
+    },
+    {
+      "check": "the budget runs out: no pointless Try again, and the recorded round is offered",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "the budget runs out: the line box is put away and Finish has the focus",
+      "passed": true,
+      "saw": "finish"
+    },
+    {
+      "check": "the recorded round still plays, under its own label",
+      "passed": true,
+      "saw": "RECORDED ROUND, 25 December 2026. Saved replies from sarvam-prism, nothing is live. The lines were written with AI help."
+    },
+    {
+      "check": "and it shows the saved numbers",
+      "passed": true,
+      "saw": "She thinks it's Recursion 89.0%."
+    },
+    {
+      "check": "after that no new round is offered, only the recorded one",
+      "passed": true,
+      "saw": "watch"
+    },
+    {
+      "check": "the same after opening the page again",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "only the refused line was logged",
+      "passed": true,
+      "saw": "Failed to load resource: the server responded with a status of 503 (Service Unavailable) http://127.0.0.1:51872/api/believe"
+    },
+    {
+      "check": "the spending record has five lines paid for and no words in it",
+      "passed": true,
+      "saw": "2138"
+    },
+    {
+      "check": "a cost that can't be recorded: live play closes and that answer isn't shown",
+      "passed": true,
+      "saw": "Live play is closed, so she can't answer any more. Nothing was scored for your last line. You can still finish the round."
+    },
+    {
+      "check": "a cost that can't be recorded: no new round, with the record free again",
+      "passed": true,
+      "saw": "Live play is closed right now. You can still watch the recorded round."
+    },
+    {
+      "check": "a cost that can't be recorded: the real cost is noted beside the record",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "a cost that can't be recorded: starting again is refused",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "only that one answer was logged",
+      "passed": true,
+      "saw": "Failed to load resource: the server responded with a status of 503 (Service Unavailable) http://127.0.0.1:60959/api/believe"
+    },
+    {
+      "check": "live: every request went to this computer's own page",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "live: the page sends lines and nothing else",
+      "passed": true,
+      "saw": "8"
+    },
+    {
+      "check": "live: no question names the card",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "live: Prism is asked about all 13 options and told nothing else",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "live: nothing is stored in the browser",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "live: no errors in the console",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "desktop: a card from the steps is that card, in both languages",
+      "passed": true,
+      "saw": "Recall"
+    },
+    {
+      "check": "desktop: she covers her eyes while the card is read",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "desktop: the meaning is shown only when asked for",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "desktop: the reminder has the three approved points and nothing else",
+      "passed": true,
+      "saw": "Looks at all the items that really are positive,Gives the share of those that the model found,Falls when there are more false negatives, all else equal"
+    },
+    {
+      "check": "desktop: the reminder is gone once the round starts",
+      "passed": true,
+      "saw": "line"
+    },
+    {
+      "check": "desktop: she turns to the idea she believes, wherever it is on the screen",
+      "passed": true,
+      "saw": "-0.755"
+    },
+    {
+      "check": "desktop: a wrong guess comes with the question that would settle it",
+      "passed": true,
+      "saw": "What is true of Recall but not of Precision?"
+    },
+    {
+      "check": "desktop: the difference can be opened in the middle of the round",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "desktop: a wrong answer there is explained and can be tried again",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "desktop: trying the example asks her nothing",
+      "passed": true,
+      "saw": "1"
+    },
+    {
+      "check": "desktop: the example closes when she thinks something new",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "desktop: while she is torn she keeps looking from one idea to the other",
+      "passed": true,
+      "saw": "0.366,0.544"
+    },
+    {
+      "check": "desktop: what she could tell and what was explained are two separate answers",
+      "passed": true,
+      "saw": "Now check yourself: what did you explain?\n\nNothing in this version compares your lines with these points. Compare them yourself.\n\nPoint 1 of 3\nLooks at all the items that really are positive\nI explained it\nI missed it\nI'm not sure\nWhich of your lines says it?\nOf the ones it flagged, how many really were fish.\nHow many it got out of every real one, and how many slipped away.\nNext point\nSkip the check"
+    },
+    {
+      "check": "desktop: only lines she heard can be evidence",
+      "passed": true,
+      "saw": "Of the ones it flagged, how many really were fish.,How many it got out of every real one, and how many slipped away."
+    },
+    {
+      "check": "desktop: no answer, no next point",
+      "passed": true,
+      "saw": "Choose one of the three first."
+    },
+    {
+      "check": "desktop: 'I explained it' needs a line that says it",
+      "passed": true,
+      "saw": "Show the line that says it. If none does, it was missed."
+    },
+    {
+      "check": "desktop: the next question has the focus",
+      "passed": true,
+      "saw": "mark-explained"
+    },
+    {
+      "check": "desktop: going back keeps the answer and its line",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "desktop: explained, missed and not sure stay three different things",
+      "passed": true,
+      "saw": "You marked: explained.,You marked: missed.,You marked: not sure."
+    },
+    {
+      "check": "desktop: the line is shown as the evidence",
+      "passed": true,
+      "saw": "How many it got out of every real one, and how many slipped away."
+    },
+    {
+      "check": "desktop: it says whose marks these are and that nothing checked the facts",
+      "passed": true,
+      "saw": "By your own marks. Nothing here checked whether your lines are right."
+    },
+    {
+      "check": "desktop: nothing in the self-check was sent anywhere",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "desktop: the example is about the pair that was really mixed up",
+      "passed": true,
+      "saw": "She took it for Precision on the way\n\nOne net, two scores\n\nA pond has 10 fish an"
+    },
+    {
+      "check": "desktop: a wrong answer gets a reason, and the right one shows it",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "desktop: the example says that nobody has reviewed it and that it grades nothing",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "desktop: the second try starts from what was missed or unsure",
+      "passed": true,
+      "saw": "Gives the share of those that the model found,Falls when there are more false negatives, all else equal"
+    },
+    {
+      "check": "desktop: and it goes away again, with a clean round",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "desktop: no question when she is right",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "desktop: the second try is set beside the first, better and worse",
+      "passed": true,
+      "saw": "You marked: missed. Last time: explained.,Newly marked as explained.,You marked: not sure. Last time: not sure."
+    },
+    {
+      "check": "desktop: her right guess stays separate from a missed point",
+      "passed": true,
+      "saw": "You marked one of the three points as explained"
+    },
+    {
+      "check": "desktop: the steps show the latest marks",
+      "passed": true,
+      "saw": "Your marks: missed, explained, not sure"
+    },
+    {
+      "check": "desktop: starting over forgets the round and keeps the marks",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "desktop: with nothing said there is nothing to check",
+      "passed": true,
+      "saw": "She heard nothing, so there is nothing to check yet"
+    },
+    {
+      "check": "desktop: and an empty round changes no marks",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "desktop: opening the page again forgets all of it",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "phone: a card from the steps is that card, in both languages",
+      "passed": true,
+      "saw": "Recall"
+    },
+    {
+      "check": "phone: she covers her eyes while the card is read",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "phone: the meaning is shown only when asked for",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "phone: the reminder has the three approved points and nothing else",
+      "passed": true,
+      "saw": "Looks at all the items that really are positive,Gives the share of those that the model found,Falls when there are more false negatives, all else equal"
+    },
+    {
+      "check": "phone: the reminder is gone once the round starts",
+      "passed": true,
+      "saw": "line"
+    },
+    {
+      "check": "phone: she turns to the idea she believes, wherever it is on the screen",
+      "passed": true,
+      "saw": "-0.518"
+    },
+    {
+      "check": "phone: a wrong guess comes with the question that would settle it",
+      "passed": true,
+      "saw": "What is true of Recall but not of Precision?"
+    },
+    {
+      "check": "phone: the difference can be opened in the middle of the round",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "phone: a wrong answer there is explained and can be tried again",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "phone: trying the example asks her nothing",
+      "passed": true,
+      "saw": "1"
+    },
+    {
+      "check": "phone: the example closes when she thinks something new",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "phone: while she is torn she keeps looking from one idea to the other",
+      "passed": true,
+      "saw": "0.845,0.835,0.814"
+    },
+    {
+      "check": "phone: what she could tell and what was explained are two separate answers",
+      "passed": true,
+      "saw": "Now check yourself: what did you explain?\n\nNothing in this version compares your lines with these points. Compare them yourself.\n\nPoint 1 of 3\nLooks at all the items that really are positive\nI explained it\nI missed it\nI'm not sure\nWhich of your lines says it?\nOf the ones it flagged, how many really were fish.\nHow many it got out of every real one, and how many slipped away.\nNext point\nSkip the check"
+    },
+    {
+      "check": "phone: only lines she heard can be evidence",
+      "passed": true,
+      "saw": "Of the ones it flagged, how many really were fish.,How many it got out of every real one, and how many slipped away."
+    },
+    {
+      "check": "phone: no answer, no next point",
+      "passed": true,
+      "saw": "Choose one of the three first."
+    },
+    {
+      "check": "phone: 'I explained it' needs a line that says it",
+      "passed": true,
+      "saw": "Show the line that says it. If none does, it was missed."
+    },
+    {
+      "check": "phone: the next question has the focus",
+      "passed": true,
+      "saw": "mark-explained"
+    },
+    {
+      "check": "phone: going back keeps the answer and its line",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "phone: explained, missed and not sure stay three different things",
+      "passed": true,
+      "saw": "You marked: explained.,You marked: missed.,You marked: not sure."
+    },
+    {
+      "check": "phone: the line is shown as the evidence",
+      "passed": true,
+      "saw": "How many it got out of every real one, and how many slipped away."
+    },
+    {
+      "check": "phone: it says whose marks these are and that nothing checked the facts",
+      "passed": true,
+      "saw": "By your own marks. Nothing here checked whether your lines are right."
+    },
+    {
+      "check": "phone: nothing in the self-check was sent anywhere",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "phone: the example is about the pair that was really mixed up",
+      "passed": true,
+      "saw": "She took it for Precision on the way\n\nOne net, two scores\n\nA pond has 10 fish an"
+    },
+    {
+      "check": "phone: a wrong answer gets a reason, and the right one shows it",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "phone: the example says that nobody has reviewed it and that it grades nothing",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "phone: the second try starts from what was missed or unsure",
+      "passed": true,
+      "saw": "Gives the share of those that the model found,Falls when there are more false negatives, all else equal"
+    },
+    {
+      "check": "phone: and it goes away again, with a clean round",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "phone: no question when she is right",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "phone: the second try is set beside the first, better and worse",
+      "passed": true,
+      "saw": "You marked: missed. Last time: explained.,Newly marked as explained.,You marked: not sure. Last time: not sure."
+    },
+    {
+      "check": "phone: her right guess stays separate from a missed point",
+      "passed": true,
+      "saw": "You marked one of the three points as explained"
+    },
+    {
+      "check": "phone: the steps show the latest marks",
+      "passed": true,
+      "saw": "Your marks: missed, explained, not sure"
+    },
+    {
+      "check": "phone: starting over forgets the round and keeps the marks",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "phone: with nothing said there is nothing to check",
+      "passed": true,
+      "saw": "She heard nothing, so there is nothing to check yet"
+    },
+    {
+      "check": "phone: and an empty round changes no marks",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "phone: opening the page again forgets all of it",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "an unrelated line, a right guess: choosing it is only called choosing it",
+      "passed": true,
+      "saw": "Line selected. You decide whether it supports this point.,Line selected. You decide whether it supports this point.,Line selected. You decide whether it supports this point."
+    },
+    {
+      "check": "an unrelated line, a right guess: the headline says whose marks they are",
+      "passed": true,
+      "saw": "You marked all three points as explained"
+    },
+    {
+      "check": "an unrelated line, a right guess: every point says so too",
+      "passed": true,
+      "saw": "You marked: explained.,You marked: explained.,You marked: explained."
+    },
+    {
+      "check": "an unrelated line, a right guess: nothing on the page praises it or says it was explained",
+      "passed": true,
+      "saw": "You marked all three points as explained\n\nBy your own marks. Nothing here checked whether your lines are right.\n\nLooks only at the items the model marked as positive\n\nYou marked: explained.\n\nThe sky is painted purple on Tuesdays.\n\nGives the share of those that really are positive\n\nYou marked: explained.\n\nThe sky is painted purple on Tuesdays.\n\nFalls when there are more false positives, all else equal\n\nYou marked: explained.\n\nThe sky is painted purple on Tuesdays.\n\nRead about it and check for yourself\n\nExplain it again\nTake a new card\nBack to the start\n\nEasy to mix up with Recall\n\nOne net, two scores\n\nA pond has 10 fish and some old slippers. A small net brings up 4 fish and 1 slipper.\n\nPrecision: 4 of the 5 things in the net are fish, 80%. Recall: 4 of the 10 fish are in the net, 40%.\n\nA much bigger net brings up 9 fish and 9 slippers. What happened to the two scores?\n\nBoth went up\nRecall went up, precision went down\nPrecision went up, recall went down\n\nA draft example that nobody has reviewed yet. It asks about the example only and doesn't grade your explanation."
+    },
+    {
+      "check": "an unrelated line, a right guess: her guess is still told as it was",
+      "passed": true,
+      "saw": "Yes. She ended on your card, Precision."
+    },
+    {
+      "check": "an unrelated line, a right guess: the steps call them your marks",
+      "passed": true,
+      "saw": "Or choose one from the steps\nOverfitting\nஓவர்ஃபிட்டிங்\nNot played yet\nUnderfitting\nஅண்டர்ஃபிட்டிங்\nNot played yet\nData leakage\nடேட்டா லீக்கேஜ்\nNot played yet\nHow well a model learned\nPrecision\nபிரிசிஷன்\nYour marks: explained, explained, explained\nRecall\nரீகால்\nNot played yet\nAccuracy\nஅக்யூரசி\nNot played yet\nHow good its guesses are\nRecursion\nரிகர்ஷன்\nNot played yet\nLoop\nலூப்\nNot played yet\nDynamic programming\nடைனமிக் புரோகிராமிங்\nNot played yet\nDoing something many times\nStack\nஸ்டாக்\nNot played yet\nQueue\nக்யூ\nNot played yet\nLinked list\nலிங்க்டு லிஸ்ட்\nNot played yet\nKeeping things in order\n\nAfter a round you mark your own explanation. A closed loop is a point you marked as explained. The marks last until you close the page."
+    },
+    {
+      "check": "an unrelated line, a wrong guess: choosing it is only called choosing it",
+      "passed": true,
+      "saw": "Line selected. You decide whether it supports this point.,Line selected. You decide whether it supports this point.,Line selected. You decide whether it supports this point."
+    },
+    {
+      "check": "an unrelated line, a wrong guess: the headline says whose marks they are",
+      "passed": true,
+      "saw": "You marked all three points as explained"
+    },
+    {
+      "check": "an unrelated line, a wrong guess: every point says so too",
+      "passed": true,
+      "saw": "You marked: explained.,You marked: explained.,You marked: explained."
+    },
+    {
+      "check": "an unrelated line, a wrong guess: nothing on the page praises it or says it was explained",
+      "passed": true,
+      "saw": "You marked all three points as explained\n\nBy your own marks. Nothing here checked whether your lines are right.\n\nLooks at all the items that really are positive\n\nYou marked: explained.\n\nThe sky is painted purple on Tuesdays.\n\nGives the share of those that the model found\n\nYou marked: explained.\n\nThe sky is painted purple on Tuesdays.\n\nFalls when there are more false negatives, all else equal\n\nYou marked: explained.\n\nThe sky is painted purple on Tuesdays.\n\nRead about it and check for yourself\n\nExplain it again\nTake a new card\nBack to the start\n\nShe took it for Precision on the way\n\nOne net, two scores\n\nA pond has 10 fish and some old slippers. A small net brings up 4 fish and 1 slipper.\n\nPrecision: 4 of the 5 things in the net are fish, 80%. Recall: 4 of the 10 fish are in the net, 40%.\n\nA much bigger net brings up 9 fish and 9 slippers. What happened to the two scores?\n\nBoth went up\nRecall went up, precision went down\nPrecision went up, recall went down\n\nA draft example that nobody has reviewed yet. It asks about the example only and doesn't grade your explanation."
+    },
+    {
+      "check": "an unrelated line, a wrong guess: her guess is still told as it was",
+      "passed": true,
+      "saw": "Not this time. She ended on Precision, and your card was Recall."
+    },
+    {
+      "check": "an unrelated line, a wrong guess: the steps call them your marks",
+      "passed": true,
+      "saw": "Or choose one from the steps\nOverfitting\nஓவர்ஃபிட்டிங்\nNot played yet\nUnderfitting\nஅண்டர்ஃபிட்டிங்\nNot played yet\nData leakage\nடேட்டா லீக்கேஜ்\nNot played yet\nHow well a model learned\nPrecision\nபிரிசிஷன்\nNot played yet\nRecall\nரீகால்\nYour marks: explained, explained, explained\nAccuracy\nஅக்யூரசி\nNot played yet\nHow good its guesses are\nRecursion\nரிகர்ஷன்\nNot played yet\nLoop\nலூப்\nNot played yet\nDynamic programming\nடைனமிக் புரோகிராமிங்\nNot played yet\nDoing something many times\nStack\nஸ்டாக்\nNot played yet\nQueue\nக்யூ\nNot played yet\nLinked list\nலிங்க்டு லிஸ்ட்\nNot played yet\nKeeping things in order\n\nAfter a round you mark your own explanation. A closed loop is a point you marked as explained. The marks last until you close the page."
+    },
+    {
+      "check": "loop: every screen fits, with nothing too small to press",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "loop: every request went to this computer's own page",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "loop: the page sends lines and nothing else",
+      "passed": true,
+      "saw": "12"
+    },
+    {
+      "check": "loop: no question names the card",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "loop: Prism is asked about all 13 options and told nothing else",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "loop: nothing is stored in the browser",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "loop: no errors in the console",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "tutorial: the wrong line is explained, and labelled as not in the recording",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "tutorial: the recorded line is shown while she thinks",
+      "passed": true,
+      "saw": "When the same smaller problem comes up again, we save its answer instead of solving it all over again."
+    },
+    {
+      "check": "tutorial: judging the recorded lines is about them, not about you",
+      "passed": true,
+      "saw": "Now you judge: did they explain it?"
+    },
+    {
+      "check": "tutorial: a half-finished check says what was not marked",
+      "passed": true,
+      "saw": "Marked by you: explained.,Not marked.,Not marked."
+    },
+    {
+      "check": "tutorial: it can be watched again from the start",
+      "passed": true,
+      "saw": "next"
+    },
+    {
+      "check": "tutorial: it leaves no marks on the steps and asked nobody anything",
+      "passed": true,
+      "saw": "Not played yet,Not played yet,Not played yet,Not played yet,Not played yet,Not played yet,Not played yet,Not played yet,Not played yet,Not played yet,Not played yet,Not played yet,0,"
+    },
+    {
+      "check": "she reacts the same to the same words, whether her guess is right or wrong",
+      "passed": true,
+      "saw": "sure|0.34862075739983345|-0.755|0.322|Is it Precision?|ஓ!,sure|0.34862075739983345|-0.755|0.322|Is it Precision?|ஓ!"
+    },
+    {
+      "check": "comparison net: it answers, and there is something to try",
+      "passed": true,
+      "saw": "2"
+    },
+    {
+      "check": "comparison climb: it answers, and there is something to try",
+      "passed": true,
+      "saw": "2"
+    },
+    {
+      "check": "comparison line: it answers, and there is something to try",
+      "passed": true,
+      "saw": "3"
+    },
+    {
+      "check": "comparison order: it answers, and there is something to try",
+      "passed": true,
+      "saw": "4"
+    },
+    {
+      "check": "a card without a look-alike shows no example",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "tutorial: every screen fits, with nothing too small to press",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "keyboard only: the self-check from start to end",
+      "passed": true,
+      "saw": "You marked: explained.,You marked: missed.,You marked: not sure."
+    },
+    {
+      "check": "reduced motion: the recorded round has no pause and she stays still",
+      "passed": true,
+      "saw": "47 ms, 1 poses"
+    },
+    {
+      "check": "tutorial: every request went to this computer's own page",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "tutorial: the page sends lines and nothing else",
+      "passed": true,
+      "saw": "8"
+    },
+    {
+      "check": "tutorial: no question names the card",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "tutorial: Prism is asked about all 13 options and told nothing else",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "tutorial: nothing is stored in the browser",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "tutorial: no errors in the console",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "online: the page starts from the host's files, and offers a card",
+      "passed": true,
+      "saw": "LIVE. Sarvam Prism is guessing. It can be wrong, and a right guess doesn't show that your facts are right."
+    },
+    {
+      "check": "online: before the first line it says where lines go and who may keep them",
+      "passed": true,
+      "saw": "Before she listens\n\nEvery line you tell her goes to Sarvam, an AI company, to get her guess. Sarvam may keep a copy, so leave out names and anything private.\n\nYour lines stay in this tab until you close it, so that you can look back at them. This game's server passes them on and doesn't save them.\n\nThis website runs on Cloudflare, which sees your internet address, as every website's host does. To share her time out fairly, the game counts the questions from each address, or from its first part, over the last hour. It keeps that count in memory only, not in its records. Old counts are cleared when somebody asks later, or when the server restarts.\n\nI'm 18 or over and I agree\nNo, show me the recorded round\nBack to the start"
+    },
+    {
+      "check": "online: it says what stays in the tab, and promises nothing about addresses that isn't so",
+      "passed": true,
+      "saw": "Before she listens\n\nEvery line you tell her goes to Sarvam, an AI company, to get her guess. Sarvam may keep a copy, so leave out names and anything private.\n\nYour lines stay in this tab until you close it, so that you can look back at them. This game's server passes them on and doesn't save them.\n\nThis website runs on Cloudflare, which sees your internet address, as every website's host does. To share her time out fairly, the game counts the questions from each address, or from its first part, over the last hour. It keeps that count in memory only, not in its records. Old counts are cleared when somebody asks later, or when the server restarts.\n\nI'm 18 or over and I agree\nNo, show me the recorded round\nBack to the start"
+    },
+    {
+      "check": "online: nothing can be typed yet, nothing is ticked, and the question has the focus",
+      "passed": true,
+      "saw": "consent-title"
+    },
+    {
+      "check": "online: the question fits 320 px",
+      "passed": true,
+      "saw": "0"
+    },
+    {
+      "check": "online: the question fits 390 px",
+      "passed": true,
+      "saw": "0"
+    },
+    {
+      "check": "online: the question fits 768 px",
+      "passed": true,
+      "saw": "0"
+    },
+    {
+      "check": "online: the question fits 1280 px",
+      "passed": true,
+      "saw": "-15"
+    },
+    {
+      "check": "online: saying no starts the recorded round, and nothing was sent",
+      "passed": true,
+      "saw": "RECORDED ROUND, 25 December 2026. Saved replies from sarvam-prism, nothing is live. The lines were written with AI help."
+    },
+    {
+      "check": "online: a no isn't remembered as a yes",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "online: the next key press reaches the answer",
+      "passed": true,
+      "saw": "agree"
+    },
+    {
+      "check": "online: after a yes the round starts at the line",
+      "passed": true,
+      "saw": "line"
+    },
+    {
+      "check": "online: she answers through the counter",
+      "passed": true,
+      "saw": "[object Object]"
+    },
+    {
+      "check": "online: she asks once while the page is open",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "online: and again when it is opened anew, because nothing was saved",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "online: at the limit nothing more is sent, and the page says why",
+      "passed": true,
+      "saw": "The spending limit for this game is used up, so she can't answer any more. Nothing was scored for your last line. You can still finish the round."
+    },
+    {
+      "check": "online: the strip at the top stops saying LIVE in the middle of the round",
+      "passed": true,
+      "saw": "LIVE PLAY HAS CLOSED. Nothing more is sent. Any guess in this round came from Sarvam Prism."
+    },
+    {
+      "check": "online, the limit is reached: the strip says recorded, never live",
+      "passed": true,
+      "saw": "RECORDED DEMO ONLY. Live play is closed. Watch a saved Sarvam Prism round."
+    },
+    {
+      "check": "online, the limit is reached: nothing says that she is guessing or that lines are sent",
+      "passed": true,
+      "saw": "RECORDED DEMO ONLY. Live play is closed. Watch a saved Sarvam Prism round.\n\nTurn her voice off\n\nபுரியுதா?\nPuriyudha? Do you get it?\n\nExplain an idea without naming it, and watch her work out which one you mean.\n\nSee her change her mind\n\nLive play is closed right now. You can still watch the recorded round.\n\nNothing is sent to Sarvam while you watch. The recorded round is made of replies that were "
+    },
+    {
+      "check": "online, the limit is reached: no round is offered, and the page says so",
+      "passed": true,
+      "saw": "Live play is closed right now. You can still watch the recorded round."
+    },
+    {
+      "check": "online, the limit is reached: the recorded round plays to its end and asks nobody",
+      "passed": true,
+      "saw": "She thinks it's Recursion 89.0%.,She changed from Recursion to Dynamic programming 93.6%.,She thinks it's Dynamic programming 95.4%.,RECORDED ROUND, 25 December 2026. Saved replies from sarvam-prism, nothing is live. The lines were written with AI help."
+    },
+    {
+      "check": "online, as committed, without a key: the strip says recorded, never live",
+      "passed": true,
+      "saw": "RECORDED DEMO ONLY. Live play is closed. Watch a saved Sarvam Prism round."
+    },
+    {
+      "check": "online, as committed, without a key: nothing says that she is guessing or that lines are sent",
+      "passed": true,
+      "saw": "RECORDED DEMO ONLY. Live play is closed. Watch a saved Sarvam Prism round.\n\nTurn her voice off\n\nபுரியுதா?\nPuriyudha? Do you get it?\n\nExplain an idea without naming it, and watch her work out which one you mean.\n\nSee her change her mind\n\nLive play is closed right now. You can still watch the recorded round.\n\nNothing is sent to Sarvam while you watch. The recorded round is made of replies that were "
+    },
+    {
+      "check": "online, as committed, without a key: no round is offered, and the page says so",
+      "passed": true,
+      "saw": "Live play is closed right now. You can still watch the recorded round."
+    },
+    {
+      "check": "online, as committed, without a key: the recorded round plays to its end and asks nobody",
+      "passed": true,
+      "saw": "She thinks it's Recursion 89.0%.,She changed from Recursion to Dynamic programming 93.6%.,She thinks it's Dynamic programming 95.4%.,RECORDED ROUND, 25 December 2026. Saved replies from sarvam-prism, nothing is live. The lines were written with AI help."
+    },
+    {
+      "check": "online, as committed: the server refuses a line as well",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "online, an error that claims to be open: the strip says recorded, never live",
+      "passed": true,
+      "saw": "RECORDED DEMO ONLY. Live play is closed. Watch a saved Sarvam Prism round."
+    },
+    {
+      "check": "online, an error that claims to be open: nothing says that she is guessing or that lines are sent",
+      "passed": true,
+      "saw": "RECORDED DEMO ONLY. Live play is closed. Watch a saved Sarvam Prism round.\n\nTurn her voice off\n\nபுரியுதா?\nPuriyudha? Do you get it?\n\nExplain an idea without naming it, and watch her work out which one you mean.\n\nSee her change her mind\n\nLive play is closed right now. You can still watch the recorded round.\n\nNothing is sent to Sarvam while you watch. The recorded round is made of replies that were "
+    },
+    {
+      "check": "online, an error that claims to be open: no round is offered, and the page says so",
+      "passed": true,
+      "saw": "Live play is closed right now. You can still watch the recorded round."
+    },
+    {
+      "check": "online, an error that claims to be open: the recorded round plays to its end and asks nobody",
+      "passed": true,
+      "saw": "She thinks it's Recursion 89.0%.,She changed from Recursion to Dynamic programming 93.6%.,She thinks it's Dynamic programming 95.4%.,RECORDED ROUND, 25 December 2026. Saved replies from sarvam-prism, nothing is live. The lines were written with AI help."
+    },
+    {
+      "check": "online, the server is down: the strip says recorded, never live",
+      "passed": true,
+      "saw": "RECORDED DEMO ONLY. Live play is closed. Watch a saved Sarvam Prism round."
+    },
+    {
+      "check": "online, the server is down: nothing says that she is guessing or that lines are sent",
+      "passed": true,
+      "saw": "RECORDED DEMO ONLY. Live play is closed. Watch a saved Sarvam Prism round.\n\nTurn her voice off\n\nபுரியுதா?\nPuriyudha? Do you get it?\n\nExplain an idea without naming it, and watch her work out which one you mean.\n\nSee her change her mind\n\nLive play is closed right now. You can still watch the recorded round.\n\nNothing is sent to Sarvam while you watch. The recorded round is made of replies that were "
+    },
+    {
+      "check": "online, the server is down: no round is offered, and the page says so",
+      "passed": true,
+      "saw": "Live play is closed right now. You can still watch the recorded round."
+    },
+    {
+      "check": "online, the server is down: the recorded round plays to its end and asks nobody",
+      "passed": true,
+      "saw": "She thinks it's Recursion 89.0%.,She changed from Recursion to Dynamic programming 93.6%.,She thinks it's Dynamic programming 95.4%.,RECORDED ROUND, 25 December 2026. Saved replies from sarvam-prism, nothing is live. The lines were written with AI help."
+    },
+    {
+      "check": "online, the server hangs: the recorded round is there before the answer is, under its own label",
+      "passed": true,
+      "saw": "RECORDED ROUND READY. Checking whether live play is open."
+    },
+    {
+      "check": "online, the server hangs: the recorded round plays to its end and asks nobody",
+      "passed": true,
+      "saw": "She thinks it's Recursion 89.0%.,She changed from Recursion to Dynamic programming 93.6%.,She thinks it's Dynamic programming 95.4%.,RECORDED ROUND, 25 December 2026. Saved replies from sarvam-prism, nothing is live. The lines were written with AI help."
+    },
+    {
+      "check": "online, the server hung: the strip says recorded, never live",
+      "passed": true,
+      "saw": "RECORDED DEMO ONLY. Live play is closed. Watch a saved Sarvam Prism round."
+    },
+    {
+      "check": "online, the server hung: nothing says that she is guessing or that lines are sent",
+      "passed": true,
+      "saw": "RECORDED DEMO ONLY. Live play is closed. Watch a saved Sarvam Prism round.\n\nTurn her voice off\n\nபுரியுதா?\nPuriyudha? Do you get it?\n\nExplain an idea without naming it, and watch her work out which one you mean.\n\nSee her change her mind\n\nLive play is closed right now. You can still watch the recorded round.\n\nNothing is sent to Sarvam while you watch. The recorded round is made of replies that were "
+    },
+    {
+      "check": "online, the server hung: no round is offered, and the page says so",
+      "passed": true,
+      "saw": "Live play is closed right now. You can still watch the recorded round."
+    },
+    {
+      "check": "online, the server hung: the recorded round plays to its end and asks nobody",
+      "passed": true,
+      "saw": "She thinks it's Recursion 89.0%.,She changed from Recursion to Dynamic programming 93.6%.,She thinks it's Dynamic programming 95.4%.,RECORDED ROUND, 25 December 2026. Saved replies from sarvam-prism, nothing is live. The lines were written with AI help."
+    },
+    {
+      "check": "online, a slow answer: the first screen doesn't wait for it",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "online, a slow answer: then a card is offered, and only then it says LIVE",
+      "passed": true,
+      "saw": "LIVE. Sarvam Prism is guessing. It can be wrong, and a right guess doesn't show that your facts are right."
+    },
+    {
+      "check": "online: only the refused line and the dead server were logged",
+      "passed": true,
+      "saw": "Failed to load resource: the server responded with a status of 503 (Service Unavailable) http://127.0.0.1:51860/api/believe,Failed to load resource: the server responded with a status of 503 (Service Unavailable) http://127.0.0.1:51860/api/believe,Failed to load resource: the server responded with a status of 500 (Internal Server Error) http://127.0.0.1:51860/api/open,Failed to load resource: the server responded with a status of 500 (Internal Server Error) http://127.0.0.1:51860/api/open"
+    },
+    {
+      "check": "online: every request went to this computer's own page",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "online: the page sends lines and nothing else",
+      "passed": true,
+      "saw": "5"
+    },
+    {
+      "check": "online: no question names the card",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "online: Prism is asked about all 13 options and told nothing else",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "online: nothing is stored in the browser",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "online: no errors in the console",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "voice: the first screen says that it is an AI voice, and has a button to turn it off",
+      "passed": true,
+      "saw": "Turn her voice off"
+    },
+    {
+      "check": "voice: nothing is loaded or played before the player presses anything",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "voice: she says what her bubble says, in order, and once each",
+      "passed": true,
+      "saw": "listening,guess.recursion,revised.dynamic_programming"
+    },
+    {
+      "check": "voice: turning it off stops her in the middle of a line",
+      "passed": true,
+      "saw": "listening,cut off,guess.recursion,finished,revised.dynamic_programming,cut off"
+    },
+    {
+      "check": "voice: while it is off she only writes",
+      "passed": true,
+      "saw": "listening.mp3,guess.recursion.mp3,revised.dynamic_programming.mp3"
+    },
+    {
+      "check": "voice: she speaks in a round of the player's own too",
+      "passed": true,
+      "saw": "listening,cut off,guess.recursion,finished,revised.dynamic_programming,cut off,listening,cut off,not_enough"
+    },
+    {
+      "check": "voice: she stops when the player starts to speak, so the microphone doesn't hear her",
+      "passed": true,
+      "saw": "listening,cut off,guess.recursion,finished,revised.dynamic_programming,cut off,listening,cut off,not_enough,cut off"
+    },
+    {
+      "check": "voice: leaving the round stops her",
+      "passed": true,
+      "saw": "listening,cut off,guess.recursion,finished,revised.dynamic_programming,cut off,listening,cut off,not_enough,cut off,maybe.stack,cut off"
+    },
+    {
+      "check": "voice: when the sound device fails, she speaks again from the next line",
+      "passed": true,
+      "saw": "listening,cut off,guess.recursion,finished,revised.dynamic_programming,cut off,listening,cut off,not_enough,cut off,maybe.stack,cut off,listening"
+    },
+    {
+      "check": "voice: nothing asked for a recording that isn't there",
+      "passed": true,
+      "saw": "listening.mp3,guess.recursion.mp3,revised.dynamic_programming.mp3,not_enough.mp3,maybe.stack.mp3"
+    },
+    {
+      "check": "voice, phone: the button is large enough and nothing sticks out",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "voice, 375 wide: the button is in the corner of the bar, beside its words, and takes no room from the game",
+      "passed": true,
+      "saw": "{\"bar\":{\"left\":0,\"right\":375,\"top\":0,\"bottom\":71.890625},\"button\":{\"left\":327.8125,\"right\":371.8125,\"top\":0,\"bottom\":44},\"words\":{\"left\":18.0625,\"right\":315.34375,\"top\":6.390625,\"bottom\":63.796875},\"next\":71.890625}"
+    },
+    {
+      "check": "voice, 1280 wide: the button is in the corner of the bar, beside its words, and takes no room from the game",
+      "passed": true,
+      "saw": "{\"bar\":{\"left\":0,\"right\":1265,\"top\":0,\"bottom\":40.640625},\"button\":{\"left\":1217.8125,\"right\":1261.8125,\"top\":0,\"bottom\":44},\"words\":{\"left\":115.875,\"right\":1114.71875,\"top\":9,\"bottom\":31},\"next\":40.640625}"
+    },
+    {
+      "check": "voice, 1366 wide: the button is in the corner of the bar, beside its words, and takes no room from the game",
+      "passed": true,
+      "saw": "{\"bar\":{\"left\":0,\"right\":1351,\"top\":0,\"bottom\":40.640625},\"button\":{\"left\":1303.8125,\"right\":1347.8125,\"top\":0,\"bottom\":44},\"words\":{\"left\":158.875,\"right\":1157.71875,\"top\":9,\"bottom\":31},\"next\":40.640625}"
+    },
+    {
+      "check": "voice, 1600 wide: the button is in the corner of the bar, beside its words, and takes no room from the game",
+      "passed": true,
+      "saw": "{\"bar\":{\"left\":0,\"right\":1585,\"top\":0,\"bottom\":40.640625},\"button\":{\"left\":1411.6875,\"right\":1577,\"top\":0,\"bottom\":40},\"words\":{\"left\":293.078125,\"right\":1291.921875,\"top\":9,\"bottom\":31},\"next\":40.640625}"
+    },
+    {
+      "check": "voice: every request went to this computer's own page",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "voice: the page sends lines and nothing else",
+      "passed": true,
+      "saw": "2"
+    },
+    {
+      "check": "voice: no question names the card",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "voice: Prism is asked about all 13 options and told nothing else",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "voice: nothing is stored in the browser",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "voice: no errors in the console",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "words: the first screen is in English and offers a menu",
+      "passed": true,
+      "saw": "English"
+    },
+    {
+      "check": "words: it lists English and ten Indian languages, each in its own letters",
+      "passed": true,
+      "saw": "English en /,हिन्दी hi /?lang=hi,বাংলা bn /?lang=bn,தமிழ் ta /?lang=ta,తెలుగు te /?lang=te,मराठी mr /?lang=mr,ગુજરાતી gu /?lang=gu,ಕನ್ನಡ kn /?lang=kn,മലയാളം ml /?lang=ml,ਪੰਜਾਬੀ pa /?lang=pa,ଓଡ଼ିଆ or /?lang=or"
+    },
+    {
+      "check": "words: the menu is dark letters on a light ground",
+      "passed": true,
+      "saw": "rgb(244, 246, 238),rgb(10, 45, 52)"
+    },
+    {
+      "check": "words: every language is easy to hit, and the menu fits a phone",
+      "passed": true,
+      "saw": "44 px high, inside: true"
+    },
+    {
+      "check": "words: with the keyboard alone, the page is in Hindi, and its address says so",
+      "passed": true,
+      "saw": "http://127.0.0.1:59478/?lang=hi"
+    },
+    {
+      "check": "words: nothing is left in English on the first screen",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "words: she has no voice here, because she was recorded in English",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "words: the ideas keep their English names, spelled out in Hindi letters",
+      "passed": true,
+      "saw": "hi स्टैक"
+    },
+    {
+      "check": "words: nothing is left in English before the first line",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "words: the date is written in Hindi, with the digits used here",
+      "passed": true,
+      "saw": "कसरीनामितो कसरीना, 25 दिसंबर 2026. कसरीना कसरीनामित कसरीन sarvam-prism, कसरीनामित कसर कसरीन. कसरी कसरीना कसरीन कसरीनामित कसरीन कसर कसरीन."
+    },
+    {
+      "check": "words: nothing is left in English after the first line",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "words: a recorded line shows its translation and the English that she heard",
+      "passed": true,
+      "saw": "-:कसर कसरीना कस कसरीनामि कसरीनामित कसरीन कसरीनामित कसरीनामितो कसरीन कसरी कसरीनामि कसर कसरीनामि.,en:We break a bigger problem into smaller problems that are easier to handle."
+    },
+    {
+      "check": "words: nothing is left in English after the wrong choice",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "words: nothing is left in English when she changes her mind",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "words: nothing is left in English in the look back",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "words: nothing is left in English when a mark is missing",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "words: nothing is left in English when a line is wanted",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "words: nothing is left in English when a line is chosen",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "words: nothing is left in English in the result",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "words: nothing is left in English in the worked example, after an answer",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "words: no recording was asked for, and nothing but this page's own files",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "words: Hindi is complete and fits a phone and a laptop",
+      "passed": true,
+      "saw": "hi, 0,0,-15, , cut: , off the screen: "
+    },
+    {
+      "check": "words: Bengali is complete and fits a phone and a laptop",
+      "passed": true,
+      "saw": "bn, 0,0,-15, , cut: , off the screen: "
+    },
+    {
+      "check": "words: Tamil is complete and fits a phone and a laptop",
+      "passed": true,
+      "saw": "ta, 0,0,-15, , cut: , off the screen: "
+    },
+    {
+      "check": "words: Telugu is complete and fits a phone and a laptop",
+      "passed": true,
+      "saw": "te, 0,0,-15, , cut: , off the screen: "
+    },
+    {
+      "check": "words: Marathi is complete and fits a phone and a laptop",
+      "passed": true,
+      "saw": "mr, 0,0,-15, , cut: , off the screen: "
+    },
+    {
+      "check": "words: Gujarati is complete and fits a phone and a laptop",
+      "passed": true,
+      "saw": "gu, 0,0,-15, , cut: , off the screen: "
+    },
+    {
+      "check": "words: Kannada is complete and fits a phone and a laptop",
+      "passed": true,
+      "saw": "kn, 0,0,-15, , cut: , off the screen: "
+    },
+    {
+      "check": "words: Malayalam is complete and fits a phone and a laptop",
+      "passed": true,
+      "saw": "ml, 0,0,-15, , cut: , off the screen: "
+    },
+    {
+      "check": "words: Punjabi is complete and fits a phone and a laptop",
+      "passed": true,
+      "saw": "pa, 0,0,-15, , cut: , off the screen: "
+    },
+    {
+      "check": "words: Odia is complete and fits a phone and a laptop",
+      "passed": true,
+      "saw": "or, 0,0,-15, , cut: , off the screen: "
+    },
+    {
+      "check": "words: an unknown language is English",
+      "passed": true,
+      "saw": "See her change her mind"
+    },
+    {
+      "check": "words: nothing is left in English on the first screen of live play",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "words: nothing is left in English on the card",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "words: nothing is left in English in the question before live play",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "words: nothing is left in English before a line of one's own",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "words: the form says that Hindi may be typed",
+      "passed": true,
+      "saw": "कसर कसरीनामित, हिन्दी कसर कसरीन"
+    },
+    {
+      "check": "words: the idea's name in Hindi letters is not passed on",
+      "passed": true,
+      "saw": "कसरी कसरीन \"स्टैक\", कसर कसरी कसरीनामि कसरीन कसरीन कसरीन."
+    },
+    {
+      "check": "words: a line in Hindi reaches her exactly as it was typed, and she hears nothing else",
+      "passed": true,
+      "saw": "{\"heard_so_far\":[\"जो आखिर में रखा, वही पहले निकलेगा\"]}"
+    },
+    {
+      "check": "words: a player's own line is never translated",
+      "passed": true,
+      "saw": "जो आखिर में रखा, वही पहले निकलेगा"
+    },
+    {
+      "check": "words: nothing is left in English in a round of one's own",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "words: nothing is left in English in one's own look back",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "words: nothing is left in English in one's own result",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "words: the focus is where a player expects it",
+      "passed": true,
+      "saw": "outcome-title"
+    },
+    {
+      "check": "words: every request went to this computer's own page",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "words: the page sends lines and nothing else",
+      "passed": true,
+      "saw": "1"
+    },
+    {
+      "check": "words: no question names the card",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "words: Prism is asked about all 13 options and told nothing else",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "words: nothing is stored in the browser",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "words: no errors in the console",
+      "passed": true,
+      "saw": ""
+    }
+  ]
+}

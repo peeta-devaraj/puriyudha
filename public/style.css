@@ -43,6 +43,18 @@ a { color: inherit; display: inline-flex; align-items: center; min-height: 2.75r
 header { background: var(--wall); }
 .brand { max-width: 78rem; margin: 0 auto; padding: .5rem 1.25rem 0; color: var(--soft); font-size: .95rem; }
 .brand span { color: var(--turmeric); font-weight: 700; font-size: 1.15rem; }
+/* Changing the language loads the page again, so it is offered on the first screen only. */
+.language { position: absolute; top: 0; right: .5rem; z-index: 2; color: var(--soft); font-size: .95rem; }
+body:not([data-view="home"]) .language { display: none; }
+.language summary { display: flex; align-items: center; gap: .35rem; min-height: 2.75rem; padding: 0 .5rem; cursor: pointer; list-style: none; }
+.language summary::-webkit-details-marker { display: none; }
+.language svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.language ul { position: absolute; right: 0; margin: 0; padding: .35rem; list-style: none; min-width: 11rem; background: var(--rice); border-radius: .5rem; box-shadow: 0 .5rem 1.5rem rgb(0 0 0 / .35); }
+.language a { display: block; padding: .6rem .8rem; border-radius: .35rem; color: var(--deep); text-decoration: none; line-height: 1.4; }
+.language a:hover, .language a:focus-visible { background: color-mix(in oklab, var(--turmeric) 28%, transparent); }
+.language [aria-current] { font-weight: 700; }
+/* The words she really heard, under their translation. */
+.original { display: block; margin-top: .25rem; font: 400 .85rem/1.35 system-ui, sans-serif; opacity: .78; }
 [data-view="home"] header, .cinema header { display: none; }
 footer { max-width: 78rem; margin: 0 auto; padding: 1.5rem 1.25rem; color: var(--sand); }
 
@@ -391,6 +403,12 @@ th[scope="col"] { color: var(--sand); }
   .proof .kolam.big { display: none; }
   footer { padding-inline: 1rem; }
   .nudge { font-size: 1.1rem; }
+}
+/* The narrowest phones: "Dynamic programming" leaves no room for its number, so it goes below. */
+@media (max-width: 24rem) {
+  .word { flex-wrap: wrap; align-content: center; gap: 0 .35rem; }
+  .word .name { flex: 1; min-width: 0; }
+  .word .number { flex-basis: 100%; margin-left: 1.6rem; }
 }
 /* No sway, no glances and no drawing: one still tilt, and the words already say it all. */
 @media (prefers-reduced-motion: reduce) {

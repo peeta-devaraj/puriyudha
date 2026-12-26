@@ -5,17 +5,18 @@ import type { Reaction } from "../core/doll.ts";
 import { contenders, lean, moodOf } from "../core/gaze.ts";
 import type { Direction, Mood } from "../core/gaze.ts";
 import type { Card, Probabilities } from "../core/types.ts";
+import { t } from "../core/words.ts";
 import { NOT_ENOUGH_ID } from "../settings.ts";
 import { hush, sayAloud } from "./aloud.ts";
 import { $, make, shape, wantsStillness } from "./dom.ts";
 
-const GROUPS: Record<string, string> = {
-  model_fit: "How well a model learned",
-  scores: "How good its guesses are",
-  repetition: "Doing something many times",
-  structures: "Keeping things in order",
-};
-export const groupsOf = (deck: readonly Card[]) => Object.entries(GROUPS).map(([group, title]) => ({ title, cards: deck.filter((card) => card.group === group) }));
+const groups = (): Record<string, string> => ({
+  model_fit: t("How well a model learned"),
+  scores: t("How good its guesses are"),
+  repetition: t("Doing something many times"),
+  structures: t("Keeping things in order"),
+});
+export const groupsOf = (deck: readonly Card[]) => Object.entries(groups()).map(([group, title]) => ({ title, cards: deck.filter((card) => card.group === group) }));
 
 const GLANCE_MS = 460; // one look at one idea
 const SMALLEST_SHOWN = 0.05; // smaller numbers are in "Her exact numbers"
@@ -38,7 +39,7 @@ export function buildStage(deck: readonly Card[]): void {
     }
     $(i < 2 ? "words-left" : "words-right").append(make("h3", title), list);
   }
-  add($("not-enough"), NOT_ENOUGH_ID, "not enough yet");
+  add($("not-enough"), NOT_ENOUGH_ID, t("not enough yet"));
   drawFloor();
 }
 

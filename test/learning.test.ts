@@ -195,7 +195,7 @@ test("the page never vouches for a mark: it says that the player marked it", () 
   for (const claim of [/there's a line for it/i, /(you|they) explained (all|one|two|none|\$)/i, /a point you explained/i, /new since last time/i, /"Explained"/]) {
     assert.doesNotMatch(page, claim);
   }
-  for (const said of ["Line selected. You decide whether it supports this point.", "You marked ${HOW_MANY[explained]} as explained", "Newly marked as explained.", "A closed loop is a point you marked as explained."]) {
+  for (const said of ["Line selected. You decide whether it supports this point.", ...["none", "one", "two"].map((few) => `You marked ${few} of the three points as explained`), "You marked all three points as explained", "Newly marked as explained.", "A closed loop is a point you marked as explained."]) {
     assert.ok(page.includes(said), said);
   }
 });

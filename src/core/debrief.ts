@@ -4,6 +4,7 @@ import { THRESHOLD } from "../settings.ts";
 import { isLocked, observedLogOddsChange, topOption } from "./belief.ts";
 import { readings } from "./round.ts";
 import type { Round } from "./round.ts";
+import { inARow, t } from "./words.ts";
 
 export type Recognition = {
   result: "recognised" | "wrong_concept" | "not_sure" | "nothing_heard";
@@ -47,20 +48,20 @@ export function summaryOf(round: Round, nameOf: (id: string) => string): string 
   const guess = r.finalGuess === null ? "" : nameOf(r.finalGuess);
   const main = r.unanswered
     ? {
-        recognised: `Her last successful guess was your card, ${card}.`,
-        wrong_concept: `Her last successful guess was ${guess}, and your card was ${card}.`,
-        not_sure: `In her last answer she was unsure, and your card was ${card}.`,
-        nothing_heard: `She never answered your clue, so there is no guess to look back at. Your card was ${card}.`,
+        recognised: t("Her last successful guess was your card, {card}.", { card }),
+        wrong_concept: t("Her last successful guess was {guess}, and your card was {card}.", { guess, card }),
+        not_sure: t("In her last answer she was unsure, and your card was {card}.", { card }),
+        nothing_heard: t("She never answered your clue, so there is no guess to look back at. Your card was {card}.", { card }),
       }[r.result]
     : {
-        recognised: `Yes. She ended on your card, ${card}.`,
-        wrong_concept: `Not this time. She ended on ${guess}, and your card was ${card}.`,
-        not_sure: `Not quite. She ended unsure, and your card was ${card}.`,
-        nothing_heard: "She didn't get to hear anything about your card.",
+        recognised: t("Yes. She ended on your card, {card}.", { card }),
+        wrong_concept: t("Not this time. She ended on {guess}, and your card was {card}.", { guess, card }),
+        not_sure: t("Not quite. She ended unsure, and your card was {card}.", { card }),
+        nothing_heard: t("She didn't get to hear anything about your card."),
       }[r.result];
-  const silence = r.unanswered && r.result !== "nothing_heard" ? " She never answered the clue you gave after that, so we can't say where she ended." : "";
+  const silence = r.unanswered && r.result !== "nothing_heard" ? ` ${t("She never answered the clue you gave after that, so we can't say where she ended.")}` : "";
   const earlier = r.wrongGuesses.filter((id) => id !== r.finalGuess);
-  const way = earlier.length > 0 ? ` On the way she guessed ${earlier.map(nameOf).join(" and ")}.` : "";
+  const way = earlier.length > 0 ? ` ${t("On the way she guessed {ideas}.", { ideas: inARow(earlier.map(nameOf)) })}` : "";
   return main + silence + way;
 }
 
@@ -74,7 +75,7 @@ export function factsOf(round: Round): Facts {
   return {
     points: key_points.map((text) => ({ text, status: "not_checked" })),
     why: key_points_approved
-      ? "Nothing in this version compares your lines with these points. Compare them yourself."
-      : "These points are a draft and nobody has approved them yet, so your lines were not compared with them.",
+      ? t("Nothing in this version compares your lines with these points. Compare them yourself.")
+      : t("These points are a draft and nobody has approved them yet, so your lines were not compared with them."),
   };
 }

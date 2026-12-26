@@ -1,6 +1,6 @@
 // Plays the page in the installed Chrome, offline, and checks what a player sees:
 //   node scripts/browser-check.ts [folder for screenshots]
-// The eight parts run side by side, each with its own Chrome and its own server.
+// The nine parts run side by side, each with its own Chrome and its own server.
 import { spawn } from "node:child_process";
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -15,14 +15,15 @@ import { standIn } from "../src/web/standin.ts";
 import { learning } from "./browser-learning.ts";
 import { online, serveOnline } from "./browser-online.ts";
 import { aloud, copyWithVoice } from "./browser-voice.ts";
+import { copyWithWords, inLanguages } from "./browser-words.ts";
 import { asks, removeFolder, startBrowser, wait } from "./browser.ts";
 import type { Result } from "./browser.ts";
 import { serve } from "./serve.ts";
 
-const PARTS = ["desktop", "phone", "speech", "live", "loop", "tutorial", "online", "voice"] as const;
+const PARTS = ["desktop", "phone", "speech", "live", "loop", "tutorial", "online", "voice", "words"] as const;
 type Part = (typeof PARTS)[number];
 const root = resolve(import.meta.dirname, "..");
-const shots = resolve(process.argv[2] ?? join(root, "evidence", "her-voice"));
+const shots = resolve(process.argv[2] ?? join(root, "evidence", "ten-languages"));
 const part = process.argv[3] as Part | undefined;
 mkdirSync(shots, { recursive: true });
 
@@ -99,8 +100,10 @@ async function serveLive(copy: string, { attempts, rupees }: { attempts: string;
 let web: Running;
 let copy = "";
 let host: Awaited<ReturnType<typeof serveOnline>> | undefined;
-if (part === "online") {
-  host = await serveOnline(root, deck, fetchImpl);
+if (part === "online" || part === "words") {
+  const home = part === "words" ? await copyWithWords(root) : root;
+  if (home !== root) copies.push(home);
+  host = await serveOnline(home, deck, fetchImpl);
   web = host.web;
 } else if (part === "live") {
   const started = await startLive({ attempts: "300", rupees: "0.054" });
@@ -646,6 +649,7 @@ try {
   else if (part === "loop" || part === "tutorial") await learning(part, { ...browser, deck, open, heard });
   else if (part === "voice") await aloud({ ...browser, deck, open }, web.origin);
   else if (part === "online") await online({ ...browser, open, heard, host: host! });
+  else if (part === "words") await inLanguages({ ...browser, open, heard, host: host!, deck });
   else {
     await live();
     await losesTrack();

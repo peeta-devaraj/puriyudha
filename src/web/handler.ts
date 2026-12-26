@@ -8,12 +8,14 @@ import { herVoice } from "../speech/her-voice.ts";
 import { createAnswers, headersFor } from "./answers.ts";
 import type { AnswerOptions } from "./answers.ts";
 import { loadReplay } from "./replay.ts";
+import { translations } from "../words/store.ts";
 
 export const CLIENT_FILES = [
   "src/client/app.ts",
   "src/client/compare.ts",
   "src/client/aloud.ts",
   "src/client/dom.ts",
+  "src/client/language.ts",
   "src/client/microphone.ts",
   "src/client/reflect.ts",
   "src/client/shelf.ts",
@@ -25,11 +27,13 @@ export const CLIENT_FILES = [
   "src/core/gaze.ts",
   "src/core/guard.ts",
   "src/core/instructions.ts",
+  "src/core/languages.ts",
   "src/core/lines.ts",
   "src/core/round.ts",
   "src/core/selfcheck.ts",
   "src/core/sound.ts",
   "src/core/voice.ts",
+  "src/core/words.ts",
   "src/learn/comparisons.ts",
   "src/learn/tutorial.ts",
   "src/learn/worked.ts",
@@ -44,13 +48,15 @@ export function createHandler(options: HandlerOptions): (request: Request, playe
 
   const file = (path: string) => readFileSync(join(root, ...path.split("/")), "utf8");
   const clips = herVoice(root, deck);
+  const languages = translations(root, deck, CLIENT_FILES);
   const sound = (bytes: Buffer) => new Response(new Uint8Array(bytes), { headers: { ...headersFor(microphone), "content-type": "audio/mpeg" } });
   const pages = new Map<string, () => Response | Promise<Response>>([
     ["/", () => send(200, "text/html", file("public/index.html"))],
     ["/icon.svg", () => send(200, "image/svg+xml", file("public/icon.svg"))],
     ["/style.css", () => send(200, "text/css", file("public/style.css"))],
-    ["/game.json", async () => json(200, { source, microphone, open: await isOpen(), deck, voice: [...clips.keys()], replay: loadReplay(root, toCandidates(deck)) })],
+    ["/game.json", async () => json(200, { source, microphone, open: await isOpen(), deck, voice: [...clips.keys()], languages: [...languages.keys()], replay: loadReplay(root, toCandidates(deck)) })],
     ...[...clips].map(([clip, bytes]): [string, () => Response] => [`/voice/${clip}.mp3`, () => sound(bytes)]),
+    ...[...languages].map(([id, translation]): [string, () => Response] => [`/words/${id}.json`, () => json(200, translation)]),
     ...CLIENT_FILES.map((path): [string, () => Response] => [`/${path}`, () => send(200, "text/javascript", stripTypeScriptTypes(file(path)))]),
   ]);
 

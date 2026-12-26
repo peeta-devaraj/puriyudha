@@ -1,4 +1,6 @@
 // The few helpers every part of the page uses. Text is always set as text, never as HTML.
+import { t } from "../core/words.ts";
+
 export const $ = <T extends Element = HTMLElement>(id: string): T => document.getElementById(id) as unknown as T;
 
 export const make = (tag: string, text = "", className = ""): HTMLElement => {
@@ -10,6 +12,14 @@ export const make = (tag: string, text = "", className = ""): HTMLElement => {
 export const say = (id: string, text: string): void => {
   if ($(id).textContent !== text) $(id).textContent = text;
 };
+// A line of the recorded round. It was said in English, so a translation never stands alone.
+export function quoted(line: string): HTMLElement[] {
+  const words = t(line);
+  if (words === line) return [make("span", line)];
+  const original = make("span", line, "original");
+  original.lang = "en";
+  return [make("span", words), original];
+}
 export const shape = (tag: string, attributes: Record<string, string | number>, ...children: Node[]): SVGElement => {
   const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
   for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, String(value));

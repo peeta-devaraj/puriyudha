@@ -143,6 +143,21 @@ export const PRICE_INR_PER_1000_CHARACTERS = 2; // before GST
 export const HER_VOICE_MAX_ATTEMPTS = 200; // in total
 export const HER_VOICE_MAX_BUDGET_INR = 10; // in total, see LOCAL_LIMIT_NOTE. The owner approves the real limit
 
+// The game in ten Indian languages. Its own texts are translated once by Sarvam, and the
+// translations come with the game, so choosing a language sends nothing to Sarvam. This
+// counts every attempt ever made, retries included.
+export const TRANSLATE_ENDPOINT = "https://api.sarvam.ai/translate";
+export const TRANSLATE_MODELS: readonly string[] = ["mayura:v1", "sarvam-translate:v1"]; // for the story. The first can sound like speech, the second is formal
+export const CHAT_ENDPOINT = "https://api.sarvam.ai/v2/chat/completions";
+export const CHAT_MODEL = "sarvam-105b"; // for buttons, labels and notices
+export const CHAT_PRICE_INR_PER_MILLION_TOKENS = { in: 10, out: 25 } as const; // before GST
+export const TEXTS_PER_QUESTION = 20;
+export const CHAT_MAX_TOKENS_OUT = 4_096; // the most Sarvam allows on its first plan
+export const TRANSLATE_GAP_MS = 1_100; // Sarvam takes 60 texts a minute
+export const TRANSLATE_TIMEOUT_MS = 90_000;
+export const LANGUAGES_MAX_ATTEMPTS = 1_000; // in total
+export const LANGUAGES_MAX_BUDGET_INR = 60; // in total, see LOCAL_LIMIT_NOTE. The owner approves the real limit
+
 // Replies that are longer than any real one are not read to the end
 export const MAX_REPLY_BYTES = 64_000;
 export const TRANSCRIPT_MAX_CHARACTERS = 1_000; // for one spoken line in the game

@@ -4,6 +4,7 @@
 import { NOT_ENOUGH_ID, THRESHOLD } from "../settings.ts";
 import { isLocked, normalisedEntropy, topOption, tornPair } from "./belief.ts";
 import type { Probabilities } from "./types.ts";
+import { t } from "./words.ts";
 
 export type Reaction = {
   says: string;
@@ -19,27 +20,36 @@ export const percent = (p: number): string => `${(Math.floor(p * 1_000 + 1e-9) /
 
 // Every line she has. With a voice, each of these is one recording, made beforehand.
 const ABOUT = {
-  guess: (name: string) => `Is it ${name}?`,
-  still: (name: string) => `I still think it's ${name}.`,
-  revised: (name: string) => `No, wait. Is it ${name}?`,
-  maybe: (name: string) => `Maybe ${name}? I'm not sure enough to say.`,
+  guess: (name: string) => t("Is it {name}?", { name }),
+  still: (name: string) => t("I still think it's {name}.", { name }),
+  revised: (name: string) => t("No, wait. Is it {name}?", { name }),
+  maybe: (name: string) => t("Maybe {name}? I'm not sure enough to say.", { name }),
 };
 const PLAIN = {
-  listening: "Tell me about it. I'm listening.",
-  less_sure: "Hmm. Now I'm less sure. Tell me more.",
-  not_enough: "That's not enough for me yet. Tell me more.",
-  stuck: "I'm stuck between two ideas. What's different?", // the bubble names both. That would be 132 recordings
+  listening: () => t("Tell me about it. I'm listening."),
+  less_sure: () => t("Hmm. Now I'm less sure. Tell me more."),
+  not_enough: () => t("That's not enough for me yet. Tell me more."),
+  stuck: () => "I'm stuck between two ideas. What's different?", // the bubble names both. That would be 132 recordings
 };
 export const everyClip = (ideas: readonly { id: string; name_en: string }[]): { clip: string; text: string }[] => [
-  ...Object.entries(PLAIN).map(([clip, text]) => ({ clip, text })),
+  ...Object.entries(PLAIN).map(([clip, words]) => ({ clip, text: words() })),
   ...Object.entries(ABOUT).flatMap(([kind, words]) => ideas.map(({ id, name_en }) => ({ clip: `${kind}.${id}`, text: words(name_en) }))),
 ];
+
+// What she says between rounds. These have no recording.
+export const BETWEEN = {
+  watch: () => t("Watch me change my mind."),
+  choose: () => t("I know twelve ideas. Which one are you thinking of?"),
+  hiding: () => t("Read your card. I'm not looking."),
+  hiding_again: () => t("Tell me again. I'm not looking."),
+  asking: () => t("One question first."),
+};
 
 const guessOf = (p: Probabilities) => (isLocked(p, THRESHOLD) ? topOption(p).id : null);
 
 export function react(readings: readonly Probabilities[], nameOf: (id: string) => string): Reaction {
   const now = readings.at(-1);
-  if (now === undefined) return { says: PLAIN.listening, clip: "listening", sway: 1, guess: null, previousGuess: null, revised: false };
+  if (now === undefined) return { says: PLAIN.listening(), clip: "listening", sway: 1, guess: null, previousGuess: null, revised: false };
 
   const guess = guessOf(now);
   const previousGuess = readings.slice(0, -1).map(guessOf).findLast((id) => id !== null) ?? null;
@@ -51,9 +61,9 @@ export function react(readings: readonly Probabilities[], nameOf: (id: string) =
     return { ...base, revised: true, ...about("revised", guess) };
   }
   const torn = tornPair(now);
-  if (torn) return { ...base, revised: false, says: `I'm stuck between ${nameOf(torn[0])} and ${nameOf(torn[1])}. What's different?`, clip: "stuck" };
+  if (torn) return { ...base, revised: false, says: t("I'm stuck between {one} and {other}. What's different?", { one: nameOf(torn[0]), other: nameOf(torn[1]) }), clip: "stuck" };
   const top = topOption(now);
-  if (previousGuess !== null) return { ...base, revised: false, says: PLAIN.less_sure, clip: "less_sure" };
-  if (top.id === NOT_ENOUGH_ID || top.tied) return { ...base, revised: false, says: PLAIN.not_enough, clip: "not_enough" };
+  if (previousGuess !== null) return { ...base, revised: false, says: PLAIN.less_sure(), clip: "less_sure" };
+  if (top.id === NOT_ENOUGH_ID || top.tied) return { ...base, revised: false, says: PLAIN.not_enough(), clip: "not_enough" };
   return { ...base, revised: false, ...about("maybe", top.id) };
 }

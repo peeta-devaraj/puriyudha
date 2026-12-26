@@ -16,6 +16,18 @@ const VOWEL_ENDINGS = ["ை", "ில்", "ின்", "ால்", "ுக்�
 const CONSONANT_ENDINGS = ["கள்", "க்கள்", "ல", "ல்", "க்கு", "ன்", "னு"];
 const VIRAMA = "்";
 
+// The other nine languages have too many endings to list. There a word counts as the name
+// when it starts with it, as in "ಸ್ಟ್ಯಾಕ್ನಲ್ಲಿ", in the stack. A nasal sign right after the name
+// makes another word: "क्यू" is queue, but "क्यूंकि" is because.
+const OTHER_INDIAN = /[\u0900-\u0b7f\u0c00-\u0d7f]/;
+const LAST_VIRAMA = /[\u094d\u09cd\u0a4d\u0acd\u0b4d\u0c4d\u0ccd\u0d4d]$/;
+const NUKTA = /[\u093c\u09bc\u0a3c\u0abc\u0b3c]/g;
+const NASAL_FIRST = /^[\u0901\u0902\u0981\u0982\u0a01\u0a02\u0a70\u0a81\u0a82\u0b01\u0b02\u0c01\u0c02\u0c82\u0d02]/;
+function startsWithName(word: string, name: string): boolean {
+  const [said, stem] = [word.replace(NUKTA, ""), name.replace(NUKTA, "").replace(LAST_VIRAMA, "")];
+  return said.startsWith(stem) && !NASAL_FIRST.test(said.slice(stem.length));
+}
+
 function normalise(text: string): string {
   return text
     .normalize("NFKD")
@@ -118,12 +130,13 @@ function contains(tokens: readonly Token[], runs: readonly string[][], term: str
   const forms = new Set(wordForms(words[words.length - 1]).map((last) => opening.join("") + last));
   const longest = Math.max(...[...forms].map((form) => form.length));
   const isLong = words.join("").length >= LONG_TERM;
+  const isOther = OTHER_INDIAN.test(term);
 
   for (let start = 0; start < tokens.length; start++) {
     let joined = "";
     for (let end = start; end < tokens.length && joined.length < longest; end++) {
       joined += tokens[end].text;
-      if (!forms.has(joined)) continue;
+      if (!forms.has(joined) && !(isOther && startsWithName(joined, words.join("")))) continue;
       const count = end - start + 1;
       const sameWords = count === words.length && opening.every((word, i) => tokens[start + i].text === word);
       if (count === 1 || sameWords || isLong) return true;

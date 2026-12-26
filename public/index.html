@@ -15,30 +15,32 @@
 <main>
   <!-- The wall: what she can tell -->
   <div class="scene">
+    <details id="language" class="language" hidden><summary id="language-menu"><span class="unseen" data-t>Language</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M3 12h18M12 3c5 5 5 13 0 18c-5-5-5-13 0-18"/></svg> <span id="language-now"></span></summary><ul id="language-list"></ul></details>
     <section id="intro" class="intro" hidden>
-      <h1><span lang="ta" class="sign">புரியுதா?</span> <span class="sound">Puriyudha? Do you get it?</span></h1>
-      <p class="lead">Explain an idea without naming it, and watch her work out which one you mean.</p>
+      <h1><span lang="ta" class="sign">புரியுதா?</span> <span class="sound">Puriyudha? <span data-t>Do you get it?</span></span></h1>
+      <p class="lead" data-t>Explain an idea without naming it, and watch her work out which one you mean.</p>
       <div class="buttons">
-        <button id="watch" class="main">See her change her mind</button>
-        <button id="take-card">Take a card</button>
+        <button id="watch" class="main" data-t>See her change her mind</button>
+        <button id="take-card" data-t>Take a card</button>
       </div>
       <p id="shut" class="problem" hidden></p>
       <p id="where" class="small"></p>
       <p id="aloud-note" class="small" hidden>Her voice is an AI voice, recorded beforehand with Sarvam Bulbul.</p>
+      <p id="translated" class="small" hidden data-t>Translated by Sarvam's AI models. Nobody who speaks this language has checked it yet.</p>
     </section>
 
     <section id="card" class="tag" aria-labelledby="card-name" hidden>
       <p id="card-label" class="label"></p>
       <h2 id="card-name"></h2>
-      <p class="avoid"><span class="label">Don't say</span> <span id="card-avoid"></span></p>
+      <p class="avoid"><span class="label" data-t>Don't say</span> <span id="card-avoid"></span></p>
     </section>
 
-    <section id="stage" class="stage" aria-label="The listener">
+    <section id="stage" class="stage" aria-label="The listener" data-label>
       <div id="glow" class="glow" aria-hidden="true"></div>
       <div id="words-left" class="words"></div>
       <div class="listener">
         <div class="speech"><p id="aside" class="aside" lang="ta" aria-hidden="true"></p><p id="bubble" class="bubble"></p></div>
-        <svg id="doll" class="doll" viewBox="0 0 240 304" role="img" aria-label="A bobblehead doll">
+        <svg id="doll" class="doll" viewBox="0 0 240 304" role="img" aria-label="A bobblehead doll" data-label>
           <defs>
             <clipPath id="eyes"><path d="M87 96Q100 81 113 96Q100 109 87 96ZM127 96Q140 81 153 96Q140 109 127 96Z"/></clipPath>
             <clipPath id="skirt"><path d="M90 188C72 214 54 250 44 284Q120 304 196 284C186 250 168 214 150 188Z"/></clipPath>
@@ -96,10 +98,10 @@
     </section>
 
     <section id="told" class="told" aria-labelledby="told-title" hidden>
-      <h2 id="told-title" tabindex="-1">What she could tell</h2>
+      <h2 id="told-title" tabindex="-1" data-t>What she could tell</h2>
       <p id="recognition" class="lead"></p>
       <ol id="trail" class="trail"></ol>
-      <p class="small">This is only which of twelve ideas your words pointed to. It doesn't show that you understand it, that what you said is true, or how good your English is.</p>
+      <p class="small" data-t>This is only which of twelve ideas your words pointed to. It doesn't show that you understand it, that what you said is true, or how good your English is.</p>
     </section>
     <div class="border" aria-hidden="true"></div>
   </div>
@@ -109,50 +111,50 @@
     <section id="shelf" class="shelf" aria-labelledby="shelf-title" hidden>
       <h2 id="shelf-title"></h2>
       <div id="steps" class="steps"></div>
-      <p class="small">After a round you mark your own explanation. A closed loop is a point you marked as explained. The marks last until you close the page.</p>
+      <p id="marks-note" class="small" data-t>After a round you mark your own explanation. A closed loop is a point you marked as explained. The marks last until you close the page.</p>
     </section>
 
     <section id="learn" class="learn" aria-labelledby="learn-name" hidden>
       <div class="invitation">
-        <p class="label" id="learn-label">Your card</p>
+        <p class="label" id="learn-label"></p>
         <h2 id="learn-name" tabindex="-1"></h2>
-        <p id="learn-tamil" class="tamil" lang="ta"></p>
-        <p class="avoid"><span class="label">Explain it without saying</span> <span id="learn-avoid"></span></p>
+        <p id="learn-tamil" class="tamil"></p>
+        <p class="avoid"><span class="label" data-t>Explain it without saying</span> <span id="learn-avoid"></span></p>
         <div id="points" class="points" hidden>
           <h3 id="points-title"></h3>
           <ul id="points-list"></ul>
-          <p class="small">Read them, then explain in your own words. They go away when you start.</p>
-          <a id="learn-source" class="small" target="_blank" rel="noreferrer noopener">Read more about it</a>
+          <p class="small" data-t>Read them, then explain in your own words. They go away when you start.</p>
+          <a id="learn-source" class="small" target="_blank" rel="noreferrer noopener" data-t>Read more about it</a>
         </div>
       </div>
       <div class="buttons">
-        <button id="explain" class="main">Explain it to her</button>
-        <button id="remind" aria-expanded="false" aria-controls="points">Remind me what it means</button>
-        <button id="other-card">Another card</button>
-        <button id="card-home" class="quiet">Back to the start</button>
+        <button id="explain" class="main" data-t>Explain it to her</button>
+        <button id="remind" aria-expanded="false" aria-controls="points"></button>
+        <button id="other-card" data-t>Another card</button>
+        <button id="card-home" class="quiet" data-t>Back to the start</button>
       </div>
     </section>
 
     <section id="consent" class="consent" aria-labelledby="consent-title" hidden>
-      <h2 id="consent-title" tabindex="-1">Before she listens</h2>
-      <p>Every line you tell her goes to Sarvam, an AI company, to get her guess. Sarvam may keep a copy, so leave out names and anything private.</p>
-      <p>Your lines stay in this tab until you close it, so that you can look back at them. This game's server passes them on and doesn't save them.</p>
-      <p id="consent-host" class="small" hidden>This website runs on Cloudflare, which sees your internet address, as every website's host does. To share her time out fairly, the game counts the questions from each address, or from its first part, over the last hour. It keeps that count in memory only, not in its records. Old counts are cleared when somebody asks later, or when the server restarts.</p>
+      <h2 id="consent-title" tabindex="-1" data-t>Before she listens</h2>
+      <p data-t>Every line you tell her goes to Sarvam, an AI company, to get her guess. Sarvam may keep a copy, so leave out names and anything private.</p>
+      <p data-t>Your lines stay in this tab until you close it, so that you can look back at them. This game's server passes them on and doesn't save them.</p>
+      <p id="consent-host" class="small" hidden data-t>This website runs on Cloudflare, which sees your internet address, as every website's host does. To share her time out fairly, the game counts the questions from each address, or from its first part, over the last hour. It keeps that count in memory only, not in its records. Old counts are cleared when somebody asks later, or when the server restarts.</p>
       <div class="buttons">
-        <button id="agree" class="main">I'm 18 or over and I agree</button>
-        <button id="decline">No, show me the recorded round</button>
-        <button id="consent-home" class="quiet">Back to the start</button>
+        <button id="agree" class="main" data-t>I'm 18 or over and I agree</button>
+        <button id="decline" data-t>No, show me the recorded round</button>
+        <button id="consent-home" class="quiet" data-t>Back to the start</button>
       </div>
     </section>
 
-    <section id="round" class="round" aria-label="Your round" hidden>
+    <section id="round" class="round" aria-label="The round" data-label hidden>
       <div class="play">
         <div id="state" class="state"><p id="state-name" class="chip"></p><p id="state-text"></p><p id="nudge" class="nudge" hidden></p></div>
         <form id="form" novalidate>
-          <label for="line">Describe your card</label> <span id="languages" class="small">in English, <span lang="ta">தமிழ்</span> or both</span>
+          <label for="line" data-t>Describe your card</label> <span id="languages" class="small"></span>
           <div class="entry">
             <textarea id="line" rows="2" autocomplete="off" aria-describedby="languages problem left"></textarea>
-            <button class="main" id="tell">Tell her</button>
+            <button class="main" id="tell" data-t>Tell her</button>
           </div>
         </form>
         <div id="film" class="film" hidden>
@@ -163,7 +165,7 @@
             <button type="button" id="real" class="leaf-button"></button>
           </div>
           <button class="main" id="next"></button>
-          <button class="main" id="your-turn">Your turn: take a card</button>
+          <button class="main" id="your-turn" data-t>Your turn: take a card</button>
         </div>
         <div id="voice" class="voice" role="group" aria-label="Speaking a line" hidden>
           <div id="recording">
@@ -178,7 +180,7 @@
         </div>
         <p id="problem" class="problem"></p>
         <div id="difference" hidden>
-          <button id="hint" type="button" aria-expanded="false" aria-controls="hint-box">Show me the difference</button>
+          <button id="hint" type="button" aria-expanded="false" aria-controls="hint-box" data-t>Show me the difference</button>
           <div id="hint-box" class="compare" hidden></div>
         </div>
         <div id="speaking" class="speaking" hidden>
@@ -189,15 +191,15 @@
           <p id="voice-problem" class="problem"></p>
         </div>
         <div class="buttons">
-          <button id="again" hidden>Try again</button>
-          <button id="take-back" hidden>Take it back</button>
-          <button id="watch-instead" hidden>Watch the recorded round</button>
+          <button id="again" hidden data-t>Try again</button>
+          <button id="take-back" hidden data-t>Take it back</button>
+          <button id="watch-instead" hidden data-t>Watch the recorded round</button>
           <button id="finish"></button>
-          <button id="reset" class="quiet">Start over</button>
+          <button id="reset" class="quiet" data-t>Start over</button>
         </div>
       </div>
       <div class="said">
-        <h3 id="lines-title">Your lines</h3>
+        <h3 id="lines-title"></h3>
         <p class="count"><svg id="left-kolam" class="kolam" aria-hidden="true"></svg> <span id="left" class="small"></span></p>
         <ol id="lines" class="leaves" aria-labelledby="lines-title"></ol>
       </div>
@@ -212,7 +214,7 @@
             <legend><span id="point-count" class="label"></span> <span id="point-text" class="point-text"></span></legend>
             <label class="answer"><input type="radio" name="mark" id="mark-explained" value="explained"><span id="say-explained"></span></label>
             <label class="answer"><input type="radio" name="mark" id="mark-missed" value="missed"><span id="say-missed"></span></label>
-            <label class="answer"><input type="radio" name="mark" id="mark-unsure" value="unsure"><span>I'm not sure</span></label>
+            <label class="answer"><input type="radio" name="mark" id="mark-unsure" value="unsure"><span data-t>I'm not sure</span></label>
           </fieldset>
         </div>
         <div class="proof">
@@ -223,8 +225,8 @@
           <p id="check-hint" class="hint" role="status"></p>
           <div class="buttons">
             <button id="check-next" class="main"></button>
-            <button id="check-back" type="button">Back</button>
-            <button id="check-skip" type="button" class="quiet">Skip the check</button>
+            <button id="check-back" type="button" data-t>Back</button>
+            <button id="check-skip" type="button" class="quiet" data-t>Skip the check</button>
           </div>
         </div>
       </form>
@@ -234,11 +236,11 @@
           <h2 id="outcome-title" tabindex="-1"></h2>
           <p class="small" id="outcome-note"></p>
           <ul id="findings" class="marks"></ul>
-          <p id="source-line"><a id="source" target="_blank" rel="noreferrer noopener">Read about it and check for yourself</a></p>
+          <p id="source-line"><a id="source" target="_blank" rel="noreferrer noopener" data-t>Read about it and check for yourself</a></p>
           <div class="buttons">
             <button id="same-card" class="main"></button>
             <button id="new-card"></button>
-            <button id="home" class="quiet">Back to the start</button>
+            <button id="home" class="quiet" data-t>Back to the start</button>
           </div>
         </div>
         <section id="mix-up" class="compare" hidden></section>
@@ -246,13 +248,13 @@
     </section>
 
     <details id="numbers" class="numbers" hidden>
-      <summary>Her exact numbers</summary>
+      <summary data-t>Her exact numbers</summary>
       <p class="small" id="numbers-note"></p>
-      <table><thead><tr><th scope="col">Option</th><th scope="col">Probability</th></tr></thead><tbody id="numbers-rows"></tbody></table>
+      <table><thead><tr><th scope="col" data-t>Option</th><th scope="col" data-t>Probability</th></tr></thead><tbody id="numbers-rows"></tbody></table>
     </details>
   </div>
 </main>
-<footer><p class="small">The doll is an original drawing, inspired by the bobblehead dolls of Thanjavur. The room borrows from golu steps, kolam and palm-leaf writing.</p></footer>
+<footer><p class="small" data-t>The doll is an original drawing, inspired by the bobblehead dolls of Thanjavur. The room borrows from golu steps, kolam and palm-leaf writing.</p></footer>
 <p id="live" class="unseen" role="status" aria-live="polite"></p>
 </body>
 </html>

@@ -4,14 +4,20 @@ import { recognitionOf, summaryOf, factsOf } from "../core/debrief.ts";
 import type { Round } from "../core/round.ts";
 import { linesHeard, marksOf, newSelfCheck, setMark, settledMark, sinceLastTime, toggleEvidence, toRevisit } from "../core/selfcheck.ts";
 import type { Mark, SelfCheck } from "../core/selfcheck.ts";
+import { t } from "../core/words.ts";
 import { comparisonFor } from "../learn/comparisons.ts";
 import { buildComparison } from "./compare.ts";
-import { $, drawKolam, make, say, shape } from "./dom.ts";
+import { $, drawKolam, make, quoted, say, shape } from "./dom.ts";
 import { inWords } from "./view.ts";
 
 type Names = (id: string) => string;
-const MARKS: Record<Mark, string> = { explained: "explained", missed: "missed", unsure: "not sure" };
-const HOW_MANY = ["none of the three points", "one of the three points", "two of the three points", "all three points"];
+const markedNow = (mark: Mark, isReplay: boolean): string =>
+  isReplay
+    ? { explained: t("Marked by you: explained."), missed: t("Marked by you: missed."), unsure: t("Marked by you: not sure.") }[mark]
+    : { explained: t("You marked: explained."), missed: t("You marked: missed."), unsure: t("You marked: not sure.") }[mark];
+const markedBefore = (mark: Mark): string => ({ explained: t("Last time: explained."), missed: t("Last time: missed."), unsure: t("Last time: not sure.") })[mark];
+const howMany = (explained: number): string =>
+  [t("You marked none of the three points as explained"), t("You marked one of the three points as explained"), t("You marked two of the three points as explained"), t("You marked all three points as explained")][explained];
 
 export function drawTold(round: Round, nameOf: Names): string {
   const r = recognitionOf(round);
@@ -21,9 +27,9 @@ export function drawTold(round: Round, nameOf: Names): string {
   $("trail").replaceChildren(
     ...round.lines.map((line, i) => {
       if (line.reading) heard++;
-      const most = line.reading && heard === r.movedMostAt ? ` Her guess moved most here, ${r.movedMostToward ? "toward" : "away from"} your card.` : "";
+      const most = line.reading && heard === r.movedMostAt ? ` ${r.movedMostToward ? t("Her guess moved most here, toward your card.") : t("Her guess moved most here, away from your card.")}` : "";
       const item = make("li");
-      item.append(make("b", `Line ${i + 1}`), ` ${line.struck ? "She didn't hear it." : line.reading ? `${inWords(line.reading, nameOf)}.` : "She hasn't answered this line."}${most}`);
+      item.append(make("b", t("Line {number}", { number: i + 1 })), ` ${line.struck ? t("She didn't hear it.") : line.reading ? `${inWords(line.reading, nameOf)}.` : t("She hasn't answered this line.")}${most}`);
       return item;
     }),
   );
@@ -34,25 +40,25 @@ export function drawTold(round: Round, nameOf: Names): string {
 
 function drawQuestion(round: Round, check: SelfCheck, at: number, isReplay: boolean): void {
   const point = check.points[at];
-  say("ask-title", isReplay ? "Now you judge: did they explain it?" : "Now check yourself: what did you explain?");
+  say("ask-title", isReplay ? t("Now you judge: did they explain it?") : t("Now check yourself: what did you explain?"));
   say("facts-why", factsOf(round).why);
-  say("point-count", `Point ${at + 1} of ${check.points.length}`);
-  say("point-text", point.text);
-  say("say-explained", isReplay ? "They explained it" : "I explained it");
-  say("say-missed", isReplay ? "They missed it" : "I missed it");
-  say("evidence-title", isReplay ? "Which of their lines says it?" : "Which of your lines says it?");
+  say("point-count", t("Point {number} of {all}", { number: at + 1, all: check.points.length }));
+  say("point-text", t(point.text));
+  say("say-explained", isReplay ? t("They explained it") : t("I explained it"));
+  say("say-missed", isReplay ? t("They missed it") : t("I missed it"));
+  say("evidence-title", isReplay ? t("Which of their lines says it?") : t("Which of your lines says it?"));
   for (const radio of document.querySelectorAll<HTMLInputElement>('input[name="mark"]')) radio.checked = radio.value === point.mark;
   $("evidence-lines").replaceChildren(
     ...check.lines.map((text, i) => {
       const leaf = make("label", "", "leaf");
       const box = make("input") as HTMLInputElement;
       [box.type, box.value, box.id] = ["checkbox", String(i), `evidence-${i}`];
-      leaf.append(box, make("span", text));
+      leaf.append(box, ...(isReplay ? quoted(text) : [make("span", text)]));
       return leaf;
     }),
   );
   $("check-back").hidden = at === 0;
-  say("check-next", at === check.points.length - 1 ? "See what's left" : "Next point");
+  say("check-next", at === check.points.length - 1 ? t("See what's left") : t("Next point"));
   drawAnswer(check, at);
 }
 
@@ -63,7 +69,7 @@ function drawAnswer(check: SelfCheck, at: number): void {
   $<HTMLFieldSetElement>("evidence").disabled = !isClaimed;
   for (const i of check.lines.keys()) $<HTMLInputElement>(`evidence-${i}`).checked = point.evidence.includes(i);
   $("evidence").classList.toggle("wanted", isClaimed && point.evidence.length === 0);
-  const hint = !isClaimed ? "" : point.evidence.length === 0 ? "Show the line that says it. If none does, it was missed." : "Line selected. You decide whether it supports this point.";
+  const hint = !isClaimed ? "" : point.evidence.length === 0 ? t("Show the line that says it. If none does, it was missed.") : t("Line selected. You decide whether it supports this point.");
   say("check-hint", hint);
   $("check-hint").classList.remove("asked");
   $("check-next").toggleAttribute("aria-disabled", settledMark(point) === null);
@@ -80,10 +86,10 @@ function drawOutcome({ round, check, before, isReplay, isOpen, nameOf }: Outcome
   const isSkipped = marks.every((mark) => mark === null);
   // Every mark is the player's word, so the page never says that something was explained.
   say("outcome-title",
-    heardNothing ? "She heard nothing, so there is nothing to check yet"
-    : isSkipped ? "You skipped the check"
-    : `You marked ${HOW_MANY[explained]} as explained`);
-  say("outcome-note", `${heardNothing || isSkipped ? "" : "By your own marks. "}Nothing here checked whether ${isReplay ? "their" : "your"} lines are right.`);
+    heardNothing ? t("She heard nothing, so there is nothing to check yet")
+    : isSkipped ? t("You skipped the check")
+    : howMany(explained));
+  say("outcome-note", `${heardNothing || isSkipped ? "" : `${t("By your own marks.")} `}${isReplay ? t("Nothing here checked whether their lines are right.") : t("Nothing here checked whether your lines are right.")}`);
 
   const steps = before ? sinceLastTime(before, check) : null;
   $("findings").replaceChildren(
@@ -94,10 +100,14 @@ function drawOutcome({ round, check, before, isReplay, isOpen, nameOf }: Outcome
       drawKolam(kolam, [mark ?? "open"]);
       const body = make("div");
       const step = steps?.[i];
-      const now = mark ? `${isReplay ? "Marked by you" : "You marked"}: ${MARKS[mark]}.` : "Not marked.";
-      const said = step?.closed ? "Newly marked as explained." : step?.before ? `${now} Last time: ${MARKS[step.before]}.` : now;
-      body.append(make("p", point.text, "point-text"), make("p", said, "mark"));
-      for (const line of point.evidence) body.append(make("p", check.lines[line], "leaf"));
+      const now = mark ? markedNow(mark, isReplay) : t("Not marked.");
+      const said = step?.closed ? t("Newly marked as explained.") : step?.before ? `${now} ${markedBefore(step.before)}` : now;
+      body.append(make("p", t(point.text), "point-text"), make("p", said, "mark"));
+      for (const line of point.evidence) {
+        const leaf = make("p", "", "leaf");
+        leaf.append(...(isReplay ? quoted(check.lines[line]) : [check.lines[line]]));
+        body.append(leaf);
+      }
       item.append(kolam, body);
       return item;
     }),
@@ -107,9 +117,9 @@ function drawOutcome({ round, check, before, isReplay, isOpen, nameOf }: Outcome
   const missing = toRevisit(check).length;
   const isRecognised = recognitionOf(round).result === "recognised";
   const again = !isReplay && (missing > 0 || !isRecognised);
-  const howMany = missing === 1 ? "that point" : missing === 2 ? "those two points" : "all three points";
-  say("same-card", isReplay ? "Watch it again" : missing === 0 || heardNothing || isSkipped ? "Explain it again" : `Explain it again with ${howMany}`);
-  say("new-card", isReplay ? "Your turn: take a card" : "Take a new card");
+  const onceMore = missing === 0 || heardNothing || isSkipped ? t("Explain it again") : missing === 1 ? t("Explain it again with that point") : missing === 2 ? t("Explain it again with those two points") : t("Explain it again with all three points");
+  say("same-card", isReplay ? t("Watch it again") : onceMore);
+  say("new-card", isReplay ? t("Your turn: take a card") : t("Take a new card"));
   $("same-card").classList.toggle("main", again);
   $("new-card").classList.toggle("main", !again);
   $("same-card").hidden = !isOpen && !isReplay;
@@ -120,7 +130,7 @@ function drawOutcome({ round, check, before, isReplay, isOpen, nameOf }: Outcome
   $("mix-up").hidden = comparison === null;
   if (comparison === null) return;
   const other = comparison.cards.find((id) => id !== round.card.id)!;
-  buildComparison($("mix-up"), comparison, wrongGuesses.includes(other) ? `She took it for ${nameOf(other)} on the way` : `Easy to mix up with ${nameOf(other)}`, nameOf);
+  buildComparison($("mix-up"), comparison, wrongGuesses.includes(other) ? t("She took it for {other} on the way", { other: nameOf(other) }) : t("Easy to mix up with {other}", { other: nameOf(other) }), nameOf);
 }
 
 // ---- Going through it ----
@@ -171,7 +181,7 @@ export function wireReflection(): void {
     if (!open) return;
     const point = open.check.points[open.at];
     if (settledMark(point) !== null) return go(open.at + 1);
-    if (point.mark === null) say("check-hint", "Choose one of the three first.");
+    if (point.mark === null) say("check-hint", t("Choose one of the three first."));
     $("check-hint").classList.add("asked");
   });
   $("check-back").addEventListener("click", () => open && go(open.at - 1));

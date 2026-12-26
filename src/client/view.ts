@@ -6,33 +6,35 @@ import { linesLeft, passedOn, readings, stateOf } from "../core/round.ts";
 import type { FailureKind, Round, RoundLine, RoundState, StateName } from "../core/round.ts";
 import type { Probabilities } from "../core/types.ts";
 import type { Voice, VoiceProblem } from "../core/voice.ts";
+import { inARow, t } from "../core/words.ts";
 import { exactPair } from "../learn/comparisons.ts";
 import type { Comparison } from "../learn/comparisons.ts";
 import { MAX_LINES } from "../settings.ts";
-import { $, drawKolam, make, say } from "./dom.ts";
+import { $, drawKolam, make, quoted, say } from "./dom.ts";
 import { drawStage } from "./stage.ts";
 
 // Trying again won't help: there is nobody left to ask in this round.
 export const isOver = (round: Round): boolean => round.failure === "used_up" || round.failure === "closed";
 
-const STATE_NAMES: Record<StateName, string> = {
-  ready: "Listening",
-  thinking: "Thinking",
-  failed: "No answer",
-  uncertain: "Uncertain",
-  likely: "Likely concept",
-  wrong: "Wrong guess",
-  revised: "Revised guess",
-  finished: "Finished",
-};
-const FAILURES: Record<FailureKind, string> = {
-  timeout: "She took too long to answer. Your line is still here, and nothing was scored.",
-  unreachable: "She couldn't be reached. Your line is still here, and nothing was scored.",
-  bad_reply: "Her answer made no sense, so it was thrown away. Your line is still here, and nothing was scored.",
-  busy: "Too many questions at once. Wait a few seconds and try again. Your line is still here, and nothing was scored.",
-  used_up: "The spending limit for this game is used up, so she can't answer any more. Nothing was scored for your last line. You can still finish the round.",
-  closed: "Live play is closed, so she can't answer any more. Nothing was scored for your last line. You can still finish the round.",
-};
+const nameOfState = (name: StateName): string => ({
+  ready: t("Listening"),
+  thinking: t("Thinking"),
+  failed: t("No answer"),
+  uncertain: t("Uncertain"),
+  likely: t("Likely concept"),
+  wrong: t("Wrong guess"),
+  revised: t("Revised guess"),
+  finished: t("Finished"),
+})[name];
+const inFull = (failure: FailureKind): string => ({
+  timeout: t("She took too long to answer. Your line is still here, and nothing was scored."),
+  unreachable: t("She couldn't be reached. Your line is still here, and nothing was scored."),
+  bad_reply: t("Her answer made no sense, so it was thrown away. Your line is still here, and nothing was scored."),
+  busy: t("Too many questions at once. Wait a few seconds and try again. Your line is still here, and nothing was scored."),
+  used_up: t("The spending limit for this game is used up, so she can't answer any more. Nothing was scored for your last line. You can still finish the round."),
+  closed: t("Live play is closed, so she can't answer any more. Nothing was scored for your last line. You can still finish the round."),
+})[failure];
+// Speaking a line is offered on the English page only, so these are in English only.
 const VOICE_PROBLEMS: Record<VoiceProblem, string> = {
   refused: "The browser didn't allow the microphone. You can type instead.",
   no_microphone: "The microphone didn't work. You can type instead.",
@@ -67,24 +69,24 @@ export const inWords = (p: Probabilities, nameOf: (id: string) => string): strin
 
 function stateText({ name, reaction, isCard }: RoundState, round: Round, nameOf: (id: string) => string, isReplay: boolean): string {
   const last = readings(round).at(-1);
-  const verdict = isCard && !isReplay ? "That's your card. Add a line or finish." : ""; // otherwise the question below, or the caption, says it
+  const verdict = isCard && !isReplay ? t("That's your card. Add a line or finish.") : ""; // otherwise the question below, or the caption, says it
   if (name === "finished") return ""; // the look back says it, and there may be no reading at all
-  if (name === "ready") return "She hasn't heard anything yet.";
-  if (name === "thinking") return "One moment.";
-  if (name === "failed") return FAILURES[round.failure!];
+  if (name === "ready") return t("She hasn't heard anything yet.");
+  if (name === "thinking") return t("One moment.");
+  if (name === "failed") return inFull(round.failure!);
   if (name === "uncertain") {
     const others = tornPair(last!) ? [] : contenders(last!).slice(0, -1).reverse();
-    const also = others.length > 0 ? ` She also looked at ${others.map((id) => `${nameOf(id)} ${percent(last![id])}`).join(" and ")}.` : "";
-    return `Her top guess: ${inWords(last!, nameOf)}.${also} She names an idea only from 80%.`;
+    const also = others.length > 0 ? ` ${t("She also looked at {ideas}.", { ideas: inARow(others.map((id) => `${nameOf(id)} ${percent(last![id])}`)) })}` : "";
+    return `${t("Her top guess: {guess}.", { guess: inWords(last!, nameOf) })}${also} ${t("She names an idea only from 80%.")}`;
   }
-  if (name === "revised") return `She changed from ${nameOf(reaction.previousGuess!)} to ${inWords(last!, nameOf)}. ${verdict}`.trim();
-  return `She thinks it's ${inWords(last!, nameOf)}. ${verdict}`.trim();
+  if (name === "revised") return `${t("She changed from {before} to {now}.", { before: nameOf(reaction.previousGuess!), now: inWords(last!, nameOf) })} ${verdict}`.trim();
+  return `${t("She thinks it's {guess}.", { guess: inWords(last!, nameOf) })} ${verdict}`.trim();
 }
 
-function lineItem(line: RoundLine, nameOf: (id: string) => string, note = ""): HTMLElement {
+function lineItem(line: RoundLine, nameOf: (id: string) => string): HTMLElement {
   const item = make("li", "", line.struck ? "struck" : "");
-  item.append(line.struck ? make("s", line.text) : make("span", line.text));
-  const after = line.struck ?? (line.reading ? `After this: ${inWords(line.reading, nameOf)}.${note}` : "She hasn't answered this line.");
+  item.append(...(line.origin === "recorded" ? quoted(line.text) : [make(line.struck ? "s" : "span", line.text)]));
+  const after = line.struck ?? (line.reading ? t("After this: {guess}.", { guess: inWords(line.reading, nameOf) }) : t("She hasn't answered this line."));
   item.append(make("div", after, "after"));
   return item;
 }
@@ -97,7 +99,7 @@ export function mixUpIn(round: Round, state: RoundState): string | null {
 }
 function drawNudge(round: Round, state: RoundState, nameOf: (id: string) => string, isReplay: boolean): Comparison | null {
   const other = isReplay || linesLeft(round) === 0 ? null : mixUpIn(round, state);
-  say("nudge", other === null ? "" : `What is true of ${round.card.name_en} but not of ${nameOf(other)}?`);
+  say("nudge", other === null ? "" : t("What is true of {card} but not of {other}?", { card: round.card.name_en, other: nameOf(other) }));
   $("nudge").hidden = other === null;
   const pair = exactPair(round.card.id, other);
   $("difference").hidden = pair === null;
@@ -108,13 +110,13 @@ export function drawRound(round: Round, nameOf: (id: string) => string, isNewRea
   const state = stateOf(round, nameOf);
   const struck = round.lines.at(-1)?.struck != null;
   const text = stateText(state, round, nameOf, isReplay);
-  say("card-label", isReplay ? "Their card" : "Your card");
+  say("card-label", isReplay ? t("Their card") : t("Your card"));
   say("card-name", round.card.name_en);
-  say("lines-title", isReplay ? "Their lines" : "Your lines");
+  say("lines-title", isReplay ? t("Their lines") : t("Your lines"));
   say("card-avoid", round.card.forbidden.join(", "));
   say("bubble", state.reaction.says);
   const now = readings(round).at(-1);
-  say("state-name", STATE_NAMES[state.name]);
+  say("state-name", nameOfState(state.name));
   say("state-text", text);
   say("problem", problem);
   $("state").className = `state ${state.reaction.guess === null || !["likely", "wrong", "revised"].includes(state.name) ? "" : state.isCard ? "is-card" : "is-other"}`;
@@ -124,13 +126,13 @@ export function drawRound(round: Round, nameOf: (id: string) => string, isNewRea
   $("again").hidden = $("take-back").hidden = state.name !== "failed" || isOver(round);
   $("watch-instead").hidden = state.name !== "failed" || !isOver(round);
   const left = linesLeft(round);
-  say("left", isReplay || isOver(round) ? "" : left === 1 ? "1 line left" : `${left} lines left`);
+  say("left", isReplay || isOver(round) ? "" : left === 1 ? t("1 line left") : t("{left} lines left", { left }));
   drawKolam($("left-kolam"), Array.from({ length: isReplay ? 3 : MAX_LINES }, (_, i) => (i < passedOn(round).length ? "explained" : "open")));
   $("lines").replaceChildren(...round.lines.map((line) => lineItem(line, nameOf)));
   $("lines-title").hidden = round.lines.length === 0;
   // One spoken summary for a screen reader, instead of thirteen changing numbers.
   const pair = drawNudge(round, state, nameOf, isReplay);
-  if (state.name !== "thinking" && state.name !== "finished") say("live", problem || `${STATE_NAMES[state.name]}. She says: ${state.reaction.says} ${text} ${$("nudge").textContent}`.trim());
+  if (state.name !== "thinking" && state.name !== "finished") say("live", problem || `${nameOfState(state.name)}. ${t("She says: {words}", { words: state.reaction.says })} ${text} ${$("nudge").textContent}`.trim());
   return pair;
 }
 

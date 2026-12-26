@@ -13,7 +13,7 @@ const SETTINGS = {
 };
 const TYPES: Record<string, string> = { html: "text/html", svg: "image/svg+xml", css: "text/css", json: "application/json", js: "text/javascript", mp3: "audio/mpeg" };
 
-const NOT_APPROVED = { SARVAM_API_KEY: undefined, ONLINE_OPENING: "", APPROVED_ONLINE_ATTEMPTS: "", APPROVED_ONLINE_ATTEMPTS_PER_DAY: "", APPROVED_ONLINE_BUDGET_INR: "", ONLINE_DATA_SETTINGS_CHECKED: "" };
+export const NOT_APPROVED = { SARVAM_API_KEY: undefined, ONLINE_OPENING: "", APPROVED_ONLINE_ATTEMPTS: "", APPROVED_ONLINE_ATTEMPTS_PER_DAY: "", APPROVED_ONLINE_BUDGET_INR: "", ONLINE_DATA_SETTINGS_CHECKED: "" };
 
 type Mood = "well" | "dead" | "slow" | "late" | "liar";
 export async function serveOnline(root: string, deck: readonly Card[], sarvam: typeof fetch) {

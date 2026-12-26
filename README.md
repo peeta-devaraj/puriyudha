@@ -18,6 +18,7 @@ You explain a concept without naming it. A listener holds a probability for ever
 | Typed round in the browser, English, Tamil or both | A complete round works offline, with a stand-in under a TEST DATA banner. **Two short rounds also ran live with Sarvam Prism on 25 December 2026,** one in English and one in Tamil-English, with lines written by Claude: `evidence/live-trial-1/REPORT.md` |
 | Speaking a line, English only | Optional and experimental. You check the words before she gets them. No person's voice has been tested with it |
 | Her voice | She says her lines aloud, in an AI voice made with Sarvam Bulbul. All 52 lines were recorded once, so playing costs nothing and sends nothing. See `docs/HER_VOICE.md` |
+| Ten Indian languages | Built and tested with made-up translations. The real ones aren't made yet, so the page has no language menu. See `docs/LANGUAGES.md` |
 | On the internet | **Online since 26 December 2026 with the recorded round only, which she now speaks aloud:** https://puriyudha.peetadevaraj.workers.dev. Live play for visitors is built and tested against a stand-in, and closed. See `docs/ONLINE.md` |
 | Recorded round | Real Prism replies from Run 1, labelled as recorded, now told as a short tutorial |
 | Looking back | You check the three approved points yourself, choose which of your lines you count as evidence, and can explain the card again. Your marks are not grades |
@@ -47,6 +48,7 @@ Then open http://127.0.0.1:4180. Only this computer can reach it. It plays offli
 | `node scripts/speech.ts` | Dry run of the speech test. See `docs/SPEECH_TEST.md` |
 | `node scripts/speech.ts --computer-voices` | Dry run of the computer-voice check. See `docs/COMPUTER_VOICES.md` |
 | `node scripts/her-voice.ts` | Dry run of the recordings of her voice. See `docs/HER_VOICE.md` |
+| `node scripts/languages.ts` | Dry run of the translations into ten languages. See `docs/LANGUAGES.md` |
 
 Dry runs print the plan, the limits and what is left. They send nothing and read no key.
 
@@ -60,7 +62,7 @@ Only `src/core/guard.ts` may be told which card is secret. The function that bui
 
 ## Limits of the kickoff test
 
-The speech test has its own ledger and its own limits: 60 attempts and ₹5. So does the computer-voice check: 60 attempts and ₹3. So would the recordings of her voice: 200 attempts and ₹10 at most, of which the owner approved ₹5 and 55 attempts used ₹4.145. Live play has a third. The owner approves its number of requests and its rupees at the start, and 10 requests and ₹0.25 are proposed for the first trial. See `docs/PLAY.md`.
+The speech test has its own ledger and its own limits: 60 attempts and ₹5. So does the computer-voice check: 60 attempts and ₹3. So would the recordings of her voice: 200 attempts and ₹10 at most, of which the owner approved ₹5 and 55 attempts used ₹4.145. So would the translations of the game: 1,000 attempts and ₹60 at most, none approved or used so far. Live play has its own too. The owner approves its number of requests and its rupees at the start, and 10 requests and ₹0.25 are proposed for the first trial. See `docs/PLAY.md`.
 
 **None of these ledgers protects against somebody who can change the files.** They catch accidents. Whole lines removed from the end, or an older copy put back, are not noticed.
 
@@ -126,6 +128,7 @@ If a run is killed, `receipts/run.lock` stays behind on purpose. Check that noth
 | `src/sarvam/transport.ts` | Deadline, retry rule and safe errors, shared with Saaras |
 | `src/core/voice.ts`, `src/core/sound.ts` | The steps of speaking one line, and the sound file that is sent |
 | `src/speech/her-voice.ts`, `src/client/aloud.ts` | The recordings of her own lines, with their ledger, and the page playing them |
+| `src/core/words.ts`, `src/words/`, `src/client/language.ts` | The game's own texts: the list of them, their translations with a ledger, and the page showing them |
 | `src/web/answers.ts` | Answers the page: what she believes, and what was said. Used here and online |
 | `src/web/spending.ts` | The rules for reserving and settling an attempt, used here and online |
 | `src/web/handler.ts` | The files the page may load on this computer |

@@ -2,18 +2,21 @@
 // Nothing is saved. Closing the page or starting over forgets every line and every sound.
 import { finish, linesLeft, newRound, offerLine, offerTranscript, takeBack, takeFailure, takeReading, tryAgain } from "../core/round.ts";
 import type { FailureKind, Offer, Round } from "../core/round.ts";
+import { BETWEEN } from "../core/doll.ts";
 import { addTry, lastTry, marksOf, toRevisit } from "../core/selfcheck.ts";
 import type { SelfCheck, Tries } from "../core/selfcheck.ts";
 import { soundProblem, toWav } from "../core/sound.ts";
 import type { Card, Probabilities, Provenance } from "../core/types.ts";
 import { askToSpeak, microphoneIsOn, recordingEnded, SILENT, stopSpeaking, voiceFailed, wordsArrived } from "../core/voice.ts";
 import type { Voice } from "../core/voice.ts";
+import { t } from "../core/words.ts";
 import type { Comparison } from "../learn/comparisons.ts";
 import { BEATS, DECOY, THINKING_BEAT_MS } from "../learn/tutorial.ts";
 import { CLIP_MAX_SECONDS, MODEL, NOT_ENOUGH_ID, OPEN_CHECK_MS, OPEN_PATIENCE_MS, PROVENANCE_NOTES } from "../settings.ts";
 import { hush, sayAloud, wireVoice } from "./aloud.ts";
 import { buildComparison } from "./compare.ts";
-import { $, make, say, wantsStillness } from "./dom.ts";
+import { $, make, quoted, say, wantsStillness } from "./dom.ts";
+import { chooseLanguage, dayOf, inEnglish, languagesToExplainIn, spelled, withNames } from "./language.ts";
 import { canRecord, problemOf, startRecording } from "./microphone.ts";
 import type { Recording } from "./microphone.ts";
 import { drawTold, startReflection, wireReflection } from "./reflect.ts";
@@ -22,10 +25,11 @@ import { buildStage, pose } from "./stage.ts";
 import { drawRound, drawVoice, isOver } from "./view.ts";
 
 type Replay = { card_id: string; recorded_at: string; commit: string; model: string; provenance: Provenance; steps: { line: string; probabilities: Probabilities }[] };
-type Game = { source: "test_data" | "live"; microphone: boolean; open: boolean | "ask"; deck: Card[]; voice: string[]; replay: Replay };
+type Game = { source: "test_data" | "live"; microphone: boolean; open: boolean | "ask"; deck: Card[]; voice: string[]; languages: string[]; replay: Replay };
 
 const WAIT_MS = 25_000; // longer than the server's own limit, for when the server itself is gone
 const loaded: Game = await (await fetch("/game.json")).json();
+const languageChosen = chooseLanguage(loaded.languages);
 const isOnline = loaded.open === "ask";
 // Online, the page doesn't need the server. If that is slow or down, live play counts as
 // closed, and the recorded round is still there.
@@ -37,14 +41,17 @@ async function askIfOpen(): Promise<boolean> {
     return false;
   }
 }
-const game = { ...loaded, open: loaded.open === true }; // closed until the server says otherwise
+const game = { ...loaded, open: loaded.open === true, microphone: loaded.microphone }; // closed until the server says otherwise
 let isChecking = isOnline;
 const checked = isOnline ? askIfOpen().then((open) => { game.open = open; isChecking = false; }) : Promise.resolve();
 // A quick answer spares the first screen a change under the player's eyes. A slow one isn't waited for.
 await Promise.race([checked, new Promise((done) => setTimeout(done, OPEN_PATIENCE_MS))]);
+await languageChosen;
+game.deck = withNames(game.deck);
+game.microphone &&= inEnglish(); // speech is asked for in English, and so far tried in nothing else
 const ids = [...game.deck.map((card) => card.id), NOT_ENOUGH_ID];
 const isLive = game.source === "live";
-const nameOf = (id: string) => game.deck.find((card) => card.id === id)?.name_en ?? "not enough yet";
+const nameOf = (id: string) => game.deck.find((card) => card.id === id)?.name_en ?? t("not enough yet");
 
 let round: Round | null = null;
 let isReplay = false;
@@ -62,18 +69,16 @@ let hasAgreed = !isLive; // that lines may go to Sarvam. Asked once, and forgott
 
 // ---- What is on screen ----
 
-const dayOf = (time: string) => new Date(time).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" });
-
 // Where her guesses come from right now. Live play can close while the page is open, so
 // this is asked again whenever that may have changed. "LIVE" only while she can answer.
 function whoAnswers(): [look: string, words: string] {
   const { recorded_at, model, provenance } = game.replay;
-  if (isReplay) return ["recorded-round", `RECORDED ROUND, ${dayOf(recorded_at)}. Saved replies from ${model}, nothing is live. ${provenance === "human-authored" ? "" : "The lines were written with AI help."}`];
-  if (!isLive) return ["", "TEST DATA. An offline stand-in is answering, not Sarvam. Its guesses mean nothing."];
-  if (game.open) return ["live", "LIVE. Sarvam Prism is guessing. It can be wrong, and a right guess doesn't show that your facts are right."];
-  if (isChecking) return ["recorded-round", "RECORDED ROUND READY. Checking whether live play is open."];
-  if (round) return ["recorded-round", "LIVE PLAY HAS CLOSED. Nothing more is sent. Any guess in this round came from Sarvam Prism."];
-  return ["recorded-round", "RECORDED DEMO ONLY. Live play is closed. Watch a saved Sarvam Prism round."];
+  if (isReplay) return ["recorded-round", `${t("RECORDED ROUND, {day}. Saved replies from {model}, nothing is live.", { day: dayOf(recorded_at), model })} ${provenance === "human-authored" ? "" : t("The lines were written with AI help.")}`];
+  if (!isLive) return ["", t("TEST DATA. An offline stand-in is answering, not Sarvam. Its guesses mean nothing.")];
+  if (game.open) return ["live", t("LIVE. Sarvam Prism is guessing. It can be wrong, and a right guess doesn't show that your facts are right.")];
+  if (isChecking) return ["recorded-round", t("RECORDED ROUND READY. Checking whether live play is open.")];
+  if (round) return ["recorded-round", t("LIVE PLAY HAS CLOSED. Nothing more is sent. Any guess in this round came from Sarvam Prism.")];
+  return ["recorded-round", t("RECORDED DEMO ONLY. Live play is closed. Watch a saved Sarvam Prism round.")];
 }
 function label(): void {
   const [look, words] = whoAnswers();
@@ -81,13 +86,14 @@ function label(): void {
   $("banner").textContent = words;
   $("take-card").hidden = !game.open;
   $("shut").hidden = game.open;
-  $("shut").textContent = isChecking ? "Checking whether you can play a round of your own." : "Live play is closed right now. You can still watch the recorded round.";
-  $("shelf-title").textContent = game.open ? "Or choose one from the steps" : "The twelve ideas she knows";
+  $("shut").textContent = isChecking ? t("Checking whether you can play a round of your own.") : t("Live play is closed right now. You can still watch the recorded round.");
+  $("shelf-title").textContent = game.open ? t("Or choose one from the steps") : t("The twelve ideas she knows");
+  $("marks-note").hidden = !game.open;
   $("where").textContent = !isLive
-    ? "This copy runs offline. What you tell her goes to a small program on this computer and nowhere else."
+    ? t("This copy runs offline. What you tell her goes to a small program on this computer and nowhere else.")
     : game.open
-      ? "What you tell her goes to Sarvam, an outside service, to get her guess, so leave out anything private. It stays in this tab until you close it, and this game's server doesn't save it."
-      : "Nothing is sent to Sarvam while you watch. The recorded round is made of replies that were saved earlier.";
+      ? t("What you tell her goes to Sarvam, an outside service, to get her guess, so leave out anything private. It stays in this tab until you close it, and this game's server doesn't save it.")
+      : t("Nothing is sent to Sarvam while you watch. The recorded round is made of replies that were saved earlier.");
 }
 
 type View = "home" | "learn" | "consent" | "round" | "reflect";
@@ -106,10 +112,10 @@ function show(view: View): void {
   label();
   const { commit, model, provenance } = game.replay;
   $("numbers-note").textContent = isReplay
-    ? `As received from ${model} in test run 1 at commit ${commit.slice(0, 7)}. The short pause before each answer is only pacing. ${PROVENANCE_NOTES[provenance]}`
+    ? `${t("As received from {model} in test run 1 at commit {commit}. The short pause before each answer is only pacing.", { model, commit: commit.slice(0, 7) })} ${t(PROVENANCE_NOTES[provenance])}`
     : isLive
-      ? `As received from ${MODEL}, before rounding.`
-      : "As received, before rounding. These come from the offline stand-in.";
+      ? t("As received from {model}, before rounding.", { model: MODEL })
+      : t("As received, before rounding. These come from the offline stand-in.");
 }
 
 function draw(isNewReading = false, problem = ""): void {
@@ -119,7 +125,7 @@ function draw(isNewReading = false, problem = ""): void {
   pair = offered;
   $("finish").hidden = false;
   if (isReplay) drawFilm();
-  say("finish", isReplay ? "Look back at it" : "Finish and look back");
+  say("finish", isReplay ? t("Look back at it") : t("Finish and look back"));
   drawVoice(voice, game.microphone && canRecord() && !isReplay && round.phase === "listening" && linesLeft(round) > 0);
   $("form").hidden = isReplay || voice.phase !== "off" || isOver(round); // one way to answer at a time
 }
@@ -129,15 +135,15 @@ function drawFilm(): void {
   const beat = BEATS[step];
   const isWaiting = round!.phase === "thinking";
   const spoken = round!.lines.at(-1)?.text ?? "";
-  say("spoken", spoken);
+  $("spoken").replaceChildren(...quoted(spoken));
   $("spoken").hidden = spoken === "";
-  say("caption", isWaiting ? "" : beat.caption);
+  say("caption", isWaiting ? "" : t(beat.caption));
   $("next").hidden = isWaiting || beat.next === null;
-  say("next", beat.next ?? "");
+  say("next", beat.next === null ? "" : t(beat.next));
   $("choice").hidden = isWaiting || !beat.isChoice;
   if (beat.isChoice) {
-    say("decoy", DECOY.line);
-    say("real", game.replay.steps[step].line);
+    $("decoy").replaceChildren(...quoted(DECOY.line));
+    $("real").replaceChildren(...quoted(game.replay.steps[step].line));
   }
   const isLast = !isWaiting && step === game.replay.steps.length;
   $("your-turn").hidden = !isLast || !game.open;
@@ -162,16 +168,16 @@ function showCard(next: Card, missing: readonly string[] = []): void {
   leave();
   card = next;
   const isAgain = missing.length > 0;
-  say("learn-label", isAgain ? "Your card, once more" : "Your card");
+  say("learn-label", isAgain ? t("Your card, once more") : t("Your card"));
   say("learn-name", next.name_en);
-  say("learn-tamil", next.name_ta);
+  $("learn-tamil").replaceChildren(spelled(next));
   say("learn-avoid", next.forbidden.join(", "));
-  say("points-title", isAgain ? "Get this across this time" : "What it means");
-  $("points-list").replaceChildren(...(isAgain ? missing : next.key_points).map((point) => make("li", point)));
+  say("points-title", isAgain ? t("Get this across this time") : t("What it means"));
+  $("points-list").replaceChildren(...(isAgain ? missing : next.key_points).map((point) => make("li", t(point))));
   $<HTMLAnchorElement>("learn-source").href = next.source_url;
   remind(isAgain);
   $("remind").hidden = isAgain;
-  pose("listening", isAgain ? "Tell me again. I'm not looking." : "Read your card. I'm not looking.", true);
+  pose("listening", isAgain ? BETWEEN.hiding_again() : BETWEEN.hiding(), true);
   show("learn");
   scrollTo(0, 0);
   $("learn-name").focus();
@@ -179,7 +185,7 @@ function showCard(next: Card, missing: readonly string[] = []): void {
 function remind(isShown: boolean): void {
   $("points").hidden = !isShown;
   $("remind").setAttribute("aria-expanded", String(isShown));
-  say("remind", isShown ? "Hide the reminder" : "Remind me what it means");
+  say("remind", isShown ? t("Hide the reminder") : t("Remind me what it means"));
 }
 
 function leave(): void {
@@ -207,7 +213,7 @@ function begin(next: Card, replay: boolean): void {
 
 function goHome(): void {
   leave();
-  pose("listening", game.open ? "I know twelve ideas. Which one are you thinking of?" : "Watch me change my mind.");
+  pose("listening", game.open ? BETWEEN.choose() : BETWEEN.watch());
   drawShelf(game.deck, tries, game.open);
   show("home");
   scrollTo(0, 0);
@@ -394,7 +400,7 @@ function end(): void {
   });
   show("reflect");
   scrollTo(0, 0);
-  say("live", `Finished. ${drawTold(round, nameOf)}`);
+  say("live", `${t("Finished")}. ${drawTold(round, nameOf)}`);
   $("told-title").focus({ preventScroll: true });
 }
 
@@ -416,7 +422,7 @@ $("other-card").addEventListener("click", () => showCard(drawCard(card?.id)));
 $("explain").addEventListener("click", () => {
   if (!card) return;
   if (hasAgreed) return begin(card, false);
-  pose("listening", "One question first.");
+  pose("listening", BETWEEN.asking());
   show("consent");
   scrollTo(0, 0);
   $("consent-title").focus({ preventScroll: true });
@@ -445,8 +451,8 @@ $("next").addEventListener("click", () => void playNext());
 $("real").addEventListener("click", () => void playNext());
 $("decoy").addEventListener("click", () => {
   $("decoy").setAttribute("aria-disabled", "true");
-  say("caption", DECOY.why); // the question has done its work, and one line is left
-  say("live", DECOY.why);
+  say("caption", t(DECOY.why)); // the question has done its work, and one line is left
+  say("live", t(DECOY.why));
 });
 $("hint").addEventListener("click", () => {
   if (!pair || !round) return;
@@ -461,7 +467,7 @@ $("finish").addEventListener("click", end);
 for (const id of ["reset", "home", "card-home", "consent-home"]) {
   $(id).addEventListener("click", () => {
     goHome();
-    say("live", "Back at the start.");
+    say("live", t("Back at the start."));
     $(game.open ? "take-card" : "watch").focus({ preventScroll: true });
   });
 }
@@ -483,7 +489,8 @@ $("same-card").addEventListener("click", () => {
 });
 $("new-card").addEventListener("click", () => showCard(drawCard(isReplay ? undefined : round?.card.id)));
 
-wireVoice(game.voice);
+$("languages").replaceChildren(...languagesToExplainIn());
+wireVoice(inEnglish() ? game.voice : []); // she was recorded in English, and never says other words than her bubble
 wireReflection();
 buildStage(game.deck);
 buildShelf(game.deck, (chosen) => showCard(chosen));
