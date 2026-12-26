@@ -1,6 +1,6 @@
 # The game on the internet
 
-**Not online yet.** This describes what is built and what the owner has to do. Putting it online and opening live play are two separate decisions.
+**Online since 26 December 2026, with live play closed:** https://puriyudha.peetadevaraj.workers.dev. No Sarvam key is stored there. Putting it online and opening live play are two separate decisions, and only the first has been made.
 
 ## What visitors get
 
@@ -62,11 +62,11 @@ Before you reopen it, compare the usage in your Sarvam account with what you app
 
 ## Step 1: online, with live play closed
 
-**The site follows the branch `online`, and nothing else.** That branch doesn't exist yet. It is made at the exact commit you approve, and it moves only when you approve another one. Pushing to `main` or to a work branch changes nothing on the site.
+**The site follows the branch `online`, and nothing else.** It was made at the approved commit, `c875dae`, and it moves only when you approve another one. Pushing to `main` or to a work branch changes nothing on the site.
 
-What would go online is on record: `evidence/work-order-5/inventory.txt` lists all 28 files with their hashes, and a test compares it with what is built.
+What is online is on record: `evidence/work-order-5/inventory.txt` lists all 28 files with their hashes, and a test compares it with what is built.
 
-You need a Cloudflare account. The free plan is enough.
+Done on 26 December 2026. These are the steps, in case it has to be set up again. The free plan is enough.
 
 1. In the Cloudflare dashboard, open **Workers & Pages**, create an application and choose to import a Git repository.
 2. Let Cloudflare read the GitHub repository `puriyudha`, and only that one.
@@ -80,11 +80,12 @@ You need a Cloudflare account. The free plan is enough.
 | Deploy command | `npx wrangler deploy` |
 | Builds for other branches | Off |
 
-4. Add no key and no other setting.
+   The page for a new project has no field for the branch, so the first build comes from `main`. Set the branch right after it, under **Settings**, **Builds**, **Production branch**. On 26 December `main` differed from the approved commit only in `README.md` and `docs/SARVAM.md`, which aren't part of the site, and the site's 28 files were the same.
+4. Add no key and no other setting. Cloudflare makes an access key of its own for publishing, called `puriyudha build token`. It can change most developer services in the account, and it can be deleted there.
 5. Look at the public site from outside, with the approved commit checked out:
 
 ```powershell
-node scripts/check-online.ts https://puriyudha.YOUR-ACCOUNT.workers.dev
+node scripts/check-online.ts https://puriyudha.peetadevaraj.workers.dev
 ```
 
 It compares every file with the approved one, checks the headers and that live play is closed, and asks for no guess. Then play the recorded round once on a phone and once on a computer, in a private window.

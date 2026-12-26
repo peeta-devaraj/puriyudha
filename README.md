@@ -2,6 +2,8 @@
 
 **புரியுதா? "Do you get it?"** A Sarvam Year-End Hackathon entry for Learn a New Skill.
 
+**[Watch her change her mind](https://puriyudha.peetadevaraj.workers.dev).** This is a recorded round with real Sarvam Prism replies. Live play is closed there, so the site sends nothing to Sarvam.
+
 You explain a concept without naming it. A listener holds a probability for every concept in a deck, and nothing tells her which one is yours.
 
 ## What is here so far
@@ -11,7 +13,7 @@ You explain a concept without naming it. A listener holds a probability for ever
 | Kickoff test of Sarvam Prism | Run 1 done on 25 December 2026: 47 of 47 answered, all six marks passed. The explanations were AI-assisted, so this shows the pipeline works and nothing about learning |
 | Typed round in the browser, English, Tamil or both | A complete round works offline, with a stand-in under a TEST DATA banner. **Two short rounds also ran live with Sarvam Prism on 25 December 2026,** one in English and one in Tamil-English, with lines written by Claude: `evidence/live-trial-1/REPORT.md` |
 | Speaking a line, English only | Optional and experimental. You check the words before she gets them. No person's voice has been tested with it |
-| On the internet | Built and tested against a stand-in, **not online yet.** One spending limit for all visitors, and closed until the owner opens it. See `docs/ONLINE.md` |
+| On the internet | **Online since 26 December 2026 with the recorded round only:** https://puriyudha.peetadevaraj.workers.dev. Live play for visitors is built and tested against a stand-in, and closed. See `docs/ONLINE.md` |
 | Recorded round | Real Prism replies from Run 1, labelled as recorded, now told as a short tutorial |
 | Looking back | You check the three approved points yourself, choose which of your lines you count as evidence, and can explain the card again. Your marks are not grades |
 | Four confusing pairs | A small example for each. **Draft by Claude, not reviewed.** The page says so |
