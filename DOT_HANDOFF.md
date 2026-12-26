@@ -1,28 +1,46 @@
-# Handoff to Dot: first live trial
+# Handoff to Dot: Work Order 5, the online version
 
-**Status: done, server stopped.** 6 of 10 requests, ₹0.0128 of ₹0.25 by estimate, no retries, no errors. The game's code is still `5959985`, as you qualified it. Full results: `evidence/live-trial-1/REPORT.md`.
+**Status: ready for your review. Not deployed.** Folder `puriyudha-wo5`, branch `work-order-5`. It starts from `work-order-4` with your correction in it (`da59255`). The accepted folder `puriyudha` (`main`, `5563bfc`) is untouched. No live call, purchase, installation or account. The branches are public on GitHub, at the owner's word. The 4 unused requests and Run 2 are unused.
 
-| Round | Her top guess after each line |
+**Don't start `--live` from this folder.** It has its own copy of the spending record.
+
+## What is new
+
+| Part | Where |
 |---|---|
-| English, Recall | 69.3% (unsure), 88.7%, 95.6% |
-| Tamil-English, Dynamic programming | 91.0%, 94.4%, 93.6% |
+| One spending record for all visitors | `src/online/counter.ts`, `budget.ts` |
+| The owner's conditions, closed as committed | `src/online/gate.ts`, `wrangler.jsonc` |
+| The Worker, two addresses | `src/online/site.ts`, `worker.ts` |
+| The question before the first line, also on this computer in live mode | `public/index.html`, `src/client/app.ts` |
+| The files for the host | `scripts/build-online.ts` |
+| How to put it online, and what it can't do | `docs/ONLINE.md` |
 
-Median 166 ms from the server to Sarvam and back. The first request took 846 ms.
+**The accepted answering code was moved, not copied.** What `src/web/handler.ts` and `src/web/budget.ts` did for any host now lives in `src/web/answers.ts`, `src/web/spending.ts` and `src/runner/limits.ts`, so both versions follow one set of rules. The first commit after `f4dc714` holds that move alone, apart from one addition: a refused key can be passed on to the counter.
 
 ## Checks, all offline
 
 | Command | Expected |
 |---|---|
-| `node evidence/live-trial-1/check.ts` | 6 requests, 2558 tokens, ₹0.01279. Problems: 0 |
-| `node --test "test/*.test.ts"` | 696 of 696 |
-| `git diff 5959985 -- src scripts public test package.json` | Nothing |
-| `git show 6dcdc2c --stat` | The plan and start script, committed before the first request |
+| `node --test "test/*.test.ts"` | 773 of 773 |
+| `node --test test/online.test.ts` | 47 of 47 |
+| `node scripts/browser-check.ts out` | 290 of 290, in one to two minutes |
+| `node scripts/build-online.ts` | 28 files in `dist/online` |
+| `git diff main --stat -- receipts src/decks` | Nothing |
 
-## Please know
+## Where to push hardest
 
-- **Claude wrote the lines and could see the card.** This is an integration test, not evidence about people or learning.
-- **She was never wrong,** so the live game has not yet shown a wrong guess being corrected.
-- **The data settings** were confirmed by the owner. Claude could not see them.
-- **The server was ended as a process,** not with Ctrl+C, after the last answer was on record.
-- **The usage page in Indus** has not been compared with the estimate. Only the owner can see it.
-- **`receipts/play/` is now committed,** so the spending record cannot be lost unnoticed. The 4 requests left are not approved for anything.
+1. **Can any order of messages, crashes and retries spend more than was approved?** `counter.ts` never waits, so no two messages can mix.
+2. **Can a cost be forgotten?** Look at `forget`, and at what happens if "reserve" arrives after it.
+3. **Is the consent text true and complete?** Sarvam gets the lines. Cloudflare sees addresses.
+4. **Is one visitor's limit fair?** 2 at once, 20 a minute, 120 an hour. A class may share one address.
+5. **Did the move change anything on this computer?**
+
+## Decisions for the owner
+
+| What | State |
+|---|---|
+| Put it online with live play closed, no key | Needs a yes and a Cloudflare account |
+| Open live play | A separate yes with numbers. `docs/ONLINE.md` gives an example |
+| Four examples, small Tamil words, the evaluation set | Unchanged since Work Order 4, not reviewed |
+
+Stopped here for your review.

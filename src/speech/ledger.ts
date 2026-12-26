@@ -3,17 +3,19 @@
 import {
   LOCAL_LIMIT_NOTE,
   MICRO_INR,
-  PRICE_INR_PER_AUDIO_MINUTE,
   PROVENANCE_NOTES,
-  RESERVE_MARGIN,
   SPEECH_MAX_ATTEMPTS,
   SPEECH_MAX_BUDGET_INR,
 } from "../settings.ts";
 import type { Provenance, RunStatus } from "../core/types.ts";
 import { appendChain, LedgerDamaged, readChain } from "../runner/chain.ts";
 import type { Chained, ChainRules } from "../runner/chain.ts";
-import { costMicroInr, LimitReached, reservationMicroInr } from "../runner/ledger.ts";
+import { costMicroInr, LimitReached, speechAmount } from "../runner/limits.ts";
+import type { SpeechCall, SpeechLimits } from "../runner/limits.ts";
 import { clipSlots } from "./plan.ts";
+
+export { audioMicroInr, speechAmount } from "../runner/limits.ts";
+export type { SpeechCall, SpeechLimits } from "../runner/limits.ts";
 
 export type Stage = "hear" | "corrected";
 // What a speech test is made of. Fixed by the first request, for every stage after it.
@@ -32,12 +34,8 @@ export type SpeechEvent =
   | { type: "stage_end"; stage: Stage; status: RunStatus };
 type SpeechRecord = SpeechEvent & Chained;
 
-export type SpeechLimits = { attempts: number; budgetMicroInr: number };
 export const SPEECH_LIMITS: SpeechLimits = { attempts: SPEECH_MAX_ATTEMPTS, budgetMicroInr: SPEECH_MAX_BUDGET_INR * MICRO_INR };
 export const SPEECH_LIMIT_NOTE = LOCAL_LIMIT_NOTE.replace("request sizes", "audio seconds, request sizes");
-
-export const audioMicroInr = (seconds: number) =>
-  Math.ceil((Math.ceil(seconds) * PRICE_INR_PER_AUDIO_MINUTE * RESERVE_MARGIN * MICRO_INR) / 60 - 1e-6);
 
 const SHA256 = /^[0-9a-f]{64}$/;
 const isBinding = (b: Binding) =>
@@ -136,10 +134,6 @@ export function startStage(path: string, stage: Stage, identity: StageIdentity, 
   if (problem !== undefined) throw new Error(problem);
   appendSpeechEvent(path, { type: "stage_start", stage, ...identity }, now);
 }
-
-export type SpeechCall = { call: "hear"; seconds: number } | { call: "decide"; body_bytes: number };
-export const speechAmount = (call: SpeechCall) =>
-  call.call === "hear" ? audioMicroInr(call.seconds) : reservationMicroInr(call.body_bytes);
 
 export function reserveSpeech(path: string, stage: Stage, call: SpeechCall, limits: SpeechLimits, now: number): number {
   const spent = summariseSpeech(path);

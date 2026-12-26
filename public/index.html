@@ -10,131 +10,247 @@
 </head>
 <body data-view="loading">
 <p id="banner" class="banner"></p>
-<header><h1>Puriyudha?</h1><p>Did she get it?</p></header>
+<header><p class="brand"><span lang="ta">புரியுதா?</span> Puriyudha?</p></header>
 <main>
-  <section id="card" class="card" aria-labelledby="card-name" hidden>
-    <p class="label">Your card</p>
-    <h2 id="card-name"></h2>
-    <p class="avoid"><span class="label">Don't say</span> <span id="card-avoid"></span></p>
-  </section>
-
-  <section class="stage" aria-label="The listener">
-    <div id="words-left" class="words"></div>
-    <div class="listener">
-      <p id="bubble" class="bubble"></p>
-      <svg id="doll" class="doll" viewBox="0 0 200 236" role="img" aria-label="A bobblehead doll">
-        <ellipse class="shade" cx="100" cy="226" rx="74" ry="8"/>
-        <g class="body">
-          <path class="red" d="M100 118c-14 0-24 8-28 22-8 30-28 50-36 80h128c-8-30-28-50-36-80-4-14-14-22-28-22z"/>
-          <path class="gold" d="M58 176c26 10 58 10 84 0l5 9c-30 12-64 12-94 0zM41 210c38 9 80 9 118 0l3 10H38z"/>
-          <path class="gold" d="M80 128c10 12 30 12 40 0l4 7c-12 15-36 15-48 0z"/>
-          <path class="arm" d="M73 142c-16 10-20 26-10 32 8 4 20-2 26-8M127 142c16 10 20 26 10 32-8 4-20-2-26-8"/>
-        </g>
-        <g class="head">
-          <path class="hair" d="M100 22c-31 0-47 21-45 49 1 17 8 30 16 36h58c8-6 15-19 16-36 2-28-14-49-45-49z"/>
-          <path class="skin" d="M100 40c-23 0-35 14-35 35 0 25 16 43 35 43s35-18 35-43c0-21-12-35-35-35z"/>
-          <path class="gold" d="M66 52c8-22 60-22 68 0-20-10-48-10-68 0zM100 6l9 17H91z"/>
-          <circle class="gold" cx="62" cy="88" r="6"/><circle class="gold" cx="138" cy="88" r="6"/>
-          <circle class="red" cx="100" cy="60" r="4"/>
-          <path class="line" d="M76 68q9-6 17 0M107 68q8-6 17 0"/>
-          <ellipse class="eye" cx="85" cy="79" rx="7" ry="6"/><ellipse class="eye" cx="115" cy="79" rx="7" ry="6"/>
-          <g class="pupils"><circle cx="85" cy="79" r="3.4"/><circle cx="115" cy="79" r="3.4"/></g>
-          <path class="line" d="M100 82q-4 9 1 10M90 102q10 7 20 0"/>
-          <g class="hands"><ellipse class="skin" cx="61" cy="80" rx="11" ry="15"/><ellipse class="skin" cx="139" cy="80" rx="11" ry="15"/></g>
-        </g>
-      </svg>
-      <p id="not-enough" class="word not-enough"></p>
-    </div>
-    <div id="words-right" class="words"></div>
-  </section>
-
-  <section id="intro" class="intro" hidden>
-    <p class="lead">Explain it to her. She nods when she thinks she knows which idea you mean.</p>
-    <p>You get a card and a few words you can't say. She has a list of twelve ideas and can't see which one is yours. She can guess wrong, so keep going.</p>
-    <div class="buttons">
-      <button id="take-card" class="main">Take a card</button>
-      <button id="watch">Watch a recorded round</button>
-    </div>
-    <p id="shut" class="problem" hidden>Live play is closed right now. You can still watch the recorded round.</p>
-    <p id="where" class="small"></p>
-  </section>
-
-  <section id="round" class="round" aria-label="Your round" hidden>
-    <div id="state" class="state"><p id="state-name" class="chip"></p><p id="state-text"></p></div>
-    <form id="form" novalidate>
-      <label for="line">Describe your card</label> <span id="languages" class="small">in English, <span lang="ta">தமிழ்</span> or both</span>
-      <div class="entry">
-        <textarea id="line" rows="2" autocomplete="off" aria-describedby="languages problem left"></textarea>
-        <button class="main" id="tell">Tell her</button>
+  <!-- The wall: what she can tell -->
+  <div class="scene">
+    <section id="intro" class="intro" hidden>
+      <h1><span lang="ta" class="sign">புரியுதா?</span> <span class="sound">Puriyudha? Do you get it?</span></h1>
+      <p class="lead">Explain an idea without naming it, and watch her work out which one you mean.</p>
+      <div class="buttons">
+        <button id="watch" class="main">See her change her mind</button>
+        <button id="take-card">Take a card</button>
       </div>
-    </form>
-    <div id="recorded" class="recorded" hidden>
-      <p class="label">Next recorded line</p>
-      <p id="recorded-line"></p>
-      <button class="main" id="next">Play this line</button>
-    </div>
-    <div id="voice" class="voice" role="group" aria-label="Speaking a line" hidden>
-      <div id="recording">
-        <p><span class="dot" aria-hidden="true"></span><span id="recording-status"></span> <span id="meter"><span id="seconds"></span><span id="level" class="level" aria-hidden="true"></span></span></p>
-        <div class="buttons"><button type="button" id="stop" class="main">Stop</button><button type="button" id="cancel">Cancel</button></div>
+      <p id="shut" class="problem" hidden></p>
+      <p id="where" class="small"></p>
+    </section>
+
+    <section id="card" class="tag" aria-labelledby="card-name" hidden>
+      <p id="card-label" class="label"></p>
+      <h2 id="card-name"></h2>
+      <p class="avoid"><span class="label">Don't say</span> <span id="card-avoid"></span></p>
+    </section>
+
+    <section id="stage" class="stage" aria-label="The listener">
+      <div id="glow" class="glow" aria-hidden="true"></div>
+      <div id="words-left" class="words"></div>
+      <div class="listener">
+        <div class="speech"><p id="aside" class="aside" lang="ta" aria-hidden="true"></p><p id="bubble" class="bubble"></p></div>
+        <svg id="doll" class="doll" viewBox="0 0 240 304" role="img" aria-label="A bobblehead doll">
+          <defs>
+            <clipPath id="eyes"><path d="M87 96Q100 81 113 96Q100 109 87 96ZM127 96Q140 81 153 96Q140 109 127 96Z"/></clipPath>
+            <clipPath id="skirt"><path d="M90 188C72 214 54 250 44 284Q120 304 196 284C186 250 168 214 150 188Z"/></clipPath>
+          </defs>
+          <g id="floor-kolam" class="floor-kolam"></g>
+          <ellipse class="shade" cx="122" cy="291" rx="88" ry="10"/>
+          <g class="body">
+            <g clip-path="url(#skirt)">
+              <path class="red" d="M40 180h160v124H40z"/>
+              <path class="dark" d="M152 184C176 214 190 250 200 290V304H150C164 262 160 220 146 186z"/>
+              <path class="pleat" d="M112 186h16l20 116H92z"/>
+              <path class="thread" d="M116 190L102 300M120 190V300M124 190L138 300"/>
+              <path class="gold" d="M30 268Q120 294 210 268V284Q120 310 30 284Z"/>
+              <path class="thread" d="M52 236Q120 256 188 236M58 226Q120 245 182 226"/>
+              <path class="teeth" d="M36 270l8-11 8 13 8-10 8 12 8-9 8 11 8-9 8 11 8-10 8 10 8-10 8 10 8-11 8 9 8-11 8 9 8-12 8 10 8-13 8 11z"/>
+            </g>
+            <path class="green" d="M95 150C91 164 89 178 90 192H150C151 178 149 164 145 150C135 143 105 143 95 150Z"/>
+            <path class="red" d="M96 149C108 160 132 176 150 184V193H128C112 184 98 170 92 160Z"/>
+            <path class="thread" d="M97 152C110 164 134 179 149 186"/>
+            <path class="gold" d="M88 185Q120 196 152 185V194Q120 206 88 194Z"/>
+            <path class="chain" d="M104 144Q120 164 136 144M100 146Q120 178 140 146"/><circle class="gold" cx="120" cy="164" r="4"/>
+            <g class="down"><path class="arm" d="M95 155C68 168 66 188 90 191"/><path class="bangle" d="M73 185l10 7M70 181l9 9"/></g>
+            <g class="down rest"><path class="arm" d="M145 155C172 168 174 188 150 191"/><path class="bangle" d="M167 185l-10 7M170 181l-9 9"/></g>
+          </g>
+          <g class="up"><path class="arm" d="M95 157C66 166 58 140 79 116M145 157C174 166 182 140 161 116"/><path class="bangle" d="M63 137l11 3M65 131l11 4M177 137l-11 3M175 131l-11 4"/></g>
+          <g class="turn"><g class="head">
+            <circle class="hair" cx="120" cy="33" r="15"/>
+            <g class="jasmine"><circle cx="104" cy="41" r="4"/><circle cx="110" cy="46" r="4"/><circle cx="118" cy="48.500" r="4"/><circle cx="126" cy="47.500" r="4"/><circle cx="133" cy="44" r="4"/><circle cx="137" cy="38" r="4"/></g>
+            <path class="hair" d="M120 42C84 42 69 68 71 98C72 120 82 134 95 140H145C158 134 168 120 169 98C171 68 156 42 120 42Z"/>
+            <g class="earring left"><circle class="gold" cx="78" cy="112" r="4"/><path class="gold" d="M70 125q0-10 8-10t8 10z"/><path class="pearls" d="M71 128h14"/></g>
+            <g class="earring right"><circle class="gold" cx="162" cy="112" r="4"/><path class="gold" d="M154 125q0-10 8-10t8 10z"/><path class="pearls" d="M155 128h14"/></g>
+            <path class="skin" d="M120 55C94 55 81 74 81 96C81 120 100 141 120 141C140 141 159 120 159 96C159 74 146 55 120 55Z"/>
+            <path class="cheek" d="M150 74C160 96 154 124 128 140C146 138 159 118 159 96C159 88 156 80 150 74Z"/>
+            <circle class="blush" cx="94" cy="112" r="7"/><circle class="blush" cx="146" cy="112" r="7"/>
+            <path class="hair" d="M120 52C97 52 80 68 78 100C82 80 100 63 120 62C140 63 158 80 162 100C160 68 143 52 120 52Z"/>
+            <path class="chain" d="M120 44V66"/><circle class="gold" cx="120" cy="68" r="5"/><circle class="red" cx="120" cy="68" r="2.500"/>
+            <circle class="bindi" cx="120" cy="81" r="3.200"/>
+            <path class="brow one" d="M91 81q8-7 19-4"/><path class="brow two" d="M130 77q11-3 19 4"/>
+            <path class="eye" d="M87 96Q100 81 113 96Q100 109 87 96ZM127 96Q140 81 153 96Q140 109 127 96Z"/>
+            <g clip-path="url(#eyes)"><g class="pupils"><circle cx="100" cy="95.500" r="7"/><circle cx="140" cy="95.500" r="7"/><circle class="spark" cx="102.500" cy="92.500" r="2.200"/><circle class="spark" cx="142.500" cy="92.500" r="2.200"/></g></g>
+            <path class="kajal" d="M82 91L87 95.500Q100 80.500 113 95.500M158 91L153 95.500Q140 80.500 127 95.500"/>
+            <path class="line" d="M120 98q-5 10 1 13"/><circle class="gold" cx="126" cy="109" r="1.800"/>
+            <path class="line mouth smile" d="M107 119Q120 133 133 119"/>
+            <ellipse class="mouth oh" cx="120" cy="124" rx="5" ry="6"/>
+            <path class="line mouth unsure" d="M110 124q5-5 10-1t10-2"/>
+            <path class="mouth grin" d="M106 119Q120 137 134 119Q120 123 106 119Z"/>
+            <g class="ears"><ellipse class="palm" cx="76" cy="102" rx="13" ry="18"/><path class="line" d="M70 92v14M76 90v15M82 92v14"/><ellipse class="palm" cx="164" cy="102" rx="13" ry="18"/><path class="line" d="M158 92v14M164 90v15M170 92v14"/></g>
+            <g class="cover"><path class="palm" d="M80 118C76 100 80 80 88 78C94 76 96 84 97 90C98 80 104 78 108 82C113 80 117 84 117 92C118 106 112 120 98 122C90 124 83 124 80 118Z"/><path class="line" d="M97 90v10M108 84v14"/><path class="palm" d="M160 118C164 100 160 80 152 78C146 76 144 84 143 90C142 80 136 78 132 82C127 80 123 84 123 92C122 106 128 120 142 122C150 124 157 124 160 118Z"/><path class="line" d="M143 90v10M132 84v14"/></g>
+          </g></g>
+          <g class="ponder"><path class="arm" d="M145 155C176 176 178 158 142 143"/><path class="bangle" d="M160 158l8-9M165 162l9-8"/><circle class="palm" cx="139" cy="141" r="8"/></g>
+        </svg>
+        <p id="not-enough" class="word not-enough"></p>
       </div>
-      <form id="check" novalidate>
-        <label for="transcript">Is this what you said? Fix it before she gets it.</label>
-        <textarea id="transcript" rows="3" autocomplete="off" aria-describedby="problem"></textarea>
-        <div class="buttons"><button class="main" id="tell-heard">Yes, tell her this</button><button type="button" id="throw-away">Throw it away</button></div>
+      <div id="words-right" class="words"></div>
+    </section>
+
+    <section id="told" class="told" aria-labelledby="told-title" hidden>
+      <h2 id="told-title" tabindex="-1">What she could tell</h2>
+      <p id="recognition" class="lead"></p>
+      <ol id="trail" class="trail"></ol>
+      <p class="small">This is only which of twelve ideas your words pointed to. It doesn't show that you understand it, that what you said is true, or how good your English is.</p>
+    </section>
+    <div class="border" aria-hidden="true"></div>
+  </div>
+
+  <!-- The floor: what the player does and says -->
+  <div class="floor">
+    <section id="shelf" class="shelf" aria-labelledby="shelf-title" hidden>
+      <h2 id="shelf-title"></h2>
+      <div id="steps" class="steps"></div>
+      <p class="small">After a round you mark your own explanation. A closed loop is a point you marked as explained. The marks last until you close the page.</p>
+    </section>
+
+    <section id="learn" class="learn" aria-labelledby="learn-name" hidden>
+      <div class="invitation">
+        <p class="label" id="learn-label">Your card</p>
+        <h2 id="learn-name" tabindex="-1"></h2>
+        <p id="learn-tamil" class="tamil" lang="ta"></p>
+        <p class="avoid"><span class="label">Explain it without saying</span> <span id="learn-avoid"></span></p>
+        <div id="points" class="points" hidden>
+          <h3 id="points-title"></h3>
+          <ul id="points-list"></ul>
+          <p class="small">Read them, then explain in your own words. They go away when you start.</p>
+          <a id="learn-source" class="small" target="_blank" rel="noreferrer noopener">Read more about it</a>
+        </div>
+      </div>
+      <div class="buttons">
+        <button id="explain" class="main">Explain it to her</button>
+        <button id="remind" aria-expanded="false" aria-controls="points">Remind me what it means</button>
+        <button id="other-card">Another card</button>
+        <button id="card-home" class="quiet">Back to the start</button>
+      </div>
+    </section>
+
+    <section id="consent" class="consent" aria-labelledby="consent-title" hidden>
+      <h2 id="consent-title" tabindex="-1">Before she listens</h2>
+      <p>Every line you tell her goes to Sarvam, an AI company, to get her guess. Sarvam may keep a copy, so leave out names and anything private.</p>
+      <p>Your lines stay in this tab until you close it, so that you can look back at them. This game's server passes them on and doesn't save them.</p>
+      <p id="consent-host" class="small" hidden>This website runs on Cloudflare, which sees your internet address, as every website's host does. To share her time out fairly, the game counts the questions from each address, or from its first part, over the last hour. It keeps that count in memory only, not in its records. Old counts are cleared when somebody asks later, or when the server restarts.</p>
+      <div class="buttons">
+        <button id="agree" class="main">I'm 18 or over and I agree</button>
+        <button id="decline">No, show me the recorded round</button>
+        <button id="consent-home" class="quiet">Back to the start</button>
+      </div>
+    </section>
+
+    <section id="round" class="round" aria-label="Your round" hidden>
+      <div class="play">
+        <div id="state" class="state"><p id="state-name" class="chip"></p><p id="state-text"></p><p id="nudge" class="nudge" hidden></p></div>
+        <form id="form" novalidate>
+          <label for="line">Describe your card</label> <span id="languages" class="small">in English, <span lang="ta">தமிழ்</span> or both</span>
+          <div class="entry">
+            <textarea id="line" rows="2" autocomplete="off" aria-describedby="languages problem left"></textarea>
+            <button class="main" id="tell">Tell her</button>
+          </div>
+        </form>
+        <div id="film" class="film" hidden>
+          <p id="spoken" class="leaf spoken" hidden></p>
+          <p id="caption" class="caption" tabindex="-1"></p>
+          <div id="choice" class="choice" role="group" aria-labelledby="caption" hidden>
+            <button type="button" id="decoy" class="leaf-button"></button>
+            <button type="button" id="real" class="leaf-button"></button>
+          </div>
+          <button class="main" id="next"></button>
+          <button class="main" id="your-turn">Your turn: take a card</button>
+        </div>
+        <div id="voice" class="voice" role="group" aria-label="Speaking a line" hidden>
+          <div id="recording">
+            <p><span class="dot" aria-hidden="true"></span><span id="recording-status"></span> <span id="meter"><span id="seconds"></span><span id="level" class="level" aria-hidden="true"></span></span></p>
+            <div class="buttons"><button type="button" id="stop" class="main">Stop</button><button type="button" id="cancel">Cancel</button></div>
+          </div>
+          <form id="check" novalidate>
+            <label for="transcript">Is this what you said? Fix it before she gets it.</label>
+            <textarea id="transcript" rows="3" autocomplete="off" aria-describedby="problem"></textarea>
+            <div class="buttons"><button class="main" id="tell-heard">Yes, tell her this</button><button type="button" id="throw-away">Throw it away</button></div>
+          </form>
+        </div>
+        <p id="problem" class="problem"></p>
+        <div id="difference" hidden>
+          <button id="hint" type="button" aria-expanded="false" aria-controls="hint-box">Show me the difference</button>
+          <div id="hint-box" class="compare" hidden></div>
+        </div>
+        <div id="speaking" class="speaking" hidden>
+          <div id="speak-offer">
+            <button type="button" id="speak">Speak in English</button>
+            <p class="small">Experimental, and not tested with real voices yet. Up to 12 seconds, and you check the words first.</p>
+          </div>
+          <p id="voice-problem" class="problem"></p>
+        </div>
+        <div class="buttons">
+          <button id="again" hidden>Try again</button>
+          <button id="take-back" hidden>Take it back</button>
+          <button id="watch-instead" hidden>Watch the recorded round</button>
+          <button id="finish"></button>
+          <button id="reset" class="quiet">Start over</button>
+        </div>
+      </div>
+      <div class="said">
+        <h3 id="lines-title">Your lines</h3>
+        <p class="count"><svg id="left-kolam" class="kolam" aria-hidden="true"></svg> <span id="left" class="small"></span></p>
+        <ol id="lines" class="leaves" aria-labelledby="lines-title"></ol>
+      </div>
+    </section>
+
+    <section id="reflect" class="reflect" hidden>
+      <form id="self-check" novalidate>
+        <div class="ask">
+          <h2 id="ask-title" tabindex="-1"></h2>
+          <p class="small" id="facts-why"></p>
+          <fieldset id="mark-choice">
+            <legend><span id="point-count" class="label"></span> <span id="point-text" class="point-text"></span></legend>
+            <label class="answer"><input type="radio" name="mark" id="mark-explained" value="explained"><span id="say-explained"></span></label>
+            <label class="answer"><input type="radio" name="mark" id="mark-missed" value="missed"><span id="say-missed"></span></label>
+            <label class="answer"><input type="radio" name="mark" id="mark-unsure" value="unsure"><span>I'm not sure</span></label>
+          </fieldset>
+        </div>
+        <div class="proof">
+          <svg id="check-kolam" class="kolam big" aria-hidden="true"></svg>
+          <fieldset id="evidence"><legend id="evidence-title"></legend><div id="evidence-lines" class="leaves"></div></fieldset>
+        </div>
+        <div class="onward">
+          <p id="check-hint" class="hint" role="status"></p>
+          <div class="buttons">
+            <button id="check-next" class="main"></button>
+            <button id="check-back" type="button">Back</button>
+            <button id="check-skip" type="button" class="quiet">Skip the check</button>
+          </div>
+        </div>
       </form>
-    </div>
-    <p id="problem" class="problem"></p>
-    <div id="speaking" class="speaking" hidden>
-      <div id="speak-offer">
-        <button type="button" id="speak">Speak in English</button>
-        <p class="small">Experimental, and not tested with real voices yet. Up to 12 seconds, and you check the words first.</p>
+
+      <div id="outcome" class="outcome" hidden>
+        <div class="findings">
+          <h2 id="outcome-title" tabindex="-1"></h2>
+          <p class="small" id="outcome-note"></p>
+          <ul id="findings" class="marks"></ul>
+          <p id="source-line"><a id="source" target="_blank" rel="noreferrer noopener">Read about it and check for yourself</a></p>
+          <div class="buttons">
+            <button id="same-card" class="main"></button>
+            <button id="new-card"></button>
+            <button id="home" class="quiet">Back to the start</button>
+          </div>
+        </div>
+        <section id="mix-up" class="compare" hidden></section>
       </div>
-      <p id="voice-problem" class="problem"></p>
-    </div>
-    <div class="buttons">
-      <button id="again" hidden>Try again</button>
-      <button id="take-back" hidden>Take it back</button>
-      <button id="watch-instead" hidden>Watch the recorded round</button>
-      <button id="finish">Finish the round</button>
-      <button id="reset" class="quiet">Start over</button>
-      <span id="left" class="small"></span>
-    </div>
-    <h3 id="lines-title">Lines so far</h3>
-    <ol id="lines" class="lines" aria-labelledby="lines-title"></ol>
-  </section>
+    </section>
 
-  <section id="debrief" class="debrief" hidden>
-    <h2 id="debrief-title" tabindex="-1">Looking back</h2>
-    <div class="answers">
-      <section aria-labelledby="recognition-title">
-        <h3 id="recognition-title">Could she tell which card it was?</h3>
-        <p id="recognition" class="lead"></p>
-        <ol id="debrief-lines" class="lines"></ol>
-        <p class="small">This shows which of twelve ideas your words pointed to. It doesn't show that you understand it, that what you said is true, or how good your English is.</p>
-      </section>
-      <section aria-labelledby="facts-title">
-        <h3 id="facts-title">Were the facts right?</h3>
-        <p class="lead">Not checked.</p>
-        <p id="facts-why"></p>
-        <ul id="facts" class="facts"></ul>
-        <p><a id="source" target="_blank" rel="noreferrer noopener">Read about it and check for yourself</a></p>
-      </section>
-    </div>
-    <div class="buttons">
-      <button id="same-card" class="main"></button>
-      <button id="new-card">Take a new card</button>
-      <button id="home" class="quiet">Back to the start</button>
-    </div>
-  </section>
-
-  <details id="numbers" class="numbers" hidden>
-    <summary>Her exact numbers</summary>
-    <p class="small" id="numbers-note"></p>
-    <table><thead><tr><th scope="col">Option</th><th scope="col">Probability</th></tr></thead><tbody id="numbers-rows"></tbody></table>
-  </details>
+    <details id="numbers" class="numbers" hidden>
+      <summary>Her exact numbers</summary>
+      <p class="small" id="numbers-note"></p>
+      <table><thead><tr><th scope="col">Option</th><th scope="col">Probability</th></tr></thead><tbody id="numbers-rows"></tbody></table>
+    </details>
+  </div>
 </main>
-<footer><p class="small">The doll is an original drawing, inspired by the bobblehead dolls of Thanjavur.</p></footer>
+<footer><p class="small">The doll is an original drawing, inspired by the bobblehead dolls of Thanjavur. The room borrows from golu steps, kolam and palm-leaf writing.</p></footer>
 <p id="live" class="unseen" role="status" aria-live="polite"></p>
 </body>
 </html>

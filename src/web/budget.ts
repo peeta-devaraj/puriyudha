@@ -8,30 +8,15 @@ import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { appendChain, LedgerDamaged, readChain, timeInIst } from "../runner/chain.ts";
 import type { Chained, ChainRules } from "../runner/chain.ts";
-import { costMicroInr, LimitReached, reservationMicroInr, takeLock } from "../runner/ledger.ts";
-import { MAX_BODY_BYTES, PLAY_ATTEMPTS_PER_MINUTE } from "../settings.ts";
-import { speechAmount } from "../speech/ledger.ts";
-import type { SpeechCall, SpeechLimits } from "../speech/ledger.ts";
+import { takeLock } from "../runner/ledger.ts";
+import { costMicroInr, reservationMicroInr, speechAmount } from "../runner/limits.ts";
+import type { SpeechCall, SpeechLimits } from "../runner/limits.ts";
+import { LONGEST_ATTEMPT_MS, MAX_BODY_BYTES } from "../settings.ts";
+import { BudgetUnavailable, KEPT, refusal, TooBusy, Unreconciled } from "./spending.ts";
+import type { Budget, KeptBecause } from "./spending.ts";
 
-export type Budget = {
-  reserve: (call: SpeechCall) => Promise<number>; // throws when the attempt may not be sent
-  // Every reserved attempt needs one of these two. Both throw Unreconciled if they can't be written.
-  settle: (reservation: number, inputTokens: number) => Promise<void>; // what it really used
-  keep: (reservation: number, because: KeptBecause) => Promise<void>; // use unknown: the full reservation counts
-  isOpen: () => Promise<boolean>; // whether one more typed line of any size would fit
-};
-// Offline nothing is spent, so nothing is counted.
-export const NOTHING_TO_SPEND: Budget = { reserve: async () => 0, settle: async () => {}, keep: async () => {}, isOpen: async () => true };
-
-export class TooBusy extends Error {}
-export class BudgetUnavailable extends Error {} // another process holds the file and won't let go
-export class Unreconciled extends Error {
-  constructor() {
-    super("What an earlier attempt cost is not on record, so live play stays closed. If another copy of the game is waiting for an answer, try again in a moment. Otherwise see docs/PLAY.md");
-  }
-}
-const KEPT = ["answered", "retried", "http", "timeout", "network", "invalid_response", "unknown"] as const;
-export type KeptBecause = (typeof KEPT)[number];
+export { BudgetUnavailable, NOTHING_TO_SPEND, TooBusy, Unreconciled } from "./spending.ts";
+export type { Budget, KeptBecause } from "./spending.ts";
 
 export type Opening = { attempts_allowed: number; budget_micro_inr: number; microphone: boolean; data_settings_checked: string };
 type PlayEvent =
@@ -105,17 +90,8 @@ export function summarisePlay(path: string, now: number): PlaySpent {
   return spent;
 }
 
-// Why one more attempt of this size may not be sent, or null. After an overrun the
-// estimates can't be trusted, so play stays closed until the owner has looked.
-function refusal(spent: PlaySpent, amount: number, limits: SpeechLimits): Error | null {
-  if (spent.attempts + 1 > limits.attempts) return new LimitReached("attempts_in_total");
-  if (spent.overruns > 0 || spent.microInr + amount > limits.budgetMicroInr) return new LimitReached("local_budget");
-  return spent.lastMinute + 1 > PLAY_ATTEMPTS_PER_MINUTE ? new TooBusy() : null;
-}
-
 const LOCK_TRIES = 200;
 const LOCK_WAIT_MS = 10;
-const LONGEST_ATTEMPT_MS = 30_000; // far beyond any timeout: an attempt this old has lost its outcome
 export type BudgetOptions = { root: string; limits: SpeechLimits; now: () => number; sleep: (ms: number) => Promise<void> };
 
 export function fileBudget({ root, limits, now, sleep }: BudgetOptions): Budget & { open: (opening: Omit<Opening, "attempts_allowed" | "budget_micro_inr">) => Promise<PlaySpent> } {

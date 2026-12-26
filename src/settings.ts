@@ -121,6 +121,16 @@ export const PLAY_ATTEMPTS_PER_MINUTE = 30; // everybody together
 export const PLAYER_QUESTIONS_PER_MINUTE = 20; // one address
 export const PLAYER_QUESTIONS_AT_ONCE = 2;
 
+// Online play. One counter for every visitor, kept by the host and never set back. The
+// money limit is the same as for live play on this computer. The owner approves the real
+// limits, and may only go below these.
+export const ONLINE_MAX_ATTEMPTS = 3_000; // in total
+export const ONLINE_MAX_BUDGET_INR = 10; // in total, see LOCAL_LIMIT_NOTE
+export const VISITOR_QUESTIONS_PER_HOUR = 120; // one address, which a whole office may share
+export const LONGEST_ATTEMPT_MS = 30_000; // far beyond any timeout: an attempt this old has lost its outcome
+export const OPEN_CHECK_MS = 4_000; // how long the page listens for whether live play is open. After that it counts as closed
+export const OPEN_PATIENCE_MS = 400; // how long the first screen waits for that. Then it is shown, and live play is added later
+
 // Replies that are longer than any real one are not read to the end
 export const MAX_REPLY_BYTES = 64_000;
 export const TRANSCRIPT_MAX_CHARACTERS = 1_000; // for one spoken line in the game

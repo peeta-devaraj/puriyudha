@@ -12,7 +12,7 @@ import {
   NOT_ENOUGH_ID,
   RESERVE_EXTRA_TOKENS,
   SUM_TOLERANCE,
-} from "../config.ts";
+} from "../settings.ts";
 import type { Candidate, Card, Probabilities } from "../core/types.ts";
 import { isRetryable, isSeatBudgetExhausted, parseJson, ProviderError, realSleep, retryDelay, safeRequestId, sendOnce } from "./transport.ts";
 import type { CallOptions, ProviderErrorDetails, ProviderErrorKind } from "./transport.ts";

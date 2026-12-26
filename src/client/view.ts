@@ -1,33 +1,20 @@
 // Draws the page from the round. Everything a person typed is set as text, never as HTML.
-import { factsOf, recognitionOf, summaryOf } from "../core/debrief.ts";
+import { contenders } from "../core/gaze.ts";
 import { percent } from "../core/doll.ts";
 import { topOption, tornPair } from "../core/belief.ts";
-import { linesLeft, readings, stateOf } from "../core/round.ts";
+import { linesLeft, passedOn, readings, stateOf } from "../core/round.ts";
 import type { FailureKind, Round, RoundLine, RoundState, StateName } from "../core/round.ts";
-import type { Card, Probabilities } from "../core/types.ts";
+import type { Probabilities } from "../core/types.ts";
 import type { Voice, VoiceProblem } from "../core/voice.ts";
-import { NOT_ENOUGH_ID } from "../settings.ts";
+import { exactPair } from "../learn/comparisons.ts";
+import type { Comparison } from "../learn/comparisons.ts";
+import { MAX_LINES } from "../settings.ts";
+import { $, drawKolam, make, say } from "./dom.ts";
+import { drawStage } from "./stage.ts";
 
 // Trying again won't help: there is nobody left to ask in this round.
 export const isOver = (round: Round): boolean => round.failure === "used_up" || round.failure === "closed";
 
-export const $ = <T extends HTMLElement = HTMLElement>(id: string): T => document.getElementById(id) as T;
-const make = (tag: string, text = "", className = "") => {
-  const node = document.createElement(tag);
-  node.textContent = text;
-  if (className) node.className = className;
-  return node;
-};
-const say = (id: string, text: string) => {
-  if ($(id).textContent !== text) $(id).textContent = text;
-};
-
-const GROUPS: Record<string, string> = {
-  model_fit: "How well a model learned",
-  scores: "How good its guesses are",
-  repetition: "Doing something many times",
-  structures: "Keeping things in order",
-};
 const STATE_NAMES: Record<StateName, string> = {
   ready: "Listening",
   thinking: "Thinking",
@@ -60,29 +47,7 @@ const VOICE_PROBLEMS: Record<VoiceProblem, string> = {
   closed: "Speech is closed. Try typing instead.",
 };
 
-const words = new Map<string, HTMLElement>();
-export function buildWords(deck: readonly Card[]): void {
-  const add = (word: HTMLElement, id: string, name: string) => {
-    word.append(make("span", name, "name"), make("span", "", "number"));
-    words.set(id, word);
-  };
-  for (const [i, group] of Object.keys(GROUPS).entries()) {
-    const list = make("ul");
-    for (const card of deck.filter((c) => c.group === group)) {
-      const word = make("li", "", "word");
-      add(word, card.id, card.name_en);
-      list.append(word);
-    }
-    $(i < 2 ? "words-left" : "words-right").append(make("h3", GROUPS[group]), list);
-  }
-  add($("not-enough"), NOT_ENOUGH_ID, "not enough yet");
-}
-
-function drawReading(reading: Probabilities | undefined, nameOf: (id: string) => string): void {
-  for (const [id, word] of words) {
-    word.style.setProperty("--p", String(reading?.[id] ?? 0));
-    word.querySelector(".number")!.textContent = reading ? percent(reading[id]) : "";
-  }
+function drawNumbers(reading: Probabilities | undefined, nameOf: (id: string) => string): void {
   const order = reading ? Object.keys(reading).sort((a, b) => reading[b] - reading[a]) : [];
   $("numbers-rows").replaceChildren(
     ...order.map((id) => {
@@ -93,24 +58,27 @@ function drawReading(reading: Probabilities | undefined, nameOf: (id: string) =>
   );
 }
 
-const inWords = (p: Probabilities, nameOf: (id: string) => string): string => {
+export const inWords = (p: Probabilities, nameOf: (id: string) => string): string => {
   const torn = tornPair(p);
   if (torn) return `${nameOf(torn[0])} ${percent(p[torn[0]])}, ${nameOf(torn[1])} ${percent(p[torn[1]])}`;
   const top = topOption(p);
   return `${nameOf(top.id)} ${percent(top.probability)}`;
 };
 
-function stateText({ name, reaction, isCard }: RoundState, round: Round, nameOf: (id: string) => string): string {
+function stateText({ name, reaction, isCard }: RoundState, round: Round, nameOf: (id: string) => string, isReplay: boolean): string {
   const last = readings(round).at(-1);
-  const verdict = isCard
-    ? "That's your card. Add a line or finish."
-    : `Your card is ${round.card.name_en}. Add a line to change her mind.`;
+  const verdict = isCard && !isReplay ? "That's your card. Add a line or finish." : ""; // otherwise the question below, or the caption, says it
+  if (name === "finished") return ""; // the look back says it, and there may be no reading at all
   if (name === "ready") return "She hasn't heard anything yet.";
   if (name === "thinking") return "One moment.";
   if (name === "failed") return FAILURES[round.failure!];
-  if (name === "uncertain") return `Her top guess: ${inWords(last!, nameOf)}. She names an idea only from 80%.`;
-  if (name === "revised") return `She changed from ${nameOf(reaction.previousGuess!)} to ${inWords(last!, nameOf)}. ${verdict}`;
-  return `She thinks it's ${inWords(last!, nameOf)}. ${verdict}`;
+  if (name === "uncertain") {
+    const others = tornPair(last!) ? [] : contenders(last!).slice(0, -1).reverse();
+    const also = others.length > 0 ? ` She also looked at ${others.map((id) => `${nameOf(id)} ${percent(last![id])}`).join(" and ")}.` : "";
+    return `Her top guess: ${inWords(last!, nameOf)}.${also} She names an idea only from 80%.`;
+  }
+  if (name === "revised") return `She changed from ${nameOf(reaction.previousGuess!)} to ${inWords(last!, nameOf)}. ${verdict}`.trim();
+  return `She thinks it's ${inWords(last!, nameOf)}. ${verdict}`.trim();
 }
 
 function lineItem(line: RoundLine, nameOf: (id: string) => string, note = ""): HTMLElement {
@@ -121,39 +89,49 @@ function lineItem(line: RoundLine, nameOf: (id: string) => string, note = ""): H
   return item;
 }
 
-export function drawDoll(state: RoundState | null, lineWasStruck: boolean, isNew: boolean): void {
-  const doll = $("doll");
-  doll.querySelector<SVGElement>(".head")!.style.setProperty("--sway", String(state?.reaction.sway ?? 1));
-  doll.classList.toggle("ears", lineWasStruck);
-  if (!isNew) return;
-  doll.classList.remove("nod", "rethink");
-  if (!state?.reaction.guess) return;
-  void doll.getBoundingClientRect(); // lets the same nod play again
-  doll.classList.add(state.reaction.revised ? "rethink" : "nod");
+// The idea she has in mind instead of the card, and the question that would tell them apart.
+export function mixUpIn(round: Round, state: RoundState): string | null {
+  const last = readings(round).at(-1);
+  if (round.phase !== "listening" || !last || state.isCard) return null;
+  return state.reaction.guess ?? tornPair(last)?.find((id) => id !== round.card.id) ?? null;
+}
+function drawNudge(round: Round, state: RoundState, nameOf: (id: string) => string, isReplay: boolean): Comparison | null {
+  const other = isReplay || linesLeft(round) === 0 ? null : mixUpIn(round, state);
+  say("nudge", other === null ? "" : `What is true of ${round.card.name_en} but not of ${nameOf(other)}?`);
+  $("nudge").hidden = other === null;
+  const pair = exactPair(round.card.id, other);
+  $("difference").hidden = pair === null;
+  return pair;
 }
 
-export function drawRound(round: Round, nameOf: (id: string) => string, isNewReading: boolean, problem: string, isReplay: boolean): void {
+export function drawRound(round: Round, nameOf: (id: string) => string, isNewReading: boolean, problem: string, isReplay: boolean): Comparison | null {
   const state = stateOf(round, nameOf);
   const struck = round.lines.at(-1)?.struck != null;
-  const text = stateText(state, round, nameOf);
+  const text = stateText(state, round, nameOf, isReplay);
+  say("card-label", isReplay ? "Their card" : "Your card");
   say("card-name", round.card.name_en);
+  say("lines-title", isReplay ? "Their lines" : "Your lines");
   say("card-avoid", round.card.forbidden.join(", "));
   say("bubble", state.reaction.says);
+  const now = readings(round).at(-1);
   say("state-name", STATE_NAMES[state.name]);
   say("state-text", text);
   say("problem", problem);
   $("state").className = `state ${state.reaction.guess === null || !["likely", "wrong", "revised"].includes(state.name) ? "" : state.isCard ? "is-card" : "is-other"}`;
   $("state").dataset.state = state.name;
-  drawReading(readings(round).at(-1), nameOf);
-  drawDoll(state, struck, isNewReading);
+  drawNumbers(now, nameOf);
+  drawStage({ reading: now, reaction: state.reaction, isThinking: state.name === "thinking", isNew: isNewReading, coversEars: struck });
   $("again").hidden = $("take-back").hidden = state.name !== "failed" || isOver(round);
   $("watch-instead").hidden = state.name !== "failed" || !isOver(round);
   const left = linesLeft(round);
   say("left", isReplay || isOver(round) ? "" : left === 1 ? "1 line left" : `${left} lines left`);
+  drawKolam($("left-kolam"), Array.from({ length: isReplay ? 3 : MAX_LINES }, (_, i) => (i < passedOn(round).length ? "explained" : "open")));
   $("lines").replaceChildren(...round.lines.map((line) => lineItem(line, nameOf)));
   $("lines-title").hidden = round.lines.length === 0;
   // One spoken summary for a screen reader, instead of thirteen changing numbers.
-  if (state.name !== "thinking") say("live", problem || `${STATE_NAMES[state.name]}. She says: ${state.reaction.says} ${text}`);
+  const pair = drawNudge(round, state, nameOf, isReplay);
+  if (state.name !== "thinking" && state.name !== "finished") say("live", problem || `${STATE_NAMES[state.name]}. She says: ${state.reaction.says} ${text} ${$("nudge").textContent}`.trim());
+  return pair;
 }
 
 // `offered` is false while there is nothing to say a line about: she is thinking, or has heard five.
@@ -174,29 +152,4 @@ export function drawVoice(voice: Voice, offered: boolean): void {
   else if (phase === "reading" || phase === "asking") say("live", status);
   else if (phase === "checking") say("live", "Check what was heard. She doesn't get it until you tell her.");
   else if (problem) say("live", VOICE_PROBLEMS[problem]);
-}
-
-export function drawDebrief(round: Round, nameOf: (id: string) => string): void {
-  const r = recognitionOf(round);
-  const summary = summaryOf(round, nameOf);
-  say("recognition", summary);
-  let heard = 0;
-  $("debrief-lines").replaceChildren(
-    ...round.lines.map((line) => {
-      if (line.reading) heard++;
-      const most = line.reading && heard === r.movedMostAt;
-      return lineItem(line, nameOf, most ? ` Her guess moved most here, ${r.movedMostToward ? "toward" : "away from"} your card.` : "");
-    }),
-  );
-  const facts = factsOf(round);
-  say("facts-why", facts.why);
-  $("facts").replaceChildren(
-    ...facts.points.map((point) => {
-      const item = make("li");
-      item.append(make("span", point.text), make("span", "Not checked", "status"));
-      return item;
-    }),
-  );
-  $<HTMLAnchorElement>("source").href = round.card.source_url;
-  say("live", `Finished. ${summary} The facts were not checked.`);
 }

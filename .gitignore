@@ -10,3 +10,7 @@ speech-private/
 receipts/run.lock
 .test-tmp/
 node_modules/
+
+# Built for the host by scripts/build-online.ts
+dist/
+.wrangler/
