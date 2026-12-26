@@ -1,0 +1,319 @@
+{
+ "note": "Her lines, spoken by Sarvam Bulbul, an AI voice. Made by scripts/her-voice.ts.",
+ "model": "bulbul:v4-flash",
+ "source": "live",
+ "clips": {
+  "listening": {
+   "text": "Tell me about it. I'm listening.",
+   "voice": "ishita_en_stories",
+   "sha256": "8189276b0c82d16fb56f37be251fb4bd06c85994fe3e298d61957c15dbd1ff6c",
+   "made_at": "2026-12-26T14:49:56.596+05:30"
+  },
+  "less_sure": {
+   "text": "Hmm. Now I'm less sure. Tell me more.",
+   "voice": "ishita_en_stories",
+   "sha256": "61bef9ae2ab029f8851954c90b8eb3add8a837acb72b6b7915e324b395ee2a23",
+   "made_at": "2026-12-26T14:49:57.259+05:30"
+  },
+  "not_enough": {
+   "text": "That's not enough for me yet. Tell me more.",
+   "voice": "ishita_en_stories",
+   "sha256": "4c798559ec20322e2eb33cf05d17baf7013bff2e2a472664b25d063e2a4ebc75",
+   "made_at": "2026-12-26T14:49:57.753+05:30"
+  },
+  "stuck": {
+   "text": "I'm stuck between two ideas. What's different?",
+   "voice": "ishita_en_stories",
+   "sha256": "0c3544676cb70baed77383d19151e7824cf7756da1133edc593a03fc080ad568",
+   "made_at": "2026-12-26T14:49:58.449+05:30"
+  },
+  "guess.overfitting": {
+   "text": "Is it Overfitting?",
+   "voice": "ishita_en_stories",
+   "sha256": "62a4409cb9ff57a9c2e9fe25d29059d654753f33ab060538a19514b8198f5efe",
+   "made_at": "2026-12-26T14:49:58.794+05:30"
+  },
+  "guess.underfitting": {
+   "text": "Is it Underfitting?",
+   "voice": "ishita_en_stories",
+   "sha256": "75184d9766df522d72ba1739834f30e8ab7b5cb1ea261f6328eb279f150318fd",
+   "made_at": "2026-12-26T14:49:59.375+05:30"
+  },
+  "guess.data_leakage": {
+   "text": "Is it Data leakage?",
+   "voice": "ishita_en_stories",
+   "sha256": "7af24abb6c52d98f89232fcd0610ae2a19379613fa9936437b65d6a2ce769429",
+   "made_at": "2026-12-26T14:49:59.977+05:30"
+  },
+  "guess.precision": {
+   "text": "Is it Precision?",
+   "voice": "ishita_en_stories",
+   "sha256": "44278f5b302fc7ac71a187b27c1924f6cc7543279f2fd1f2c59d940dbc8df855",
+   "made_at": "2026-12-26T14:50:00.566+05:30"
+  },
+  "guess.recall": {
+   "text": "Is it Recall?",
+   "voice": "ishita_en_stories",
+   "sha256": "888ba93eddb937867410f78ce03bfe18a250a5c7e39e5f90488775b67c0e9ec4",
+   "made_at": "2026-12-26T14:50:01.187+05:30"
+  },
+  "guess.accuracy": {
+   "text": "Is it Accuracy?",
+   "voice": "ishita_en_stories",
+   "sha256": "6d959c64bd14078ef28623ae2c6167d9b7d6db7c1c40706bfd1aff58e01f2bf0",
+   "made_at": "2026-12-26T14:50:01.790+05:30"
+  },
+  "guess.recursion": {
+   "text": "Is it Recursion?",
+   "voice": "ishita_en_stories",
+   "sha256": "c31915f3fdb4cf7e3001d57487b0d306673a44d530fa6b37f94aab855120c5d6",
+   "made_at": "2026-12-26T14:50:02.372+05:30"
+  },
+  "guess.loop": {
+   "text": "Is it Loop?",
+   "voice": "ishita_en_stories",
+   "sha256": "9f2c6b08c57da78cd76b6b7789595a41ef8e4d9353dfb0a60b6a9eaa4d3e3fa5",
+   "made_at": "2026-12-26T14:50:02.963+05:30"
+  },
+  "guess.dynamic_programming": {
+   "text": "Is it Dynamic programming?",
+   "voice": "ishita_en_stories",
+   "sha256": "0c8f9e5f2dc962a8e838fd3088cc22ecc56bc99f7ffe3b7173a7360ab09caeec",
+   "made_at": "2026-12-26T14:50:03.651+05:30"
+  },
+  "guess.stack": {
+   "text": "Is it Stack?",
+   "voice": "ishita_en_stories",
+   "sha256": "fcbe4b465fb53dcf7e123d9fb07293af09158187ade7f52fff407b672251c5e9",
+   "made_at": "2026-12-26T14:50:04.175+05:30"
+  },
+  "guess.queue": {
+   "text": "Is it Queue?",
+   "voice": "ishita_en_stories",
+   "sha256": "94e0dec0c21173869f0774aa2525b7ae62db7d9d522eba59d5e8dfa63750f036",
+   "made_at": "2026-12-26T14:50:04.810+05:30"
+  },
+  "guess.linked_list": {
+   "text": "Is it Linked list?",
+   "voice": "ishita_en_stories",
+   "sha256": "6665878be98f3084317a5b6d2f95d3adfe0f57e855615d3fba2f5cffd93c53b4",
+   "made_at": "2026-12-26T14:50:05.438+05:30"
+  },
+  "still.overfitting": {
+   "text": "I still think it's Overfitting.",
+   "voice": "ishita_en_stories",
+   "sha256": "b64689643bcdb642bc48ea7e569f0a47a06bb2e63d90519521c5ebebc68e72a0",
+   "made_at": "2026-12-26T14:50:06.133+05:30"
+  },
+  "still.underfitting": {
+   "text": "I still think it's Underfitting.",
+   "voice": "ishita_en_stories",
+   "sha256": "8237984cbb1cf0d22be60da03694a00c8e4c496382892d1369d1e40e236671ea",
+   "made_at": "2026-12-26T14:50:06.759+05:30"
+  },
+  "still.data_leakage": {
+   "text": "I still think it's Data leakage.",
+   "voice": "ishita_en_stories",
+   "sha256": "5efa37f3a8c9f2f91e594affc8dce03e268f9967730c9f9cd6a100c31a2d7b18",
+   "made_at": "2026-12-26T14:50:07.364+05:30"
+  },
+  "still.precision": {
+   "text": "I still think it's Precision.",
+   "voice": "ishita_en_stories",
+   "sha256": "777162c591ddfa12eaf286087ec880a82b23df1c9932e6acce670d9e5da4834f",
+   "made_at": "2026-12-26T14:50:07.902+05:30"
+  },
+  "still.recall": {
+   "text": "I still think it's Recall.",
+   "voice": "ishita_en_stories",
+   "sha256": "e2c0dfbadb882f89c470e08b9fa27588b4f7bdfffa94a2b30491d94143207501",
+   "made_at": "2026-12-26T14:50:08.528+05:30"
+  },
+  "still.accuracy": {
+   "text": "I still think it's Accuracy.",
+   "voice": "ishita_en_stories",
+   "sha256": "ed522a976921f5ec774cec2d84a8c161790b8694cf37def1ba2d6293f6a41400",
+   "made_at": "2026-12-26T14:50:09.176+05:30"
+  },
+  "still.recursion": {
+   "text": "I still think it's Recursion.",
+   "voice": "ishita_en_stories",
+   "sha256": "5b1ec3da7dfa8aa11a7cba59543deef48aed28bcf1cdb47b7b2137c9c005aec4",
+   "made_at": "2026-12-26T14:50:09.724+05:30"
+  },
+  "still.loop": {
+   "text": "I still think it's Loop.",
+   "voice": "ishita_en_stories",
+   "sha256": "981c105a05e8299ec6684e99cbdec4fec06d175ba45c0636f148b19c300db204",
+   "made_at": "2026-12-26T14:50:10.446+05:30"
+  },
+  "still.dynamic_programming": {
+   "text": "I still think it's Dynamic programming.",
+   "voice": "ishita_en_stories",
+   "sha256": "52061d4f3e1317128efa633fa6ed67b9c943eea34cad883f3ff74fa7267fba6f",
+   "made_at": "2026-12-26T14:50:11.129+05:30"
+  },
+  "still.stack": {
+   "text": "I still think it's Stack.",
+   "voice": "ishita_en_stories",
+   "sha256": "55f9578b63c823eb52266514d8a33e19803d44ac3031ac5400831f583d27c523",
+   "made_at": "2026-12-26T14:50:11.581+05:30"
+  },
+  "still.queue": {
+   "text": "I still think it's Queue.",
+   "voice": "ishita_en_stories",
+   "sha256": "ec918634fea953a215c2c4cd3e2c4744d7be9963db124bce44bc5a4d4bcc6389",
+   "made_at": "2026-12-26T14:50:13.360+05:30"
+  },
+  "still.linked_list": {
+   "text": "I still think it's Linked list.",
+   "voice": "ishita_en_stories",
+   "sha256": "e4bc07f6af3931282ee18ff09be919aa2c8980235c40992316bdb21f2a140460",
+   "made_at": "2026-12-26T14:50:13.852+05:30"
+  },
+  "revised.overfitting": {
+   "text": "No, wait. Is it Overfitting?",
+   "voice": "ishita_en_stories",
+   "sha256": "c0c2cffd4a9dbc29460da8f936e7fcf62bc7ff309ace0a88c891735dc6ce764e",
+   "made_at": "2026-12-26T14:50:14.467+05:30"
+  },
+  "revised.underfitting": {
+   "text": "No, wait. Is it Underfitting?",
+   "voice": "ishita_en_stories",
+   "sha256": "04b1457694cc0cc8ed1edb882eda32d8244bdbf030efefb0308b7f9b7e8ae259",
+   "made_at": "2026-12-26T14:50:15.167+05:30"
+  },
+  "revised.data_leakage": {
+   "text": "No, wait. Is it Data leakage?",
+   "voice": "ishita_en_stories",
+   "sha256": "6120ab6352b977e2c97e22ad72d7238aa04fec9ff34f6007ca3dbff4e603ba6a",
+   "made_at": "2026-12-26T14:50:15.674+05:30"
+  },
+  "revised.precision": {
+   "text": "No, wait. Is it Precision?",
+   "voice": "ishita_en_stories",
+   "sha256": "ea56819ae485ea83d0472f0e339b2bff2cc87eca4a56c413b12435d9251e1837",
+   "made_at": "2026-12-26T14:50:16.310+05:30"
+  },
+  "revised.recall": {
+   "text": "No, wait. Is it Recall?",
+   "voice": "ishita_en_stories",
+   "sha256": "94012f6097c19dae10694306d8a720d335c62b1b619231039c948d41af8483fe",
+   "made_at": "2026-12-26T14:50:16.935+05:30"
+  },
+  "revised.accuracy": {
+   "text": "No, wait. Is it Accuracy?",
+   "voice": "ishita_en_stories",
+   "sha256": "671c8f5db73bc2ae2f2a8982ff8d4edc992028c206d6f20fda2fec35c44c56b9",
+   "made_at": "2026-12-26T14:50:17.483+05:30"
+  },
+  "revised.recursion": {
+   "text": "No, wait. Is it Recursion?",
+   "voice": "ishita_en_stories",
+   "sha256": "fe62105cb6d7711af579fdc8c1902890ab7587f8d1b057b6e1d0ecb0b129e987",
+   "made_at": "2026-12-26T14:50:18.117+05:30"
+  },
+  "revised.loop": {
+   "text": "No, wait. Is it Loop?",
+   "voice": "ishita_en_stories",
+   "sha256": "69ff7e660beda98aac9b06997fdffadba6301f09ed2bd179099aee09eb05351b",
+   "made_at": "2026-12-26T14:50:18.816+05:30"
+  },
+  "revised.dynamic_programming": {
+   "text": "No, wait. Is it Dynamic programming?",
+   "voice": "ishita_en_stories",
+   "sha256": "6c5fc960391e7e5521302a98cc9044706ee3f014e33d1f3a58fec601458bb3ba",
+   "made_at": "2026-12-26T14:50:19.292+05:30"
+  },
+  "revised.stack": {
+   "text": "No, wait. Is it Stack?",
+   "voice": "ishita_en_stories",
+   "sha256": "f87b823f5052378b7dc27aff9626b390524978a948fee04b4994c3abccced17d",
+   "made_at": "2026-12-26T14:50:19.992+05:30"
+  },
+  "revised.queue": {
+   "text": "No, wait. Is it Queue?",
+   "voice": "ishita_en_stories",
+   "sha256": "55abc67b98992f5a9f024d540666b22babb2144a60c234483b4ef0f01cda3cf7",
+   "made_at": "2026-12-26T14:50:20.539+05:30"
+  },
+  "revised.linked_list": {
+   "text": "No, wait. Is it Linked list?",
+   "voice": "ishita_en_stories",
+   "sha256": "bfe3828344b580e9652a0162e466d80284e488c02749f8680e18169474fba367",
+   "made_at": "2026-12-26T14:50:21.050+05:30"
+  },
+  "maybe.overfitting": {
+   "text": "Maybe Overfitting? I'm not sure enough to say.",
+   "voice": "ishita_en_stories",
+   "sha256": "fbb18e72740cba2a3e5cec481c9a89f2febdc21d734a507ef29af2242b0e19ee",
+   "made_at": "2026-12-26T14:50:21.804+05:30"
+  },
+  "maybe.underfitting": {
+   "text": "Maybe Underfitting? I'm not sure enough to say.",
+   "voice": "ishita_en_stories",
+   "sha256": "32969a56a516c8b53aa671f99000d450784b0ca76cad2a71ab63bc463ba0aab0",
+   "made_at": "2026-12-26T14:50:22.401+05:30"
+  },
+  "maybe.data_leakage": {
+   "text": "Maybe Data leakage? I'm not sure enough to say.",
+   "voice": "ishita_en_stories",
+   "sha256": "9ec64c8ff372f224bab292e36ba04acc97392faa0fc2949675f67255de7fc53f",
+   "made_at": "2026-12-26T14:50:22.983+05:30"
+  },
+  "maybe.precision": {
+   "text": "Maybe Precision? I'm not sure enough to say.",
+   "voice": "ishita_en_stories",
+   "sha256": "0b565fd99e4ae4a1336df911331a03be0293c9b25aebd6e9ca900eb6a77c2252",
+   "made_at": "2026-12-26T14:50:24.897+05:30"
+  },
+  "maybe.recall": {
+   "text": "Maybe Recall? I'm not sure enough to say.",
+   "voice": "ishita_en_stories",
+   "sha256": "3bf3fce95a60b6ca674907bb4e35878a9bff85aff3e49430943994173cab808f",
+   "made_at": "2026-12-26T14:50:25.346+05:30"
+  },
+  "maybe.accuracy": {
+   "text": "Maybe Accuracy? I'm not sure enough to say.",
+   "voice": "ishita_en_stories",
+   "sha256": "31e8ff708f5c27478fc53c76a4ae2330dac4372023160099c531161258034042",
+   "made_at": "2026-12-26T14:50:26.087+05:30"
+  },
+  "maybe.recursion": {
+   "text": "Maybe Recursion? I'm not sure enough to say.",
+   "voice": "ishita_en_stories",
+   "sha256": "69b18c9b1238542490289d42c66e5887affe4489f731ebfc673cc2ecd11d16bb",
+   "made_at": "2026-12-26T14:50:26.607+05:30"
+  },
+  "maybe.loop": {
+   "text": "Maybe Loop? I'm not sure enough to say.",
+   "voice": "ishita_en_stories",
+   "sha256": "65d0b15986f0878bde30c451e5816880f62c83f21904f62b9e6b1b3be8988e48",
+   "made_at": "2026-12-26T14:50:27.182+05:30"
+  },
+  "maybe.dynamic_programming": {
+   "text": "Maybe Dynamic programming? I'm not sure enough to say.",
+   "voice": "ishita_en_stories",
+   "sha256": "36b74cc47069c70b99636541af5276fd1742e52a9e6e148533f089ddcf760678",
+   "made_at": "2026-12-26T14:50:27.922+05:30"
+  },
+  "maybe.stack": {
+   "text": "Maybe Stack? I'm not sure enough to say.",
+   "voice": "ishita_en_stories",
+   "sha256": "69fbb1805755f7f7d8319a4aae9e0d670cfdf24fe7a72cba71b928b8cc21a52f",
+   "made_at": "2026-12-26T14:50:28.411+05:30"
+  },
+  "maybe.queue": {
+   "text": "Maybe Queue? I'm not sure enough to say.",
+   "voice": "ishita_en_stories",
+   "sha256": "02e65a7dfc2aac21b0dca0004f5dbca6a84f7bfa6ada86c414765f50b1a76d0a",
+   "made_at": "2026-12-26T14:50:29.027+05:30"
+  },
+  "maybe.linked_list": {
+   "text": "Maybe Linked list? I'm not sure enough to say.",
+   "voice": "ishita_en_stories",
+   "sha256": "d2ff9c57da3ed9232b9bacbe06e0d47b67192708b4ca4d9d7077a61e53fc80a5",
+   "made_at": "2026-12-26T14:50:29.623+05:30"
+  }
+ }
+}

@@ -8,6 +8,8 @@ import { join } from "node:path";
 
 const chromePath = process.env.CHROME ?? "C:/Program Files/Google/Chrome/Application/chrome.exe";
 export const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
+// Everything the page asked for, apart from her own recordings and the page's icon.
+export const asks = (requests: readonly { url: string }[]) => requests.filter(({ url }) => !/^http:\/\/127\.0\.0\.1:\d+\/(voice\/[a-z_.]+\.mp3|icon\.svg)$/.test(url));
 export type Result = { check: string; passed: boolean; saw: string };
 
 // Windows may hold on to a file for a moment after the program using it has ended.
@@ -27,11 +29,12 @@ export async function startBrowser(shots: string) {
   const chrome = spawn(chromePath, [
     "--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "--no-first-run", "--no-default-browser-check",
     "--disable-background-networking", "--disable-sync", "--disable-extensions", "--mute-audio",
+    "--disable-audio-output", // sound goes to a pretend device: eight Chromes at once upset the real one
     "--use-fake-device-for-media-stream", // a made-up microphone that beeps
     "--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1", "about:blank",
   ], { stdio: "ignore" });
   const portFile = join(profile, "DevToolsActivePort");
-  for (let i = 0; i < 100 && !existsSync(portFile); i++) await wait(100);
+  for (let i = 0; i < 300 && !existsSync(portFile); i++) await wait(100); // a busy computer needs a while
   await wait(200);
   const port = readFileSync(portFile, "utf8").split("\n")[0];
   const target = (await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()).find((t: { type: string }) => t.type === "page");

@@ -6,7 +6,7 @@
 |---|---|---|
 | **Sarvam Prism** (`sarvam-prism`) | The core of the game. Has answered live in the kickoff test and in two short rounds | `src/sarvam/prism.ts`, called for the page by `src/web/handler.ts` |
 | **Saaras** (`saaras:v4`) | Used live only in one check with computer-made voices. **Live play is typed only,** so no player's voice has been sent | `src/speech/saaras.ts`, run by `scripts/speech.ts`. The page's microphone button uses an offline stand-in |
-| **Bulbul** (`bulbul:v4-flash`) | **Not in the game yet.** The code that will record her own 52 lines, once, is built and tested with a stand-in. Three real requests were sent on 26 December, one line in each of three voices, to choose from | `src/speech/bulbul.ts`, run by `scripts/her-voice.ts`. See `docs/HER_VOICE.md` |
+| **Bulbul** (`bulbul:v4-flash`) | Her voice. Her own 52 lines were spoken once, on 26 December 2026, in the voice `ishita_en_stories`, and are kept with the game. The page plays those recordings. It never calls Bulbul, and nothing a player types is sent to it | `src/speech/bulbul.ts`, run by `scripts/her-voice.ts`. See `docs/HER_VOICE.md` |
 
 ## One line, one question to Prism
 

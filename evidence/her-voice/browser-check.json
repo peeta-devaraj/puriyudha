@@ -49,7 +49,7 @@
     {
       "check": "desktop: one word shrinks while the other grows",
       "passed": true,
-      "saw": "29.2118,16.2319 then 17.5916,30.1012"
+      "saw": "29.2174,16.2319 then 17.5916,30.1012"
     },
     {
       "check": "desktop: a line with a forbidden word is struck and not sent",
@@ -249,7 +249,7 @@
     {
       "check": "phone: one word shrinks while the other grows",
       "passed": true,
-      "saw": "18.3134,14.4701 then 14.8775,18.6304"
+      "saw": "18.3652,14.4696 then 14.8864,18.6304"
     },
     {
       "check": "phone: a line with a forbidden word is struck and not sent",
@@ -394,7 +394,7 @@
     {
       "check": "only the three failed requests were logged",
       "passed": true,
-      "saw": "Failed to load resource: the server responded with a status of 502 (Bad Gateway) http://127.0.0.1:59102/api/believe,Failed to load resource: the server responded with a status of 429 (Too Many Requests) http://127.0.0.1:59102/api/believe,Failed to load resource: the server responded with a status of 502 (Bad Gateway) http://127.0.0.1:59102/api/believe"
+      "saw": "Failed to load resource: the server responded with a status of 502 (Bad Gateway) http://127.0.0.1:63462/api/believe,Failed to load resource: the server responded with a status of 429 (Too Many Requests) http://127.0.0.1:63462/api/believe,Failed to load resource: the server responded with a status of 502 (Bad Gateway) http://127.0.0.1:63462/api/believe"
     },
     {
       "check": "start over: back at the start with nothing kept",
@@ -509,7 +509,7 @@
     {
       "check": "the clip has the whole recording, with nothing missing at the start",
       "passed": true,
-      "saw": "1320 ms, first beep at 238 ms"
+      "saw": "1680 ms, first beep at 218 ms"
     },
     {
       "check": "hearing alone tells her nothing",
@@ -569,7 +569,7 @@
     {
       "check": "only the failed clip was logged",
       "passed": true,
-      "saw": "Failed to load resource: the server responded with a status of 502 (Bad Gateway) http://127.0.0.1:59103/api/hear"
+      "saw": "Failed to load resource: the server responded with a status of 502 (Bad Gateway) http://127.0.0.1:63464/api/hear"
     },
     {
       "check": "waiting for permission is shown",
@@ -709,7 +709,7 @@
     {
       "check": "only the refused line was logged",
       "passed": true,
-      "saw": "Failed to load resource: the server responded with a status of 503 (Service Unavailable) http://127.0.0.1:59109/api/believe"
+      "saw": "Failed to load resource: the server responded with a status of 503 (Service Unavailable) http://127.0.0.1:63468/api/believe"
     },
     {
       "check": "the spending record has five lines paid for and no words in it",
@@ -739,7 +739,7 @@
     {
       "check": "only that one answer was logged",
       "passed": true,
-      "saw": "Failed to load resource: the server responded with a status of 503 (Service Unavailable) http://127.0.0.1:58271/api/believe"
+      "saw": "Failed to load resource: the server responded with a status of 503 (Service Unavailable) http://127.0.0.1:63844/api/believe"
     },
     {
       "check": "live: every request went to this computer's own page",
@@ -1289,7 +1289,7 @@
     {
       "check": "reduced motion: the recorded round has no pause and she stays still",
       "passed": true,
-      "saw": "35 ms, 1 poses"
+      "saw": "44 ms, 1 poses"
     },
     {
       "check": "tutorial: every request went to this computer's own page",
@@ -1414,7 +1414,7 @@
     {
       "check": "online, the limit is reached: nothing says that she is guessing or that lines are sent",
       "passed": true,
-      "saw": "RECORDED DEMO ONLY. Live play is closed. Watch a saved Sarvam Prism round.\n\nபுரியுதா?\nPuriyudha? Do you get it?\n\nExplain an idea without naming it, and watch her work out which one you mean.\n\nSee her change her mind\n\nLive play is closed right now. You can still watch the recorded round.\n\nNothing is sent to Sarvam while you watch. The recorded round is made of replies that were saved earlier.\n\nWatc"
+      "saw": "RECORDED DEMO ONLY. Live play is closed. Watch a saved Sarvam Prism round.\n\nTurn her voice off\n\nபுரியுதா?\nPuriyudha? Do you get it?\n\nExplain an idea without naming it, and watch her work out which one you mean.\n\nSee her change her mind\n\nLive play is closed right now. You can still watch the recorded round.\n\nNothing is sent to Sarvam while you watch. The recorded round is made of replies that were "
     },
     {
       "check": "online, the limit is reached: no round is offered, and the page says so",
@@ -1434,7 +1434,7 @@
     {
       "check": "online, as committed, without a key: nothing says that she is guessing or that lines are sent",
       "passed": true,
-      "saw": "RECORDED DEMO ONLY. Live play is closed. Watch a saved Sarvam Prism round.\n\nபுரியுதா?\nPuriyudha? Do you get it?\n\nExplain an idea without naming it, and watch her work out which one you mean.\n\nSee her change her mind\n\nLive play is closed right now. You can still watch the recorded round.\n\nNothing is sent to Sarvam while you watch. The recorded round is made of replies that were saved earlier.\n\nWatc"
+      "saw": "RECORDED DEMO ONLY. Live play is closed. Watch a saved Sarvam Prism round.\n\nTurn her voice off\n\nபுரியுதா?\nPuriyudha? Do you get it?\n\nExplain an idea without naming it, and watch her work out which one you mean.\n\nSee her change her mind\n\nLive play is closed right now. You can still watch the recorded round.\n\nNothing is sent to Sarvam while you watch. The recorded round is made of replies that were "
     },
     {
       "check": "online, as committed, without a key: no round is offered, and the page says so",
@@ -1459,7 +1459,7 @@
     {
       "check": "online, an error that claims to be open: nothing says that she is guessing or that lines are sent",
       "passed": true,
-      "saw": "RECORDED DEMO ONLY. Live play is closed. Watch a saved Sarvam Prism round.\n\nபுரியுதா?\nPuriyudha? Do you get it?\n\nExplain an idea without naming it, and watch her work out which one you mean.\n\nSee her change her mind\n\nLive play is closed right now. You can still watch the recorded round.\n\nNothing is sent to Sarvam while you watch. The recorded round is made of replies that were saved earlier.\n\nWatc"
+      "saw": "RECORDED DEMO ONLY. Live play is closed. Watch a saved Sarvam Prism round.\n\nTurn her voice off\n\nபுரியுதா?\nPuriyudha? Do you get it?\n\nExplain an idea without naming it, and watch her work out which one you mean.\n\nSee her change her mind\n\nLive play is closed right now. You can still watch the recorded round.\n\nNothing is sent to Sarvam while you watch. The recorded round is made of replies that were "
     },
     {
       "check": "online, an error that claims to be open: no round is offered, and the page says so",
@@ -1479,7 +1479,7 @@
     {
       "check": "online, the server is down: nothing says that she is guessing or that lines are sent",
       "passed": true,
-      "saw": "RECORDED DEMO ONLY. Live play is closed. Watch a saved Sarvam Prism round.\n\nபுரியுதா?\nPuriyudha? Do you get it?\n\nExplain an idea without naming it, and watch her work out which one you mean.\n\nSee her change her mind\n\nLive play is closed right now. You can still watch the recorded round.\n\nNothing is sent to Sarvam while you watch. The recorded round is made of replies that were saved earlier.\n\nWatc"
+      "saw": "RECORDED DEMO ONLY. Live play is closed. Watch a saved Sarvam Prism round.\n\nTurn her voice off\n\nபுரியுதா?\nPuriyudha? Do you get it?\n\nExplain an idea without naming it, and watch her work out which one you mean.\n\nSee her change her mind\n\nLive play is closed right now. You can still watch the recorded round.\n\nNothing is sent to Sarvam while you watch. The recorded round is made of replies that were "
     },
     {
       "check": "online, the server is down: no round is offered, and the page says so",
@@ -1509,7 +1509,7 @@
     {
       "check": "online, the server hung: nothing says that she is guessing or that lines are sent",
       "passed": true,
-      "saw": "RECORDED DEMO ONLY. Live play is closed. Watch a saved Sarvam Prism round.\n\nபுரியுதா?\nPuriyudha? Do you get it?\n\nExplain an idea without naming it, and watch her work out which one you mean.\n\nSee her change her mind\n\nLive play is closed right now. You can still watch the recorded round.\n\nNothing is sent to Sarvam while you watch. The recorded round is made of replies that were saved earlier.\n\nWatc"
+      "saw": "RECORDED DEMO ONLY. Live play is closed. Watch a saved Sarvam Prism round.\n\nTurn her voice off\n\nபுரியுதா?\nPuriyudha? Do you get it?\n\nExplain an idea without naming it, and watch her work out which one you mean.\n\nSee her change her mind\n\nLive play is closed right now. You can still watch the recorded round.\n\nNothing is sent to Sarvam while you watch. The recorded round is made of replies that were "
     },
     {
       "check": "online, the server hung: no round is offered, and the page says so",
@@ -1534,7 +1534,7 @@
     {
       "check": "online: only the refused line and the dead server were logged",
       "passed": true,
-      "saw": "Failed to load resource: the server responded with a status of 503 (Service Unavailable) http://127.0.0.1:59106/api/believe,Failed to load resource: the server responded with a status of 503 (Service Unavailable) http://127.0.0.1:59106/api/believe,Failed to load resource: the server responded with a status of 500 (Internal Server Error) http://127.0.0.1:59106/api/open,Failed to load resource: the server responded with a status of 500 (Internal Server Error) http://127.0.0.1:59106/api/open"
+      "saw": "Failed to load resource: the server responded with a status of 503 (Service Unavailable) http://127.0.0.1:63467/api/believe,Failed to load resource: the server responded with a status of 503 (Service Unavailable) http://127.0.0.1:63467/api/believe,Failed to load resource: the server responded with a status of 500 (Internal Server Error) http://127.0.0.1:63467/api/open,Failed to load resource: the server responded with a status of 500 (Internal Server Error) http://127.0.0.1:63467/api/open"
     },
     {
       "check": "online: every request went to this computer's own page",
@@ -1584,7 +1584,7 @@
     {
       "check": "voice: turning it off stops her in the middle of a line",
       "passed": true,
-      "saw": "listening,guess.recursion,quiet,quiet,revised.dynamic_programming,quiet"
+      "saw": "listening,cut off,guess.recursion,cut off,revised.dynamic_programming,cut off"
     },
     {
       "check": "voice: while it is off she only writes",
@@ -1594,17 +1594,22 @@
     {
       "check": "voice: she speaks in a round of the player's own too",
       "passed": true,
-      "saw": "listening,guess.recursion,quiet,quiet,revised.dynamic_programming,quiet,listening,quiet,not_enough"
+      "saw": "listening,cut off,guess.recursion,cut off,revised.dynamic_programming,cut off,listening,cut off,not_enough"
     },
     {
       "check": "voice: she stops when the player starts to speak, so the microphone doesn't hear her",
       "passed": true,
-      "saw": "listening,guess.recursion,quiet,quiet,revised.dynamic_programming,quiet,listening,quiet,not_enough,quiet"
+      "saw": "listening,cut off,guess.recursion,cut off,revised.dynamic_programming,cut off,listening,cut off,not_enough,cut off"
     },
     {
       "check": "voice: leaving the round stops her",
       "passed": true,
-      "saw": "listening,guess.recursion,quiet,quiet,revised.dynamic_programming,quiet,listening,quiet,not_enough,quiet,maybe.stack,quiet"
+      "saw": "listening,cut off,guess.recursion,cut off,revised.dynamic_programming,cut off,listening,cut off,not_enough,cut off,maybe.stack,cut off"
+    },
+    {
+      "check": "voice: when the sound device fails, she speaks again from the next line",
+      "passed": true,
+      "saw": "listening,cut off,guess.recursion,cut off,revised.dynamic_programming,cut off,listening,cut off,not_enough,cut off,maybe.stack,cut off,listening"
     },
     {
       "check": "voice: nothing asked for a recording that isn't there",
@@ -1615,6 +1620,26 @@
       "check": "voice, phone: the button is large enough and nothing sticks out",
       "passed": true,
       "saw": ""
+    },
+    {
+      "check": "voice, 375 wide: the button is in the corner of the bar, beside its words, and takes no room from the game",
+      "passed": true,
+      "saw": "{\"bar\":{\"left\":0,\"right\":375,\"top\":0,\"bottom\":71.890625},\"button\":{\"left\":327.8125,\"right\":371.8125,\"top\":0,\"bottom\":44},\"words\":{\"left\":18.0625,\"right\":315.34375,\"top\":6.390625,\"bottom\":63.796875},\"next\":71.890625}"
+    },
+    {
+      "check": "voice, 1280 wide: the button is in the corner of the bar, beside its words, and takes no room from the game",
+      "passed": true,
+      "saw": "{\"bar\":{\"left\":0,\"right\":1265,\"top\":0,\"bottom\":40.640625},\"button\":{\"left\":1217.8125,\"right\":1261.8125,\"top\":0,\"bottom\":44},\"words\":{\"left\":115.875,\"right\":1114.71875,\"top\":9,\"bottom\":31},\"next\":40.640625}"
+    },
+    {
+      "check": "voice, 1366 wide: the button is in the corner of the bar, beside its words, and takes no room from the game",
+      "passed": true,
+      "saw": "{\"bar\":{\"left\":0,\"right\":1351,\"top\":0,\"bottom\":40.640625},\"button\":{\"left\":1303.8125,\"right\":1347.8125,\"top\":0,\"bottom\":44},\"words\":{\"left\":158.875,\"right\":1157.71875,\"top\":9,\"bottom\":31},\"next\":40.640625}"
+    },
+    {
+      "check": "voice, 1600 wide: the button is in the corner of the bar, beside its words, and takes no room from the game",
+      "passed": true,
+      "saw": "{\"bar\":{\"left\":0,\"right\":1585,\"top\":0,\"bottom\":40.640625},\"button\":{\"left\":1411.6875,\"right\":1577,\"top\":0,\"bottom\":40},\"words\":{\"left\":293.078125,\"right\":1291.921875,\"top\":9,\"bottom\":31},\"next\":40.640625}"
     },
     {
       "check": "voice: every request went to this computer's own page",

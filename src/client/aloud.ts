@@ -31,7 +31,10 @@ export async function sayAloud(clip: string): Promise<void> {
   if (!isOn || !known.has(clip)) return;
   const mine = turn;
   try {
-    output ??= new AudioContext();
+    if (!output) {
+      const made = (output = new AudioContext());
+      made.addEventListener("error", () => { if (output === made) output = null; }); // headphones gone: the next line starts afresh
+    }
     void output.resume();
     const sound = await load(clip, output);
     if (mine !== turn) return;
@@ -47,8 +50,13 @@ export async function sayAloud(clip: string): Promise<void> {
 export function wireVoice(clips: readonly string[]): void {
   known = new Set(clips);
   $("aloud").hidden = $("aloud-note").hidden = known.size === 0;
-  const label = () => say("aloud-button", isOn ? "Turn her voice off" : "Turn her voice on");
-  $("aloud-button").addEventListener("click", () => {
+  const button = $("aloud-button");
+  const label = () => {
+    say("aloud-label", isOn ? "Turn her voice off" : "Turn her voice on");
+    button.dataset.voice = isOn ? "on" : "off"; // which icon
+    button.title = $("aloud-label").textContent!; // where only the icon has room
+  };
+  button.addEventListener("click", () => {
     isOn = !isOn;
     if (!isOn) hush();
     label();

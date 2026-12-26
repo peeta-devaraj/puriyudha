@@ -27,15 +27,18 @@ a { color: inherit; display: inline-flex; align-items: center; min-height: 2.75r
 .banner.recorded-round { background: var(--rice); color: var(--deep); }
 .banner.live { background: #06191D; color: var(--rice); }
 .banner:empty { display: none; }
-/* Turning her voice off: at the end of the bar, or under it when there is no room */
-.aloud { position: absolute; top: 0; right: .75rem; z-index: 3; margin: 0; color: #fff; }
-.aloud button { min-height: 2.5rem; padding: 0 .5rem; border-color: transparent; color: inherit; font-size: .9rem; text-decoration: underline; text-underline-offset: .2em; }
+/* Turning her voice off: in the corner of the bar, where it takes no room from the game */
+.aloud { position: absolute; top: 0; right: .5rem; z-index: 3; margin: 0; color: #fff; }
+.aloud button { display: flex; align-items: center; gap: .35rem; min-height: 2.5rem; padding: 0 .5rem; border-color: transparent; color: inherit; font-size: .9rem; }
+.aloud svg { width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.aloud .horn { fill: currentColor; stroke: none; }
+.aloud [data-voice="on"] .off, .aloud [data-voice="off"] .on { display: none; }
 .banner.recorded-round + .aloud { color: var(--deep); }
-@media (max-width: 80rem) {
-  .aloud { position: static; text-align: center; background: #B3142B; }
-  .aloud button { min-height: 2.75rem; }
-  .banner.recorded-round + .aloud { background: var(--rice); }
-  .banner.live + .aloud { background: #06191D; }
+@media (max-width: 88rem) {
+  .banner:has(+ .aloud:not([hidden])) { padding-right: 3.4rem; }
+  .aloud { right: .2rem; }
+  .aloud button { min-width: 2.75rem; min-height: 2.75rem; justify-content: center; }
+  .aloud span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 header { background: var(--wall); }
 .brand { max-width: 78rem; margin: 0 auto; padding: .5rem 1.25rem 0; color: var(--soft); font-size: .95rem; }

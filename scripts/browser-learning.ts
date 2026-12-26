@@ -4,7 +4,7 @@
 import type { Card } from "../src/core/types.ts";
 import { COMPARISONS } from "../src/learn/comparisons.ts";
 import { DECOY } from "../src/learn/tutorial.ts";
-import { wait } from "./browser.ts";
+import { asks, wait } from "./browser.ts";
 import type { startBrowser } from "./browser.ts";
 
 type Tools = Awaited<ReturnType<typeof startBrowser>> & { deck: readonly Card[]; open: () => Promise<void>; heard: readonly string[] };
@@ -187,7 +187,7 @@ export async function learning(part: "loop" | "tutorial", { look, until, press, 
   // The recorded round as a tutorial, with something to get wrong
   await size(1280, 800);
   await open();
-  const quiet = [heard.length, requests.length];
+  const quiet = [heard.length, asks(requests).length];
   await click("watch");
   await shoot("tutorial-1-start");
   await click("next");
@@ -214,7 +214,7 @@ export async function learning(part: "loop" | "tutorial", { look, until, press, 
   await click("same-card");
   check("tutorial: it can be watched again from the start", (await view()) === "round" && (await texts("#lines li")).length === 0 && (await focused()) === "next" && (await text("caption")).startsWith("The card says"), await focused());
   await click("reset");
-  check("tutorial: it leaves no marks on the steps and asked nobody anything", (await texts("#steps .unseen")).every((t) => t === "Not played yet") && heard.length === quiet[0] && requests.length === quiet[1], [await texts("#steps .unseen"), heard.length - quiet[0], requests.slice(quiet[1]).map((r) => r.url)]);
+  check("tutorial: it leaves no marks on the steps and asked nobody anything", (await texts("#steps .unseen")).every((t) => t === "Not played yet") && heard.length === quiet[0] && asks(requests).length === quiet[1], [await texts("#steps .unseen"), heard.length - quiet[0], asks(requests).slice(quiet[1]).map((r) => r.url)]);
 
   // She can't know which card it is: the same line gets the same doll, right or wrong
   const dolls: string[] = [];

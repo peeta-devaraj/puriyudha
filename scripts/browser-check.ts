@@ -15,7 +15,7 @@ import { standIn } from "../src/web/standin.ts";
 import { learning } from "./browser-learning.ts";
 import { online, serveOnline } from "./browser-online.ts";
 import { aloud, copyWithVoice } from "./browser-voice.ts";
-import { removeFolder, startBrowser, wait } from "./browser.ts";
+import { asks, removeFolder, startBrowser, wait } from "./browser.ts";
 import type { Result } from "./browser.ts";
 import { serve } from "./serve.ts";
 
@@ -204,7 +204,7 @@ async function playRound(where: string): Promise<void> {
 
 async function playReplay(where: string): Promise<void> {
   await open();
-  const [sent, asked] = [heard.length, requests.length];
+  const [sent, asked] = [heard.length, asks(requests).length];
   await tabTo("watch");
   await press("Enter");
   const banner = async () => (await text("banner")).startsWith("RECORDED ROUND, 25 December 2026");
@@ -226,7 +226,7 @@ async function playReplay(where: string): Promise<void> {
   await press("Enter");
   await lookBack();
   check(`${where}: the recorded label is there from start to end`, labelled && (await banner()), await text("banner"));
-  check(`${where}: the replay asks nobody anything`, heard.length === sent && requests.length === asked, `${heard.length - sent} and ${requests.length - asked}`);
+  check(`${where}: the replay asks nobody anything`, heard.length === sent && asks(requests).length === asked, `${heard.length - sent} and ${asks(requests).length - asked}`);
 }
 
 // A round in Tamil-English, and her numbers exactly as they came.
