@@ -62,9 +62,9 @@ Before you reopen it, compare the usage in your Sarvam account with what you app
 
 ## Step 1: online, with live play closed
 
-**The site follows the branch `online`, and nothing else.** It was made at the approved commit, `c875dae`, and it moves only when you approve another one. Pushing to `main` or to a work branch changes nothing on the site.
+**The site follows the branch `online`, and nothing else.** It was made at the approved commit, `c875dae`, and moved to `936eecf`, the version with her voice, on the owner's yes later the same day. It moves only when you approve another one. Pushing to `main` or to a work branch changes nothing on the site.
 
-What is online is on record: `evidence/work-order-5/inventory.txt` lists all 28 files with their hashes, and a test compares it with what is built.
+What is online is on record: `evidence/her-voice/inventory.txt` lists every file with its hash, and a test compares it with what is built. The first version's list is `evidence/work-order-5/inventory.txt`. After the move, every public file was compared with the approved one and matched, and live play was still closed. The independent reviewer has checked the first version, not yet this one.
 
 Done on 26 December 2026. These are the steps, in case it has to be set up again. The free plan is enough.
 
