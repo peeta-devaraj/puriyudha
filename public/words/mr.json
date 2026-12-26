@@ -1,0 +1,1243 @@
+{
+ "note": "The game's own texts, translated by Sarvam's models. Those marked claude were corrected by Claude. Made by scripts/languages.ts. Nobody who speaks the language has checked them, unless it says so here.",
+ "language": "Marathi",
+ "source": "live",
+ "words": {
+  "We keep going until the small problems are easy to solve.": {
+   "text": "लहान समस्या सहजपणे सोडवता येईपर्यंत आम्ही पुढे जात राहतो.",
+   "by": "sarvam-translate:v1"
+  },
+  "We break a bigger problem into smaller problems that are easier to handle.": {
+   "text": "आम्ही मोठ्या समस्येचे लहान समस्यांमध्ये विभाजन करतो जी हाताळण्यास सोपी असतात.",
+   "by": "sarvam-translate:v1"
+  },
+  "When the same smaller problem comes up again, we save its answer instead of solving it all over again.": {
+   "text": "जेव्हा तीच लहान समस्या पुन्हा येते, तेव्हा आपण तिचे उत्तर पुन्हा सोडवण्याऐवजी जतन करतो.",
+   "by": "sarvam-translate:v1"
+  },
+  "So we avoid doing the same work repeatedly and can make the solution faster.": {
+   "text": "म्हणून आम्ही तेच काम वारंवार करणे टाळतो आणि उपाय जलद करू शकतो.",
+   "by": "sarvam-translate:v1"
+  },
+  "Is it {name}?": {
+   "text": "हे {name} आहे का?",
+   "by": "sarvam-105b"
+  },
+  "I still think it's {name}.": {
+   "text": "मला अजूनही वाटतंय की हे {name} आहे.",
+   "by": "sarvam-105b"
+  },
+  "No, wait. Is it {name}?": {
+   "text": "नाही, थांबा. हे {name} आहे का?",
+   "by": "sarvam-105b"
+  },
+  "Maybe {name}? I'm not sure enough to say.": {
+   "text": "कदाचित {name}? मी नक्की सांगू शकत नाही.",
+   "by": "sarvam-105b"
+  },
+  "Tell me about it. I'm listening.": {
+   "text": "त्याबद्दल सांगा. मी ऐकत आहे.",
+   "by": "sarvam-105b"
+  },
+  "Hmm. Now I'm less sure. Tell me more.": {
+   "text": "हं. आता मला कमी खात्री वाटतेय. आणखी सांगा.",
+   "by": "sarvam-105b"
+  },
+  "That's not enough for me yet. Tell me more.": {
+   "text": "माझ्यासाठी अजून ते पुरेसं नाही. आणखी सांगा.",
+   "by": "sarvam-105b"
+  },
+  "Watch me change my mind.": {
+   "text": "माझं मत बदलताना पाहा.",
+   "by": "sarvam-105b"
+  },
+  "I know twelve ideas. Which one are you thinking of?": {
+   "text": "मला बारा कल्पना माहीत आहेत. तुमच्या मनात कोणती आहे?",
+   "by": "claude"
+  },
+  "Read your card. I'm not looking.": {
+   "text": "तुमचं कार्ड वाचा. मी बघत नाहीये.",
+   "by": "sarvam-105b"
+  },
+  "Tell me again. I'm not looking.": {
+   "text": "मला पुन्हा सांगा. मी पाहत नाहीये.",
+   "by": "sarvam-105b"
+  },
+  "One question first.": {
+   "text": "आधी एक प्रश्न.",
+   "by": "sarvam-105b"
+  },
+  "I'm stuck between {one} and {other}. What's different?": {
+   "text": "मी {one} आणि {other} मध्ये अडकलेय. यात वेगळं काय आहे?",
+   "by": "claude"
+  },
+  "Language": {
+   "text": "भाषा",
+   "by": "sarvam-105b"
+  },
+  "Do you get it?": {
+   "text": "तुम्हाला समजलं का?",
+   "by": "sarvam-105b"
+  },
+  "Explain an idea without naming it, and watch her work out which one you mean.": {
+   "text": "एखाद्या कल्पनेचं नाव न घेता ती समजावून सांगा, आणि तुम्ही कोणत्या कल्पनेबद्दल बोलताय हे ती कशी शोधून काढते ते पाहा.",
+   "by": "sarvam-105b"
+  },
+  "See her change her mind": {
+   "text": "तिचा विचार बदलताना पाहा",
+   "by": "sarvam-105b"
+  },
+  "Take a card": {
+   "text": "कार्ड घ्या",
+   "by": "sarvam-105b"
+  },
+  "Don't say": {
+   "text": "हे शब्द बोलू नका",
+   "by": "sarvam-105b"
+  },
+  "What she could tell": {
+   "text": "तिला काय कळलं",
+   "by": "claude"
+  },
+  "This is only which of twelve ideas your words pointed to. It doesn't show that you understand it, that what you said is true, or how good your English is.": {
+   "text": "हे फक्त बारापैकी कोणत्या कल्पनेकडे तुमचे शब्द निर्देश करत आहेत हे दर्शवते. तुम्ही ती समजून घेतली आहे, तुम्ही जे सांगितले ते सत्य आहे, किंवा तुमचे इंग्रजी किती चांगले आहे हे यातून दिसत नाही.",
+   "by": "sarvam-105b"
+  },
+  "After a round you mark your own explanation. A closed loop is a point you marked as explained. The marks last until you close the page.": {
+   "text": "एका राऊंडनंतर तुम्ही तुमचे स्वतःचे स्पष्टीकरण मार्क करता. बंद लूप म्हणजे असा पॉईंट जो तुम्ही स्पष्ट केला आहे असे मार्क केला आहे. जोपर्यंत तुम्ही पेज बंद करत नाही तोपर्यंत हे मार्क राहतात.",
+   "by": "sarvam-105b"
+  },
+  "Explain it without saying": {
+   "text": "नाव न घेता स्पष्ट करा",
+   "by": "sarvam-105b"
+  },
+  "Read them, then explain in your own words. They go away when you start.": {
+   "text": "त्या वाचा, आणि नंतर तुमच्या स्वतःच्या शब्दात स्पष्ट करा. तुम्ही सुरुवात केल्यावर ते निघून जातात.",
+   "by": "sarvam-105b"
+  },
+  "Read more about it": {
+   "text": "याबद्दल अधिक वाचा",
+   "by": "sarvam-105b"
+  },
+  "Explain it to her": {
+   "text": "तिला समजावून सांगा",
+   "by": "claude"
+  },
+  "Another card": {
+   "text": "दुसरे कार्ड",
+   "by": "sarvam-105b"
+  },
+  "Back to the start": {
+   "text": "सुरुवातीला परत जा",
+   "by": "sarvam-105b"
+  },
+  "Before she listens": {
+   "text": "ती ऐकण्यापूर्वी",
+   "by": "sarvam-105b"
+  },
+  "Take it back": {
+   "text": "मागे घ्या",
+   "by": "sarvam-105b"
+  },
+  "Watch the recorded round": {
+   "text": "रेकॉर्ड केलेला राऊंड पाहा",
+   "by": "sarvam-105b"
+  },
+  "Start over": {
+   "text": "पुन्हा सुरू करा",
+   "by": "sarvam-105b"
+  },
+  "I'm not sure": {
+   "text": "मला नक्की माहित नाही",
+   "by": "sarvam-105b"
+  },
+  "Back": {
+   "text": "मागे",
+   "by": "sarvam-105b"
+  },
+  "The doll is an original drawing, inspired by the bobblehead dolls of Thanjavur. The room borrows from golu steps, kolam and palm-leaf writing.": {
+   "text": "बाहुली हे नव्याने काढलेले चित्र आहे, तंजावरच्या मान डोलावणाऱ्या बाहुल्यांपासून प्रेरित. खोली गोलूच्या पायऱ्या, कोलम आणि ताडपत्रावरील लेखन यांपासून प्रेरित आहे.",
+   "by": "claude"
+  },
+  "The listener": {
+   "text": "ऐकणारी",
+   "by": "sarvam-105b"
+  },
+  "A bobblehead doll": {
+   "text": "मान डोलावणारी बाहुली",
+   "by": "claude"
+  },
+  "The round": {
+   "text": "राऊंड",
+   "by": "sarvam-105b"
+  },
+  "not enough yet": {
+   "text": "अजून पुरेसे नाही",
+   "by": "sarvam-105b"
+  },
+  "RECORDED ROUND, {day}. Saved replies from {model}, nothing is live.": {
+   "text": "रेकॉर्ड केलेला राऊंड, {day}. {model} कडून जतन केलेले उत्तरे, काहीही लाईव्ह नाही.",
+   "by": "sarvam-105b"
+  },
+  "The lines were written with AI help.": {
+   "text": "एआयच्या मदतीने ओळी लिहिल्या गेल्या.",
+   "by": "sarvam-105b"
+  },
+  "RECORDED ROUND READY. Checking whether live play is open.": {
+   "text": "रेकॉर्ड केलेला राऊंड तयार. लाईव्ह प्ले सुरू आहे की नाही ते तपासत आहे.",
+   "by": "sarvam-105b"
+  },
+  "LIVE PLAY HAS CLOSED. Nothing more is sent. Any guess in this round came from Sarvam Prism.": {
+   "text": "लाईव्ह प्ले बंद झाले आहे. यापुढे काहीही पाठवले जात नाही. या राऊंडमधील कोणतेही अंदाज Sarvam Prism कडून आले आहेत.",
+   "by": "sarvam-105b"
+  },
+  "RECORDED DEMO ONLY. Live play is closed. Watch a saved Sarvam Prism round.": {
+   "text": "फक्त रेकॉर्डेड डेमो. लाईव्ह प्ले बंद आहे. सेव्ह केलेला Sarvam Prism राऊंड पहा.",
+   "by": "sarvam-105b"
+  },
+  "Checking whether you can play a round of your own.": {
+   "text": "तुम्ही स्वतःचा राऊंड खेळू शकता का, हे तपासत आहोत.",
+   "by": "sarvam-105b"
+  },
+  "Or choose one from the steps": {
+   "text": "किंवा पायऱ्यांमधून एक निवडा",
+   "by": "sarvam-105b"
+  },
+  "The twelve ideas she knows": {
+   "text": "तिला माहीत असलेल्या बारा कल्पना",
+   "by": "sarvam-105b"
+  },
+  "This copy runs offline. What you tell her goes to a small program on this computer and nowhere else.": {
+   "text": "ही कॉपी ऑफलाइन चालते. तुम्ही तिला जे सांगता ते या कॉम्प्युटरवरील एका छोट्या प्रोग्रामकडे जाते आणि इतर कुठेही नाही.",
+   "by": "sarvam-105b"
+  },
+  "What you tell her goes to Sarvam, an outside service, to get her guess, so leave out anything private. It stays in this tab until you close it, and this game's server doesn't save it.": {
+   "text": "तुम्ही तिला जे सांगता ते Sarvam, एका बाह्य सेवेकडे, तिच्या अंदाजासाठी जाते, त्यामुळे खाजगी गोष्टी वगळा. तुम्ही हे टॅब बंद करेपर्यंत ते येथेच राहते, आणि या गेमचा सर्व्हर ते सेव्ह करत नाही.",
+   "by": "sarvam-105b"
+  },
+  "Nothing is sent to Sarvam while you watch. The recorded round is made of replies that were saved earlier.": {
+   "text": "तुम्ही पाहताना Sarvam कडे काहीही पाठवले जात नाही. रेकॉर्ड केलेला राऊंड आधी सेव्ह केलेल्या उत्तरांनी बनलेला आहे.",
+   "by": "sarvam-105b"
+  },
+  "As received from {model} in test run 1 at commit {commit}. The short pause before each answer is only pacing.": {
+   "text": "टेस्ट रन 1 मध्ये {commit} कमिटवर {model} कडून जसे मिळाले तसे. प्रत्येक उत्तरापूर्वीचा छोटा विराम केवळ गतीसाठी आहे.",
+   "by": "sarvam-105b"
+  },
+  "As received from {model}, before rounding.": {
+   "text": "{model} कडून जसे प्राप्त झाले, राउंडिंगपूर्वी.",
+   "by": "sarvam-105b"
+  },
+  "As received, before rounding. These come from the offline stand-in.": {
+   "text": "जसे प्राप्त झाले, राउंडिंगपूर्वी. हे ऑफलाइन स्टँड-इनमधून येतात.",
+   "by": "sarvam-105b"
+  },
+  "Finished": {
+   "text": "संपले",
+   "by": "sarvam-105b"
+  },
+  "Back at the start.": {
+   "text": "पुन्हा सुरुवातीला.",
+   "by": "sarvam-105b"
+  },
+  "A pond with ten fish and some slippers, and a net": {
+   "text": "दहा मासे आणि काही चपला, आणि एक जाळे असलेले तळे",
+   "by": "sarvam-105b"
+  },
+  "Small net": {
+   "text": "लहान जाळे",
+   "by": "sarvam-105b"
+  },
+  "Big net": {
+   "text": "मोठे जाळे",
+   "by": "sarvam-105b"
+  },
+  "The climb of four steps, split into smaller climbs": {
+   "text": "चार पायऱ्यांची चढाई, लहान चढायांमध्ये विभागलेली",
+   "by": "claude"
+  },
+  "Answers kept": {
+   "text": "उत्तरे जतन केली",
+   "by": "sarvam-105b"
+  },
+  "{worked_out} climbs worked out. {known} were already known, so they were only looked up, and nothing below them was needed.": {
+   "text": "{worked_out} चढाया सोडवल्या. {known} आधीच माहीत होत्या, म्हणून त्या फक्त पाहिल्या, आणि त्यांच्या खालचे काहीही लागले नाही.",
+   "by": "claude"
+  },
+  "Each circle is a climb of that many steps. {worked_out} climbs worked out, some of them more than once.": {
+   "text": "प्रत्येक वर्तुळ म्हणजे तितक्या पायऱ्यांची चढाई. {worked_out} चढाया सोडवल्या, त्यातील काही एकापेक्षा जास्त वेळा.",
+   "by": "claude"
+  },
+  "Tea sold on cold and warm days, with a line drawn through the dots": {
+   "text": "थंड आणि उबदार दिवसांत विकल्या गेलेल्या चहाची नोंद, ज्यामध्ये ठिपक्यांमधून एक रेषा काढलेली आहे.",
+   "by": "sarvam-105b"
+  },
+  "Straight": {
+   "text": "सरळ",
+   "by": "sarvam-105b"
+  },
+  "Gentle": {
+   "text": "किंचित वक्र",
+   "by": "claude"
+  },
+  "Wobbly": {
+   "text": "नागमोडी",
+   "by": "claude"
+  },
+  "Off by {old} on average for the old days, and by {fresh} for the new ones (hollow dots).": {
+   "text": "जुन्या दिवसांसाठी सरासरी {old} ची चूक, आणि नव्या दिवसांसाठी {fresh} ची (पोकळ ठिपके).",
+   "by": "claude"
+  },
+  "Off by {old} on average for the old days.": {
+   "text": "जुन्या दिवसांसाठी सरासरी {old} ची चूक.",
+   "by": "claude"
+  },
+  "Four bangles on an arm, and four people at a ticket counter": {
+   "text": "हातावर चार बांगड्या, आणि तिकीट खिडकीवर चार लोक",
+   "by": "sarvam-105b"
+  },
+  "Take one from each": {
+   "text": "प्रत्येकातून एक घ्या",
+   "by": "sarvam-105b"
+  },
+  "And the next": {
+   "text": "आणि पुढचा",
+   "by": "sarvam-105b"
+  },
+  "Start again": {
+   "text": "पुन्हा सुरू करा",
+   "by": "sarvam-105b"
+  },
+  "Yes.": {
+   "text": "हो.",
+   "by": "sarvam-105b"
+  },
+  "Not quite.": {
+   "text": "अगदी बरोबर नाही.",
+   "by": "sarvam-105b"
+  },
+  "Marked by you: missed.": {
+   "text": "तुम्ही खूण केली: राहून गेले.",
+   "by": "claude"
+  },
+  "Marked by you: not sure.": {
+   "text": "तुम्ही चिन्हांकित केले: खात्री नाही.",
+   "by": "sarvam-105b"
+  },
+  "You marked: explained.": {
+   "text": "तुम्ही चिन्हांकित केले: स्पष्ट केले.",
+   "by": "sarvam-105b"
+  },
+  "You marked: missed.": {
+   "text": "तुम्ही खूण केली: राहून गेले.",
+   "by": "claude"
+  },
+  "You marked: not sure.": {
+   "text": "तुम्ही चिन्हांकित केले: खात्री नाही.",
+   "by": "sarvam-105b"
+  },
+  "Last time: explained.": {
+   "text": "मागच्या वेळी: स्पष्ट केले.",
+   "by": "sarvam-105b"
+  },
+  "Last time: missed.": {
+   "text": "मागच्या वेळी: राहून गेले.",
+   "by": "claude"
+  },
+  "Last time: not sure.": {
+   "text": "मागच्या वेळी: खात्री नाही.",
+   "by": "sarvam-105b"
+  },
+  "You marked none of the three points as explained": {
+   "text": "तुम्ही तीनही मुद्द्यांपैकी एकही मुद्दा स्पष्ट केला म्हणून चिन्हांकित केला नाही.",
+   "by": "sarvam-105b"
+  },
+  "You marked one of the three points as explained": {
+   "text": "तुम्ही तीन मुद्द्यांपैकी एक मुद्दा स्पष्ट केला म्हणून चिन्हांकित केला.",
+   "by": "sarvam-105b"
+  },
+  "They explained it": {
+   "text": "त्यांनी ते स्पष्ट केले",
+   "by": "sarvam-105b"
+  },
+  "I explained it": {
+   "text": "मी ते स्पष्ट केले",
+   "by": "sarvam-105b"
+  },
+  "They missed it": {
+   "text": "त्यांच्याकडून ते राहून गेले",
+   "by": "sarvam-105b"
+  },
+  "I missed it": {
+   "text": "माझ्याकडून ते राहून गेले",
+   "by": "sarvam-105b"
+  },
+  "Which of their lines says it?": {
+   "text": "त्यांच्या कोणत्या वाक्यात हे सांगितले आहे?",
+   "by": "sarvam-105b"
+  },
+  "Which of your lines says it?": {
+   "text": "तुमच्या कोणत्या वाक्यात हे सांगितले आहे?",
+   "by": "sarvam-105b"
+  },
+  "See what's left": {
+   "text": "उरले काय ते पहा",
+   "by": "sarvam-105b"
+  },
+  "Next point": {
+   "text": "पुढचा मुद्दा",
+   "by": "sarvam-105b"
+  },
+  "Show the line that says it. If none does, it was missed.": {
+   "text": "ते सांगणारे वाक्य दाखवा. जर कोणीच नसेल, तर ते राहून गेले.",
+   "by": "sarvam-105b"
+  },
+  "She heard nothing, so there is nothing to check yet": {
+   "text": "तिने काहीही ऐकले नाही, त्यामुळे अजून तपासण्यासाठी काहीही नाही",
+   "by": "sarvam-105b"
+  },
+  "You skipped the check": {
+   "text": "तुम्ही तपासणी टाळली",
+   "by": "sarvam-105b"
+  },
+  "By your own marks.": {
+   "text": "तुमच्या स्वतःच्या खुणांनुसार.",
+   "by": "sarvam-105b"
+  },
+  "Nothing here checked whether their lines are right.": {
+   "text": "इथे त्यांच्या ओळी बरोबर आहेत की नाही हे तपासले गेले नाही.",
+   "by": "sarvam-105b"
+  },
+  "Nothing here checked whether your lines are right.": {
+   "text": "इथे तुमच्या ओळी बरोबर आहेत की नाही हे तपासले गेले नाही.",
+   "by": "sarvam-105b"
+  },
+  "Not marked.": {
+   "text": "चिन्हांकित केलेले नाही.",
+   "by": "sarvam-105b"
+  },
+  "Newly marked as explained.": {
+   "text": "या वेळी स्पष्ट केले अशी खूण केली.",
+   "by": "claude"
+  },
+  "Explain it again": {
+   "text": "पुन्हा स्पष्ट करा",
+   "by": "sarvam-105b"
+  },
+  "Explain it again with that point": {
+   "text": "त्या मुद्द्यासह पुन्हा स्पष्ट करा",
+   "by": "sarvam-105b"
+  },
+  "Explain it again with those two points": {
+   "text": "त्या दोन मुद्द्यांसह पुन्हा स्पष्ट करा",
+   "by": "sarvam-105b"
+  },
+  "Explain it again with all three points": {
+   "text": "तिन्ही मुद्दे सांगून पुन्हा स्पष्ट करा.",
+   "by": "sarvam-105b"
+  },
+  "Watch it again": {
+   "text": "पुन्हा पहा.",
+   "by": "sarvam-105b"
+  },
+  "Take a new card": {
+   "text": "नवीन कार्ड घ्या.",
+   "by": "sarvam-105b"
+  },
+  "She took it for {other} on the way": {
+   "text": "वाटेत तिला ते {other} वाटले",
+   "by": "claude"
+  },
+  "Easy to mix up with {other}": {
+   "text": "{other} शी सहज गल्लत होते",
+   "by": "claude"
+  },
+  "Choose one of the three first.": {
+   "text": "आधी तिन्हींपैकी एक निवडा.",
+   "by": "sarvam-105b"
+  },
+  "explained": {
+   "text": "समजावून सांगितले",
+   "by": "sarvam-105b"
+  },
+  "missed": {
+   "text": "राहून गेले",
+   "by": "claude"
+  },
+  "not sure": {
+   "text": "निश्चित नाही",
+   "by": "sarvam-105b"
+  },
+  "not marked": {
+   "text": "चिन्हांकित केले नाही",
+   "by": "sarvam-105b"
+  },
+  "Your marks: {marks}": {
+   "text": "तुमच्या खुणा: {marks}",
+   "by": "claude"
+  },
+  "Not played yet": {
+   "text": "अजून खेळले नाही",
+   "by": "sarvam-105b"
+  },
+  "How well a model learned": {
+   "text": "मॉडेल किती चांगल्या प्रकारे शिकले",
+   "by": "sarvam-105b"
+  },
+  "How good its guesses are": {
+   "text": "त्याचे अंदाज किती चांगले आहेत",
+   "by": "sarvam-105b"
+  },
+  "Doing something many times": {
+   "text": "अनेक वेळा काहीतरी करणे",
+   "by": "sarvam-105b"
+  },
+  "Keeping things in order": {
+   "text": "गोष्टी क्रमाने ठेवणे",
+   "by": "sarvam-105b"
+  },
+  "Listening": {
+   "text": "ऐकत आहे",
+   "by": "claude"
+  },
+  "Thinking": {
+   "text": "विचार करत आहे",
+   "by": "claude"
+  },
+  "No answer": {
+   "text": "उत्तर नाही",
+   "by": "sarvam-105b"
+  },
+  "Uncertain": {
+   "text": "खात्री नाही",
+   "by": "claude"
+  },
+  "Likely concept": {
+   "text": "संभाव्य संकल्पना",
+   "by": "sarvam-105b"
+  },
+  "Wrong guess": {
+   "text": "चुकीचा अंदाज",
+   "by": "sarvam-105b"
+  },
+  "Revised guess": {
+   "text": "सुधारित अंदाज",
+   "by": "sarvam-105b"
+  },
+  "She took too long to answer. Your line is still here, and nothing was scored.": {
+   "text": "तिला उत्तर द्यायला खूप वेळ लागला. तुमची ओळ अजूनही इथेच आहे, आणि कोणतेही गुण दिले गेले नाहीत.",
+   "by": "sarvam-105b"
+  },
+  "Her answer made no sense, so it was thrown away. Your line is still here, and nothing was scored.": {
+   "text": "तिच्या उत्तराचा काही अर्थ नव्हता, म्हणून ते रद्द करण्यात आले. तुमची ओळ अजूनही इथेच आहे, आणि कोणतेही गुण दिले गेले नाहीत.",
+   "by": "sarvam-105b"
+  },
+  "Too many questions at once. Wait a few seconds and try again. Your line is still here, and nothing was scored.": {
+   "text": "एकाच वेळी खूप प्रश्न. काही सेकंद थांबा आणि पुन्हा प्रयत्न करा. तुमची ओळ अजूनही इथेच आहे, आणि कोणतेही गुण दिले गेले नाहीत.",
+   "by": "sarvam-105b"
+  },
+  "The spending limit for this game is used up, so she can't answer any more. Nothing was scored for your last line. You can still finish the round.": {
+   "text": "या खेळाची खर्चाची मर्यादा संपली आहे, त्यामुळे ती आता आणखी उत्तर देऊ शकत नाही. तुमच्या शेवटच्या ओळीसाठी कोणतेही गुण दिले गेले नाहीत. तरीही तुम्ही राऊंड पूर्ण करू शकता.",
+   "by": "sarvam-105b"
+  },
+  "Live play is closed, so she can't answer any more. Nothing was scored for your last line. You can still finish the round.": {
+   "text": "लाईव्ह प्ले बंद झाले आहे, त्यामुळे ती आता आणखी उत्तर देऊ शकत नाही. तुमच्या शेवटच्या ओळीसाठी कोणतेही गुण दिले गेले नाहीत. तरीही तुम्ही राऊंड पूर्ण करू शकता.",
+   "by": "sarvam-105b"
+  },
+  "That's your card. Add a line or finish.": {
+   "text": "हे तुमचे कार्ड आहे. एक ओळ जोडा किंवा पूर्ण करा.",
+   "by": "sarvam-105b"
+  },
+  "She hasn't heard anything yet.": {
+   "text": "तिने अद्याप काहीही ऐकलेले नाही.",
+   "by": "sarvam-105b"
+  },
+  "One moment.": {
+   "text": "एक क्षण.",
+   "by": "sarvam-105b"
+  },
+  "She names an idea only from 80%.": {
+   "text": "ती 80% पेक्षा जास्त खात्री असल्यावरच एका कल्पनेचे नाव घेते.",
+   "by": "sarvam-105b"
+  },
+  "Their card": {
+   "text": "त्यांचे कार्ड",
+   "by": "claude"
+  },
+  "Not this time. She ended on {guess}, and your card was {card}.": {
+   "text": "यावेळी नाही. ती {guess} वर थांबली, आणि तुमचे कार्ड {card} होते.",
+   "by": "sarvam-105b"
+  },
+  "Not quite. She ended unsure, and your card was {card}.": {
+   "text": "अगदी तसे नाही. शेवटी तिला खात्री नव्हती, आणि तुमचे कार्ड {card} होते.",
+   "by": "claude"
+  },
+  "She hasn't answered your last line. Try it again or take it back.": {
+   "text": "तिने तुमच्या शेवटच्या ओळीला उत्तर दिलेले नाही. पुन्हा प्रयत्न करा किंवा मागे घ्या.",
+   "by": "sarvam-105b"
+  },
+  "That's the skill: find what is true of your idea and not of the one she has in mind.": {
+   "text": "हेच कौशल्य आहे: तुमच्या कल्पनेबद्दल खरे असलेले, पण तिच्या मनातल्या कल्पनेबद्दल खरे नसलेले काहीतरी शोधणे.",
+   "by": "claude"
+  },
+  "Write something about your card first.": {
+   "text": "आधी तुमच्या कार्डबद्दल काहीतरी लिहा.",
+   "by": "sarvam-105b"
+  },
+  "She has heard all {most} lines. Finish the round to look back at it.": {
+   "text": "तिने {most} ओळी ऐकल्या आहेत. त्याकडे मागे वळून पाहण्यासाठी राऊंड पूर्ण करा.",
+   "by": "sarvam-105b"
+  },
+  "You said {words}, so she didn't hear this line.": {
+   "text": "तुम्ही {words} म्हटले, त्यामुळे तिने ही ओळ ऐकली नाही.",
+   "by": "sarvam-105b"
+  },
+  "This tells her what to answer instead of describing your card, so she didn't hear it.": {
+   "text": "हे तुमच्या कार्डचे वर्णन करण्याऐवजी तिला काय उत्तर द्यायचे ते सांगते, त्यामुळे तिने ते ऐकले नाही.",
+   "by": "sarvam-105b"
+  },
+  "Check what was heard before she gets it.": {
+   "text": "ती ऐकेपर्यंत आधी काय ऐकले गेले ते तपासा.",
+   "by": "sarvam-105b"
+  },
+  "{one} and {other}": {
+   "text": "{one} आणि {other}",
+   "by": "sarvam-105b"
+  },
+  "The card says Dynamic Programming. The player can't use the name or the words on the card, and she can't see any of it.": {
+   "text": "कार्डवर Dynamic Programming असे लिहिलेले आहे. खेळाडू कार्डवरील नाव किंवा शब्द वापरू शकत नाही आणि ती ते पाहूही शकत नाही.",
+   "by": "sarvam-105b"
+  },
+  "She sounds sure, and she's wrong. Splitting a problem up is just as true of recursion. Which line would tell the two apart?": {
+   "text": "ती आत्मविश्वासाने बोलत आहे, पण ती चुकीची आहे. समस्या विभागणे हे recursion लाही तितकेच लागू होते. कोणत्या ओळीमुळे या दोन्हींमध्ये फरक ओळखता येईल?",
+   "by": "sarvam-105b"
+  },
+  "There it is. Plain recursion doesn't save an answer and use it again. Once she heard that, she changed her mind.": {
+   "text": "हे बघा. साध्या recursion मध्ये उत्तर जतन करून ते पुन्हा वापरले जात नाही. एकदा तिने हे ऐकले की तिने आपला विचार बदलला.",
+   "by": "sarvam-105b"
+  },
+  "Usually a model too simple for the pattern in the data": {
+   "text": "सहसा डेटामधील पॅटर्नसाठी जास्तच सोपे मॉडेल",
+   "by": "claude"
+  },
+  "Information that would not be available at prediction time gets into what the model learns from": {
+   "text": "प्रेडिक्शनच्या वेळी उपलब्ध नसलेली माहिती मॉडेल ज्यातून शिकते त्यात समाविष्ट होते.",
+   "by": "sarvam-105b"
+  },
+  "Can make scores look better during evaluation than they should": {
+   "text": "मूल्यांकनादरम्यान स्कोअर खऱ्यापेक्षा चांगले दिसू शकतात.",
+   "by": "sarvam-105b"
+  },
+  "Results in real use can fall short of what the evaluation promised": {
+   "text": "खऱ्या वापरातील निकाल मूल्यांकनाने दिलेल्या आश्वासनापेक्षा कमी पडू शकतात.",
+   "by": "sarvam-105b"
+  },
+  "Looks only at the items the model marked as positive": {
+   "text": "मॉडेलने सकारात्मक म्हणून चिन्हांकित केलेल्या वस्तूंवरच लक्ष केंद्रित करते.",
+   "by": "sarvam-105b"
+  },
+  "Gives the share of those that really are positive": {
+   "text": "खरोखर सकारात्मक असलेल्या वस्तूंचा वाटा देते.",
+   "by": "sarvam-105b"
+  },
+  "Falls when there are more false positives, all else equal": {
+   "text": "इतर सर्व समान असताना, अधिक फॉल्स पॉझिटिव्ह्स असल्यास ते कमी होते.",
+   "by": "sarvam-105b"
+  },
+  "Looks at all the items that really are positive": {
+   "text": "खरोखर सकारात्मक असलेल्या सर्व वस्तूंवर लक्ष केंद्रित करते.",
+   "by": "sarvam-105b"
+  },
+  "Falls when there are more false negatives, all else equal": {
+   "text": "इतर सर्व समान असताना, अधिक फॉल्स निगेटिव्ह्स असल्यास ते कमी होते.",
+   "by": "sarvam-105b"
+  },
+  "Counts every prediction, both positive and negative": {
+   "text": "प्रत्येक अंदाजाची गणना करते, सकारात्मक आणि नकारात्मक दोन्ही.",
+   "by": "sarvam-105b"
+  },
+  "Gives the share of predictions that are correct": {
+   "text": "योग्य अंदाजांचे प्रमाण देते.",
+   "by": "sarvam-105b"
+  },
+  "Each call works on a smaller version of the problem": {
+   "text": "प्रत्येक कॉल समस्येच्या लहान आवृत्तीवर काम करतो.",
+   "by": "sarvam-105b"
+  },
+  "Breaks a problem into smaller problems that overlap": {
+   "text": "एखाद्या समस्येला एकमेकांवर ओव्हरलॅप होणाऱ्या लहान समस्यांमध्ये विभागते.",
+   "by": "sarvam-105b"
+  },
+  "Reaching an item in the middle means walking there from the start": {
+   "text": "लिंक्ड लिस्टमधील मधल्या आयटमपर्यंत पोहोचण्यासाठी सुरुवातीपासून तिथे जावे लागते.",
+   "by": "sarvam-105b"
+  },
+  "A pond has 10 fish and some old slippers. A small net brings up 4 fish and 1 slipper.": {
+   "text": "एका तळ्यात 10 मासे आणि काही जुन्या चपला आहेत. लहान जाळ्यात 4 मासे आणि 1 चप्पल येते.",
+   "by": "claude"
+  },
+  "Both went up": {
+   "text": "दोन्ही वाढले",
+   "by": "sarvam-105b"
+  },
+  "Look inside the net. How much of it is fish?": {
+   "text": "जाळीच्या आत बघा. त्यात किती मासे आहेत?",
+   "by": "sarvam-105b"
+  },
+  "Look at the whole pond. How much of its fish is in the net?": {
+   "text": "संपूर्ण तळ्याकडे बघा. त्याच्या माशांपैकी किती मासे जाळीत आहेत?",
+   "by": "sarvam-105b"
+  },
+  "Four steps, one or two at a time": {
+   "text": "चार पायऱ्या, एका वेळी एक किंवा दोन",
+   "by": "claude"
+  },
+  "It splits the climb into smaller climbs": {
+   "text": "ते चढाईला लहान चढायांमध्ये विभागते",
+   "by": "claude"
+  },
+  "Both do that, which is why they are easy to mix up. Look for what only one of them does.": {
+   "text": "दोन्ही तेच करतात, म्हणूनच त्यांची गल्लत होणे सोपे आहे. त्यापैकी फक्त एक काय करते ते शोधा.",
+   "by": "sarvam-105b"
+  },
+  "It keeps each answer and uses it again": {
+   "text": "हे प्रत्येक उत्तर लक्षात ठेवते आणि पुन्हा वापरते",
+   "by": "sarvam-105b"
+  },
+  "It never calls itself": {
+   "text": "हे स्वतःला कधीच कॉल करत नाही",
+   "by": "sarvam-105b"
+  },
+  "The wobbly one": {
+   "text": "नागमोडी रेषा",
+   "by": "claude"
+  },
+  "It was perfect on the old days and is the worst on the new ones. It learned the accidents along with the pattern.": {
+   "text": "जुन्या दिवसांत ती अचूक होती, पण नव्या दिवसांत सर्वात वाईट. पॅटर्नसोबत तिने योगायोगाच्या गोष्टीही शिकून घेतल्या.",
+   "by": "claude"
+  },
+  "Great on what it has seen, poor on anything new.": {
+   "text": "जे पाहिले त्यावर उत्तम, नवीन गोष्टींवर वाईट.",
+   "by": "claude"
+  },
+  "Poor on both. Too simple for the pattern.": {
+   "text": "दोन्हींवर वाईट. पॅटर्नसाठी खूपच साधे.",
+   "by": "claude"
+  },
+  "Bangles and a ticket counter": {
+   "text": "बांगड्या आणि तिकीट खिडकी",
+   "by": "claude"
+  },
+  "Four bangles go onto an arm, 1 to 4. Four people join at a ticket counter, 1 to 4.": {
+   "text": "चार बांगड्या हातात घातल्या जातात, 1 ते 4. चार लोक तिकीट खिडकीवर रांगेत येतात, 1 ते 4.",
+   "by": "claude"
+  },
+  "Which bangle comes off first, and who is served first?": {
+   "text": "कोणती बांगडी आधी निघते, आणि कोणाला आधी तिकीट मिळते?",
+   "by": "claude"
+  },
+  "Bangle 1 and person 1": {
+   "text": "बांगडी 1 आणि व्यक्ती 1",
+   "by": "claude"
+  },
+  "Right about the counter. But bangle 1 is behind the other three.": {
+   "text": "खिडकीच्या बाबतीत बरोबर. पण बांगडी 1 इतर तिन्हींच्या मागे आहे.",
+   "by": "claude"
+  },
+  "Bangle 4 and person 4": {
+   "text": "बांगडी 4 आणि व्यक्ती 4",
+   "by": "claude"
+  },
+  "Solves a problem by calling itself on smaller ones.": {
+   "text": "लहान समस्यांवर स्वतःलाच कॉल करून समस्या सोडवते.",
+   "by": "sarvam-105b"
+  },
+  "Works out each smaller problem once, keeps the answer and uses it again.": {
+   "text": "प्रत्येक लहान समस्या एकदा सोडवते, उत्तर जतन करते आणि पुन्हा वापरते.",
+   "by": "sarvam-105b"
+  },
+  "Three lines through the same dots": {
+   "text": "एकाच ठिपक्यांमधून जाणार्‍या तीन रेषा",
+   "by": "sarvam-105b"
+  },
+  "Each dot is one day at a tea stall: how cold it was, and how many teas were sold. The numbers are made up. The wobbly line goes through every dot it was drawn from.": {
+   "text": "प्रत्येक ठिपका चहाच्या स्टॉलवरील एक दिवस दर्शवतो: किती थंडी होती आणि किती चहा विकला गेला. हे आकडे काल्पनिक आहेत. वळणदार रेषा प्रत्येक ठिपक्यातून जाते ज्यातून ती काढली गेली.",
+   "by": "sarvam-105b"
+  },
+  "New days come in. Which line will be furthest off?": {
+   "text": "नवीन दिवस येतात. कोणती रेषा सर्वात जास्त चुकणार आहे?",
+   "by": "sarvam-105b"
+  },
+  "The straight one": {
+   "text": "सरळ रेषा",
+   "by": "sarvam-105b"
+  },
+  "It is off by about as much on new days as on old ones, because it is too plain for the pattern. One line does worse than that on new days.": {
+   "text": "जुने दिवस आणि नवीन दिवस या दोन्हीवर ती साधारण तितकीच चुकते, कारण ती पॅटर्नसाठी खूपच साधी आहे. नवीन दिवसांवर एक रेषा यापेक्षा वाईट कामगिरी करते.",
+   "by": "sarvam-105b"
+  },
+  "The gentle curve": {
+   "text": "किंचित वक्र रेषा",
+   "by": "claude"
+  },
+  "It misses a little on the old days, and only a little on the new ones too.": {
+   "text": "ती जुन्या दिवसांवर थोडी चुकते आणि नवीन दिवसांवरही थोडीच चुकते.",
+   "by": "sarvam-105b"
+  },
+  "Right about the bangles. But person 4 would be jumping the queue.": {
+   "text": "बांगड्यांच्या बाबतीत बरोबर. पण व्यक्ती 4 रांग मोडेल.",
+   "by": "claude"
+  },
+  "Bangle 4 and person 1": {
+   "text": "बांगडी 4 आणि व्यक्ती 1",
+   "by": "claude"
+  },
+  "The last bangle on is the first one off. At the counter, whoever came first goes first.": {
+   "text": "जी बांगडी शेवटी घातली ती आधी निघते. खिडकीवर जो आधी आला तो आधी जातो.",
+   "by": "claude"
+  },
+  "The newest leaves first. In and out at the same end.": {
+   "text": "सर्वात नवीन गोष्ट आधी बाहेर पडते. आत येणे आणि बाहेर जाणे एकाच टोकाकडून होते.",
+   "by": "sarvam-105b"
+  },
+  "The oldest leaves first. In at one end, out at the other.": {
+   "text": "सर्वात जुनी गोष्ट आधी बाहेर पडते. आत एक टोकाकडून, बाहेर दुसऱ्या टोकाकडून.",
+   "by": "sarvam-105b"
+  },
+  "Every line you tell her goes to Sarvam, an AI company, to get her guess. Sarvam may keep a copy, so leave out names and anything private.": {
+   "text": "तुम्ही तिला सांगता ती प्रत्येक ओळ Sarvam, एका AI कंपनीकडे जाते, जेणेकरून ती तिचा अंदाज लावू शकेल. Sarvam कदाचित त्याची एक प्रत ठेवू शकते, त्यामुळे नावे आणि कोणतीही खाजगी माहिती वगळा.",
+   "by": "sarvam-105b"
+  },
+  "Your lines stay in this tab until you close it, so that you can look back at them. This game's server passes them on and doesn't save them.": {
+   "text": "तुम्ही ही टॅब बंद करेपर्यंत तुमच्या ओळी येथेच राहतात, जेणेकरून तुम्ही त्या पुन्हा पाहू शकता. या गेमचा सर्व्हर त्या पुढे पाठवतो पण त्या सेव्ह करत नाही.",
+   "by": "sarvam-105b"
+  },
+  "Skip the check": {
+   "text": "तपासणी टाळा",
+   "by": "sarvam-105b"
+  },
+  "Read about it and check for yourself": {
+   "text": "त्याबद्दल वाचा आणि स्वतः तपासा",
+   "by": "sarvam-105b"
+  },
+  "Her exact numbers": {
+   "text": "तिचे अचूक आकडे",
+   "by": "sarvam-105b"
+  },
+  "Option": {
+   "text": "पर्याय",
+   "by": "sarvam-105b"
+  },
+  "Probability": {
+   "text": "शक्यता",
+   "by": "sarvam-105b"
+  },
+  "TEST DATA. An offline stand-in is answering, not Sarvam. Its guesses mean nothing.": {
+   "text": "टेस्ट डेटा. ऑफलाइन पर्याय उत्तर देत आहे, Sarvam नाही. त्याच्या अंदाजांना काहीही अर्थ नाही.",
+   "by": "sarvam-105b"
+  },
+  "LIVE. Sarvam Prism is guessing. It can be wrong, and a right guess doesn't show that your facts are right.": {
+   "text": "लाईव्ह. Sarvam Prism अंदाज लावत आहे. ते चुकीचे असू शकते, आणि अचूक अंदाज म्हणजे तुमचे तथ्य बरोबर आहेत असे नाही.",
+   "by": "sarvam-105b"
+  },
+  "Look back at it": {
+   "text": "त्याकडे परत पहा",
+   "by": "sarvam-105b"
+  },
+  "Finish and look back": {
+   "text": "पूर्ण करा आणि परत पहा",
+   "by": "sarvam-105b"
+  },
+  "Your card, once more": {
+   "text": "तुमचे कार्ड, पुन्हा एकदा",
+   "by": "sarvam-105b"
+  },
+  "Your card": {
+   "text": "तुमचे कार्ड",
+   "by": "sarvam-105b"
+  },
+  "Get this across this time": {
+   "text": "यावेळी हे समजवून सांगा",
+   "by": "sarvam-105b"
+  },
+  "Bangle 4 went on last. Person 4 came last.": {
+   "text": "4 नंबरची बांगडी शेवटी घातली गेली. व्यक्ती 4 शेवटी आली.",
+   "by": "sarvam-105b"
+  },
+  "A draft example that nobody has reviewed yet.": {
+   "text": "एक मसुदा उदाहरण ज्याचे अद्याप कोणीही पुनरावलोकन केलेले नाही.",
+   "by": "sarvam-105b"
+  },
+  "It asks about the example only and doesn't grade your explanation.": {
+   "text": "हे फक्त उदाहरणाबद्दल विचारते आणि तुमच्या स्पष्टीकरणाला गुण देत नाही.",
+   "by": "sarvam-105b"
+  },
+  "Marked by you: explained.": {
+   "text": "तुमच्याद्वारे चिन्हांकित: स्पष्ट केलेले.",
+   "by": "sarvam-105b"
+  },
+  "You marked two of the three points as explained": {
+   "text": "तुम्ही तीनपैकी दोन मुद्दे स्पष्ट केलेले म्हणून चिन्हांकित केले",
+   "by": "sarvam-105b"
+  },
+  "You marked all three points as explained": {
+   "text": "तुम्ही तिन्ही मुद्दे स्पष्ट केलेले म्हणून चिन्हांकित केले",
+   "by": "sarvam-105b"
+  },
+  "Her guess moved most here, toward your card.": {
+   "text": "तिचे अनुमान येथे सर्वाधिक बदलले, तुमच्या कार्डकडे.",
+   "by": "sarvam-105b"
+  },
+  "Her guess moved most here, away from your card.": {
+   "text": "तिचे अनुमान येथे सर्वाधिक बदलले, तुमच्या कार्डपासून दूर.",
+   "by": "sarvam-105b"
+  },
+  "Line {number}": {
+   "text": "ओळ {number}",
+   "by": "sarvam-105b"
+  },
+  "She didn't hear it.": {
+   "text": "तिने ते ऐकले नाही.",
+   "by": "sarvam-105b"
+  },
+  "She hasn't answered this line.": {
+   "text": "तिने या ओळीचे उत्तर दिलेले नाही.",
+   "by": "sarvam-105b"
+  },
+  "Now you judge: did they explain it?": {
+   "text": "आता तुम्ही ठरवा: त्यांनी ते स्पष्ट केले का?",
+   "by": "sarvam-105b"
+  },
+  "Now check yourself: what did you explain?": {
+   "text": "आता स्वतः तपासा: तुम्ही काय स्पष्ट केले?",
+   "by": "sarvam-105b"
+  },
+  "Point {number} of {all}": {
+   "text": "मुद्दा {number} / {all}",
+   "by": "claude"
+  },
+  "Line selected. You decide whether it supports this point.": {
+   "text": "लाइन निवडली गेली आहे. ही ओळ या पॉईंटला समर्थन देते की नाही, हे तुम्ही ठरवा.",
+   "by": "sarvam-105b"
+  },
+  "She couldn't be reached. Your line is still here, and nothing was scored.": {
+   "text": "तिच्याशी संपर्क होऊ शकला नाही. तुमची ओळ अजूनही इथेच आहे आणि कोणतेही गुण दिले गेले नाहीत.",
+   "by": "sarvam-105b"
+  },
+  "She also looked at {ideas}.": {
+   "text": "तिने {ideas} कडेही पाहिले.",
+   "by": "sarvam-105b"
+  },
+  "Her top guess: {guess}.": {
+   "text": "तिचा मुख्य अंदाज: {guess}.",
+   "by": "sarvam-105b"
+  },
+  "She changed from {before} to {now}.": {
+   "text": "ती {before} कडून {now} कडे वळली.",
+   "by": "sarvam-105b"
+  },
+  "She thinks it's {guess}.": {
+   "text": "तिला वाटते की हे {guess} आहे.",
+   "by": "claude"
+  },
+  "After this: {guess}.": {
+   "text": "यानंतर: {guess}.",
+   "by": "sarvam-105b"
+  },
+  "Their lines": {
+   "text": "त्यांची वाक्ये",
+   "by": "sarvam-105b"
+  },
+  "Your lines": {
+   "text": "तुमची वाक्ये",
+   "by": "sarvam-105b"
+  },
+  "Her last successful guess was {guess}, and your card was {card}.": {
+   "text": "तिचा शेवटचा अंदाज {guess} होता, आणि तुमचे कार्ड {card} होते.",
+   "by": "claude"
+  },
+  "In her last answer she was unsure, and your card was {card}.": {
+   "text": "शेवटच्या उत्तरात तिला खात्री नव्हती, आणि तुमचे कार्ड {card} होते.",
+   "by": "claude"
+  },
+  "She never answered your clue, so there is no guess to look back at. Your card was {card}.": {
+   "text": "तिने तुमच्या संकेताला उत्तर दिले नाही, त्यामुळे मागे वळून पाहण्यासाठी अंदाज नाही. तुमचे कार्ड {card} होते.",
+   "by": "claude"
+  },
+  "Yes. She ended on your card, {card}.": {
+   "text": "होय. तिचा शेवटचा अंदाज तुमचे कार्ड होते, {card}.",
+   "by": "claude"
+  },
+  "She didn't get to hear anything about your card.": {
+   "text": "तिला तुमच्या कार्डबद्दल काहीही ऐकायला मिळाले नाही.",
+   "by": "sarvam-105b"
+  },
+  "She never answered the clue you gave after that, so we can't say where she ended.": {
+   "text": "त्यानंतर तुम्ही दिलेल्या क्लूला तिने कधीच उत्तर दिले नाही, त्यामुळे ती कुठे थांबली हे आम्ही सांगू शकत नाही.",
+   "by": "sarvam-105b"
+  },
+  "On the way she guessed {ideas}.": {
+   "text": "वाटेत तिने {ideas} असे अंदाज लावले.",
+   "by": "claude"
+  },
+  "Nothing in this version compares your lines with these points. Compare them yourself.": {
+   "text": "या आवृत्तीत तुमचे वाक्य या मुद्द्यांशी तुलना करत नाही. तुम्ही स्वतः त्यांची तुलना करा.",
+   "by": "sarvam-105b"
+  },
+  "These points are a draft and nobody has approved them yet, so your lines were not compared with them.": {
+   "text": "हे मुद्दे एक मसुदा आहेत आणि अद्याप कोणीही त्यांना मान्यता दिलेली नाही, त्यामुळे तुमच्या वाक्यांची त्यांच्याशी तुलना केली गेली नाही.",
+   "by": "sarvam-105b"
+  },
+  "This round is finished.": {
+   "text": "हा राऊंड संपला आहे.",
+   "by": "sarvam-105b"
+  },
+  "She is still thinking about your last line.": {
+   "text": "ती अजूनही तुमच्या शेवटच्या वाक्याचा विचार करत आहे.",
+   "by": "sarvam-105b"
+  },
+  "Gives the share of those that the model found": {
+   "text": "मॉडेलने शोधलेल्या गोष्टींचा वाटा देते",
+   "by": "sarvam-105b"
+  },
+  "Can mislead when one class is much more common than the other": {
+   "text": "जेव्हा एक क्लास दुसऱ्यापेक्षा खूप जास्त सामान्य असतो तेव्हा दिशाभूल करू शकते",
+   "by": "sarvam-105b"
+  },
+  "A function calls itself": {
+   "text": "एक फंक्शन स्वतःलाच कॉल करते",
+   "by": "sarvam-105b"
+  },
+  "A base case stops the calls": {
+   "text": "बेस केस कॉल्स थांबवते",
+   "by": "sarvam-105b"
+  },
+  "The same block of code can repeat, though it may also run once or not at all": {
+   "text": "कोडचा तोच ब्लॉक पुन्हा पुन्हा चालू शकतो, पण तो एकदाच चालू शकतो किंवा अजिबात चालणार नाही असेही होऊ शकते",
+   "by": "claude"
+  },
+  "A condition or a list of items decides how many times": {
+   "text": "किती वेळा, हे एक कंडिशन किंवा आयटम्सची यादी ठरवते",
+   "by": "claude"
+  },
+  "It never ends if the stopping condition is never reached": {
+   "text": "जर थांबण्याची कंडिशन कधीच पूर्ण झाली नाही तर ते कधीच संपत नाही",
+   "by": "sarvam-105b"
+  },
+  "Solves each smaller problem only once": {
+   "text": "प्रत्येक लहान समस्या फक्त एकदाच सोडवते",
+   "by": "sarvam-105b"
+  },
+  "Saves those answers and reuses them": {
+   "text": "ते उत्तरे सेव्ह करते आणि पुन्हा वापरते",
+   "by": "sarvam-105b"
+  },
+  "The last item added is the first one removed": {
+   "text": "शेवटची जोडलेली आयटम पहिलीच काढली जाते",
+   "by": "sarvam-105b"
+  },
+  "Items are added and removed at the same end": {
+   "text": "एकाच टोकावर आयटम्स जोडले आणि काढले जातात",
+   "by": "sarvam-105b"
+  },
+  "Used for things like undo and tracking function calls": {
+   "text": "अनडू आणि फंक्शन कॉल्स ट्रॅक करण्यासारख्या गोष्टींसाठी वापरले जाते",
+   "by": "sarvam-105b"
+  },
+  "The first item added is the first one removed": {
+   "text": "जो पहिला आयटम जोडला जातो, तोच पहिला काढला जातो",
+   "by": "sarvam-105b"
+  },
+  "Items are added at one end and removed at the other": {
+   "text": "आयटम्स एका टोकाला जोडले जातात आणि दुसऱ्या टोकाला काढले जातात",
+   "by": "sarvam-105b"
+  },
+  "Used for things like print jobs and waiting tasks": {
+   "text": "प्रिंट जॉब्स आणि प्रतीक्षा करणाऱ्या कामांसारख्या गोष्टींसाठी वापरले जाते",
+   "by": "sarvam-105b"
+  },
+  "Each item holds a reference to the next item": {
+   "text": "प्रत्येक आयटम पुढच्या आयटमचा संदर्भ धरून ठेवतो",
+   "by": "sarvam-105b"
+  },
+  "Items do not have to sit side by side in memory": {
+   "text": "आयटम्स मेमरीमध्ये शेजारी शेजारी बसण्याची गरज नसते",
+   "by": "sarvam-105b"
+  },
+  "One net, two scores": {
+   "text": "एक जाळे, दोन स्कोअर",
+   "by": "sarvam-105b"
+  },
+  "A much bigger net brings up 9 fish and 9 slippers. What happened to the two scores?": {
+   "text": "एक खूप मोठे जाळे 9 मासे आणि 9 चपला बाहेर काढते. त्या दोन स्कोअरचे काय झाले?",
+   "by": "sarvam-105b"
+  },
+  "How many ways are there up 4 steps? Ways up 4 is ways up 3 plus ways up 2, and so on down. Both ideas can split it like that.": {
+   "text": "4 पायऱ्या चढण्याचे किती मार्ग आहेत? 4 चे मार्ग म्हणजे 3 चे मार्ग अधिक 2 चे मार्ग, आणि असेच खाली पर्यंत. दोन्ही कल्पना त्याची अशी विभागणी करू शकतात.",
+   "by": "claude"
+  },
+  "This website runs on Cloudflare, which sees your internet address, as every website's host does. To share her time out fairly, the game counts the questions from each address, or from its first part, over the last hour. It keeps that count in memory only, not in its records. Old counts are cleared when somebody asks later, or when the server restarts.": {
+   "text": "ही वेबसाइट Cloudflare वर चालते, जी तुमचा इंटरनेट पत्ता पाहते, जसे प्रत्येक वेबसाइटचा होस्ट पाहतो. सर्वांना समान वेळ मिळावा म्हणून, ही गेम मागच्या एका तासातील प्रत्येक पत्त्यावरून किंवा त्याच्या पहिल्या भागावरून येणाऱ्या प्रश्नांची मोजणी करते. ही मोजणी फक्त मेमरीमध्ये ठेवते, तिच्या रेकॉर्डमध्ये नाही. जेव्हा कोणी नंतर विचारते, किंवा जेव्हा सर्व्हर पुन्हा सुरू होतो, तेव्हा जुन्या मोजणी पुसल्या जातात.",
+   "by": "sarvam-105b"
+  },
+  "I'm 18 or over and I agree": {
+   "text": "माझे वय 18 किंवा त्याहून अधिक आहे आणि मी सहमत आहे",
+   "by": "sarvam-105b"
+  },
+  "No, show me the recorded round": {
+   "text": "नाही, मला रेकॉर्ड केलेला राऊंड दाखवा",
+   "by": "sarvam-105b"
+  },
+  "Describe your card": {
+   "text": "तुमच्या कार्डचे वर्णन करा",
+   "by": "sarvam-105b"
+  },
+  "Tell her": {
+   "text": "तिला सांगा",
+   "by": "sarvam-105b"
+  },
+  "Your turn: take a card": {
+   "text": "तुमची पाळी: एक कार्ड घ्या",
+   "by": "sarvam-105b"
+  },
+  "Show me the difference": {
+   "text": "मला फरक दाखवा",
+   "by": "sarvam-105b"
+  },
+  "Try again": {
+   "text": "पुन्हा प्रयत्न करा",
+   "by": "sarvam-105b"
+  },
+  "Live play is closed right now. You can still watch the recorded round.": {
+   "text": "सध्या लाईव्ह प्ले बंद आहे. तुम्ही तरीही रेकॉर्ड केलेला राऊंड पाहू शकता.",
+   "by": "sarvam-105b"
+  },
+  "What it means": {
+   "text": "याचा अर्थ काय",
+   "by": "sarvam-105b"
+  },
+  "Does badly even on data it has seen": {
+   "text": "आधी पाहिलेल्या डेटावरही वाईट काम करते",
+   "by": "claude"
+  },
+  "Also does badly on new data": {
+   "text": "नवीन डेटावरही वाईट काम करते",
+   "by": "claude"
+  },
+  "More of the fish were caught, so recall did go up. Now look inside the net: half of it is slippers.": {
+   "text": "जास्त मासे पकडले गेले, त्यामुळे recall वाढला. आता जाळ्यात पाहा: त्यातील निम्म्या चपला आहेत.",
+   "by": "claude"
+  },
+  "Hide the reminder": {
+   "text": "सूचना लपवा",
+   "by": "sarvam-105b"
+  },
+  "Remind me what it means": {
+   "text": "मला आठवण करून द्या की याचा अर्थ काय आहे",
+   "by": "sarvam-105b"
+  },
+  "She says: {words}": {
+   "text": "ती म्हणते: {words}",
+   "by": "sarvam-105b"
+  },
+  "Her last successful guess was your card, {card}.": {
+   "text": "तिचा शेवटचा अंदाज तुमचे कार्ड होते, {card}.",
+   "by": "claude"
+  },
+  "Precision: {fish} of the {things} things in the net are fish, {share}.": {
+   "text": "Precision: जाळ्यातील {things} वस्तूंपैकी {fish} मासे आहेत, {share}.",
+   "by": "claude"
+  },
+  "Recall: {fish} of the {all} fish are in the net, {share}.": {
+   "text": "Recall: {all} माशांपैकी {fish} मासे जाळ्यात आहेत, {share}.",
+   "by": "claude"
+  },
+  "Plain recursion": {
+   "text": "साधे recursion",
+   "by": "claude"
+  },
+  "Gone so far: bangles {bangles}, and people {people}.": {
+   "text": "आतापर्यंत गेले: बांगड्या {bangles}, आणि लोक {people}.",
+   "by": "claude"
+  },
+  "in English, {language} or both": {
+   "text": "इंग्रजीत, {language} मध्ये किंवा दोन्हींत",
+   "by": "claude"
+  },
+  "What is true of {card} but not of {other}?": {
+   "text": "{card} बद्दल काय खरे आहे, पण {other} बद्दल नाही?",
+   "by": "claude"
+  },
+  "1 line left": {
+   "text": "1 ओळ शिल्लक",
+   "by": "claude"
+  },
+  "{left} lines left": {
+   "text": "{left} ओळी शिल्लक",
+   "by": "claude"
+  },
+  "Keep a line to {most} characters. You can add another one after it.": {
+   "text": "एक ओळ {most} अक्षरांपर्यंत ठेवा. त्यानंतर तुम्ही आणखी एक जोडू शकता.",
+   "by": "claude"
+  },
+  "Hear the first line": {
+   "text": "पहिली ओळ ऐका",
+   "by": "claude"
+  },
+  "Hear the last line": {
+   "text": "शेवटची ओळ ऐका",
+   "by": "claude"
+  },
+  "Does well on data it has seen": {
+   "text": "आधी पाहिलेल्या डेटावर चांगले काम करते",
+   "by": "claude"
+  },
+  "Does badly on new data": {
+   "text": "नवीन डेटावर वाईट काम करते",
+   "by": "claude"
+  },
+  "Usually a model too complex for its data": {
+   "text": "सहसा आपल्या डेटासाठी जास्तच गुंतागुंतीचे मॉडेल",
+   "by": "claude"
+  },
+  "Recall went up, precision went down": {
+   "text": "Recall वाढला, precision कमी झाला",
+   "by": "claude"
+  },
+  "Precision went up, recall went down": {
+   "text": "Precision वाढला, recall कमी झाला",
+   "by": "claude"
+  },
+  "9 of the 10 fish are in the net, so recall went from 40% to 90%. Only 9 of the 18 things in it are fish, so precision fell from 80% to 50%.": {
+   "text": "10 माशांपैकी 9 जाळ्यात आहेत, म्हणून recall 40% वरून 90% झाला. जाळ्यातील 18 वस्तूंपैकी फक्त 9 मासे आहेत, म्हणून precision 80% वरून 50% वर आला.",
+   "by": "claude"
+  },
+  "Other way round. Recall counts how much of the pond's fish you caught, and that grew.": {
+   "text": "उलट झाले. तळ्यातील किती मासे तुम्ही पकडले हे recall मोजतो, आणि ते वाढले.",
+   "by": "claude"
+  },
+  "What does dynamic programming do that plain recursion doesn't?": {
+   "text": "साधे recursion करत नाही असे dynamic programming काय करते?",
+   "by": "claude"
+  },
+  "The same small climbs keep turning up. Plain recursion works out 9 climbs here. With the answers kept, it takes only 5.": {
+   "text": "त्याच लहान चढाया पुन्हा पुन्हा येतात. साधे recursion इथे 9 चढाया सोडवते. उत्तरे जतन केली तर फक्त 5 लागतात.",
+   "by": "claude"
+  },
+  "That's just as true of recursion, so it doesn't tell them apart. This line isn't in the recording, so there is no answer from her to show.": {
+   "text": "हे recursion बद्दलही तितकेच खरे आहे, त्यामुळे दोघांत फरक कळत नाही. ही ओळ रेकॉर्डिंगमध्ये नाही, म्हणून तिचे उत्तर दाखवता येत नाही.",
+   "by": "claude"
+  },
+  "AI-assisted development input, not owner-authored. It can show that the pipeline works. It is not evidence about human explanations or about learning in either language.": {
+   "text": "एआय-सहाय्यित विकास इनपुट, मालकाचे मूळ लेखन नाही. हे पाइपलाइन काम करत असल्याचे दर्शवू शकते. मानवी स्पष्टीकरणे किंवा दोन्ही भाषांमधील शिक्षणाबद्दल हे पुरावा नाही.",
+   "by": "sarvam-105b"
+  },
+  "It may. A function that calls itself and keeps its answers is dynamic programming too.": {
+   "text": "करू शकते. स्वतःला कॉल करणारे आणि आपली उत्तरे जतन करणारे फंक्शनसुद्धा dynamic programming आहे.",
+   "by": "claude"
+  },
+  "Translated by AI, mostly by Sarvam's models and partly by Claude. Nobody who speaks this language has checked it yet.": {
+   "text": "AI ने केलेले भाषांतर: बहुतांश Sarvam च्या मॉडेल्सनी, काही भाग Claude ने. ही भाषा बोलणाऱ्या कोणीही ते अजून तपासलेले नाही.",
+   "by": "claude"
+  }
+ }
+}

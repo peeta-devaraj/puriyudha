@@ -1,6 +1,6 @@
 // Plays the page in the installed Chrome, offline, and checks what a player sees:
 //   node scripts/browser-check.ts [folder for screenshots]
-// The nine parts run side by side, each with its own Chrome and its own server.
+// The ten parts run side by side, each with its own Chrome and its own server.
 import { spawn } from "node:child_process";
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -20,7 +20,7 @@ import { asks, removeFolder, startBrowser, wait } from "./browser.ts";
 import type { Result } from "./browser.ts";
 import { serve } from "./serve.ts";
 
-const PARTS = ["desktop", "phone", "speech", "live", "loop", "tutorial", "online", "voice", "words"] as const;
+const PARTS = ["desktop", "phone", "speech", "live", "loop", "tutorial", "online", "voice", "words", "translated"] as const;
 type Part = (typeof PARTS)[number];
 const root = resolve(import.meta.dirname, "..");
 const shots = resolve(process.argv[2] ?? join(root, "evidence", "ten-languages"));
@@ -100,7 +100,7 @@ async function serveLive(copy: string, { attempts, rupees }: { attempts: string;
 let web: Running;
 let copy = "";
 let host: Awaited<ReturnType<typeof serveOnline>> | undefined;
-if (part === "online" || part === "words") {
+if (part === "online" || part === "words" || part === "translated") {
   const home = part === "words" ? await copyWithWords(root) : root;
   if (home !== root) copies.push(home);
   host = await serveOnline(home, deck, fetchImpl);
@@ -649,7 +649,7 @@ try {
   else if (part === "loop" || part === "tutorial") await learning(part, { ...browser, deck, open, heard });
   else if (part === "voice") await aloud({ ...browser, deck, open }, web.origin);
   else if (part === "online") await online({ ...browser, open, heard, host: host! });
-  else if (part === "words") await inLanguages({ ...browser, open, heard, host: host!, deck });
+  else if (part === "words" || part === "translated") await inLanguages({ ...browser, open, heard, host: host!, deck }, part);
   else {
     await live();
     await losesTrack();

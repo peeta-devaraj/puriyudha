@@ -403,7 +403,7 @@ test("the host sends the same protective headers, and the saved round without a 
 test("nothing private is among the files for the host", () => {
   const all = [...files.values()].join("\n");
   for (const secret of [/api-subscription-key/, /SARVAM_API_KEY/, /owner-explanations/, /C:\\\\?Users/]) assert.doesNotMatch(all, secret);
-  assert.deepEqual([...files.keys()].filter((path) => !/^(index\.html|icon\.svg|style\.css|game\.json|_headers|src\/(client|core|learn)\/\w+\.js|src\/settings\.js|voice\/[a-z]+(_[a-z]+)*(\.[a-z]+(_[a-z]+)*)?\.mp3)$/.test(path)), []);
+  assert.deepEqual([...files.keys()].filter((path) => !/^(index\.html|icon\.svg|style\.css|game\.json|_headers|src\/(client|core|learn)\/\w+\.js|src\/settings\.js|words\/(hi|bn|ta|te|mr|gu|kn|ml|pa|or)\.json|voice\/[a-z]+(_[a-z]+)*(\.[a-z]+(_[a-z]+)*)?\.mp3)$/.test(path)), []);
 });
 
 // ---- Looking at the public site ----

@@ -1,0 +1,1243 @@
+{
+ "note": "The game's own texts, translated by Sarvam's models. Those marked claude were corrected by Claude. Made by scripts/languages.ts. Nobody who speaks the language has checked them, unless it says so here.",
+ "language": "Telugu",
+ "source": "live",
+ "words": {
+  "We keep going until the small problems are easy to solve.": {
+   "text": "చిన్న సమస్యలను సులభంగా పరిష్కరించే వరకు మేము కొనసాగిస్తాము.",
+   "by": "sarvam-translate:v1"
+  },
+  "We break a bigger problem into smaller problems that are easier to handle.": {
+   "text": "మేము ఒక పెద్ద సమస్యను సులభంగా పరిష్కరించగల చిన్న సమస్యలుగా విడగొడతాము.",
+   "by": "sarvam-translate:v1"
+  },
+  "When the same smaller problem comes up again, we save its answer instead of solving it all over again.": {
+   "text": "మళ్ళీ అదే చిన్న సమస్య వచ్చినప్పుడు, దాన్ని మళ్ళీ పరిష్కరించే బదులు దాని సమాధానాన్ని సేవ్ చేస్తాము.",
+   "by": "sarvam-translate:v1"
+  },
+  "So we avoid doing the same work repeatedly and can make the solution faster.": {
+   "text": "కాబట్టి మేము ఒకే పనిని పదే పదే చేయకుండా ఉంటాము మరియు పరిష్కారాన్ని వేగంగా తయారు చేయవచ్చు.",
+   "by": "sarvam-translate:v1"
+  },
+  "Is it {name}?": {
+   "text": "ఇది {name} ఆ?",
+   "by": "sarvam-105b"
+  },
+  "I still think it's {name}.": {
+   "text": "ఇది {name} అని నేను ఇంకా అనుకుంటున్నాను.",
+   "by": "sarvam-105b"
+  },
+  "No, wait. Is it {name}?": {
+   "text": "కాదు, ఆగండి. ఇది {name} ఆ?",
+   "by": "claude"
+  },
+  "Maybe {name}? I'm not sure enough to say.": {
+   "text": "బహుశా {name}? నేను ఖచ్చితంగా చెప్పలేను.",
+   "by": "sarvam-105b"
+  },
+  "Tell me about it. I'm listening.": {
+   "text": "దాని గురించి చెప్పండి. నేను వింటున్నాను.",
+   "by": "sarvam-105b"
+  },
+  "Hmm. Now I'm less sure. Tell me more.": {
+   "text": "హ్మ్. ఇప్పుడు నాకు అంత నమ్మకం లేదు. ఇంకా చెప్పండి.",
+   "by": "sarvam-105b"
+  },
+  "That's not enough for me yet. Tell me more.": {
+   "text": "నాకు ఇంకా సరిపోదు. ఇంకా చెప్పండి.",
+   "by": "sarvam-105b"
+  },
+  "Watch me change my mind.": {
+   "text": "నేను నా అభిప్రాయాన్ని మార్చుకోవడం చూడండి.",
+   "by": "sarvam-105b"
+  },
+  "I know twelve ideas. Which one are you thinking of?": {
+   "text": "నాకు పన్నెండు ఆలోచనలు తెలుసు. మీరు దేని గురించి ఆలోచిస్తున్నారు?",
+   "by": "sarvam-105b"
+  },
+  "Read your card. I'm not looking.": {
+   "text": "మీ కార్డ్ చదవండి. నేను చూడటం లేదు.",
+   "by": "sarvam-105b"
+  },
+  "Tell me again. I'm not looking.": {
+   "text": "మళ్ళీ చెప్పండి. నేను చూడటం లేదు.",
+   "by": "claude"
+  },
+  "One question first.": {
+   "text": "ముందు ఒక ప్రశ్న.",
+   "by": "sarvam-105b"
+  },
+  "Language": {
+   "text": "భాష",
+   "by": "sarvam-105b"
+  },
+  "What she could tell": {
+   "text": "ఆమె ఏమి గ్రహించగలిగింది",
+   "by": "claude"
+  },
+  "After a round you mark your own explanation. A closed loop is a point you marked as explained. The marks last until you close the page.": {
+   "text": "ఒక రౌండ్ తర్వాత మీరు మీ స్వంత వివరణను గుర్తించండి. ఒక మూసివున్న లూప్ అనేది మీరు వివరించినట్లుగా గుర్తించిన పాయింట్. మీరు పేజీని మూసివేసే వరకు ఈ గుర్తులు ఉంటాయి.",
+   "by": "sarvam-105b"
+  },
+  "Explain it without saying": {
+   "text": "దాని పేరు చెప్పకుండా వివరించండి",
+   "by": "sarvam-105b"
+  },
+  "Read them, then explain in your own words. They go away when you start.": {
+   "text": "వాటిని చదవండి, ఆపై మీ స్వంత మాటలలో వివరించండి. మీరు ప్రారంభించినప్పుడు అవి అదృశ్యమవుతాయి.",
+   "by": "sarvam-105b"
+  },
+  "Read more about it": {
+   "text": "దీని గురించి మరింత చదవండి",
+   "by": "sarvam-105b"
+  },
+  "Explain it to her": {
+   "text": "ఆమెకు వివరించండి",
+   "by": "sarvam-105b"
+  },
+  "Another card": {
+   "text": "మరొక కార్డు",
+   "by": "sarvam-105b"
+  },
+  "Back to the start": {
+   "text": "ప్రారంభానికి తిరిగి వెళ్ళండి",
+   "by": "sarvam-105b"
+  },
+  "Before she listens": {
+   "text": "ఆమె వినే ముందు",
+   "by": "sarvam-105b"
+  },
+  "Your lines stay in this tab until you close it, so that you can look back at them. This game's server passes them on and doesn't save them.": {
+   "text": "మీరు ఈ ట్యాబ్‌ను మూసివేసే వరకు మీ వాక్యాలు ఇందులోనే ఉంటాయి, తద్వారా మీరు వాటిని తిరిగి చూడవచ్చు. ఈ గేమ్ సర్వర్ వాటిని పంపుతుంది కానీ సేవ్ చేయదు.",
+   "by": "sarvam-105b"
+  },
+  "I'm 18 or over and I agree": {
+   "text": "నా వయస్సు 18 లేదా అంతకంటే ఎక్కువ, మరియు నేను అంగీకరిస్తున్నాను",
+   "by": "sarvam-105b"
+  },
+  "No, show me the recorded round": {
+   "text": "వద్దు, రికార్డ్ చేసిన రౌండ్‌ను నాకు చూపించండి",
+   "by": "claude"
+  },
+  "Describe your card": {
+   "text": "మీ కార్డ్‌ను వివరించండి",
+   "by": "sarvam-105b"
+  },
+  "Tell her": {
+   "text": "ఆమెకు చెప్పండి",
+   "by": "sarvam-105b"
+  },
+  "Your turn: take a card": {
+   "text": "మీ వంతు: ఒక కార్డ్ తీసుకోండి",
+   "by": "sarvam-105b"
+  },
+  "Show me the difference": {
+   "text": "తేడాను నాకు చూపించండి",
+   "by": "claude"
+  },
+  "Try again": {
+   "text": "మళ్ళీ ప్రయత్నించండి",
+   "by": "sarvam-105b"
+  },
+  "Take it back": {
+   "text": "వెనక్కి తీసుకోండి",
+   "by": "sarvam-105b"
+  },
+  "Watch the recorded round": {
+   "text": "రికార్డ్ చేసిన రౌండ్‌ను చూడండి",
+   "by": "sarvam-105b"
+  },
+  "Start over": {
+   "text": "మళ్లీ ప్రారంభించండి",
+   "by": "sarvam-105b"
+  },
+  "I'm not sure": {
+   "text": "నాకు ఖచ్చితంగా తెలియదు",
+   "by": "sarvam-105b"
+  },
+  "Back": {
+   "text": "వెనక్కి",
+   "by": "sarvam-105b"
+  },
+  "Read about it and check for yourself": {
+   "text": "దాని గురించి చదివి మీరే చెక్ చేసుకోండి",
+   "by": "sarvam-105b"
+  },
+  "Her exact numbers": {
+   "text": "ఆమె ఖచ్చితమైన సంఖ్యలు",
+   "by": "sarvam-105b"
+  },
+  "Option": {
+   "text": "ఆప్షన్",
+   "by": "sarvam-105b"
+  },
+  "Probability": {
+   "text": "ప్రాబబిలిటీ",
+   "by": "sarvam-105b"
+  },
+  "The doll is an original drawing, inspired by the bobblehead dolls of Thanjavur. The room borrows from golu steps, kolam and palm-leaf writing.": {
+   "text": "ఈ బొమ్మ కొత్తగా గీసిన చిత్రం, తంజావూరు తల ఊపే బొమ్మల స్ఫూర్తితో గీసింది. గదికి గొలు మెట్లు, కోలం, తాళపత్ర రచన స్ఫూర్తి.",
+   "by": "claude"
+  },
+  "The listener": {
+   "text": "వినే ఆమె",
+   "by": "claude"
+  },
+  "A bobblehead doll": {
+   "text": "తల ఊపే బొమ్మ",
+   "by": "sarvam-105b"
+  },
+  "The round": {
+   "text": "రౌండ్",
+   "by": "sarvam-105b"
+  },
+  "not enough yet": {
+   "text": "ఇంకా సరిపోలేదు",
+   "by": "sarvam-105b"
+  },
+  "RECORDED ROUND, {day}. Saved replies from {model}, nothing is live.": {
+   "text": "రికార్డెడ్ రౌండ్, {day}. {model} నుండి సేవ్ చేసిన సమాధానాలు, ఏదీ లైవ్ కాదు.",
+   "by": "sarvam-105b"
+  },
+  "The lines were written with AI help.": {
+   "text": "ఈ వాక్యాలను AI సహాయంతో రాశారు.",
+   "by": "sarvam-105b"
+  },
+  "TEST DATA. An offline stand-in is answering, not Sarvam. Its guesses mean nothing.": {
+   "text": "టెస్ట్ డేటా. ఆఫ్‌లైన్ ప్రత్యామ్నాయం సమాధానం ఇస్తోంది, Sarvam కాదు. దాని ఊహలకు అర్థం లేదు.",
+   "by": "sarvam-105b"
+  },
+  "LIVE. Sarvam Prism is guessing. It can be wrong, and a right guess doesn't show that your facts are right.": {
+   "text": "లైవ్. Sarvam Prism ఊహిస్తోంది. అది తప్పు కావచ్చు, మరియు సరైన అంచనా మీ వాస్తవాలు సరైనవని చూపించదు.",
+   "by": "sarvam-105b"
+  },
+  "RECORDED ROUND READY. Checking whether live play is open.": {
+   "text": "రికార్డెడ్ రౌండ్ సిద్ధంగా ఉంది. లైవ్ ప్లే ఓపెన్‌గా ఉందో లేదో తనిఖీ చేస్తోంది.",
+   "by": "sarvam-105b"
+  },
+  "LIVE PLAY HAS CLOSED. Nothing more is sent. Any guess in this round came from Sarvam Prism.": {
+   "text": "లైవ్ ప్లే ఆగిపోయింది. ఇక ఏమీ పంపబడదు. ఈ రౌండ్‌లో ఏదైనా అంచనా వేసింది Sarvam Prism నుండే.",
+   "by": "sarvam-105b"
+  },
+  "RECORDED DEMO ONLY. Live play is closed. Watch a saved Sarvam Prism round.": {
+   "text": "రికార్డెడ్ డెమో మాత్రమే. లైవ్ ప్లే మూసివేయబడింది. సేవ్ చేసిన Sarvam Prism రౌండ్‌ను చూడండి.",
+   "by": "sarvam-105b"
+  },
+  "Checking whether you can play a round of your own.": {
+   "text": "మీరు సొంతంగా ఒక రౌండ్ ఆడగలరో లేదో తనిఖీ చేస్తున్నాము.",
+   "by": "sarvam-105b"
+  },
+  "Or choose one from the steps": {
+   "text": "లేదా దశల నుండి ఒకదాన్ని ఎంచుకోండి",
+   "by": "sarvam-105b"
+  },
+  "The twelve ideas she knows": {
+   "text": "ఆమెకు తెలిసిన పన్నెండు ఐడియాలు",
+   "by": "sarvam-105b"
+  },
+  "This copy runs offline. What you tell her goes to a small program on this computer and nowhere else.": {
+   "text": "ఈ కాపీ ఆఫ్‌లైన్‌లో నడుస్తుంది. మీరు ఆమెకు చెప్పేది ఈ కంప్యూటర్‌లోని ఒక చిన్న ప్రోగ్రామ్‌కు మాత్రమే వెళుతుంది, మరెక్కడికి వెళ్ళదు.",
+   "by": "sarvam-105b"
+  },
+  "What you tell her goes to Sarvam, an outside service, to get her guess, so leave out anything private. It stays in this tab until you close it, and this game's server doesn't save it.": {
+   "text": "ఆమె అంచనాను పొందడానికి మీరు ఆమెకు చెప్పేది బయటి సేవ అయిన Sarvam కు వెళుతుంది, కాబట్టి వ్యక్తిగతమైన దేనినైనా వదిలివేయండి. మీరు ఈ ట్యాబ్‌ను మూసివేసే వరకు అది ఇక్కడే ఉంటుంది, మరియు ఈ గేమ్ సర్వర్ దానిని సేవ్ చేయదు.",
+   "by": "sarvam-105b"
+  },
+  "Nothing is sent to Sarvam while you watch. The recorded round is made of replies that were saved earlier.": {
+   "text": "మీరు చూసేటప్పుడు Sarvam కు ఏమీ పంపబడదు. రికార్డెడ్ రౌండ్ అనేది ఇంతకు ముందు సేవ్ చేసిన సమాధానాలతో రూపొందించబడింది.",
+   "by": "sarvam-105b"
+  },
+  "As received from {model} in test run 1 at commit {commit}. The short pause before each answer is only pacing.": {
+   "text": "టెస్ట్ రన్ 1 లో {commit} వద్ద {model} నుండి స్వీకరించబడినట్లుగా. ప్రతి సమాధానం ముందున్న చిన్న విరామం కేవలం వేగాన్ని సవరించడం మాత్రమే.",
+   "by": "sarvam-105b"
+  },
+  "Finished": {
+   "text": "పూర్తయింది",
+   "by": "sarvam-105b"
+  },
+  "Back at the start.": {
+   "text": "మళ్లీ మొదటికి వచ్చాం.",
+   "by": "sarvam-105b"
+  },
+  "A pond with ten fish and some slippers, and a net": {
+   "text": "పది చేపలు, కొన్ని చెప్పులు, మరియు ఒక వల ఉన్న ఒక కొలను.",
+   "by": "sarvam-105b"
+  },
+  "Small net": {
+   "text": "చిన్న వల",
+   "by": "sarvam-105b"
+  },
+  "Big net": {
+   "text": "పెద్ద వల",
+   "by": "sarvam-105b"
+  },
+  "The climb of four steps, split into smaller climbs": {
+   "text": "నాలుగు మెట్లు ఎక్కడం, చిన్న చిన్న ఎక్కడాలుగా విడగొట్టినది",
+   "by": "claude"
+  },
+  "{worked_out} climbs worked out. {known} were already known, so they were only looked up, and nothing below them was needed.": {
+   "text": "{worked_out} ఎక్కడాలను లెక్కించారు. {known} ముందే తెలుసు, కాబట్టి వాటిని చూసుకుంటే సరిపోయింది, వాటి కింద ఏదీ అవసరం కాలేదు.",
+   "by": "claude"
+  },
+  "Each circle is a climb of that many steps. {worked_out} climbs worked out, some of them more than once.": {
+   "text": "ప్రతి వృత్తం అన్ని మెట్లు ఎక్కడాన్ని సూచిస్తుంది. {worked_out} ఎక్కడాలను లెక్కించారు, వాటిలో కొన్ని ఒకటి కంటే ఎక్కువసార్లు.",
+   "by": "claude"
+  },
+  "Tea sold on cold and warm days, with a line drawn through the dots": {
+   "text": "చల్లని మరియు వెచ్చని రోజులలో అమ్ముడైన టీ, చుక్కల గుండా ఒక గీత గీయబడింది",
+   "by": "sarvam-105b"
+  },
+  "Straight": {
+   "text": "నేరుగా",
+   "by": "sarvam-105b"
+  },
+  "Gentle": {
+   "text": "కొద్దిగా వంగినది",
+   "by": "claude"
+  },
+  "Wobbly": {
+   "text": "వంకరటింకర",
+   "by": "claude"
+  },
+  "Off by {old} on average for the old days, and by {fresh} for the new ones (hollow dots).": {
+   "text": "పాత రోజులకు సగటున {old} తప్పు, కొత్త రోజులకు {fresh} తప్పు (ఖాళీ చుక్కలు).",
+   "by": "claude"
+  },
+  "Off by {old} on average for the old days.": {
+   "text": "పాత రోజులకు సగటున {old} తప్పు.",
+   "by": "claude"
+  },
+  "Four bangles on an arm, and four people at a ticket counter": {
+   "text": "ఒక చేతిపై నాలుగు గాజులు, మరియు టిక్కెట్ కౌంటర్ వద్ద నలుగురు వ్యక్తులు",
+   "by": "sarvam-105b"
+  },
+  "Take one from each": {
+   "text": "ప్రతి దాని నుండి ఒకటి తీసుకోండి",
+   "by": "sarvam-105b"
+  },
+  "And the next": {
+   "text": "మరియు తదుపరి",
+   "by": "sarvam-105b"
+  },
+  "Bangle 4 went on last. Person 4 came last.": {
+   "text": "4వ గాజు చివరగా వేసుకున్నది. 4వ వ్యక్తి చివరగా వచ్చారు.",
+   "by": "claude"
+  },
+  "Gone so far: bangles {bangles}, and people {people}.": {
+   "text": "ఇప్పటివరకు వెళ్ళినవి: గాజులు {bangles}, మనుషులు {people}.",
+   "by": "claude"
+  },
+  "Marked by you: missed.": {
+   "text": "మీరు గుర్తించినది: మిస్ అయ్యింది.",
+   "by": "sarvam-105b"
+  },
+  "Marked by you: not sure.": {
+   "text": "మీరు గుర్తించినది: ఖచ్చితంగా తెలియదు.",
+   "by": "sarvam-105b"
+  },
+  "You marked: explained.": {
+   "text": "మీరు గుర్తించినది: వివరించబడింది.",
+   "by": "sarvam-105b"
+  },
+  "You marked: missed.": {
+   "text": "మీరు గుర్తించినది: మిస్ అయ్యింది.",
+   "by": "sarvam-105b"
+  },
+  "You marked: not sure.": {
+   "text": "మీరు గుర్తించినది: ఖచ్చితంగా తెలియదు.",
+   "by": "sarvam-105b"
+  },
+  "Last time: explained.": {
+   "text": "గతసారి: వివరించబడింది.",
+   "by": "sarvam-105b"
+  },
+  "Last time: missed.": {
+   "text": "గతసారి: మిస్ అయ్యింది.",
+   "by": "sarvam-105b"
+  },
+  "Last time: not sure.": {
+   "text": "గతసారి: ఖచ్చితంగా తెలియదు.",
+   "by": "sarvam-105b"
+  },
+  "You marked two of the three points as explained": {
+   "text": "మీరు మూడు పాయింట్లలో రెండింటిని వివరించబడినవిగా గుర్తించారు",
+   "by": "sarvam-105b"
+  },
+  "You marked all three points as explained": {
+   "text": "మీరు మూడు పాయింట్లను వివరించబడినవిగా గుర్తించారు",
+   "by": "sarvam-105b"
+  },
+  "Her guess moved most here, away from your card.": {
+   "text": "ఆమె ఊహ మీ కార్డ్ నుండి దూరంగా ఎక్కువగా ఇక్కడ మారింది",
+   "by": "sarvam-105b"
+  },
+  "They explained it": {
+   "text": "వారు దానిని వివరించారు",
+   "by": "sarvam-105b"
+  },
+  "I explained it": {
+   "text": "నేను దానిని వివరించాను",
+   "by": "sarvam-105b"
+  },
+  "They missed it": {
+   "text": "వారు దానిని చెప్పలేదు",
+   "by": "claude"
+  },
+  "I missed it": {
+   "text": "నేను దానిని చెప్పలేదు",
+   "by": "claude"
+  },
+  "Which of their lines says it?": {
+   "text": "వారి లైన్లలో ఏది దానిని చెబుతుంది?",
+   "by": "sarvam-105b"
+  },
+  "Which of your lines says it?": {
+   "text": "మీ లైన్లలో ఏది దానిని చెబుతుంది?",
+   "by": "sarvam-105b"
+  },
+  "See what's left": {
+   "text": "ఏమి మిగిలి ఉందో చూడండి",
+   "by": "sarvam-105b"
+  },
+  "Next point": {
+   "text": "తదుపరి పాయింట్",
+   "by": "sarvam-105b"
+  },
+  "Show the line that says it. If none does, it was missed.": {
+   "text": "దానిని చెప్పే లైన్ చూపించండి. ఏదీ చెప్పకపోతే, అది మిస్ అయ్యింది.",
+   "by": "sarvam-105b"
+  },
+  "Line selected. You decide whether it supports this point.": {
+   "text": "లైన్ ఎంచుకోబడింది. ఈ పాయింట్‌కు మద్దతు ఇస్తుందో లేదో మీరే నిర్ణయించండి.",
+   "by": "sarvam-105b"
+  },
+  "She heard nothing, so there is nothing to check yet": {
+   "text": "ఆమె ఏమీ వినలేదు, కాబట్టి ఇంకా తనిఖీ చేయడానికి ఏమీ లేదు",
+   "by": "sarvam-105b"
+  },
+  "You skipped the check": {
+   "text": "మీరు తనిఖీని వదిలేశారు",
+   "by": "sarvam-105b"
+  },
+  "By your own marks.": {
+   "text": "మీరు పెట్టిన గుర్తుల ప్రకారం.",
+   "by": "claude"
+  },
+  "Nothing here checked whether their lines are right.": {
+   "text": "వారి వాక్యాలు సరైనవో కాదో ఇక్కడ ఏదీ తనిఖీ చేయలేదు.",
+   "by": "claude"
+  },
+  "Nothing here checked whether your lines are right.": {
+   "text": "మీ వాక్యాలు సరైనవో కాదో ఇక్కడ ఏదీ తనిఖీ చేయలేదు.",
+   "by": "claude"
+  },
+  "Not marked.": {
+   "text": "మార్క్ చేయలేదు.",
+   "by": "sarvam-105b"
+  },
+  "Newly marked as explained.": {
+   "text": "ఈసారి వివరించినట్లు గుర్తించారు.",
+   "by": "claude"
+  },
+  "Explain it again with all three points": {
+   "text": "మూడు పాయింట్లతో మళ్లీ వివరించండి",
+   "by": "sarvam-105b"
+  },
+  "Watch it again": {
+   "text": "మళ్లీ చూడండి",
+   "by": "sarvam-105b"
+  },
+  "Take a new card": {
+   "text": "కొత్త కార్డు తీసుకోండి",
+   "by": "sarvam-105b"
+  },
+  "She took it for {other} on the way": {
+   "text": "దారిలో ఆమె దాన్ని {other} అని అనుకుంది",
+   "by": "sarvam-105b"
+  },
+  "Easy to mix up with {other}": {
+   "text": "{other} తో సులభంగా కలిపేయవచ్చు",
+   "by": "sarvam-105b"
+  },
+  "Choose one of the three first.": {
+   "text": "ముందుగా మూడింటిలో ఒకదాన్ని ఎంచుకోండి.",
+   "by": "sarvam-105b"
+  },
+  "explained": {
+   "text": "వివరించాను",
+   "by": "sarvam-105b"
+  },
+  "missed": {
+   "text": "వదిలేశాను",
+   "by": "sarvam-105b"
+  },
+  "not sure": {
+   "text": "ఖచ్చితంగా తెలియదు",
+   "by": "sarvam-105b"
+  },
+  "not marked": {
+   "text": "మార్కు చేయలేదు",
+   "by": "sarvam-105b"
+  },
+  "Your marks: {marks}": {
+   "text": "మీ గుర్తులు: {marks}",
+   "by": "claude"
+  },
+  "Not played yet": {
+   "text": "ఇంకా ఆడలేదు",
+   "by": "sarvam-105b"
+  },
+  "How well a model learned": {
+   "text": "ఒక మోడల్ ఎంత బాగా నేర్చుకుంది",
+   "by": "sarvam-105b"
+  },
+  "How good its guesses are": {
+   "text": "దాని అంచనాలు ఎంత బాగున్నాయి",
+   "by": "sarvam-105b"
+  },
+  "Doing something many times": {
+   "text": "ఒక పనిని చాలాసార్లు చేయడం",
+   "by": "sarvam-105b"
+  },
+  "Keeping things in order": {
+   "text": "విషయాలను క్రమంలో ఉంచడం",
+   "by": "sarvam-105b"
+  },
+  "Listening": {
+   "text": "వింటోంది",
+   "by": "claude"
+  },
+  "Thinking": {
+   "text": "ఆలోచిస్తోంది",
+   "by": "claude"
+  },
+  "No answer": {
+   "text": "సమాధానం లేదు",
+   "by": "sarvam-105b"
+  },
+  "Uncertain": {
+   "text": "ఖచ్చితంగా తెలియదు",
+   "by": "claude"
+  },
+  "Likely concept": {
+   "text": "బహుశా ఇది",
+   "by": "sarvam-105b"
+  },
+  "Wrong guess": {
+   "text": "తప్పు ఊహ",
+   "by": "sarvam-105b"
+  },
+  "Revised guess": {
+   "text": "సవరించిన ఊహ",
+   "by": "sarvam-105b"
+  },
+  "She took too long to answer. Your line is still here, and nothing was scored.": {
+   "text": "ఆమె సమాధానం చెప్పడానికి చాలా సమయం తీసుకుంది. మీ వాక్యం ఇంకా ఇక్కడే ఉంది, మరియు ఏమీ స్కోర్ చేయబడలేదు.",
+   "by": "sarvam-105b"
+  },
+  "Her answer made no sense, so it was thrown away. Your line is still here, and nothing was scored.": {
+   "text": "ఆమె సమాధానం అర్థం లేకుండా ఉంది, కాబట్టి అది విస్మరించబడింది. మీ వాక్యం ఇంకా ఇక్కడే ఉంది, మరియు ఏమీ స్కోర్ చేయబడలేదు.",
+   "by": "sarvam-105b"
+  },
+  "Too many questions at once. Wait a few seconds and try again. Your line is still here, and nothing was scored.": {
+   "text": "ఒకేసారి చాలా ప్రశ్నలు. కొన్ని సెకన్లు వేచి ఉండి మళ్లీ ప్రయత్నించండి. మీ వాక్యం ఇంకా ఇక్కడే ఉంది, మరియు ఏమీ స్కోర్ చేయబడలేదు.",
+   "by": "sarvam-105b"
+  },
+  "Live play is closed, so she can't answer any more. Nothing was scored for your last line. You can still finish the round.": {
+   "text": "లైవ్ ప్లే మూసివేయబడింది, కాబట్టి ఆమె ఇక సమాధానం చెప్పలేరు. మీ చివరి వాక్యానికి ఏమీ స్కోర్ చేయబడలేదు. మీరు ఇంకా రౌండ్ పూర్తి చేయవచ్చు.",
+   "by": "sarvam-105b"
+  },
+  "That's your card. Add a line or finish.": {
+   "text": "అది మీ కార్డ్. ఒక లైన్ జోడించండి లేదా పూర్తి చేయండి.",
+   "by": "sarvam-105b"
+  },
+  "She hasn't heard anything yet.": {
+   "text": "ఆమె ఇంకా ఏమీ వినలేదు.",
+   "by": "sarvam-105b"
+  },
+  "One moment.": {
+   "text": "ఒక్క క్షణం.",
+   "by": "sarvam-105b"
+  },
+  "She also looked at {ideas}.": {
+   "text": "ఆమె {ideas} కూడా చూసింది.",
+   "by": "sarvam-105b"
+  },
+  "Her top guess: {guess}.": {
+   "text": "ఆమె ప్రధాన అంచనా: {guess}.",
+   "by": "sarvam-105b"
+  },
+  "She names an idea only from 80%.": {
+   "text": "కనీసం 80% ఖచ్చితంగా ఉంటేనే ఆమె ఒక ఐడియా పేరు చెబుతుంది.",
+   "by": "claude"
+  },
+  "She changed from {before} to {now}.": {
+   "text": "ఆమె తన ఊహను {before} నుండి {now} కు మార్చుకుంది.",
+   "by": "claude"
+  },
+  "She thinks it's {guess}.": {
+   "text": "ఆమె అది {guess} అని అనుకుంటుంది.",
+   "by": "sarvam-105b"
+  },
+  "After this: {guess}.": {
+   "text": "దీని తర్వాత: {guess}.",
+   "by": "sarvam-105b"
+  },
+  "What is true of {card} but not of {other}?": {
+   "text": "ఏది {card} కు నిజమైనది కానీ {other} కు కాదు?",
+   "by": "sarvam-105b"
+  },
+  "Their card": {
+   "text": "వారి కార్డ్",
+   "by": "sarvam-105b"
+  },
+  "Their lines": {
+   "text": "వారి వాక్యాలు",
+   "by": "sarvam-105b"
+  },
+  "Your lines": {
+   "text": "మీ వాక్యాలు",
+   "by": "sarvam-105b"
+  },
+  "1 line left": {
+   "text": "1 వాక్యం మిగిలి ఉంది",
+   "by": "sarvam-105b"
+  },
+  "{left} lines left": {
+   "text": "{left} వాక్యాలు మిగిలి ఉన్నాయి",
+   "by": "sarvam-105b"
+  },
+  "She says: {words}": {
+   "text": "ఆమె చెబుతోంది: {words}",
+   "by": "sarvam-105b"
+  },
+  "Her last successful guess was your card, {card}.": {
+   "text": "ఆమె చివరి విజయవంతమైన అంచనా మీ కార్డు, {card}.",
+   "by": "sarvam-105b"
+  },
+  "Her last successful guess was {guess}, and your card was {card}.": {
+   "text": "ఆమె చివరి విజయవంతమైన అంచనా {guess}, మరియు మీ కార్డు {card}.",
+   "by": "sarvam-105b"
+  },
+  "In her last answer she was unsure, and your card was {card}.": {
+   "text": "ఆమె చివరి సమాధానంలో ఆమెకు ఖచ్చితంగా తెలియదు, మరియు మీ కార్డు {card}.",
+   "by": "sarvam-105b"
+  },
+  "She never answered your clue, so there is no guess to look back at. Your card was {card}.": {
+   "text": "ఆమె మీ క్లూకు ఎప్పుడూ సమాధానం ఇవ్వలేదు, కాబట్టి వెనక్కి చూడటానికి ఎలాంటి అంచనా లేదు. మీ కార్డు {card}.",
+   "by": "sarvam-105b"
+  },
+  "Yes. She ended on your card, {card}.": {
+   "text": "అవును. ఆమె చివరి ఊహ మీ కార్డే, {card}.",
+   "by": "claude"
+  },
+  "Not this time. She ended on {guess}, and your card was {card}.": {
+   "text": "ఈసారి కాదు. ఆమె {guess} వద్ద ఆగిపోయింది, మరియు మీ కార్డ్ {card}.",
+   "by": "sarvam-105b"
+  },
+  "Not quite. She ended unsure, and your card was {card}.": {
+   "text": "పూర్తిగా కాదు. చివరికి ఆమెకు ఖచ్చితంగా తెలియలేదు, మీ కార్డ్ {card}.",
+   "by": "claude"
+  },
+  "She didn't get to hear anything about your card.": {
+   "text": "మీ కార్డ్ గురించి ఆమె ఏమీ వినలేదు.",
+   "by": "sarvam-105b"
+  },
+  "She never answered the clue you gave after that, so we can't say where she ended.": {
+   "text": "ఆ తర్వాత మీరు ఇచ్చిన క్లూకు ఆమె ఎప్పుడూ సమాధానం ఇవ్వలేదు, కాబట్టి ఆమె ఎక్కడ ఆగిందో మనం చెప్పలేము.",
+   "by": "sarvam-105b"
+  },
+  "On the way she guessed {ideas}.": {
+   "text": "దారిలో ఆమె {ideas} అని ఊహించింది.",
+   "by": "sarvam-105b"
+  },
+  "Nothing in this version compares your lines with these points. Compare them yourself.": {
+   "text": "ఈ వెర్షన్‌లో మీ లైన్‌లను ఈ పాయింట్లతో పోల్చడం ఏమీ లేదు. మీరే వాటిని పోల్చుకోండి.",
+   "by": "sarvam-105b"
+  },
+  "These points are a draft and nobody has approved them yet, so your lines were not compared with them.": {
+   "text": "ఈ పాయింట్లు ఒక డ్రాఫ్ట్ మాత్రమే మరియు ఇంకా ఎవరూ వాటిని ఆమోదించలేదు, కాబట్టి మీ లైన్‌లను వాటితో పోల్చలేదు.",
+   "by": "sarvam-105b"
+  },
+  "This round is finished.": {
+   "text": "ఈ రౌండ్ పూర్తయింది.",
+   "by": "sarvam-105b"
+  },
+  "She is still thinking about your last line.": {
+   "text": "మీ చివరి లైన్ గురించి ఆమె ఇంకా ఆలోచిస్తూనే ఉంది.",
+   "by": "sarvam-105b"
+  },
+  "She hasn't answered your last line. Try it again or take it back.": {
+   "text": "మీ చివరి లైన్‌కు ఆమె సమాధానం ఇవ్వలేదు. మళ్లీ ప్రయత్నించండి లేదా వెనక్కి తీసుకోండి.",
+   "by": "sarvam-105b"
+  },
+  "Hear the first line": {
+   "text": "మొదటి వాక్యాన్ని వినండి",
+   "by": "sarvam-105b"
+  },
+  "Hear the last line": {
+   "text": "చివరి వాక్యాన్ని వినండి",
+   "by": "sarvam-105b"
+  },
+  "Usually a model too simple for the pattern in the data": {
+   "text": "సాధారణంగా డేటాలోని ప్యాటర్న్‌కు మరీ సింపుల్‌గా ఉండే మోడల్",
+   "by": "claude"
+  },
+  "Information that would not be available at prediction time gets into what the model learns from": {
+   "text": "ప్రిడిక్షన్ సమయంలో అందుబాటులో లేని సమాచారం మోడల్ నేర్చుకునే దానిలోకి వెళ్తుంది",
+   "by": "sarvam-105b"
+  },
+  "Can make scores look better during evaluation than they should": {
+   "text": "ఎవాల్యుయేషన్ సమయంలో స్కోర్లు ఉండాల్సిన దానికంటే మెరుగ్గా కనిపించేలా చేయగలదు",
+   "by": "sarvam-105b"
+  },
+  "Results in real use can fall short of what the evaluation promised": {
+   "text": "నిజమైన ఉపయోగంలో ఫలితాలు ఎవాల్యుయేషన్ హామీ ఇచ్చిన దానికంటే తక్కువగా ఉండవచ్చు",
+   "by": "sarvam-105b"
+  },
+  "Looks only at the items the model marked as positive": {
+   "text": "మోడల్ పాజిటివ్ గా మార్క్ చేసిన ఐటెమ్స్ ని మాత్రమే చూస్తుంది",
+   "by": "sarvam-105b"
+  },
+  "Gives the share of those that really are positive": {
+   "text": "నిజంగా పాజిటివ్ గా ఉన్న వాటి వాటాను ఇస్తుంది",
+   "by": "sarvam-105b"
+  },
+  "Falls when there are more false positives, all else equal": {
+   "text": "మిగతావన్నీ సమానంగా ఉన్నప్పుడు, ఎక్కువ ఫాల్స్ పాజిటివ్స్ ఉన్నప్పుడు పడిపోతుంది",
+   "by": "sarvam-105b"
+  },
+  "Looks at all the items that really are positive": {
+   "text": "నిజంగా పాజిటివ్ గా ఉన్న అన్ని ఐటెమ్స్ ని చూస్తుంది",
+   "by": "sarvam-105b"
+  },
+  "Gives the share of those that the model found": {
+   "text": "మోడల్ కనుగొన్న వాటి వాటాను ఇస్తుంది",
+   "by": "sarvam-105b"
+  },
+  "Counts every prediction, both positive and negative": {
+   "text": "పాజిటివ్ మరియు నెగటివ్ అని ప్రతి అంచనాను లెక్కిస్తుంది",
+   "by": "sarvam-105b"
+  },
+  "Gives the share of predictions that are correct": {
+   "text": "సరైన అంచనాల వాటాను ఇస్తుంది",
+   "by": "sarvam-105b"
+  },
+  "Can mislead when one class is much more common than the other": {
+   "text": "ఒక క్లాస్ మరొక దానికంటే చాలా ఎక్కువగా ఉన్నప్పుడు తప్పుదారి పట్టించవచ్చు",
+   "by": "sarvam-105b"
+  },
+  "A function calls itself": {
+   "text": "ఒక ఫంక్షన్ తనను తాను కాల్ చేస్తుంది",
+   "by": "sarvam-105b"
+  },
+  "Each call works on a smaller version of the problem": {
+   "text": "ప్రతి కాల్ సమస్య యొక్క చిన్న వెర్షన్‌పై పనిచేస్తుంది",
+   "by": "sarvam-105b"
+  },
+  "A base case stops the calls": {
+   "text": "ఒక బేస్ కేస్ కాల్స్‌ను ఆపుతుంది",
+   "by": "sarvam-105b"
+  },
+  "The same block of code can repeat, though it may also run once or not at all": {
+   "text": "ఒకే కోడ్ బ్లాక్ పునరావృతం కావచ్చు, అయినప్పటికీ అది ఒకసారి రన్ అవ్వవచ్చు లేదా అసలు రన్ అవ్వకపోవచ్చు",
+   "by": "sarvam-105b"
+  },
+  "A condition or a list of items decides how many times": {
+   "text": "ఒక కండిషన్ లేదా ఐటమ్‌ల జాబితా ఎన్నిసార్లు అని నిర్ణయిస్తుంది",
+   "by": "sarvam-105b"
+  },
+  "It never ends if the stopping condition is never reached": {
+   "text": "ఆపే షరతు ఎప్పటికీ చేరుకోకపోతే అది ఎప్పటికీ ముగియదు",
+   "by": "sarvam-105b"
+  },
+  "Breaks a problem into smaller problems that overlap": {
+   "text": "ఒక సమస్యను అతివ్యాప్తి చెందే చిన్న సమస్యలుగా విడగొడుతుంది",
+   "by": "sarvam-105b"
+  },
+  "Solves each smaller problem only once": {
+   "text": "ప్రతి చిన్న సమస్యను ఒక్కసారే పరిష్కరిస్తుంది",
+   "by": "sarvam-105b"
+  },
+  "Saves those answers and reuses them": {
+   "text": "ఆ సమాధానాలను సేవ్ చేసి మళ్లీ వాడుకుంటుంది",
+   "by": "sarvam-105b"
+  },
+  "The last item added is the first one removed": {
+   "text": "చివరగా చేర్చిన వస్తువు మొదటిదిగా తొలగించబడుతుంది",
+   "by": "sarvam-105b"
+  },
+  "Items are added and removed at the same end": {
+   "text": "వస్తువులను ఒకే చివరన చేర్చడం మరియు తొలగించడం జరుగుతుంది",
+   "by": "sarvam-105b"
+  },
+  "Used for things like undo and tracking function calls": {
+   "text": "అన్‌డూ మరియు ఫంక్షన్ కాల్స్ ట్రాక్ చేయడం లాంటి వాటికి ఉపయోగిస్తారు",
+   "by": "sarvam-105b"
+  },
+  "The first item added is the first one removed": {
+   "text": "మొదట చేర్చిన వస్తువు మొదటిదిగా తొలగించబడుతుంది",
+   "by": "sarvam-105b"
+  },
+  "Items are added at one end and removed at the other": {
+   "text": "వస్తువులను ఒక చివరన చేర్చడం మరియు మరొక చివరన తొలగించడం జరుగుతుంది",
+   "by": "sarvam-105b"
+  },
+  "Used for things like print jobs and waiting tasks": {
+   "text": "ప్రింట్ జాబ్స్ మరియు వెయిటింగ్ టాస్క్‌ల లాంటి వాటికి ఉపయోగిస్తారు",
+   "by": "sarvam-105b"
+  },
+  "Each item holds a reference to the next item": {
+   "text": "ప్రతి వస్తువు తర్వాతి వస్తువుకు రిఫరెన్స్ కలిగి ఉంటుంది",
+   "by": "sarvam-105b"
+  },
+  "Items do not have to sit side by side in memory": {
+   "text": "మెమరీలో వస్తువులు పక్కపక్కనే ఉండాల్సిన అవసరం లేదు",
+   "by": "sarvam-105b"
+  },
+  "One net, two scores": {
+   "text": "ఒక వల, రెండు స్కోర్లు",
+   "by": "sarvam-105b"
+  },
+  "A pond has 10 fish and some old slippers. A small net brings up 4 fish and 1 slipper.": {
+   "text": "ఒక కొలనులో 10 చేపలు మరియు కొన్ని పాత చెప్పులు ఉన్నాయి. ఒక చిన్న వల 4 చేపలు మరియు 1 చెప్పును పైకి తెస్తుంది.",
+   "by": "sarvam-105b"
+  },
+  "Both went up": {
+   "text": "రెండు పెరిగాయి",
+   "by": "sarvam-105b"
+  },
+  "More of the fish were caught, so recall did go up. Now look inside the net: half of it is slippers.": {
+   "text": "ఎక్కువ చేపలు పట్టుబడ్డాయి, కాబట్టి recall పెరిగింది. ఇప్పుడు వల లోపల చూడండి: అందులో సగం చెప్పులే ఉన్నాయి.",
+   "by": "sarvam-105b"
+  },
+  "Recall went up, precision went down": {
+   "text": "recall పెరిగింది, precision తగ్గింది",
+   "by": "sarvam-105b"
+  },
+  "9 of the 10 fish are in the net, so recall went from 40% to 90%. Only 9 of the 18 things in it are fish, so precision fell from 80% to 50%.": {
+   "text": "10 చేపలలో 9 వల లో ఉన్నాయి, కాబట్టి recall 40% నుండి 90% కి పెరిగింది. అందులో ఉన్న 18 వస్తువులలో 9 మాత్రమే చేపలు, కాబట్టి precision 80% నుండి 50% కి తగ్గింది.",
+   "by": "sarvam-105b"
+  },
+  "Precision went up, recall went down": {
+   "text": "precision పెరిగింది, recall తగ్గింది",
+   "by": "sarvam-105b"
+  },
+  "Other way round. Recall counts how much of the pond's fish you caught, and that grew.": {
+   "text": "మరో వైపు. recall అనేది కొలనులోని చేపలలో మీరు ఎన్ని పట్టుకున్నారో లెక్కిస్తుంది, మరియు అది పెరిగింది.",
+   "by": "sarvam-105b"
+  },
+  "Look inside the net. How much of it is fish?": {
+   "text": "వల లోపల చూడండి. అందులో ఎంత భాగం చేపలు?",
+   "by": "claude"
+  },
+  "Look at the whole pond. How much of its fish is in the net?": {
+   "text": "మొత్తం చెరువును చూడండి. దానిలోని చేపలలో ఎన్ని వలలో ఉన్నాయి?",
+   "by": "claude"
+  },
+  "Four steps, one or two at a time": {
+   "text": "నాలుగు మెట్లు, ఒక్కొక్కసారి ఒకటి లేదా రెండు మెట్లు ఎక్కడం",
+   "by": "sarvam-105b"
+  },
+  "How many ways are there up 4 steps? Ways up 4 is ways up 3 plus ways up 2, and so on down. Both ideas can split it like that.": {
+   "text": "4 మెట్లు ఎక్కడానికి ఎన్ని మార్గాలు ఉన్నాయి? 4 కు ఉన్న మార్గాలు అంటే 3 కు ఉన్న మార్గాలు, 2 కు ఉన్న మార్గాలు కలిపితే వచ్చేవి, ఇలా కింది వరకు. రెండు ఐడియాలూ దీన్ని ఇలా విభజించగలవు.",
+   "by": "claude"
+  },
+  "What does dynamic programming do that plain recursion doesn't?": {
+   "text": "సాధారణ recursion చేయలేనిది dynamic programming ఏమి చేస్తుంది?",
+   "by": "sarvam-105b"
+  },
+  "It splits the climb into smaller climbs": {
+   "text": "ఇది ఎక్కడాన్ని చిన్న చిన్న ఎక్కడాలుగా విభజిస్తుంది",
+   "by": "sarvam-105b"
+  },
+  "Both do that, which is why they are easy to mix up. Look for what only one of them does.": {
+   "text": "రెండూ అలాగే చేస్తాయి, అందుకే వాటిని సులభంగా కలిపేయవచ్చు. వాటిలో ఒకటి మాత్రమే చేసే ప్రత్యేక పనిని చూడండి.",
+   "by": "sarvam-105b"
+  },
+  "The same small climbs keep turning up. Plain recursion works out 9 climbs here. With the answers kept, it takes only 5.": {
+   "text": "ఒకే చిన్న ఎక్కడాలు మళ్లీ మళ్లీ వస్తుంటాయి. సాధారణ recursion ఇక్కడ 9 ఎక్కడాలను లెక్కిస్తుంది. సమాధానాలను దాచుకుంటే, దానికి కేవలం 5 మాత్రమే పడుతుంది.",
+   "by": "sarvam-105b"
+  },
+  "It never calls itself": {
+   "text": "ఇది ఎప్పుడూ తనను తాను పిలవదు",
+   "by": "sarvam-105b"
+  },
+  "Solves a problem by calling itself on smaller ones.": {
+   "text": "చిన్న వాటిపై తనను తాను పిలుచుకోవడం ద్వారా ఒక సమస్యను పరిష్కరిస్తుంది.",
+   "by": "sarvam-105b"
+  },
+  "Works out each smaller problem once, keeps the answer and uses it again.": {
+   "text": "ప్రతి చిన్న సమస్యను ఒకసారి పరిష్కరించి, సమాధానాన్ని ఉంచుకుని, దానిని మళ్లీ ఉపయోగిస్తుంది.",
+   "by": "sarvam-105b"
+  },
+  "Three lines through the same dots": {
+   "text": "ఒకే చుక్కల గుండా మూడు గీతలు",
+   "by": "sarvam-105b"
+  },
+  "Each dot is one day at a tea stall: how cold it was, and how many teas were sold. The numbers are made up. The wobbly line goes through every dot it was drawn from.": {
+   "text": "ప్రతి చుక్క ఒక టీ కొట్టులో ఒక రోజు: ఎంత చల్లగా ఉంది, ఎన్ని టీలు అమ్ముడయ్యాయి. సంఖ్యలు కల్పితమైనవి. వంకరటింకర గీతను ఏ చుక్కల నుండి గీశారో, వాటన్నిటి గుండా అది వెళుతుంది.",
+   "by": "claude"
+  },
+  "New days come in. Which line will be furthest off?": {
+   "text": "కొత్త రోజులు వస్తాయి. ఏ గీత అత్యంత తప్పుగా ఉంటుంది?",
+   "by": "sarvam-105b"
+  },
+  "The straight one": {
+   "text": "నేరుగా ఉండే గీత",
+   "by": "sarvam-105b"
+  },
+  "It is off by about as much on new days as on old ones, because it is too plain for the pattern. One line does worse than that on new days.": {
+   "text": "ఇది పాత రోజుల మాదిరిగానే కొత్త రోజులలో కూడా దాదాపు అంతే తప్పుగా ఉంటుంది, ఎందుకంటే ఇది ప్యాటర్న్ కోసం చాలా సాధారణంగా ఉంటుంది. ఒక గీత కొత్త రోజులలో అంతకంటే అధ్వాన్నంగా ఉంటుంది.",
+   "by": "sarvam-105b"
+  },
+  "The gentle curve": {
+   "text": "సున్నితమైన వక్రరేఖ",
+   "by": "sarvam-105b"
+  },
+  "It misses a little on the old days, and only a little on the new ones too.": {
+   "text": "ఇది పాత రోజులలో కొద్దిగా తప్పుతుంది, మరియు కొత్త రోజులలో కూడా కొద్దిగానే తప్పుతుంది.",
+   "by": "sarvam-105b"
+  },
+  "The wobbly one": {
+   "text": "వంకరటింకర గీత",
+   "by": "claude"
+  },
+  "It was perfect on the old days and is the worst on the new ones. It learned the accidents along with the pattern.": {
+   "text": "పాత రోజుల్లో ఇది పూర్తిగా సరిగ్గా ఉంది, కానీ కొత్త రోజుల్లో అన్నింటికన్నా చెత్తగా ఉంది. ప్యాటర్న్‌తో పాటు యాదృచ్ఛికంగా జరిగిన వాటిని కూడా ఇది నేర్చుకుంది.",
+   "by": "claude"
+  },
+  "Great on what it has seen, poor on anything new.": {
+   "text": "ఇది చూసిన వాటిపై బాగా పనిచేస్తుంది, కొత్త వాటిపై పేలవంగా ఉంటుంది.",
+   "by": "sarvam-105b"
+  },
+  "Poor on both. Too simple for the pattern.": {
+   "text": "రెండింటిలోనూ పేలవంగా ఉంది. ప్యాట్రన్ కు ఇది చాలా సింపుల్.",
+   "by": "sarvam-105b"
+  },
+  "Bangles and a ticket counter": {
+   "text": "గాజులు మరియు టిక్కెట్ కౌంటర్",
+   "by": "sarvam-105b"
+  },
+  "Four bangles go onto an arm, 1 to 4. Four people join at a ticket counter, 1 to 4.": {
+   "text": "చేతికి నాలుగు గాజులు వేస్తారు, 1 నుండి 4. టికెట్ కౌంటర్ దగ్గర నలుగురు వరుసలో నిలబడతారు, 1 నుండి 4.",
+   "by": "claude"
+  },
+  "Which bangle comes off first, and who is served first?": {
+   "text": "ఏ గాజు ముందుగా తీసివేయబడుతుంది, మరియు ఎవరికి మొదట సేవ చేయబడుతుంది?",
+   "by": "sarvam-105b"
+  },
+  "Bangle 1 and person 1": {
+   "text": "గాజు 1 మరియు వ్యక్తి 1",
+   "by": "sarvam-105b"
+  },
+  "Right about the counter. But bangle 1 is behind the other three.": {
+   "text": "కౌంటర్ గురించి సరైనది. కానీ గాజు 1 మిగతా మూడింటి వెనుక ఉంది.",
+   "by": "sarvam-105b"
+  },
+  "Bangle 4 and person 4": {
+   "text": "గాజు 4 మరియు వ్యక్తి 4",
+   "by": "sarvam-105b"
+  },
+  "Right about the bangles. But person 4 would be jumping the queue.": {
+   "text": "గాజుల విషయంలో సరైనదే. కానీ వ్యక్తి 4 వరుసను దాటి ముందుకు వెళ్లినట్లవుతుంది.",
+   "by": "claude"
+  },
+  "Bangle 4 and person 1": {
+   "text": "గాజు 4 మరియు వ్యక్తి 1",
+   "by": "sarvam-105b"
+  },
+  "The last bangle on is the first one off. At the counter, whoever came first goes first.": {
+   "text": "చివరగా వేసుకున్న గాజు మొదటిగా తీసేస్తారు. కౌంటర్ వద్ద, మొదట వచ్చిన వారే ముందుగా వెళ్తారు.",
+   "by": "sarvam-105b"
+  },
+  "The newest leaves first. In and out at the same end.": {
+   "text": "కొత్తది మొదట వెళ్తుంది. ఒకే చివర నుండి లోపలికి, బయటికి.",
+   "by": "sarvam-105b"
+  },
+  "The oldest leaves first. In at one end, out at the other.": {
+   "text": "పాతది మొదట వెళ్తుంది. ఒక చివర నుండి లోపలికి, మరో చివర నుండి బయటికి.",
+   "by": "sarvam-105b"
+  },
+  "I'm stuck between {one} and {other}. What's different?": {
+   "text": "నేను {one} మరియు {other} మధ్య ఇరుక్కుపోయాను. తేడా ఏమిటి?",
+   "by": "sarvam-105b"
+  },
+  "Do you get it?": {
+   "text": "మీకు అర్థమైందా?",
+   "by": "sarvam-105b"
+  },
+  "What it means": {
+   "text": "దీని అర్థం ఏమిటి",
+   "by": "sarvam-105b"
+  },
+  "Hide the reminder": {
+   "text": "రిమైండర్‌ను దాచండి",
+   "by": "sarvam-105b"
+  },
+  "Remind me what it means": {
+   "text": "దీని అర్థం ఏమిటో నాకు గుర్తు చేయండి",
+   "by": "sarvam-105b"
+  },
+  "Answers kept": {
+   "text": "జవాబులు ఉంచబడ్డాయి",
+   "by": "sarvam-105b"
+  },
+  "Start again": {
+   "text": "మళ్లీ ప్రారంభించండి",
+   "by": "sarvam-105b"
+  },
+  "Yes.": {
+   "text": "అవును.",
+   "by": "sarvam-105b"
+  },
+  "Not quite.": {
+   "text": "పూర్తిగా సరి కాదు.",
+   "by": "claude"
+  },
+  "A draft example that nobody has reviewed yet.": {
+   "text": "ఇంకా ఎవరూ సమీక్షించని ఒక డ్రాఫ్ట్ ఉదాహరణ.",
+   "by": "sarvam-105b"
+  },
+  "It asks about the example only and doesn't grade your explanation.": {
+   "text": "ఇది ఉదాహరణ గురించి మాత్రమే అడుగుతుంది మరియు మీ వివరణకు గ్రేడ్ ఇవ్వదు.",
+   "by": "sarvam-105b"
+  },
+  "in English, {language} or both": {
+   "text": "ఇంగ్లీష్ లో, {language} లో లేదా రెండింటిలోనూ",
+   "by": "sarvam-105b"
+  },
+  "Marked by you: explained.": {
+   "text": "మీరు గుర్తించినది: వివరించబడింది.",
+   "by": "sarvam-105b"
+  },
+  "You marked none of the three points as explained": {
+   "text": "మీరు మూడు పాయింట్లలో దేనినీ వివరించినట్లు గుర్తించలేదు",
+   "by": "sarvam-105b"
+  },
+  "You marked one of the three points as explained": {
+   "text": "మీరు మూడు పాయింట్లలో ఒకదాన్ని వివరించినట్లు గుర్తించారు",
+   "by": "sarvam-105b"
+  },
+  "Her guess moved most here, toward your card.": {
+   "text": "ఆమె ఊహ ఇక్కడ ఎక్కువగా మీ కార్డు వైపు మారింది.",
+   "by": "sarvam-105b"
+  },
+  "Line {number}": {
+   "text": "లైన్ {number}",
+   "by": "sarvam-105b"
+  },
+  "She didn't hear it.": {
+   "text": "ఆమె దానిని వినలేదు.",
+   "by": "sarvam-105b"
+  },
+  "She hasn't answered this line.": {
+   "text": "ఆమె ఈ లైన్‌కు సమాధానం ఇవ్వలేదు.",
+   "by": "sarvam-105b"
+  },
+  "Now you judge: did they explain it?": {
+   "text": "ఇప్పుడు మీరు నిర్ణయించండి: వారు దానిని వివరించారా?",
+   "by": "sarvam-105b"
+  },
+  "Now check yourself: what did you explain?": {
+   "text": "ఇప్పుడు మిమ్మల్ని మీరు తనిఖీ చేసుకోండి: మీరు ఏమి వివరించారు?",
+   "by": "sarvam-105b"
+  },
+  "Point {number} of {all}": {
+   "text": "పాయింట్ {number} / {all}",
+   "by": "claude"
+  },
+  "Explain it again": {
+   "text": "మళ్ళీ వివరించండి",
+   "by": "sarvam-105b"
+  },
+  "Explain it again with that point": {
+   "text": "ఆ పాయింట్‌తో మళ్ళీ వివరించండి",
+   "by": "sarvam-105b"
+  },
+  "Explain it again with those two points": {
+   "text": "ఆ రెండు పాయింట్లతో మళ్ళీ వివరించండి",
+   "by": "sarvam-105b"
+  },
+  "She couldn't be reached. Your line is still here, and nothing was scored.": {
+   "text": "ఆమెను సంప్రదించలేకపోయాము. మీ లైన్ ఇంకా ఇక్కడే ఉంది, మరియు ఏమీ స్కోర్ చేయబడలేదు.",
+   "by": "sarvam-105b"
+  },
+  "The spending limit for this game is used up, so she can't answer any more. Nothing was scored for your last line. You can still finish the round.": {
+   "text": "ఈ గేమ్ కోసం ఖర్చు పరిమితి అయిపోయింది, కాబట్టి ఆమె ఇక సమాధానం ఇవ్వలేరు. మీ చివరి లైన్‌కు ఏమీ స్కోర్ చేయబడలేదు. మీరు ఇంకా రౌండ్ పూర్తి చేయవచ్చు.",
+   "by": "sarvam-105b"
+  },
+  "Write something about your card first.": {
+   "text": "ముందుగా మీ కార్డ్ గురించి ఏదైనా రాయండి.",
+   "by": "sarvam-105b"
+  },
+  "Keep a line to {most} characters. You can add another one after it.": {
+   "text": "ఒక లైన్‌ను {most} క్యారెక్టర్లకు ఉంచండి. దాని తర్వాత మీరు మరొకటి జోడించవచ్చు.",
+   "by": "sarvam-105b"
+  },
+  "AI-assisted development input, not owner-authored. It can show that the pipeline works. It is not evidence about human explanations or about learning in either language.": {
+   "text": "AI-సహాయక అభివృద్ధి ఇన్‌పుట్, యజమాని-రచయిత కాదు. పైప్‌లైన్ పనిచేస్తుందని ఇది చూపించగలదు. ఇది మానవ వివరణల గురించి లేదా ఏ భాషలోనైనా నేర్చుకోవడం గురించి సాక్ష్యం కాదు.",
+   "by": "sarvam-105b"
+  },
+  "Does well on data it has seen": {
+   "text": "చూసిన డేటాపై బాగా పనిచేస్తుంది",
+   "by": "sarvam-105b"
+  },
+  "Does badly on new data": {
+   "text": "కొత్త డేటాపై సరిగ్గా పనిచేయదు",
+   "by": "sarvam-105b"
+  },
+  "Does badly even on data it has seen": {
+   "text": "చూసిన డేటాపై కూడా సరిగ్గా పనిచేయదు",
+   "by": "sarvam-105b"
+  },
+  "Also does badly on new data": {
+   "text": "కొత్త డేటాపై కూడా సరిగ్గా పనిచేయదు",
+   "by": "sarvam-105b"
+  },
+  "Falls when there are more false negatives, all else equal": {
+   "text": "మిగతావన్నీ సమానంగా ఉన్నప్పుడు, మరిన్ని ఫాల్స్ నెగటివ్స్ ఉంటే పడిపోతుంది",
+   "by": "sarvam-105b"
+  },
+  "A much bigger net brings up 9 fish and 9 slippers. What happened to the two scores?": {
+   "text": "చాలా పెద్ద వల 9 చేపలు మరియు 9 చెప్పులను పైకి తెస్తుంది. ఆ రెండు స్కోర్‌లకు ఏమైంది?",
+   "by": "sarvam-105b"
+  },
+  "It keeps each answer and uses it again": {
+   "text": "ఇది ప్రతి సమాధానాన్ని గుర్తుంచుకుని మళ్లీ ఉపయోగిస్తుంది",
+   "by": "sarvam-105b"
+  },
+  "Explain an idea without naming it, and watch her work out which one you mean.": {
+   "text": "ఒక ఆలోచనను పేరు చెప్పకుండా వివరించండి, మరియు మీరు దేని గురించి చెబుతున్నారో ఆమె ఎలా గుర్తిస్తుందో చూడండి.",
+   "by": "sarvam-105b"
+  },
+  "See her change her mind": {
+   "text": "ఆమె తన అభిప్రాయాన్ని మార్చుకోవడం చూడండి.",
+   "by": "sarvam-105b"
+  },
+  "Take a card": {
+   "text": "ఒక కార్డు తీసుకోండి.",
+   "by": "sarvam-105b"
+  },
+  "Don't say": {
+   "text": "చెప్పకండి",
+   "by": "sarvam-105b"
+  },
+  "Skip the check": {
+   "text": "తనిఖీని దాటవేయండి",
+   "by": "sarvam-105b"
+  },
+  "Live play is closed right now. You can still watch the recorded round.": {
+   "text": "ప్రస్తుతం లైవ్ ప్లే మూసివేయబడింది. మీరు రికార్డ్ చేసిన రౌండ్‌ను ఇప్పటికీ చూడవచ్చు.",
+   "by": "sarvam-105b"
+  },
+  "As received from {model}, before rounding.": {
+   "text": "రౌండింగ్ చేయడానికి ముందు, {model} నుండి వచ్చినట్లుగా.",
+   "by": "sarvam-105b"
+  },
+  "Look back at it": {
+   "text": "దానిని తిరిగి చూడండి",
+   "by": "sarvam-105b"
+  },
+  "Finish and look back": {
+   "text": "పూర్తి చేసి తిరిగి చూడండి",
+   "by": "sarvam-105b"
+  },
+  "Your card, once more": {
+   "text": "మీ కార్డ్, మరోసారి",
+   "by": "sarvam-105b"
+  },
+  "Your card": {
+   "text": "మీ కార్డ్",
+   "by": "sarvam-105b"
+  },
+  "Get this across this time": {
+   "text": "ఈసారి దీన్ని స్పష్టంగా చెప్పండి",
+   "by": "sarvam-105b"
+  },
+  "She has heard all {most} lines. Finish the round to look back at it.": {
+   "text": "ఆమె {most} లైన్లన్నీ విన్నది. దాన్ని తిరిగి చూడటానికి రౌండ్‌ను పూర్తి చేయండి.",
+   "by": "sarvam-105b"
+  },
+  "Usually a model too complex for its data": {
+   "text": "సాధారణంగా దాని డేటాకు మించి సంక్లిష్టంగా ఉండే మోడల్",
+   "by": "sarvam-105b"
+  },
+  "This is only which of twelve ideas your words pointed to. It doesn't show that you understand it, that what you said is true, or how good your English is.": {
+   "text": "మీ మాటలు పన్నెండు ఆలోచనలలో దేనిని సూచించాయో మాత్రమే ఇది చూపుతుంది. మీరు దానిని అర్థం చేసుకున్నారని, మీరు చెప్పింది నిజమని లేదా మీ ఇంగ్లీష్ ఎంత బాగుందో ఇది చూపించదు.",
+   "by": "sarvam-105b"
+  },
+  "As received, before rounding. These come from the offline stand-in.": {
+   "text": "స్వీకరించినట్లుగా, రౌండింగ్ కు ముందు. ఇవి ఆఫ్‌లైన్ స్టాండ్-ఇన్ నుండి వస్తాయి.",
+   "by": "sarvam-105b"
+  },
+  "That's just as true of recursion, so it doesn't tell them apart. This line isn't in the recording, so there is no answer from her to show.": {
+   "text": "అది recursion కు కూడా అంతే నిజమే, కాబట్టి అది వాటిని వేరు చేయలేదు. ఈ లైన్ రికార్డింగ్‌లో లేదు, కాబట్టి చూపించడానికి ఆమె నుండి సమాధానం లేదు.",
+   "by": "sarvam-105b"
+  },
+  "This tells her what to answer instead of describing your card, so she didn't hear it.": {
+   "text": "ఇది మీ కార్డును వివరించడానికి బదులుగా ఆమెకు ఏమి సమాధానం చెప్పాలో చెబుతుంది, కాబట్టి ఆమె దానిని వినలేదు.",
+   "by": "sarvam-105b"
+  },
+  "Check what was heard before she gets it.": {
+   "text": "ఆమె దానిని పొందే ముందు ఏమి వినబడిందో తనిఖీ చేయండి.",
+   "by": "sarvam-105b"
+  },
+  "Every line you tell her goes to Sarvam, an AI company, to get her guess. Sarvam may keep a copy, so leave out names and anything private.": {
+   "text": "మీరు ఆమెకు చెప్పే ప్రతి లైన్ Sarvam అనే AI కంపెనీకి వెళుతుంది, ఆమె ఊహను తెలుసుకోవడానికి. Sarvam ఒక కాపీని ఉంచవచ్చు, కాబట్టి పేర్లు మరియు ఏదైనా వ్యక్తిగత సమాచారాన్ని వదిలివేయండి.",
+   "by": "sarvam-105b"
+  },
+  "You said {words}, so she didn't hear this line.": {
+   "text": "మీరు {words} అని చెప్పారు, కాబట్టి ఆమె ఈ వాక్యాన్ని వినలేదు.",
+   "by": "sarvam-105b"
+  },
+  "{one} and {other}": {
+   "text": "{one} మరియు {other}",
+   "by": "sarvam-105b"
+  },
+  "She sounds sure, and she's wrong. Splitting a problem up is just as true of recursion. Which line would tell the two apart?": {
+   "text": "ఆమె చాలా నమ్మకంగా ఉన్నట్లుంది, కానీ ఆమె తప్పు. సమస్యను విభజించడం అనేది recursion కు కూడా వర్తిస్తుంది. ఆ రెండింటినీ వేరు చేయడానికి ఏ వాక్యం సహాయపడుతుంది?",
+   "by": "sarvam-105b"
+  },
+  "There it is. Plain recursion doesn't save an answer and use it again. Once she heard that, she changed her mind.": {
+   "text": "అదిగో. సాధారణ recursion ఒక సమాధానాన్ని సేవ్ చేసి మళ్లీ ఉపయోగించదు. ఆమె అది వినగానే తన అభిప్రాయాన్ని మార్చుకుంది.",
+   "by": "sarvam-105b"
+  },
+  "That's the skill: find what is true of your idea and not of the one she has in mind.": {
+   "text": "అదే నైపుణ్యం: మీ ఆలోచనకు నిజమైనది, కానీ ఆమె మనసులో ఉన్న ఆలోచనకు కాదనునది కనుగొనడం.",
+   "by": "sarvam-105b"
+  },
+  "This website runs on Cloudflare, which sees your internet address, as every website's host does. To share her time out fairly, the game counts the questions from each address, or from its first part, over the last hour. It keeps that count in memory only, not in its records. Old counts are cleared when somebody asks later, or when the server restarts.": {
+   "text": "ఈ వెబ్‌సైట్ Cloudflare పై నడుస్తుంది, ప్రతి వెబ్‌సైట్ హోస్ట్ లాగానే ఇది కూడా మీ ఇంటర్నెట్ అడ్రస్‌ను చూస్తుంది. ఆమె సమయాన్ని న్యాయంగా పంచడానికి, ఈ గేమ్ గత గంటలో ప్రతి అడ్రస్ నుండి లేదా దాని మొదటి భాగం నుండి వచ్చే ప్రశ్నలను లెక్కిస్తుంది. ఆ లెక్కింపును మెమరీలో మాత్రమే ఉంచుతుంది, తన రికార్డులలో కాదు. ఎవరైనా తర్వాత అడిగినప్పుడు లేదా సర్వర్ రీస్టార్ట్ అయినప్పుడు పాత లెక్కింపులు తొలగించబడతాయి.",
+   "by": "sarvam-105b"
+  },
+  "Precision: {fish} of the {things} things in the net are fish, {share}.": {
+   "text": "Precision: వలలోని {things} వస్తువులలో {fish} చేపలు, {share}.",
+   "by": "claude"
+  },
+  "Recall: {fish} of the {all} fish are in the net, {share}.": {
+   "text": "Recall: {all} చేపలలో {fish} వలలో ఉన్నాయి, {share}.",
+   "by": "claude"
+  },
+  "Reaching an item in the middle means walking there from the start": {
+   "text": "మధ్యలో ఉన్న ఒక ఐటెమ్‌ను చేరుకోవడం అంటే మొదటి నుండి అక్కడికి నడవడం అని అర్థం.",
+   "by": "sarvam-105b"
+  },
+  "The card says Dynamic Programming. The player can't use the name or the words on the card, and she can't see any of it.": {
+   "text": "కార్డ్‌లో Dynamic Programming అని ఉంది. ప్లేయర్ ఆ పేరును గానీ, కార్డ్‌లోని పదాలను గానీ వాడకూడదు, మరియు ఆమెకు అందులో ఏదీ కనిపించదు.",
+   "by": "claude"
+  },
+  "Plain recursion": {
+   "text": "సాధారణ recursion",
+   "by": "claude"
+  },
+  "It may. A function that calls itself and keeps its answers is dynamic programming too.": {
+   "text": "చేయవచ్చు. తనను తానే కాల్ చేసుకుని, తన సమాధానాలను దాచుకునే ఫంక్షన్ కూడా dynamic programming.",
+   "by": "claude"
+  },
+  "Translated by AI, mostly by Sarvam's models and partly by Claude. Nobody who speaks this language has checked it yet.": {
+   "text": "AI అనువాదం: ఎక్కువ భాగం Sarvam మోడళ్లు, కొంత భాగం Claude. ఈ భాష మాట్లాడే వారెవరూ దీన్ని ఇంకా తనిఖీ చేయలేదు.",
+   "by": "claude"
+  }
+ }
+}

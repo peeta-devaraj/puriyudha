@@ -18,7 +18,7 @@ You explain a concept without naming it. A listener holds a probability for ever
 | Typed round in the browser, English, Tamil or both | A complete round works offline, with a stand-in under a TEST DATA banner. **Two short rounds also ran live with Sarvam Prism on 25 December 2026,** one in English and one in Tamil-English, with lines written by Claude: `evidence/live-trial-1/REPORT.md` |
 | Speaking a line, English only | Optional and experimental. You check the words before she gets them. No person's voice has been tested with it |
 | Her voice | She says her lines aloud, in an AI voice made with Sarvam Bulbul. All 52 lines were recorded once, so playing costs nothing and sends nothing. See `docs/HER_VOICE.md` |
-| Ten Indian languages | Built and tested with made-up translations. The real ones aren't made yet, so the page has no language menu. See `docs/LANGUAGES.md` |
+| Ten Indian languages | Every text of the game, translated with Sarvam Translate and Sarvam 105B, and partly corrected by Claude. Nobody who speaks the languages has checked them yet. See `docs/LANGUAGES.md` |
 | On the internet | **Online since 26 December 2026 with the recorded round only, which she now speaks aloud:** https://puriyudha.peetadevaraj.workers.dev. Live play for visitors is built and tested against a stand-in, and closed. See `docs/ONLINE.md` |
 | Recorded round | Real Prism replies from Run 1, labelled as recorded, now told as a short tutorial |
 | Looking back | You check the three approved points yourself, choose which of your lines you count as evidence, and can explain the card again. Your marks are not grades |
@@ -42,7 +42,7 @@ Then open http://127.0.0.1:4180. Only this computer can reach it. It plays offli
 | Command | What it does |
 |---|---|
 | `node --test "test/*.test.ts"` | All tests, offline |
-| `node scripts/browser-check.ts` | Plays the page in the installed Chrome, offline, and saves screenshots. Takes one to two minutes |
+| `node scripts/browser-check.ts` | Plays the page in the installed Chrome, offline, and saves screenshots. Takes two to four minutes |
 | `node scripts/build-online.ts` | Writes the files for the online version to `dist/online`. Sends nothing |
 | `node scripts/spike.ts` | Dry run of the kickoff test |
 | `node scripts/speech.ts` | Dry run of the speech test. See `docs/SPEECH_TEST.md` |

@@ -16,7 +16,7 @@ import { fill, inARow, t, useWords } from "../src/core/words.ts";
 import { CHAT_MAX_TOKENS_OUT, CHAT_MODEL, LANGUAGES_MAX_BUDGET_INR, TRANSLATE_MODELS } from "../src/settings.ts";
 import { speakMicroInr } from "../src/speech/her-voice.ts";
 import { CLIENT_FILES, createHandler } from "../src/web/handler.ts";
-import { everyText, HER_LINES, NOTES, problemWith } from "../src/words/catalogue.ts";
+import { everyText, HER_LINES, losesName, noteOn, NOTES, problemWith } from "../src/words/catalogue.ts";
 import { readLanguage, reserveWords, spentOnWords, translations, wordPaths } from "../src/words/store.ts";
 import { buildChatRequest, buildTranslateRequest, inQuestions, mostTokensOut } from "../src/words/translate.ts";
 import { deck, failure, KEY, PROJECT, readJson, tempFolder } from "./helpers.ts";
@@ -24,7 +24,7 @@ import { deck, failure, KEY, PROJECT, readJson, tempFolder } from "./helpers.ts"
 const [MODEL] = TRANSLATE_MODELS;
 const HINDI = LANGUAGES[0];
 const texts = everyText(PROJECT, deck, CLIENT_FILES);
-const story = texts.filter(({ isStory }) => isStory);
+const sentences = texts.filter(({ isSaid }) => isSaid); // for the translation model
 const read = (path: string) => readFileSync(join(PROJECT, path), "utf8");
 const spellings = readJson(join(PROJECT, "src", "decks", "names.json")) as Record<string, Record<string, string[]>>;
 
@@ -52,8 +52,8 @@ function office(answer: (sent: Sent, number: number, normal: () => Promise<Respo
   };
   return { root, sent, printed, deps, run: (...argv: string[]) => main(argv, deps) };
 }
-const isStoryCall = ({ url }: Sent) => url.endsWith("/translate");
-const asked = ({ body }: Sent) => Object.values(JSON.parse(body.messages[1].content) as Record<string, { text: string; note?: string }>);
+const isSentence = ({ url }: Sent) => url.endsWith("/translate");
+const asked = ({ body }: Sent) => JSON.parse(body.messages[1].content) as { number: number; text: string; note?: string }[];
 
 // ---- No text is forgotten ----
 
@@ -75,7 +75,8 @@ test("the list holds what she says, the recorded round, the key points and the w
   const list = texts.map(({ english }) => english);
   for (const one of ["Is it {name}?", "We break a bigger problem into smaller problems that are easier to handle.", "Take a card", "Likely concept", ...deck.flatMap(({ key_points }) => key_points)]) assert.ok(list.includes(one), one);
   assert.equal(new Set(list).size, list.length);
-  assert.ok(story.length > 15 && story.length < 40 && texts.filter(({ isHers }) => isHers).every(({ isStory }) => isStory));
+  assert.deepEqual(sentences.map(({ english }) => english.slice(0, 14)), ["We keep going ", "We break a big", "When the same ", "So we avoid do"]);
+  assert.ok(texts.filter(({ isHers }) => isHers).length > 9 && sentences.every(({ isHers, english }) => !isHers && !english.includes("{")));
   assert.ok(CLIENT_FILES.includes(HER_LINES));
 });
 test("every note belongs to a text that exists", () => assert.deepEqual(Object.keys(NOTES).filter((english) => !texts.some((text) => text.english === english)), []));
@@ -108,43 +109,73 @@ for (const [what, english, translated, problem] of [
   ["a translated part", "Is it {name}?", "क्या यह {नाम} है?", /parts/],
   ["a doubled part", "Is it {name}?", "{name}? क्या यह {name} है?", /parts/],
   ["a loose bracket", "Back", "पीछे}", /parts/],
+  ["the names it should keep", "Precision went up, recall went down", "Precision बढ़ा, recall घटा", null],
+  ["English in between", "Each call works on a smaller version of the problem", "हर call problem के छोटे version पर काम करती है", /English letters/],
+  ["other numbers", "Recall went from 40% to 90%.", "Recall 40% से 50% हो गया।", /number is missing/],
+  ["half of it lost", "Look at the whole pond. How much of its fish is in the net?", "तालाब", /too short/],
   ["tags", "Back", "<b>पीछे</b>", /tags/],
   ["two lines", "Back", "पीछे\nजाएँ", /line breaks/],
   ["a stutter", "Back", "पपपपपपपप", /stutters/],
+  ["English only spelled in its letters", "They missed it", "दे मिस्ड इट", /not a translation/],
+  ["words that are used in both", "The round", "राउंड का कार्ड", null],
   ["an essay", "Back", "पीछे जाने के लिए ".repeat(5), /too long/],
 ] as const) {
   test(`a translation with ${what}`, () => (problem === null ? assert.equal(problemWith(english, translated, "Devanagari"), null) : assert.match(problemWith(english, translated, "Devanagari")!, problem)));
 }
 
+test("the names that the second model has to keep are looked for, whole and in any case", () => {
+  assert.deepEqual(["Recall बढ़ा, precision घटा", "रिकॉल बढ़ा, precision घटा", "पानी"].map((text) => losesName("Recall went up, precision went down", text)), [false, true, true]);
+  assert.equal(losesName("Items are recalled in a loop", "पानी"), false);
+});
+
 // ---- What is sent ----
 
 test("a sentence is sent with its language and nothing else. Hers say that a woman speaks", () => {
-  const [hers, caption] = [texts.find(({ english }) => english === "Is it {name}?")!, story.find(({ isHers }) => !isHers)!];
+  const [hers, caption] = [texts.find(({ english }) => english === "Is it {name}?")!, sentences[0]];
   assert.deepEqual(JSON.parse(buildTranslateRequest(hers, HINDI, MODEL)), { input: "Is it {name}?", source_language_code: "en-IN", target_language_code: "hi-IN", model: "mayura:v1", mode: "modern-colloquial", speaker_gender: "Female" });
   assert.deepEqual(JSON.parse(buildTranslateRequest(caption, LANGUAGES[9], "sarvam-translate:v1")), { input: caption.english, source_language_code: "en-IN", target_language_code: "od-IN", model: "sarvam-translate:v1", mode: "formal" });
 });
 test("labels are sent together, each with what it is for, without billed thinking", () => {
-  const labels = [{ english: "Back", isStory: false, isHers: false }, { english: "{left} lines left", isStory: false, isHers: false }];
+  const labels = [{ english: "Back", isSaid: false, isHers: false }, { english: "{left} lines left", isSaid: false, isHers: false }];
   const { messages, model, reasoning_effort, response_format, max_tokens, ...rest } = JSON.parse(buildChatRequest(labels, HINDI, ["Stack"]));
   assert.deepEqual([model, reasoning_effort, Object.keys(rest)], ["sarvam-105b", null, ["temperature"]]);
-  assert.deepEqual(JSON.parse(messages[1].content), { 1: { text: "Back", note: NOTES.Back }, 2: { text: "{left} lines left", note: NOTES["{left} lines left"] } });
-  assert.ok(messages[0].content.includes("into Hindi") && messages[0].content.includes("Stack, Sarvam") && max_tokens < 1_000);
-  assert.deepEqual(response_format.json_schema.schema.required, ["1", "2"]);
+  assert.deepEqual(JSON.parse(messages[1].content), [{ number: 1, text: "Back", note: NOTES.Back }, { number: 2, text: "{left} lines left", note: NOTES["{left} lines left"] }]);
+  assert.ok(messages[0].content.includes("into Hindi (हिन्दी)") && messages[0].content.includes("Stack, Sarvam") && messages[0].content.includes("Always say आप") && max_tokens < 1_000);
+  assert.deepEqual(response_format.json_schema.schema.properties.translations.items.required, ["number", "english", "translation"]);
+});
+test("a text brings along what it belongs to, and the sense of a word that went wrong", () => {
+  const note = (english: string) => noteOn(texts.find((text) => text.english === english)!, "ta");
+  assert.match(note("Is it {name}?")!, /feminine/);
+  assert.equal(note("A base case stops the calls"), "a fact about Recursion");
+  assert.match(note("Bangle 1 and person 1")!, /ticket counter.*வளையல்/s);
+  assert.match(note("The newest leaves first. In and out at the same end.")!, /to go away/);
+  assert.match(note("Your marks: {marks}")!, /not grades/);
+  assert.equal(note("Small net"), undefined);
+});
+test("a text that is asked for again says what was wrong with the last answer", async () => {
+  const { sent, run } = office(async (one, _, normal) => {
+    const json = await (await normal()).json();
+    if (isSentence(one) || asked(one).some(({ note }) => note?.includes("could not be used"))) return Response.json(json);
+    const translations = JSON.parse(json.choices[0].message.content).translations.map((entry: any) => ({ ...entry, translation: entry.translation.replace("recursion", "क") }));
+    return Response.json({ ...json, choices: [{ message: { content: JSON.stringify({ translations }) } }] });
+  });
+  assert.equal(await run("--live", "--model", MODEL, "--only", "hi"), 0);
+  assert.ok(sent.filter((one) => !isSentence(one)).flatMap(asked).some(({ text, note }) => text === "Plain recursion" && note!.endsWith("could not be used, because a name that stays in English letters was changed")));
 });
 test("no question asks for a longer answer than Sarvam gives, and no text is lost between two", () => {
-  const labels = texts.filter(({ isStory }) => !isStory);
+  const labels = texts.filter(({ isSaid }) => !isSaid);
   const questions = inQuestions(labels);
   assert.deepEqual(questions.flat(), labels);
-  assert.ok(questions.every((question) => question.length <= 20 && mostTokensOut(question) <= CHAT_MAX_TOKENS_OUT));
+  assert.ok(questions.every((question) => question.length <= 10 && mostTokensOut(question) <= CHAT_MAX_TOKENS_OUT));
 });
 test("a full run sends every text once in each language, and nothing but the game's texts", async () => {
   const { sent, run, root, printed } = office();
   assert.equal(await run("--live", "--model", MODEL), 0);
-  const [sentences, questions] = [sent.filter(isStoryCall), sent.filter((one) => !isStoryCall(one))];
-  assert.equal(sentences.length, story.length * 10);
-  assert.deepEqual(questions.flatMap((one) => asked(one).map(({ text }) => text)).length, (texts.length - story.length) * 10);
+  const [single, questions] = [sent.filter(isSentence), sent.filter((one) => !isSentence(one))];
+  assert.equal(single.length, sentences.length * 10);
+  assert.equal(questions.flatMap(asked).length, (texts.length - sentences.length) * 10);
   const known = new Set(texts.map(({ english }) => english));
-  assert.ok(sentences.every(({ body }) => known.has(body.input)) && questions.flatMap(asked).every(({ text }) => known.has(text)));
+  assert.ok(single.every(({ body }) => known.has(body.input)) && questions.flatMap(asked).every(({ text }) => known.has(text)));
   assert.ok(sent.every(({ key, url }) => key === KEY && url.startsWith("https://api.sarvam.ai/")) && !printed.join("\n").includes(KEY));
   assert.deepEqual([...translations(root, deck, CLIENT_FILES).keys()], LANGUAGES.map(({ id }) => id));
   assert.equal(spentOnWords(root).attempts, sent.length);
@@ -183,7 +214,7 @@ test("trying the models makes samples, away from the game", async () => {
   assert.deepEqual([sent.length, samples.length, new Set(sent.map(({ body }) => body.model)).size, existsSync(wordPaths(root).folder)], [8, 8, 2, false]);
 });
 test("the limit holds across runs, a failed attempt counts in full, and finished work is kept", async () => {
-  const price = story.slice(0, 3).reduce((sum, { english }) => sum + speakMicroInr(english), 0);
+  const price = sentences.slice(0, 3).reduce((sum, { english }) => sum + speakMicroInr(english), 0);
   const { sent, run, root, printed } = office((_, number, normal) => (number === 1 ? Response.json({}) : normal()), { LANGUAGES_BUDGET_INR: String(price / 1_000_000) });
   assert.equal(await run("--live", "--model", MODEL, "--only", "hi"), 1);
   assert.match(printed.join("\n"), /Stopped: Limit reached: local_budget/);
@@ -202,19 +233,52 @@ test("a refused key stops everything at once. Three failures in a row do too", a
   assert.ok(broken.sent.length <= 6);
   assert.match(broken.printed.join("\n"), /failures in a row/);
 });
-test("a sentence the first model spoils goes to the other one, and a label it leaves out is asked for again", async () => {
-  let spoiled = 0;
-  const { sent, run, root } = office(async (one, _, normal) => {
-    if (isStoryCall(one)) return one.body.input === "Is it {name}?" ? Response.json({ translated_text: "क्या यह {नाम} है?" }) : normal();
-    if (spoiled++ > 0) return normal();
-    const json = await (await normal()).json();
-    const { 1: _first, ...others } = JSON.parse(json.choices[0].message.content);
-    return Response.json({ ...json, choices: [{ message: { content: JSON.stringify(others) } }] });
-  });
+test("what she says, and a sentence the first model spoils, goes to the other model", async () => {
+  const { sent, run, root } = office((one, _, normal) => (isSentence(one) && one.body.input === sentences[0].english ? Response.json({ translated_text: "Sorry" }) : normal()));
   assert.equal(await run("--live", "--model", MODEL, "--only", "hi"), 0);
   const { words, source } = readLanguage(root, "hi")!;
-  assert.deepEqual([words["Is it {name}?"].by, words["Take a card"].by, source], [CHAT_MODEL, CHAT_MODEL, "fake"]);
-  assert.equal(sent.filter(isStoryCall).length, story.length);
+  assert.deepEqual([words["Is it {name}?"].by, words[sentences[0].english].by, words[sentences[1].english].by, source], [CHAT_MODEL, CHAT_MODEL, MODEL, "fake"]);
+  assert.equal(sent.filter(isSentence).length, sentences.length);
+});
+// This happened in the first real run, and every translation looked fine on its own.
+for (const [what, spoil] of [
+  ["left out and the rest moved up", (list: any[]) => list.slice(1).map((entry, i) => ({ ...entry, number: i + 1 }))],
+  ["moved up beside the wrong English", (list: any[]) => list.map((entry, i) => ({ ...entry, english: list[(i + 1) % list.length].english }))],
+  ["given twice", (list: any[]) => [...list, ...list]],
+] as const) {
+  test(`a list with translations ${what} is not used, and those texts are asked for again`, async () => {
+    let spoiled: string[] = [];
+    const { sent, run, root } = office(async (one, _, normal) => {
+      if (isSentence(one) || spoiled.length > 0) return normal();
+      spoiled = asked(one).map(({ text }) => text);
+      const json = await (await normal()).json();
+      return Response.json({ ...json, choices: [{ message: { content: JSON.stringify({ translations: spoil(JSON.parse(json.choices[0].message.content).translations) }) } }] });
+    });
+    assert.equal(await run("--live", "--model", MODEL, "--only", "hi"), 0);
+    const { words } = readLanguage(root, "hi")!;
+    for (const english of spoiled) assert.equal(words[english].text, pretend(english, HINDI));
+    const again = sent.filter((one) => !isSentence(one)).flatMap(asked).map(({ text }) => text);
+    assert.ok(spoiled.length > 1 && spoiled.every((english) => again.filter((text) => text === english).length === 2));
+  });
+}
+test("when Sarvam says how many tokens it took, that counts instead of the most it could have been", async () => {
+  const { sent, run, root } = office();
+  assert.equal(await run("--live", "--model", MODEL, "--only", "hi"), 0);
+  const questions = sent.filter((one) => !isSentence(one)).length;
+  const each = Math.ceil((1_000 * 10 + 500 * 25) * 1.25);
+  assert.deepEqual(spentOnWords(root), { attempts: sent.length, microInr: sentences.reduce((sum, { english }) => sum + speakMicroInr(english), 0) + questions * each });
+});
+test("a file asks it to stop, and nothing more is sent", async () => {
+  const { sent, run, root, printed } = office((_, number, normal) => {
+    if (number === 5) {
+      mkdirSync(join(root, "dist"), { recursive: true });
+      writeFileSync(wordPaths(root).stop, "");
+    }
+    return normal();
+  });
+  assert.equal(await run("--live", "--model", MODEL), 1);
+  assert.ok(sent.length < 10);
+  assert.match(printed.join("\n"), /Stopped: asked to/);
 });
 for (const [what, reply] of [
   ["an answer that was cut off", { choices: [{ message: { content: "{}" }, finish_reason: "length" }] }],
@@ -222,9 +286,9 @@ for (const [what, reply] of [
   ["no answer", {}],
 ] as const) {
   test(`labels: ${what} is not used`, async () => {
-    const { run, root, printed } = office((one, _, normal) => (isStoryCall(one) ? normal() : Response.json(reply)));
+    const { run, root, printed } = office((one, _, normal) => (isSentence(one) ? normal() : Response.json(reply)));
     assert.equal(await run("--live", "--model", MODEL, "--only", "hi"), 1);
-    assert.equal(Object.keys(readLanguage(root, "hi")!.words).length, story.length);
+    assert.equal(Object.keys(readLanguage(root, "hi")!.words).length, sentences.length);
     assert.match(printed.join("\n"), /Not complete: Hindi/);
     assert.equal(translations(root, deck, CLIENT_FILES).size, 0);
   });
@@ -292,4 +356,13 @@ test("ordinary words pass, also one that begins like a name", () => {
   const queue = inLanguage("hi", deck.find((card) => card.id === "queue")!);
   const line = "क्यूंकि जो पहले आया, वही पहले जाएगा";
   assert.deepEqual(admitLines(queue, [line]), [line]);
+});
+
+test("the months that come with the game are the ones a full list of languages has", () => {
+  const own = LANGUAGES.filter(({ months }) => months);
+  assert.deepEqual(own.map(({ id }) => id), ["pa", "or"]);
+  for (const { id, months } of own) {
+    const listed = Array.from({ length: 12 }, (_, month) => new Date(Date.UTC(2026, month, 5)).toLocaleDateString(id, { month: "long", timeZone: "UTC" }));
+    assert.deepEqual(months!.split(" "), listed);
+  }
 });

@@ -14,11 +14,12 @@ let names: Translation["names"] = {};
 
 export const inEnglish = (): boolean => language === null;
 // "24 December 2026", as the language writes it, with the digits every page here uses.
-// A browser that doesn't know the names of its months, as Chrome doesn't for Odia, gets 25/12/2026.
+// Chrome doesn't know the months in Punjabi and Odia ("2026 M12 24"), so those come with the game.
 export function dayOf(time: string): string {
-  const locale = language ? `${language.id}-IN` : "en-GB";
-  const isKnown = Intl.DateTimeFormat.supportedLocalesOf(locale).length > 0;
-  return new Date(time).toLocaleDateString(isKnown ? `${locale}-u-nu-latn` : "en-GB", { day: "numeric", month: isKnown ? "long" : "numeric", year: "numeric", timeZone: "Asia/Kolkata" });
+  const write = (locale: string, month: "long" | "numeric") => new Date(time).toLocaleDateString(locale, { day: "numeric", month, year: "numeric", timeZone: "Asia/Kolkata" });
+  if (!language?.months) return write(language ? `${language.id}-IN-u-nu-latn` : "en-GB", "long");
+  const [day, month, year] = write("en-GB", "numeric").split("/").map(Number);
+  return `${day} ${language.months.split(" ")[month - 1]} ${year}`;
 }
 export function languagesToExplainIn(): (string | HTMLElement)[] {
   const { id, name } = language ?? LANGUAGES.find(({ id }) => id === "ta")!;

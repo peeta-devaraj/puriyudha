@@ -1,0 +1,1243 @@
+{
+ "note": "The game's own texts, translated by Sarvam's models. Those marked claude were corrected by Claude. Made by scripts/languages.ts. Nobody who speaks the language has checked them, unless it says so here.",
+ "language": "Bengali",
+ "source": "live",
+ "words": {
+  "We keep going until the small problems are easy to solve.": {
+   "text": "ছোট সমস্যাগুলো সহজে সমাধান করা না যাওয়া পর্যন্ত আমরা চেষ্টা চালিয়ে যাই।",
+   "by": "sarvam-translate:v1"
+  },
+  "We break a bigger problem into smaller problems that are easier to handle.": {
+   "text": "আমরা একটি বড় সমস্যাকে ছোট ছোট সমস্যায় ভাগ করি যা মোকাবেলা করা সহজ।",
+   "by": "sarvam-translate:v1"
+  },
+  "When the same smaller problem comes up again, we save its answer instead of solving it all over again.": {
+   "text": "যখন একই ছোট সমস্যা আবার আসে, তখন আমরা আবার সমাধান না করে এর উত্তরটি সংরক্ষণ করি।",
+   "by": "sarvam-translate:v1"
+  },
+  "So we avoid doing the same work repeatedly and can make the solution faster.": {
+   "text": "তাই আমরা একই কাজ বারবার করা এড়িয়ে যাই এবং দ্রুত সমাধান করতে পারি।",
+   "by": "sarvam-translate:v1"
+  },
+  "Is it {name}?": {
+   "text": "এটা কি {name}?",
+   "by": "sarvam-105b"
+  },
+  "I still think it's {name}.": {
+   "text": "আমার এখনও মনে হচ্ছে এটা {name}।",
+   "by": "claude"
+  },
+  "No, wait. Is it {name}?": {
+   "text": "না, দাঁড়ান। এটা কি {name}?",
+   "by": "claude"
+  },
+  "Maybe {name}? I'm not sure enough to say.": {
+   "text": "হয়তো {name}? বলার মতো নিশ্চিত আমি এখনও নই।",
+   "by": "claude"
+  },
+  "Tell me about it. I'm listening.": {
+   "text": "আমাকে এটার কথা বলুন। আমি শুনছি।",
+   "by": "claude"
+  },
+  "Hmm. Now I'm less sure. Tell me more.": {
+   "text": "হুম। এখন আমি কম নিশ্চিত। আরও বলুন।",
+   "by": "claude"
+  },
+  "That's not enough for me yet. Tell me more.": {
+   "text": "আমার জন্য এটা এখনও যথেষ্ট নয়। আরও বলুন।",
+   "by": "claude"
+  },
+  "Watch me change my mind.": {
+   "text": "দেখুন, আমি কীভাবে মত বদলাই।",
+   "by": "claude"
+  },
+  "I know twelve ideas. Which one are you thinking of?": {
+   "text": "আমি বারোটি আইডিয়া জানি। আপনি কোনটার কথা ভাবছেন?",
+   "by": "claude"
+  },
+  "Read your card. I'm not looking.": {
+   "text": "আপনার কার্ড পড়ুন। আমি দেখছি না।",
+   "by": "claude"
+  },
+  "Tell me again. I'm not looking.": {
+   "text": "আবার বলুন। আমি দেখছি না।",
+   "by": "claude"
+  },
+  "One question first.": {
+   "text": "প্রথমে একটা প্রশ্ন।",
+   "by": "sarvam-105b"
+  },
+  "I'm stuck between {one} and {other}. What's different?": {
+   "text": "আমি {one} আর {other}-এর মধ্যে আটকে গেছি। পার্থক্য কী?",
+   "by": "sarvam-105b"
+  },
+  "Language": {
+   "text": "ভাষা",
+   "by": "sarvam-105b"
+  },
+  "Do you get it?": {
+   "text": "আপনি কি বুঝতে পারছেন?",
+   "by": "claude"
+  },
+  "Explain an idea without naming it, and watch her work out which one you mean.": {
+   "text": "নাম না বলে একটা আইডিয়া বুঝিয়ে বলুন, আর দেখুন সে কীভাবে ধরে ফেলে আপনি কোনটার কথা বলছেন।",
+   "by": "claude"
+  },
+  "See her change her mind": {
+   "text": "দেখুন সে কীভাবে মত বদলায়",
+   "by": "claude"
+  },
+  "Take a card": {
+   "text": "একটা কার্ড নিন",
+   "by": "claude"
+  },
+  "Don't say": {
+   "text": "বলবেন না",
+   "by": "claude"
+  },
+  "Every line you tell her goes to Sarvam, an AI company, to get her guess. Sarvam may keep a copy, so leave out names and anything private.": {
+   "text": "প্রতিটি লাইন যা আপনি তাকে বলেন তা তার অনুমান পেতে একটি এআই কোম্পানি Sarvam-এর কাছে যায়। Sarvam একটি অনুলিপি রাখতে পারে, তাই নাম এবং যেকোনো ব্যক্তিগত তথ্য বাদ দিন।",
+   "by": "sarvam-105b"
+  },
+  "Your lines stay in this tab until you close it, so that you can look back at them. This game's server passes them on and doesn't save them.": {
+   "text": "আপনি এটি বন্ধ না করা পর্যন্ত আপনার লাইনগুলি এই ট্যাবে থাকে, যাতে আপনি সেগুলিতে ফিরে দেখতে পারেন। এই গেমের সার্ভার এগুলি পাস করে এবং সংরক্ষণ করে না।",
+   "by": "sarvam-105b"
+  },
+  "This website runs on Cloudflare, which sees your internet address, as every website's host does. To share her time out fairly, the game counts the questions from each address, or from its first part, over the last hour. It keeps that count in memory only, not in its records. Old counts are cleared when somebody asks later, or when the server restarts.": {
+   "text": "এই ওয়েবসাইটটি Cloudflare-এ চলে, যা প্রতিটি ওয়েবসাইটের হোস্টের মতো আপনার ইন্টারনেট ঠিকানা দেখতে পায়। তার টাইম আউট ন্যায্যভাবে ভাগ করার জন্য, গেমটি গত এক ঘণ্টার মধ্যে প্রতিটি ঠিকানা বা এর প্রথম অংশ থেকে আসা প্রশ্নগুলি গণনা করে। এটি সেই গণনা মেমোরিতে রাখে, রেকর্ডে নয়। পরে কেউ জিজ্ঞাসা করলে বা সার্ভার রিস্টার্ট হলে পুরানো গণনা মুছে যায়।",
+   "by": "sarvam-105b"
+  },
+  "I'm 18 or over and I agree": {
+   "text": "আমার বয়স 18 বা তার বেশি এবং আমি সম্মত।",
+   "by": "sarvam-105b"
+  },
+  "No, show me the recorded round": {
+   "text": "না, আমাকে রেকর্ড করা রাউন্ডটি দেখান।",
+   "by": "sarvam-105b"
+  },
+  "Describe your card": {
+   "text": "আপনার কার্ডটি বর্ণনা করুন।",
+   "by": "sarvam-105b"
+  },
+  "Tell her": {
+   "text": "তাকে বলুন।",
+   "by": "sarvam-105b"
+  },
+  "Your turn: take a card": {
+   "text": "আপনার পালা: একটি কার্ড নিন।",
+   "by": "sarvam-105b"
+  },
+  "Show me the difference": {
+   "text": "আমাকে পার্থক্যটি দেখান।",
+   "by": "sarvam-105b"
+  },
+  "Try again": {
+   "text": "আবার চেষ্টা করুন।",
+   "by": "sarvam-105b"
+  },
+  "Take it back": {
+   "text": "এটি প্রত্যাহার করুন",
+   "by": "sarvam-105b"
+  },
+  "Watch the recorded round": {
+   "text": "রেকর্ড করা রাউন্ডটি দেখুন",
+   "by": "sarvam-105b"
+  },
+  "Start over": {
+   "text": "আবার শুরু করুন",
+   "by": "sarvam-105b"
+  },
+  "Option": {
+   "text": "অপশন",
+   "by": "sarvam-105b"
+  },
+  "Probability": {
+   "text": "সম্ভাবনা",
+   "by": "sarvam-105b"
+  },
+  "The doll is an original drawing, inspired by the bobblehead dolls of Thanjavur. The room borrows from golu steps, kolam and palm-leaf writing.": {
+   "text": "পুতুলটি নতুন করে আঁকা একটি ছবি, তাঞ্জাভুরের মাথা দোলানো পুতুল থেকে অনুপ্রাণিত। ঘরটির ভাবনা এসেছে গোলুর সিঁড়ি, কোলাম আর তালপাতার লেখা থেকে।",
+   "by": "claude"
+  },
+  "The listener": {
+   "text": "শ্রোতা",
+   "by": "sarvam-105b"
+  },
+  "A bobblehead doll": {
+   "text": "মাথা নাড়ানো পুতুল",
+   "by": "sarvam-105b"
+  },
+  "The round": {
+   "text": "রাউন্ড",
+   "by": "sarvam-105b"
+  },
+  "not enough yet": {
+   "text": "এখনো যথেষ্ট নয়",
+   "by": "sarvam-105b"
+  },
+  "RECORDED ROUND, {day}. Saved replies from {model}, nothing is live.": {
+   "text": "রেকর্ড করা রাউন্ড, {day}। {model} থেকে সংরক্ষিত উত্তর, কিছু লাইভ নয়।",
+   "by": "sarvam-105b"
+  },
+  "The lines were written with AI help.": {
+   "text": "লাইনগুলো এআই-এর সাহায্যে লেখা হয়েছিল।",
+   "by": "sarvam-105b"
+  },
+  "RECORDED ROUND READY. Checking whether live play is open.": {
+   "text": "রেকর্ড করা রাউন্ড প্রস্তুত। লাইভ প্লে খোলা আছে কিনা তা পরীক্ষা করা হচ্ছে।",
+   "by": "sarvam-105b"
+  },
+  "Or choose one from the steps": {
+   "text": "অথবা ধাপগুলো থেকে একটি বেছে নিন",
+   "by": "sarvam-105b"
+  },
+  "The twelve ideas she knows": {
+   "text": "তার জানা বারোটি আইডিয়া",
+   "by": "sarvam-105b"
+  },
+  "This copy runs offline. What you tell her goes to a small program on this computer and nowhere else.": {
+   "text": "এই কপিটি অফলাইনে চলে। আপনি তাকে যা বলেন তা এই কম্পিউটারের একটি ছোট প্রোগ্রামে যায় এবং অন্য কোথাও যায় না।",
+   "by": "sarvam-105b"
+  },
+  "As received from {model}, before rounding.": {
+   "text": "রাউন্ডিং করার আগে {model} থেকে যেমন পাওয়া গেছে তেমনই।",
+   "by": "sarvam-105b"
+  },
+  "As received, before rounding. These come from the offline stand-in.": {
+   "text": "রাউন্ডিং করার আগে যেমন পাওয়া গেছে। এগুলো অফলাইন স্ট্যান্ড-ইনের থেকে আসে।",
+   "by": "sarvam-105b"
+  },
+  "Look back at it": {
+   "text": "ফিরে দেখুন",
+   "by": "claude"
+  },
+  "Finish and look back": {
+   "text": "শেষ করে ফিরে দেখুন",
+   "by": "claude"
+  },
+  "Your card, once more": {
+   "text": "আপনার কার্ড, আরও একবার",
+   "by": "claude"
+  },
+  "Your card": {
+   "text": "আপনার কার্ড",
+   "by": "claude"
+  },
+  "Get this across this time": {
+   "text": "এবার এটা বুঝিয়ে বলুন",
+   "by": "claude"
+  },
+  "What it means": {
+   "text": "এর মানে কী",
+   "by": "sarvam-105b"
+  },
+  "Hide the reminder": {
+   "text": "রিমাইন্ডার লুকান",
+   "by": "claude"
+  },
+  "Remind me what it means": {
+   "text": "এর মানে কী, মনে করিয়ে দিন",
+   "by": "claude"
+  },
+  "Finished": {
+   "text": "শেষ হয়েছে",
+   "by": "sarvam-105b"
+  },
+  "Back at the start.": {
+   "text": "শুরুতে ফিরে আসা।",
+   "by": "sarvam-105b"
+  },
+  "A pond with ten fish and some slippers, and a net": {
+   "text": "একটি পুকুর যেখানে দশটি মাছ এবং কিছু চটি, এবং একটি জাল",
+   "by": "sarvam-105b"
+  },
+  "Small net": {
+   "text": "ছোট জাল",
+   "by": "sarvam-105b"
+  },
+  "Big net": {
+   "text": "বড় জাল",
+   "by": "sarvam-105b"
+  },
+  "The climb of four steps, split into smaller climbs": {
+   "text": "চার ধাপের আরোহণ, ছোট ছোট আরোহণে ভাগ করা",
+   "by": "claude"
+  },
+  "Answers kept": {
+   "text": "উত্তরগুলো রাখা হয়েছে",
+   "by": "sarvam-105b"
+  },
+  "{worked_out} climbs worked out. {known} were already known, so they were only looked up, and nothing below them was needed.": {
+   "text": "{worked_out}টি আরোহণ হিসাব করা হয়েছে। {known}টি আগে থেকেই জানা ছিল, তাই সেগুলো শুধু দেখে নেওয়া হয়েছে, আর তাদের নিচের কিছুই লাগেনি।",
+   "by": "claude"
+  },
+  "Each circle is a climb of that many steps. {worked_out} climbs worked out, some of them more than once.": {
+   "text": "প্রতিটি বৃত্ত হলো ততগুলো ধাপের একটি আরোহণ। {worked_out}টি আরোহণ হিসাব করা হয়েছে, তার মধ্যে কয়েকটি একাধিকবার।",
+   "by": "claude"
+  },
+  "Tea sold on cold and warm days, with a line drawn through the dots": {
+   "text": "ঠান্ডা এবং উষ্ণ দিনে বিক্রি হওয়া চা, বিন্দুগুলোর মধ্যে দিয়ে একটি রেখা আঁকা আছে",
+   "by": "sarvam-105b"
+  },
+  "Straight": {
+   "text": "সোজা",
+   "by": "sarvam-105b"
+  },
+  "Gentle": {
+   "text": "হালকা বাঁকা",
+   "by": "claude"
+  },
+  "Wobbly": {
+   "text": "আঁকাবাঁকা",
+   "by": "claude"
+  },
+  "Off by {old} on average for the old days, and by {fresh} for the new ones (hollow dots).": {
+   "text": "পুরোনো দিনের জন্য গড়ে {old} এবং নতুন দিনের জন্য {fresh} পরিমাণ ভুল (ফাঁপা বিন্দু)।",
+   "by": "sarvam-105b"
+  },
+  "Off by {old} on average for the old days.": {
+   "text": "পুরোনো দিনের জন্য গড়ে {old} পরিমাণ ভুল।",
+   "by": "sarvam-105b"
+  },
+  "Four bangles on an arm, and four people at a ticket counter": {
+   "text": "হাতে চারটি চুড়ি, এবং টিকিট কাউন্টারে চারজন মানুষ",
+   "by": "sarvam-105b"
+  },
+  "Take one from each": {
+   "text": "প্রতিটি থেকে একটি করে নিন",
+   "by": "sarvam-105b"
+  },
+  "Marked by you: missed.": {
+   "text": "আপনার দ্বারা চিহ্নিত: বাদ দেওয়া হয়েছে।",
+   "by": "sarvam-105b"
+  },
+  "Marked by you: not sure.": {
+   "text": "আপনার দ্বারা চিহ্নিত: নিশ্চিত নন।",
+   "by": "sarvam-105b"
+  },
+  "You marked: explained.": {
+   "text": "আপনি চিহ্নিত করেছেন: ব্যাখ্যা করা হয়েছে।",
+   "by": "sarvam-105b"
+  },
+  "You marked: missed.": {
+   "text": "আপনি চিহ্নিত করেছেন: বাদ দেওয়া হয়েছে।",
+   "by": "sarvam-105b"
+  },
+  "You marked: not sure.": {
+   "text": "আপনি চিহ্নিত করেছেন: নিশ্চিত নন।",
+   "by": "sarvam-105b"
+  },
+  "Last time: explained.": {
+   "text": "গতবার: ব্যাখ্যা করা হয়েছে।",
+   "by": "sarvam-105b"
+  },
+  "Last time: not sure.": {
+   "text": "গতবার: নিশ্চিত নন।",
+   "by": "sarvam-105b"
+  },
+  "You marked none of the three points as explained": {
+   "text": "আপনি তিনটি পয়েন্টের কোনোটিকেই ব্যাখ্যা করা হয়েছে বলে চিহ্নিত করেননি",
+   "by": "sarvam-105b"
+  },
+  "You marked one of the three points as explained": {
+   "text": "আপনি তিনটি পয়েন্টের একটিকে ব্যাখ্যা করা হয়েছে বলে চিহ্নিত করেছেন",
+   "by": "sarvam-105b"
+  },
+  "You marked two of the three points as explained": {
+   "text": "আপনি তিনটি পয়েন্টের মধ্যে দুটি পয়েন্টকে ব্যাখ্যা করা হয়েছে হিসেবে চিহ্নিত করেছেন",
+   "by": "sarvam-105b"
+  },
+  "You marked all three points as explained": {
+   "text": "আপনি তিনটি পয়েন্টের সবগুলোকেই ব্যাখ্যা করা হয়েছে হিসেবে চিহ্নিত করেছেন",
+   "by": "sarvam-105b"
+  },
+  "Her guess moved most here, toward your card.": {
+   "text": "এখানে তার অনুমানটি আপনার কার্ডের দিকে সবচেয়ে বেশি সরেছে।",
+   "by": "sarvam-105b"
+  },
+  "Her guess moved most here, away from your card.": {
+   "text": "এখানে তার অনুমানটি আপনার কার্ড থেকে সবচেয়ে দূরে সরেছে।",
+   "by": "sarvam-105b"
+  },
+  "Now check yourself: what did you explain?": {
+   "text": "এখন নিজেকে যাচাই করুন: আপনি কী ব্যাখ্যা করেছেন?",
+   "by": "sarvam-105b"
+  },
+  "Point {number} of {all}": {
+   "text": "{all}-এর মধ্যে {number} নম্বর পয়েন্ট",
+   "by": "sarvam-105b"
+  },
+  "They explained it": {
+   "text": "তারা এটি ব্যাখ্যা করেছে",
+   "by": "sarvam-105b"
+  },
+  "I explained it": {
+   "text": "আমি এটি ব্যাখ্যা করেছি",
+   "by": "sarvam-105b"
+  },
+  "They missed it": {
+   "text": "তারা এটা বাদ দিয়েছে",
+   "by": "claude"
+  },
+  "I missed it": {
+   "text": "আমি এটা বাদ দিয়েছি",
+   "by": "claude"
+  },
+  "Which of their lines says it?": {
+   "text": "তাদের কোন লাইনটি এটি বলছে?",
+   "by": "sarvam-105b"
+  },
+  "Which of your lines says it?": {
+   "text": "আপনার কোন লাইনটি এটি বলছে?",
+   "by": "sarvam-105b"
+  },
+  "See what's left": {
+   "text": "অবশিষ্ট কী আছে দেখুন",
+   "by": "sarvam-105b"
+  },
+  "Next point": {
+   "text": "পরবর্তী পয়েন্ট",
+   "by": "sarvam-105b"
+  },
+  "Show the line that says it. If none does, it was missed.": {
+   "text": "যে লাইনটি এটা বলছে সেটি দেখান। কোনোটি না বললে, এটা বাদ পড়েছে।",
+   "by": "claude"
+  },
+  "Line selected. You decide whether it supports this point.": {
+   "text": "লাইন নির্বাচিত হয়েছে। আপনি সিদ্ধান্ত নিন এটি এই পয়েন্টটিকে সমর্থন করে কি না।",
+   "by": "sarvam-105b"
+  },
+  "She heard nothing, so there is nothing to check yet": {
+   "text": "সে কিছুই শোনেনি, তাই এখনো কিছু চেক করার নেই।",
+   "by": "sarvam-105b"
+  },
+  "You skipped the check": {
+   "text": "আপনি চেকটি বাদ দিয়েছেন।",
+   "by": "sarvam-105b"
+  },
+  "By your own marks.": {
+   "text": "আপনার নিজের দেওয়া চিহ্ন অনুযায়ী।",
+   "by": "claude"
+  },
+  "Nothing here checked whether their lines are right.": {
+   "text": "তাদের লাইনগুলো ঠিক কি না, এখানে কিছুই তা যাচাই করেনি।",
+   "by": "claude"
+  },
+  "Nothing here checked whether your lines are right.": {
+   "text": "আপনার লাইনগুলো ঠিক কি না, এখানে কিছুই তা যাচাই করেনি।",
+   "by": "claude"
+  },
+  "Not marked.": {
+   "text": "মার্ক করা হয়নি।",
+   "by": "sarvam-105b"
+  },
+  "Newly marked as explained.": {
+   "text": "এবার ব্যাখ্যা করা হয়েছে বলে চিহ্নিত।",
+   "by": "claude"
+  },
+  "Explain it again": {
+   "text": "আবার ব্যাখ্যা করুন।",
+   "by": "sarvam-105b"
+  },
+  "Explain it again with that point": {
+   "text": "ওই পয়েন্টটি দিয়ে আবার ব্যাখ্যা করুন।",
+   "by": "sarvam-105b"
+  },
+  "Explain it again with those two points": {
+   "text": "ওই দুটি পয়েন্ট দিয়ে আবার ব্যাখ্যা করুন।",
+   "by": "sarvam-105b"
+  },
+  "Explain it again with all three points": {
+   "text": "তিনটি পয়েন্ট দিয়ে আবার ব্যাখ্যা করুন",
+   "by": "sarvam-105b"
+  },
+  "Watch it again": {
+   "text": "আবার দেখুন",
+   "by": "sarvam-105b"
+  },
+  "Take a new card": {
+   "text": "নতুন কার্ড নিন",
+   "by": "sarvam-105b"
+  },
+  "She took it for {other} on the way": {
+   "text": "পথে সে এটিকে {other} বলে ধরে নিয়েছিল",
+   "by": "sarvam-105b"
+  },
+  "Easy to mix up with {other}": {
+   "text": "{other} এর সাথে গুলিয়ে ফেলা সহজ",
+   "by": "sarvam-105b"
+  },
+  "Choose one of the three first.": {
+   "text": "প্রথমে তিনটির মধ্যে একটি বেছে নিন।",
+   "by": "sarvam-105b"
+  },
+  "explained": {
+   "text": "ব্যাখ্যা করেছি",
+   "by": "sarvam-105b"
+  },
+  "missed": {
+   "text": "বাদ দিয়েছি",
+   "by": "sarvam-105b"
+  },
+  "not sure": {
+   "text": "নিশ্চিত নই",
+   "by": "sarvam-105b"
+  },
+  "not marked": {
+   "text": "মার্ক করা হয়নি",
+   "by": "sarvam-105b"
+  },
+  "Your marks: {marks}": {
+   "text": "আপনার চিহ্ন: {marks}",
+   "by": "claude"
+  },
+  "Not played yet": {
+   "text": "এখনো খেলা হয়নি",
+   "by": "sarvam-105b"
+  },
+  "How well a model learned": {
+   "text": "একটি মডেল কতটা ভালোভাবে শিখেছে",
+   "by": "sarvam-105b"
+  },
+  "How good its guesses are": {
+   "text": "এর অনুমানগুলো কতটা ভালো",
+   "by": "sarvam-105b"
+  },
+  "Doing something many times": {
+   "text": "অনেকবার কিছু করা",
+   "by": "sarvam-105b"
+  },
+  "Keeping things in order": {
+   "text": "জিনিসগুলো ক্রমানুসারে রাখা",
+   "by": "sarvam-105b"
+  },
+  "Listening": {
+   "text": "শুনছে",
+   "by": "sarvam-105b"
+  },
+  "Thinking": {
+   "text": "ভাবছে",
+   "by": "sarvam-105b"
+  },
+  "No answer": {
+   "text": "কোনো উত্তর নেই",
+   "by": "sarvam-105b"
+  },
+  "Uncertain": {
+   "text": "অনিশ্চিত",
+   "by": "sarvam-105b"
+  },
+  "She hasn't heard anything yet.": {
+   "text": "সে এখনও কিছু শোনেনি।",
+   "by": "sarvam-105b"
+  },
+  "One moment.": {
+   "text": "এক মুহূর্ত।",
+   "by": "sarvam-105b"
+  },
+  "She also looked at {ideas}.": {
+   "text": "সে আরও {ideas} দেখেছে।",
+   "by": "sarvam-105b"
+  },
+  "Her top guess: {guess}.": {
+   "text": "তার সেরা অনুমান: {guess}।",
+   "by": "sarvam-105b"
+  },
+  "She names an idea only from 80%.": {
+   "text": "অন্তত 80% নিশ্চিত হলে তবেই সে কোনো আইডিয়ার নাম বলে।",
+   "by": "claude"
+  },
+  "She changed from {before} to {now}.": {
+   "text": "সে অনুমান বদলেছে, {before} থেকে {now}।",
+   "by": "claude"
+  },
+  "She thinks it's {guess}.": {
+   "text": "সে মনে করে এটি {guess}।",
+   "by": "sarvam-105b"
+  },
+  "After this: {guess}.": {
+   "text": "এর পরে: {guess}।",
+   "by": "sarvam-105b"
+  },
+  "What is true of {card} but not of {other}?": {
+   "text": "{card} এর জন্য কী সত্য কিন্তু {other} এর জন্য নয়?",
+   "by": "sarvam-105b"
+  },
+  "Their card": {
+   "text": "তাদের কার্ড",
+   "by": "sarvam-105b"
+  },
+  "Their lines": {
+   "text": "অন্য খেলোয়াড়ের বাক্য",
+   "by": "sarvam-105b"
+  },
+  "Your lines": {
+   "text": "আপনার বলা বাক্য",
+   "by": "sarvam-105b"
+  },
+  "{left} lines left": {
+   "text": "{left}টি বাক্য বাকি",
+   "by": "sarvam-105b"
+  },
+  "She says: {words}": {
+   "text": "সে বলছে: {words}",
+   "by": "sarvam-105b"
+  },
+  "Her last successful guess was your card, {card}.": {
+   "text": "তার শেষ সফল অনুমানটি ছিল আপনার কার্ড, {card}।",
+   "by": "sarvam-105b"
+  },
+  "Her last successful guess was {guess}, and your card was {card}.": {
+   "text": "তার শেষ সফল অনুমানটি ছিল {guess}, এবং আপনার কার্ডটি ছিল {card}।",
+   "by": "sarvam-105b"
+  },
+  "In her last answer she was unsure, and your card was {card}.": {
+   "text": "তার শেষ উত্তরে সে অনিশ্চিত ছিল, এবং আপনার কার্ডটি ছিল {card}।",
+   "by": "sarvam-105b"
+  },
+  "She never answered your clue, so there is no guess to look back at. Your card was {card}.": {
+   "text": "সে আপনার ক্লু-র উত্তর দেয়নি, তাই ফিরে দেখার মতো কোনো অনুমান নেই। আপনার কার্ডটি ছিল {card}।",
+   "by": "sarvam-105b"
+  },
+  "Yes. She ended on your card, {card}.": {
+   "text": "হ্যাঁ। শেষে সে আপনার কার্ডেই পৌঁছেছে, {card}।",
+   "by": "claude"
+  },
+  "Not this time. She ended on {guess}, and your card was {card}.": {
+   "text": "এবার নয়। শেষে সে বলেছে {guess}, আর আপনার কার্ড ছিল {card}।",
+   "by": "claude"
+  },
+  "Not quite. She ended unsure, and your card was {card}.": {
+   "text": "পুরোপুরি নয়। শেষে সে নিশ্চিত ছিল না, আর আপনার কার্ড ছিল {card}।",
+   "by": "claude"
+  },
+  "She didn't get to hear anything about your card.": {
+   "text": "সে আপনার কার্ড সম্পর্কে কিছুই শুনতে পায়নি।",
+   "by": "sarvam-105b"
+  },
+  "She never answered the clue you gave after that, so we can't say where she ended.": {
+   "text": "এরপর আপনি যে সূত্রটি দিয়েছিলেন সেটার কোনো উত্তর সে দেয়নি, তাই সে কোথায় শেষ করেছিল তা বলা যাচ্ছে না।",
+   "by": "sarvam-105b"
+  },
+  "On the way she guessed {ideas}.": {
+   "text": "পথে সে {ideas} অনুমান করেছিল।",
+   "by": "sarvam-105b"
+  },
+  "Nothing in this version compares your lines with these points. Compare them yourself.": {
+   "text": "এই ভার্সনে আপনার লাইনগুলো এই পয়েন্টগুলোর সাথে তুলনা করা হয় না। আপনি নিজেই সেগুলো তুলনা করে নিন।",
+   "by": "sarvam-105b"
+  },
+  "These points are a draft and nobody has approved them yet, so your lines were not compared with them.": {
+   "text": "এই পয়েন্টগুলো একটি খসড়া এবং এখনও কেউ এগুলো অনুমোদন করেনি, তাই আপনার লাইনগুলো এগুলোর সাথে তুলনা করা হয়নি।",
+   "by": "sarvam-105b"
+  },
+  "This round is finished.": {
+   "text": "এই রাউন্ডটি শেষ।",
+   "by": "sarvam-105b"
+  },
+  "She is still thinking about your last line.": {
+   "text": "সে এখনও আপনার শেষ লাইনটি নিয়ে ভাবছে।",
+   "by": "sarvam-105b"
+  },
+  "She hasn't answered your last line. Try it again or take it back.": {
+   "text": "সে আপনার শেষ লাইনের উত্তর দেয়নি। আবার চেষ্টা করুন অথবা এটি ফিরিয়ে নিন।",
+   "by": "sarvam-105b"
+  },
+  "Write something about your card first.": {
+   "text": "আপনার কার্ড সম্পর্কে কিছু লিখুন।",
+   "by": "sarvam-105b"
+  },
+  "She has heard all {most} lines. Finish the round to look back at it.": {
+   "text": "সে সব {most} লাইন শুনেছে। এটি দেখতে রাউন্ড শেষ করুন।",
+   "by": "sarvam-105b"
+  },
+  "You said {words}, so she didn't hear this line.": {
+   "text": "আপনি {words} বলেছেন, তাই সে এই লাইনটি শোনেনি।",
+   "by": "sarvam-105b"
+  },
+  "This tells her what to answer instead of describing your card, so she didn't hear it.": {
+   "text": "এটি আপনার কার্ড বর্ণনা করার পরিবর্তে তাকে কী উত্তর দিতে হবে তা বলে দেয়, তাই সে এটি শোনেনি।",
+   "by": "sarvam-105b"
+  },
+  "Check what was heard before she gets it.": {
+   "text": "সে পাওয়ার আগে কী শোনা গেছে তা পরীক্ষা করুন।",
+   "by": "sarvam-105b"
+  },
+  "{one} and {other}": {
+   "text": "{one} এবং {other}",
+   "by": "sarvam-105b"
+  },
+  "The card says Dynamic Programming. The player can't use the name or the words on the card, and she can't see any of it.": {
+   "text": "কার্ডে Dynamic Programming লেখা আছে। খেলোয়াড় এই নাম বা কার্ডের শব্দ ব্যবহার করতে পারবে না, আর সে এর কিছুই দেখতে পায় না।",
+   "by": "claude"
+  },
+  "She sounds sure, and she's wrong. Splitting a problem up is just as true of recursion. Which line would tell the two apart?": {
+   "text": "সে আত্মবিশ্বাসী শোনাচ্ছে, অথচ সে ভুল। একটি সমস্যাকে ভাগ করাটা recursion-এর ক্ষেত্রেও সমানভাবে সত্য। কোন লাইনটি এই দুটির মধ্যে পার্থক্য করবে?",
+   "by": "sarvam-105b"
+  },
+  "There it is. Plain recursion doesn't save an answer and use it again. Once she heard that, she changed her mind.": {
+   "text": "এই তো। সাধারণ recursion কোনো উত্তর জমিয়ে রেখে আবার ব্যবহার করে না। এটা শুনেই সে মত বদলেছে।",
+   "by": "claude"
+  },
+  "That's the skill: find what is true of your idea and not of the one she has in mind.": {
+   "text": "দক্ষতাটা এখানেই: এমন কিছু খুঁজে বের করা যা আপনার আইডিয়ার ক্ষেত্রে সত্যি, কিন্তু তার মাথায় যে আইডিয়া আছে তার ক্ষেত্রে নয়।",
+   "by": "claude"
+  },
+  "Hear the first line": {
+   "text": "প্রথম লাইনটি শুনুন",
+   "by": "sarvam-105b"
+  },
+  "AI-assisted development input, not owner-authored. It can show that the pipeline works. It is not evidence about human explanations or about learning in either language.": {
+   "text": "এটি মালিক-লিখিত নয়, বরং AI-সহায়তায় তৈরি ইনপুট। এটি দেখাতে পারে যে পাইপলাইনটি কাজ করছে। তবে এটি মানুষের ব্যাখ্যা বা যেকোনো ভাষায় শেখার প্রমাণ নয়।",
+   "by": "sarvam-105b"
+  },
+  "Does well on data it has seen": {
+   "text": "আগে দেখা ডেটার ওপর ভালো কাজ করে",
+   "by": "sarvam-105b"
+  },
+  "Does badly on new data": {
+   "text": "নতুন ডেটার ওপর খারাপ কাজ করে",
+   "by": "sarvam-105b"
+  },
+  "Does badly even on data it has seen": {
+   "text": "আগে দেখা ডেটার ওপরও খারাপ কাজ করে",
+   "by": "sarvam-105b"
+  },
+  "Also does badly on new data": {
+   "text": "নতুন ডেটার ওপরও খারাপ কাজ করে",
+   "by": "sarvam-105b"
+  },
+  "Solves each smaller problem only once": {
+   "text": "প্রতিটি ছোট সমস্যা কেবল একবার সমাধান করে",
+   "by": "sarvam-105b"
+  },
+  "Saves those answers and reuses them": {
+   "text": "সেই উত্তরগুলো সংরক্ষণ করে এবং পুনরায় ব্যবহার করে",
+   "by": "sarvam-105b"
+  },
+  "The last item added is the first one removed": {
+   "text": "সর্বশেষ যোগ করা আইটেমটিই প্রথমে সরানো হয়",
+   "by": "sarvam-105b"
+  },
+  "Items are added and removed at the same end": {
+   "text": "আইটেমগুলো একই প্রান্তে যোগ এবং সরানো হয়",
+   "by": "sarvam-105b"
+  },
+  "Used for things like undo and tracking function calls": {
+   "text": "আনডু এবং ফাংশন কল ট্র্যাক করার মতো জিনিসের জন্য ব্যবহৃত হয়",
+   "by": "sarvam-105b"
+  },
+  "The first item added is the first one removed": {
+   "text": "প্রথমে যোগ করা আইটেমটিই প্রথমে সরানো হয়",
+   "by": "sarvam-105b"
+  },
+  "Items are added at one end and removed at the other": {
+   "text": "আইটেমগুলো এক প্রান্তে যোগ করা হয় এবং অন্য প্রান্তে সরানো হয়",
+   "by": "sarvam-105b"
+  },
+  "Used for things like print jobs and waiting tasks": {
+   "text": "প্রিন্ট জব এবং অপেক্ষমাণ কাজের মতো জিনিসের জন্য ব্যবহৃত হয়",
+   "by": "sarvam-105b"
+  },
+  "Each item holds a reference to the next item": {
+   "text": "প্রতিটি আইটেম পরবর্তী আইটেমের একটি রেফারেন্স ধারণ করে",
+   "by": "sarvam-105b"
+  },
+  "Reaching an item in the middle means walking there from the start": {
+   "text": "লিঙ্কড লিস্টে মাঝখানের কোনো আইটেমে পৌঁছাতে হলে শুরু থেকে হেঁটে যেতে হয়।",
+   "by": "sarvam-105b"
+  },
+  "One net, two scores": {
+   "text": "একটি জাল, দুটি স্কোর",
+   "by": "sarvam-105b"
+  },
+  "Both went up": {
+   "text": "দুটোই বেড়ে গেল",
+   "by": "sarvam-105b"
+  },
+  "Look inside the net. How much of it is fish?": {
+   "text": "জালের ভেতরে দেখুন। এর কতটা মাছ?",
+   "by": "sarvam-105b"
+  },
+  "Look at the whole pond. How much of its fish is in the net?": {
+   "text": "পুরো পুকুরটা দেখুন। এর কতগুলো মাছ জালে আছে?",
+   "by": "sarvam-105b"
+  },
+  "Four steps, one or two at a time": {
+   "text": "চারটি ধাপ, একবারে এক বা দুই ধাপ",
+   "by": "sarvam-105b"
+  },
+  "It splits the climb into smaller climbs": {
+   "text": "এটি আরোহণকে ছোট ছোট আরোহণে ভাগ করে",
+   "by": "claude"
+  },
+  "Both do that, which is why they are easy to mix up. Look for what only one of them does.": {
+   "text": "দুটোই সেটা করে, যে কারণে এদের গুলিয়ে ফেলা সহজ। শুধু একটি যা করে তা খুঁজুন।",
+   "by": "sarvam-105b"
+  },
+  "It keeps each answer and uses it again": {
+   "text": "এটি প্রতিটি উত্তর সংরক্ষণ করে এবং আবার ব্যবহার করে",
+   "by": "sarvam-105b"
+  },
+  "It never calls itself": {
+   "text": "এটি কখনোই নিজেকে কল করে না",
+   "by": "sarvam-105b"
+  },
+  "Works out each smaller problem once, keeps the answer and uses it again.": {
+   "text": "প্রতিটি ছোট সমস্যা একবার সমাধান করে, উত্তরটি সংরক্ষণ করে এবং আবার ব্যবহার করে।",
+   "by": "sarvam-105b"
+  },
+  "Three lines through the same dots": {
+   "text": "একই বিন্দুগুলোর উপর দিয়ে তিনটি রেখা",
+   "by": "sarvam-105b"
+  },
+  "Each dot is one day at a tea stall: how cold it was, and how many teas were sold. The numbers are made up. The wobbly line goes through every dot it was drawn from.": {
+   "text": "প্রতিটি বিন্দু একটি চা দোকানের একটি দিনকে বোঝায়: কতটা ঠান্ডা ছিল এবং কতগুলো চা বিক্রি হয়েছিল। সংখ্যাগুলো বানানো। আঁকাবাঁকা রেখাটি প্রতিটি বিন্দু দিয়ে যায় যেখান থেকে এটি আঁকা হয়েছিল।",
+   "by": "sarvam-105b"
+  },
+  "New days come in. Which line will be furthest off?": {
+   "text": "নতুন দিন আসে। কোন রেখাটি সবচেয়ে বেশি ভুল হবে?",
+   "by": "sarvam-105b"
+  },
+  "The straight one": {
+   "text": "সোজা রেখাটি",
+   "by": "sarvam-105b"
+  },
+  "It is off by about as much on new days as on old ones, because it is too plain for the pattern. One line does worse than that on new days.": {
+   "text": "এটি পুরনো দিনগুলোর মতোই নতুন দিনগুলোতেও প্রায় সমান ভুল করে, কারণ এটি প্যাটার্নের জন্য খুব সাধারণ। নতুন দিনগুলোতে একটি রেখা এর চেয়েও খারাপ করে।",
+   "by": "sarvam-105b"
+  },
+  "The gentle curve": {
+   "text": "মৃদু বক্ররেখা",
+   "by": "sarvam-105b"
+  },
+  "It misses a little on the old days, and only a little on the new ones too.": {
+   "text": "এটি পুরনো দিনগুলোতে সামান্য ভুল করে, এবং নতুন দিনগুলোতেও সামান্যই ভুল করে।",
+   "by": "sarvam-105b"
+  },
+  "The wobbly one": {
+   "text": "আঁকাবাঁকা রেখাটি",
+   "by": "claude"
+  },
+  "It was perfect on the old days and is the worst on the new ones. It learned the accidents along with the pattern.": {
+   "text": "পুরোনো দিনে এটি নিখুঁত ছিল, আর নতুন দিনে সবচেয়ে খারাপ। প্যাটার্নের সঙ্গে এটি কাকতালীয় ব্যাপারগুলোও শিখে ফেলেছে।",
+   "by": "claude"
+  },
+  "Great on what it has seen, poor on anything new.": {
+   "text": "এটি যা দেখেছে তাতে দারুণ, কিন্তু নতুন কিছুর ক্ষেত্রে খারাপ।",
+   "by": "sarvam-105b"
+  },
+  "Poor on both. Too simple for the pattern.": {
+   "text": "উভয় ক্ষেত্রেই খারাপ। প্যাটার্নের জন্য এটি খুব সরল।",
+   "by": "sarvam-105b"
+  },
+  "The newest leaves first. In and out at the same end.": {
+   "text": "সবচেয়ে নতুনটা আগে চলে যায়। একই প্রান্ত দিয়ে ঢোকা এবং বের হওয়া।",
+   "by": "sarvam-105b"
+  },
+  "The oldest leaves first. In at one end, out at the other.": {
+   "text": "সবচেয়ে পুরোনোটা আগে চলে যায়। এক প্রান্ত দিয়ে ঢোকা, অন্য প্রান্ত দিয়ে বের হওয়া।",
+   "by": "sarvam-105b"
+  },
+  "What she could tell": {
+   "text": "সে কী বুঝতে পেরেছে",
+   "by": "sarvam-105b"
+  },
+  "After a round you mark your own explanation. A closed loop is a point you marked as explained. The marks last until you close the page.": {
+   "text": "একটি রাউন্ডের পরে আপনি আপনার নিজের ব্যাখ্যা চিহ্নিত করবেন। একটি বন্ধ লুপ হলো একটি পয়েন্ট যা আপনি ব্যাখ্যা করা হিসেবে চিহ্নিত করেছেন। চিহ্নগুলো আপনি পৃষ্ঠাটি বন্ধ না করা পর্যন্ত স্থায়ী হয়।",
+   "by": "sarvam-105b"
+  },
+  "Explain it without saying": {
+   "text": "নাম না বলে ব্যাখ্যা করুন",
+   "by": "sarvam-105b"
+  },
+  "Read them, then explain in your own words. They go away when you start.": {
+   "text": "এগুলো পড়ুন, তারপর আপনার নিজের কথায় ব্যাখ্যা করুন। আপনি শুরু করলে এগুলো অদৃশ্য হয়ে যাবে।",
+   "by": "sarvam-105b"
+  },
+  "Read more about it": {
+   "text": "এ বিষয়ে আরও পড়ুন",
+   "by": "sarvam-105b"
+  },
+  "Explain it to her": {
+   "text": "তাকে ব্যাখ্যা করুন",
+   "by": "sarvam-105b"
+  },
+  "Another card": {
+   "text": "আরেকটি কার্ড",
+   "by": "sarvam-105b"
+  },
+  "Back to the start": {
+   "text": "শুরুতে ফিরে যান",
+   "by": "sarvam-105b"
+  },
+  "Checking whether you can play a round of your own.": {
+   "text": "আপনি নিজে একটি রাউন্ড খেলতে পারবেন কি না তা যাচাই করছি।",
+   "by": "sarvam-105b"
+  },
+  "Live play is closed right now. You can still watch the recorded round.": {
+   "text": "লাইভ প্লে এখন বন্ধ। আপনি এখনও রেকর্ড করা রাউন্ড দেখতে পারেন।",
+   "by": "sarvam-105b"
+  },
+  "What you tell her goes to Sarvam, an outside service, to get her guess, so leave out anything private. It stays in this tab until you close it, and this game's server doesn't save it.": {
+   "text": "আপনি তাকে যা বলেন তা তার অনুমান পাওয়ার জন্য Sarvam, একটি বাইরের সার্ভিসে যায়, তাই ব্যক্তিগত কিছু বলবেন না। আপনি এই ট্যাব বন্ধ না করা পর্যন্ত এটি এখানেই থাকে, এবং এই গেমের সার্ভার এটি সেভ করে না।",
+   "by": "sarvam-105b"
+  },
+  "Nothing is sent to Sarvam while you watch. The recorded round is made of replies that were saved earlier.": {
+   "text": "আপনি দেখার সময় Sarvam-এ কিছুই পাঠানো হয় না। রেকর্ড করা রাউন্ডটি আগে সেভ করা উত্তরের সমন্বয়ে তৈরি।",
+   "by": "sarvam-105b"
+  },
+  "And the next": {
+   "text": "এবং পরবর্তীটি",
+   "by": "sarvam-105b"
+  },
+  "Start again": {
+   "text": "আবার শুরু করুন",
+   "by": "sarvam-105b"
+  },
+  "Yes.": {
+   "text": "হ্যাঁ।",
+   "by": "sarvam-105b"
+  },
+  "A draft example that nobody has reviewed yet.": {
+   "text": "এটি একটি খসড়া উদাহরণ যা এখনও কেউ পর্যালোচনা করেনি।",
+   "by": "sarvam-105b"
+  },
+  "It asks about the example only and doesn't grade your explanation.": {
+   "text": "এটি শুধুমাত্র উদাহরণটি সম্পর্কে জিজ্ঞাসা করে এবং আপনার ব্যাখ্যাকে গ্রেড করে না।",
+   "by": "sarvam-105b"
+  },
+  "Marked by you: explained.": {
+   "text": "আপনার দ্বারা চিহ্নিত: ব্যাখ্যা করা হয়েছে।",
+   "by": "sarvam-105b"
+  },
+  "Last time: missed.": {
+   "text": "গতবার: বাদ পড়ে গেছে।",
+   "by": "sarvam-105b"
+  },
+  "She didn't hear it.": {
+   "text": "সে এটা শুনতে পায়নি।",
+   "by": "sarvam-105b"
+  },
+  "She hasn't answered this line.": {
+   "text": "সে এই কথার উত্তর দেয়নি।",
+   "by": "sarvam-105b"
+  },
+  "Now you judge: did they explain it?": {
+   "text": "এখন আপনি বিচার করুন: তারা কি এটা ব্যাখ্যা করেছে?",
+   "by": "sarvam-105b"
+  },
+  "Likely concept": {
+   "text": "সম্ভাব্য ধারণা",
+   "by": "sarvam-105b"
+  },
+  "Wrong guess": {
+   "text": "ভুল অনুমান",
+   "by": "sarvam-105b"
+  },
+  "Revised guess": {
+   "text": "সংশোধিত অনুমান",
+   "by": "sarvam-105b"
+  },
+  "She took too long to answer. Your line is still here, and nothing was scored.": {
+   "text": "উত্তর দিতে তার অনেক বেশি সময় লেগেছে। আপনার কথা এখনও এখানে আছে, এবং কোনো পয়েন্ট দেওয়া হয়নি।",
+   "by": "sarvam-105b"
+  },
+  "She couldn't be reached. Your line is still here, and nothing was scored.": {
+   "text": "তার সাথে যোগাযোগ করা যায়নি। আপনার কথা এখনও এখানে আছে, এবং কোনো পয়েন্ট দেওয়া হয়নি।",
+   "by": "sarvam-105b"
+  },
+  "Too many questions at once. Wait a few seconds and try again. Your line is still here, and nothing was scored.": {
+   "text": "একসাথে অনেক বেশি প্রশ্ন। কয়েক সেকেন্ড অপেক্ষা করুন এবং আবার চেষ্টা করুন। আপনার কথা এখনও এখানে আছে, এবং কোনো পয়েন্ট দেওয়া হয়নি।",
+   "by": "sarvam-105b"
+  },
+  "The spending limit for this game is used up, so she can't answer any more. Nothing was scored for your last line. You can still finish the round.": {
+   "text": "এই খেলার খরচের সীমা শেষ হয়ে গেছে, তাই সে আর উত্তর দিতে পারবে না। আপনার শেষ লাইনের জন্য কোনো পয়েন্ট পাওয়া যায়নি। আপনি এখনও রাউন্ড শেষ করতে পারেন।",
+   "by": "sarvam-105b"
+  },
+  "Live play is closed, so she can't answer any more. Nothing was scored for your last line. You can still finish the round.": {
+   "text": "লাইভ প্লে বন্ধ হয়ে গেছে, তাই সে আর উত্তর দিতে পারবে না। আপনার শেষ লাইনের জন্য কোনো পয়েন্ট পাওয়া যায়নি। আপনি এখনও রাউন্ড শেষ করতে পারেন।",
+   "by": "sarvam-105b"
+  },
+  "That's your card. Add a line or finish.": {
+   "text": "এটা আপনার কার্ড। একটি লাইন যোগ করুন বা শেষ করুন।",
+   "by": "sarvam-105b"
+  },
+  "Keep a line to {most} characters. You can add another one after it.": {
+   "text": "একটি লাইন {most} ক্যারেক্টারের মধ্যে রাখুন। এর পরে আপনি আরেকটি যোগ করতে পারেন।",
+   "by": "sarvam-105b"
+  },
+  "Hear the last line": {
+   "text": "শেষ লাইনটি শুনুন",
+   "by": "sarvam-105b"
+  },
+  "Usually a model too complex for its data": {
+   "text": "সাধারণত এমন মডেল যা তার ডেটার তুলনায় খুব বেশি জটিল",
+   "by": "claude"
+  },
+  "Usually a model too simple for the pattern in the data": {
+   "text": "সাধারণত এমন মডেল যা ডেটার প্যাটার্নের তুলনায় খুব বেশি সরল",
+   "by": "claude"
+  },
+  "Information that would not be available at prediction time gets into what the model learns from": {
+   "text": "প্রেডিকশনের সময় যে তথ্য হাতে থাকবে না, মডেল যা থেকে শেখে তার মধ্যে সেটাই ঢুকে পড়ে",
+   "by": "claude"
+  },
+  "Can make scores look better during evaluation than they should": {
+   "text": "মূল্যায়ন চলাকালীন স্কোরের মান বাস্তবে যতটা ভালো হওয়ার কথা, তার চেয়েও ভালো দেখাতে পারে।",
+   "by": "sarvam-105b"
+  },
+  "Results in real use can fall short of what the evaluation promised": {
+   "text": "বাস্তব ব্যবহারে ফলাফল মূল্যায়নের প্রতিশ্রুতি দেওয়া ফলাফলের চেয়ে কম হতে পারে।",
+   "by": "sarvam-105b"
+  },
+  "Looks only at the items the model marked as positive": {
+   "text": "মডেল যেসব আইটেমকে পজিটিভ হিসেবে চিহ্নিত করেছে, শুধুমাত্র সেগুলোই বিবেচনা করে।",
+   "by": "sarvam-105b"
+  },
+  "Gives the share of those that really are positive": {
+   "text": "যেগুলো সত্যিই পজিটিভ, সেগুলোর ভাগ বা অনুপাত প্রদান করে।",
+   "by": "sarvam-105b"
+  },
+  "Falls when there are more false positives, all else equal": {
+   "text": "অন্যান্য বিষয় অপরিবর্তিত থাকলে, ফলস পজিটিভ বাড়লে এটি কমে যায়।",
+   "by": "sarvam-105b"
+  },
+  "Looks at all the items that really are positive": {
+   "text": "আসলে পজিটিভ থাকা সব আইটেম বিবেচনা করে।",
+   "by": "sarvam-105b"
+  },
+  "Gives the share of those that the model found": {
+   "text": "মডেল যেসব আইটেম খুঁজে পেয়েছে, সেগুলোর ভাগ বা অনুপাত প্রদান করে।",
+   "by": "sarvam-105b"
+  },
+  "Falls when there are more false negatives, all else equal": {
+   "text": "অন্যান্য বিষয় অপরিবর্তিত থাকলে, ফলস নেগেটিভ বাড়লে এটি কমে যায়।",
+   "by": "sarvam-105b"
+  },
+  "Counts every prediction, both positive and negative": {
+   "text": "পজিটিভ এবং নেগেটিভ উভয় ধরনের প্রতিটি ভবিষ্যদ্বাণী গণনা করে।",
+   "by": "sarvam-105b"
+  },
+  "Gives the share of predictions that are correct": {
+   "text": "সঠিক ভবিষ্যদ্বাণীর ভাগ বা অনুপাত প্রদান করে।",
+   "by": "sarvam-105b"
+  },
+  "Can mislead when one class is much more common than the other": {
+   "text": "অন্য ক্লাসের তুলনায় একটি ক্লাস অনেক বেশি সাধারণ হলে এটি বিভ্রান্ত করতে পারে।",
+   "by": "sarvam-105b"
+  },
+  "A function calls itself": {
+   "text": "একটি ফাংশন নিজেকে কল করে।",
+   "by": "sarvam-105b"
+  },
+  "Each call works on a smaller version of the problem": {
+   "text": "প্রতিটি কল সমস্যার একটি ছোট সংস্করণের উপর কাজ করে।",
+   "by": "sarvam-105b"
+  },
+  "A base case stops the calls": {
+   "text": "একটি বেস কেস কলগুলিকে থামিয়ে দেয়।",
+   "by": "sarvam-105b"
+  },
+  "The same block of code can repeat, though it may also run once or not at all": {
+   "text": "একই কোড ব্লক বারবার পুনরাবৃত্তি হতে পারে, যদিও এটি একবার চলতে পারে বা একেবারেই নাও চলতে পারে।",
+   "by": "sarvam-105b"
+  },
+  "A condition or a list of items decides how many times": {
+   "text": "একটি শর্ত বা আইটেমগুলির একটি তালিকা নির্ধারণ করে কতবার এটি চলবে।",
+   "by": "sarvam-105b"
+  },
+  "It never ends if the stopping condition is never reached": {
+   "text": "যদি থামার শর্তটি কখনোই পূরণ না হয়, তবে এটি কখনোই শেষ হয় না।",
+   "by": "sarvam-105b"
+  },
+  "Breaks a problem into smaller problems that overlap": {
+   "text": "এটি একটি সমস্যাকে ছোট ছোট ওভারল্যাপিং সমস্যায় ভেঙে দেয়।",
+   "by": "sarvam-105b"
+  },
+  "Items do not have to sit side by side in memory": {
+   "text": "আইটেমগুলিকে মেমরিতে পাশাপাশি থাকতে হয় না।",
+   "by": "sarvam-105b"
+  },
+  "More of the fish were caught, so recall did go up. Now look inside the net: half of it is slippers.": {
+   "text": "আরও বেশি মাছ ধরা পড়েছে, তাই recall বৃদ্ধি পেয়েছে। এখন জালের ভেতরে দেখুন: এর অর্ধেক চটি।",
+   "by": "sarvam-105b"
+  },
+  "Recall went up, precision went down": {
+   "text": "recall বৃদ্ধি পেয়েছে, precision কমেছে",
+   "by": "sarvam-105b"
+  },
+  "Precision went up, recall went down": {
+   "text": "precision বৃদ্ধি পেয়েছে, recall কমেছে",
+   "by": "sarvam-105b"
+  },
+  "Other way round. Recall counts how much of the pond's fish you caught, and that grew.": {
+   "text": "উল্টোটা। recall হিসাব করে আপনি পুকুরের কতগুলো মাছ ধরেছেন, আর সেটা বেড়েছে।",
+   "by": "sarvam-105b"
+  },
+  "What does dynamic programming do that plain recursion doesn't?": {
+   "text": "সাধারণ recursion যা করে না, dynamic programming তা কী করে?",
+   "by": "sarvam-105b"
+  },
+  "Solves a problem by calling itself on smaller ones.": {
+   "text": "ছোট ছোট সমস্যায় নিজেকেই আবার ব্যবহার করে একটি সমস্যা সমাধান করে।",
+   "by": "sarvam-105b"
+  },
+  "Bangles and a ticket counter": {
+   "text": "চুড়ি এবং একটি টিকিট কাউন্টার",
+   "by": "sarvam-105b"
+  },
+  "Which bangle comes off first, and who is served first?": {
+   "text": "কোন চুড়িটি আগে খুলে যায়, এবং কাকে আগে পরিষেবা দেওয়া হয়?",
+   "by": "sarvam-105b"
+  },
+  "The last bangle on is the first one off. At the counter, whoever came first goes first.": {
+   "text": "সবশেষে যে চুড়িটি পরা হয়, সেটিই আগে খুলে যায়। কাউন্টারে যে আগে আসে, তাকেই আগে পরিষেবা দেওয়া হয়।",
+   "by": "sarvam-105b"
+  },
+  "Before she listens": {
+   "text": "সে শোনার আগে",
+   "by": "sarvam-105b"
+  },
+  "I'm not sure": {
+   "text": "আমি নিশ্চিত নই",
+   "by": "sarvam-105b"
+  },
+  "Back": {
+   "text": "পেছনে",
+   "by": "sarvam-105b"
+  },
+  "Skip the check": {
+   "text": "চেকটি বাদ দিন",
+   "by": "sarvam-105b"
+  },
+  "Read about it and check for yourself": {
+   "text": "এ বিষয়ে পড়ুন এবং নিজেই যাচাই করে নিন",
+   "by": "sarvam-105b"
+  },
+  "Her exact numbers": {
+   "text": "তার সঠিক সংখ্যা",
+   "by": "sarvam-105b"
+  },
+  "Gone so far: bangles {bangles}, and people {people}.": {
+   "text": "এখন পর্যন্ত গেছে: চুড়ি {bangles}, আর মানুষ {people}।",
+   "by": "claude"
+  },
+  "Not quite.": {
+   "text": "একদম ঠিক নয়।",
+   "by": "sarvam-105b"
+  },
+  "in English, {language} or both": {
+   "text": "ইংরেজিতে, {language} অথবা উভয়টিতে",
+   "by": "sarvam-105b"
+  },
+  "Line {number}": {
+   "text": "লাইন {number}",
+   "by": "sarvam-105b"
+  },
+  "Her answer made no sense, so it was thrown away. Your line is still here, and nothing was scored.": {
+   "text": "তার উত্তর কোনো অর্থ তৈরি করেনি, তাই এটি বাতিল করা হলো। আপনার লাইনটি এখনও এখানে আছে, এবং কোনো পয়েন্ট স্কোর করা হয়নি।",
+   "by": "sarvam-105b"
+  },
+  "This is only which of twelve ideas your words pointed to. It doesn't show that you understand it, that what you said is true, or how good your English is.": {
+   "text": "আপনার কথা বারোটি আইডিয়ার মধ্যে কোনটির দিকে ইঙ্গিত করেছে, এটা শুধু সেটাই দেখায়। আপনি সেটা বোঝেন কি না, আপনার কথা সত্যি কি না, বা আপনার ইংরেজি কতটা ভালো, তা এটা দেখায় না।",
+   "by": "claude"
+  },
+  "A pond has 10 fish and some old slippers. A small net brings up 4 fish and 1 slipper.": {
+   "text": "একটি পুকুরে 10টি মাছ এবং কিছু পুরোনো চটি আছে। একটি ছোট জাল 4টি মাছ এবং 1টি চটি তুলে আনে।",
+   "by": "sarvam-105b"
+  },
+  "A much bigger net brings up 9 fish and 9 slippers. What happened to the two scores?": {
+   "text": "একটি অনেক বড় জাল 9টি মাছ এবং 9টি চটি তুলে আনে। দুটি স্কোরের কী হলো?",
+   "by": "sarvam-105b"
+  },
+  "9 of the 10 fish are in the net, so recall went from 40% to 90%. Only 9 of the 18 things in it are fish, so precision fell from 80% to 50%.": {
+   "text": "10টি মাছের মধ্যে 9টি জালে আছে, তাই recall 40% থেকে 90%-এ চলে গেল। এর মধ্যে 18টি জিনিসের মধ্যে মাত্র 9টি মাছ, তাই precision 80% থেকে 50%-এ নেমে এল।",
+   "by": "sarvam-105b"
+  },
+  "How many ways are there up 4 steps? Ways up 4 is ways up 3 plus ways up 2, and so on down. Both ideas can split it like that.": {
+   "text": "4টি ধাপ ওঠার কতগুলো উপায় আছে? 4 ধাপের উপায় হলো 3 ধাপের উপায় যোগ 2 ধাপের উপায়, এবং এভাবেই নিচ পর্যন্ত। দুটি ধারণাই একে এভাবে ভাগ করতে পারে।",
+   "by": "claude"
+  },
+  "The same small climbs keep turning up. Plain recursion works out 9 climbs here. With the answers kept, it takes only 5.": {
+   "text": "একই ছোট ছোট আরোহণ বারবার ফিরে আসছে। সাধারণ Recursion এখানে 9টি আরোহণ হিসাব করে। উত্তরগুলো রেখে দিলে, এতে মাত্র 5টি লাগে।",
+   "by": "sarvam-105b"
+  },
+  "Four bangles go onto an arm, 1 to 4. Four people join at a ticket counter, 1 to 4.": {
+   "text": "হাতে চারটি চুড়ি পরা হয়, 1 থেকে 4। টিকিট কাউন্টারে চারজন মানুষ লাইনে দাঁড়ান, 1 থেকে 4।",
+   "by": "claude"
+  },
+  "Bangle 1 and person 1": {
+   "text": "চুড়ি 1 এবং ব্যক্তি 1",
+   "by": "sarvam-105b"
+  },
+  "Right about the counter. But bangle 1 is behind the other three.": {
+   "text": "কাউন্টারের দিক থেকে ঠিক। কিন্তু চুড়ি 1 অন্য তিনটির পেছনে।",
+   "by": "sarvam-105b"
+  },
+  "Bangle 4 and person 4": {
+   "text": "চুড়ি 4 এবং ব্যক্তি 4",
+   "by": "sarvam-105b"
+  },
+  "Right about the bangles. But person 4 would be jumping the queue.": {
+   "text": "চুড়ির দিক থেকে ঠিক। কিন্তু ব্যক্তি 4 লাইন ভেঙে এগিয়ে যাবে।",
+   "by": "sarvam-105b"
+  },
+  "Bangle 4 and person 1": {
+   "text": "চুড়ি 4 এবং ব্যক্তি 1",
+   "by": "sarvam-105b"
+  },
+  "LIVE PLAY HAS CLOSED. Nothing more is sent. Any guess in this round came from Sarvam Prism.": {
+   "text": "লাইভ প্লে বন্ধ হয়ে গেছে। আর কিছুই পাঠানো হচ্ছে না। এই রাউন্ডের যেকোনো অনুমান Sarvam Prism থেকে এসেছে।",
+   "by": "sarvam-105b"
+  },
+  "RECORDED DEMO ONLY. Live play is closed. Watch a saved Sarvam Prism round.": {
+   "text": "শুধুমাত্র রেকর্ডেড ডেমো। লাইভ প্লে বন্ধ। একটি সংরক্ষিত Sarvam Prism রাউন্ড দেখুন।",
+   "by": "sarvam-105b"
+  },
+  "Bangle 4 went on last. Person 4 came last.": {
+   "text": "চুড়ি 4 শেষে পরা হলো। ব্যক্তি 4 শেষে এলেন।",
+   "by": "claude"
+  },
+  "As received from {model} in test run 1 at commit {commit}. The short pause before each answer is only pacing.": {
+   "text": "টেস্ট রান 1-এ, কমিট {commit}-এ, {model} থেকে যেমন পাওয়া গেছে। প্রতিটি উত্তরের আগের ছোট বিরতি শুধু ছন্দের জন্য।",
+   "by": "claude"
+  },
+  "TEST DATA. An offline stand-in is answering, not Sarvam. Its guesses mean nothing.": {
+   "text": "টেস্ট ডেটা। একটি অফলাইন বিকল্প উত্তর দিচ্ছে, Sarvam নয়। এর অনুমানের কোনো মানে নেই।",
+   "by": "claude"
+  },
+  "LIVE. Sarvam Prism is guessing. It can be wrong, and a right guess doesn't show that your facts are right.": {
+   "text": "লাইভ। Sarvam Prism অনুমান করছে। এটি ভুল হতে পারে, আর অনুমান ঠিক হলেই আপনার তথ্য ঠিক, এমন নয়।",
+   "by": "claude"
+  },
+  "Precision: {fish} of the {things} things in the net are fish, {share}.": {
+   "text": "Precision: জালের {things}টি জিনিসের মধ্যে {fish}টি মাছ, {share}।",
+   "by": "claude"
+  },
+  "Recall: {fish} of the {all} fish are in the net, {share}.": {
+   "text": "Recall: {all}টি মাছের মধ্যে {fish}টি জালে আছে, {share}।",
+   "by": "claude"
+  },
+  "Plain recursion": {
+   "text": "সাধারণ recursion",
+   "by": "claude"
+  },
+  "1 line left": {
+   "text": "আর 1টি লাইন বাকি",
+   "by": "claude"
+  },
+  "That's just as true of recursion, so it doesn't tell them apart. This line isn't in the recording, so there is no answer from her to show.": {
+   "text": "এটি recursion-এর ক্ষেত্রেও সমান সত্যি, তাই এতে দুটির তফাত বোঝা যায় না। এই লাইনটি রেকর্ডিংয়ে নেই, তাই দেখানোর মতো তার কোনো উত্তর নেই।",
+   "by": "claude"
+  },
+  "It may. A function that calls itself and keeps its answers is dynamic programming too.": {
+   "text": "করতে পারে। যে ফাংশন নিজেকে কল করে আর নিজের উত্তর জমা রাখে, সেটিও dynamic programming।",
+   "by": "claude"
+  },
+  "Translated by AI, mostly by Sarvam's models and partly by Claude. Nobody who speaks this language has checked it yet.": {
+   "text": "AI দিয়ে অনুবাদ করা, বেশিরভাগ Sarvam-এর মডেল দিয়ে আর কিছুটা Claude দিয়ে। এই ভাষা বলেন এমন কেউ এখনও এটি পরীক্ষা করেননি।",
+   "by": "claude"
+  }
+ }
+}

@@ -1,6 +1,7 @@
-// The language part of the Chrome check. The translations are made by the real script, with
-// Sarvam pretended, in a throwaway copy of the game. So whatever still shows English words on
-// the page is a text that somebody forgot to translate.
+// The language parts of the Chrome check. In "words" the translations are made by the real
+// script, with Sarvam pretended, in a throwaway copy of the game. So whatever still shows
+// English words on the page is a text that somebody forgot to translate. "translated" plays
+// the same with the real translations, because real words have other lengths.
 import { cpSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -24,7 +25,9 @@ export async function copyWithWords(root: string): Promise<string> {
 }
 
 type Tools = Parameters<typeof online>[0] & { deck: readonly Card[] };
-export async function inLanguages({ cdp, look, until, press, text, focused, tabTo, click, tell, shoot, size, check, requests, heard, host, deck }: Tools): Promise<void> {
+export async function inLanguages({ cdp, look, until, press, text, focused, tabTo, click, tell, size, requests, heard, host, deck, ...rest }: Tools, part: "words" | "translated"): Promise<void> {
+  const check: Tools["check"] = (name, ...more) => rest.check(name.replace(/^words:/, `${part}:`), ...more);
+  const shoot: Tools["shoot"] = (name, ...more) => rest.shoot(part === "words" ? name : `real-${name}`, ...more);
   const home = host.web.origin;
   const visit = async (address: string) => {
     await cdp("Page.navigate", { url: `${home}${address}` });
@@ -32,7 +35,7 @@ export async function inLanguages({ cdp, look, until, press, text, focused, tabT
   };
   const seen = (id: string) => look(`document.getElementById("${id}").checkVisibility()`);
   // Every English word a player could read or hear read out, apart from what is said to be English.
-  const allowed = [...deck.map(({ name_en }) => name_en), ...deck.flatMap(({ forbidden }) => forbidden), "sarvam-prism", "Puriyudha", "English"].map((name) => name.toLowerCase());
+  const allowed = [...deck.map(({ name_en }) => name_en), ...deck.flatMap(({ forbidden }) => forbidden), "sarvam-prism", "Sarvam", "Prism", "Claude", "Cloudflare", "Puriyudha", "English"].map((name) => name.toLowerCase());
   const leftOver = async (): Promise<string[]> => {
     const shown: string[] = await look(`(() => {
       const found = [];
@@ -45,7 +48,7 @@ export async function inLanguages({ cdp, look, until, press, text, focused, tabT
       for (const node of document.querySelectorAll("[aria-label], [title], [placeholder]")) if (node.checkVisibility()) found.push(...["aria-label", "title", "placeholder"].map((name) => node.getAttribute(name) ?? ""));
       return found;
     })()`);
-    return shown.filter((words) => /[a-z]{2}/i.test([...allowed, commit].reduce((rest, name) => rest.replaceAll(name, ""), words.toLowerCase())));
+    return shown.filter((words) => /[a-z]{2}/i.test([...allowed, commit].reduce((rest, name) => rest.replaceAll(name, ""), words.toLowerCase().replace(/\bai\b/g, ""))));
   };
   const commit = JSON.parse(await (await fetch(`${home}/game.json`)).text()).replay.commit.slice(0, 7);
   const complete = async (where: string) => {
@@ -130,6 +133,7 @@ export async function inLanguages({ cdp, look, until, press, text, focused, tabT
     const [lang, widePhone] = [await look("document.documentElement.lang"), await look("document.scrollingElement.scrollWidth - innerWidth")];
     const words = await leftOver();
     await click("watch");
+    const day = /2026/.test(await text("banner")) && !/M\d|\d\/\d/.test(await text("banner"));
     await click("next");
     await state("wrong");
     await click("real");
@@ -137,11 +141,12 @@ export async function inLanguages({ cdp, look, until, press, text, focused, tabT
     words.push(...(await leftOver()));
     const wideRound = await look("document.scrollingElement.scrollWidth - innerWidth");
     const off = await look('[...document.querySelectorAll(".word, .word .number, .tag, .bubble, button")].filter((e) => e.checkVisibility() && (e.getBoundingClientRect().right > innerWidth || e.getBoundingClientRect().left < 0)).map((e) => e.textContent)');
-    if (id === "ml") await shoot("phone-malayalam");
+    if (id === "ml" || part === "translated") await shoot(`phone-${english.toLowerCase()}`);
     await size(1366, 768);
     const wideLaptop = await look("document.scrollingElement.scrollWidth - innerWidth");
     const cut = await look('[...document.querySelectorAll("button, .word .name, .chip, .bubble")].filter((e) => e.checkVisibility() && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== "inline").map((e) => e.id || e.textContent)');
     if (id === "ta") await shoot("laptop-tamil");
+    check(`words: the date is written out in ${english}`, day, day);
     check(`words: ${english} is complete and fits a phone and a laptop`, lang === id && words.length === 0 && Math.max(widePhone, wideRound, wideLaptop) <= 0 && cut.length === 0 && off.length === 0, `${lang}, ${[widePhone, wideRound, wideLaptop]}, ${words.join(" | ")}, cut: ${cut}, off the screen: ${off}`);
   }
 

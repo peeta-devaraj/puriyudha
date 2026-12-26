@@ -4,7 +4,7 @@ import { CHAT_ENDPOINT, CHAT_MAX_TOKENS_OUT, CHAT_MODEL, TEXTS_PER_QUESTION, TRA
 import type { Language } from "../core/languages.ts";
 import { isRetryable, isSeatBudgetExhausted, parseJson, ProviderError, realSleep, retryDelay, safeRequestId, sendOnce } from "../sarvam/transport.ts";
 import type { CallOptions, ProviderErrorDetails, ProviderErrorKind } from "../sarvam/transport.ts";
-import { NOTES } from "./catalogue.ts";
+import { noteOn } from "./catalogue.ts";
 import type { Text } from "./catalogue.ts";
 
 export class TranslationError extends ProviderError {
@@ -29,7 +29,7 @@ async function post(url: string, body: string, options: CallOptions): Promise<un
   }
 }
 
-// ---- One sentence of the story ----
+// ---- One sentence that means the same anywhere ----
 
 export const buildTranslateRequest = ({ english, isHers }: Text, language: Language, model: string): string =>
   JSON.stringify({
@@ -49,41 +49,49 @@ export async function translateSentence(body: string, options: CallOptions): Pro
 
 // ---- Many short texts at once, each with what it is for ----
 
-const instructions = ({ english }: Language, names: readonly string[]) => `You translate the texts of a small learning game from English into ${english}, for students in India.
+// "You" for a person one is polite to. Without it, some answers were polite and some were not.
+const POLITE: Readonly<Record<string, string>> = { hi: "आप", bn: "আপনি", ta: "நீங்கள்", te: "మీరు", mr: "तुम्ही", gu: "તમે", kn: "ನೀವು", ml: "നിങ്ങൾ", pa: "ਤੁਸੀਂ", or: "ଆପଣ" };
 
-The game: the player explains an idea from computing without saying its name. She, a talking doll, listens and guesses which idea it is. "She" and "her" always mean the doll, who is a woman. The card is the idea the player has to explain. A line is one sentence the player tells her. A round is one game.
+const instructions = ({ id, name, english }: Language, names: readonly string[]) => `You translate the texts of a small learning game from English into ${english} (${name}), for students in India.
+
+The game: the player explains an idea from computing without saying its name. She, a talking doll, listens and guesses which idea it is. "She" and "her" always mean the doll, who is a woman. The card is the idea the player has to explain. A line is one sentence the player tells her. A round is one game. A point is a fact about the idea. The player marks their own explanation, but gets no grades.
 
 How to write:
-- Everyday spoken ${english}, short and friendly. Not literary, not official.
-- Common English words that students use every day may stay, written in ${english} letters.
+- Write in the ${english} alphabet, as in ${name}. Never spell ${english} in English letters.
+- Card, round and point: always the English word, spelled in ${english} letters. A line is one sentence that was said, unless the note speaks of a chart.
+- Computing words such as model, data, pattern, function, call, base case, false positive, class, item and memory: the English word, spelled in ${english} letters, as students say it. Don't translate it word by word.
+- Simple, modern ${english}, short and friendly, as a good app for students writes it. Not literary, not official, and no spoken shortenings. Say it as a ${english} speaker would, not word by word.
 - Buttons, labels and headings stay as short as the English.
-- Speak to the player politely.
+- Always say ${POLITE[id]} to the player and use the verb forms that go with it, on buttons too. The player may be a man or a woman, so choose words that fit both.
 
 What must not change:
 - Everything in {curly brackets}: copy it exactly, once each. It is replaced by a word later.
-- These names, in English letters: ${names.join(", ")}, Sarvam, Prism, Cloudflare, Puriyudha.
-- Digits, and what the sentence claims. Don't add, leave out or soften anything.
+- These names stay in English letters, also in the middle of a sentence: ${names.join(", ")}, Sarvam, Prism, Claude, Cloudflare, Puriyudha, AI.
+- Numbers, in the digits 0 to 9, and what the sentence claims. Don't add, leave out or soften anything.
 
-You get a JSON object. Each number has a text, and sometimes a note that says what the text is for. Answer with a JSON object that has the same numbers, each with the translation of its text only.`;
+You get a list. Each entry has a number and a text, and sometimes a note that says what the text is for. Answer with a list that has one entry for each of them, in the same order: the same number, the same English text copied exactly, and its translation. Translate the text only, not the note.`;
 
 const sizeOf = (texts: readonly Text[]) => texts.reduce((sum, { english }) => sum + [...english].length, 0);
-export const mostTokensOut = (texts: readonly Text[]): number => 400 + 3 * sizeOf(texts); // far more than ten Indian scripts need
+export const mostTokensOut = (texts: readonly Text[]): number => 600 + 7 * sizeOf(texts); // the translations and the English beside them. With 4, Telugu and Bengali were cut off
 
 // As many texts in one question as there is surely room for in the answer.
-export function inQuestions(texts: readonly Text[]): Text[][] {
+export function inQuestions(texts: readonly Text[], most = TEXTS_PER_QUESTION): Text[][] {
   const questions: Text[][] = [];
   for (const text of texts) {
     const last = questions.at(-1);
-    if (last && last.length < TEXTS_PER_QUESTION && mostTokensOut([...last, text]) <= CHAT_MAX_TOKENS_OUT) last.push(text);
+    if (last && last.length < most && mostTokensOut([...last, text]) <= CHAT_MAX_TOKENS_OUT) last.push(text);
     else questions.push([text]);
   }
   return questions;
 }
 
-export function buildChatRequest(texts: readonly Text[], language: Language, names: readonly string[]): string {
-  const numbers = texts.map((_, i) => String(i + 1));
-  const asked = Object.fromEntries(texts.map(({ english }, i) => [numbers[i], { text: english, ...(Object.hasOwn(NOTES, english) ? { note: NOTES[english] } : {}) }]));
-  const schema = { type: "object", properties: Object.fromEntries(numbers.map((number) => [number, { type: "string" }])), required: numbers, additionalProperties: false };
+// What was wrong with an earlier answer is said, or the same answer comes again.
+export type Refused = ReadonlyMap<string, string>;
+export function buildChatRequest(texts: readonly Text[], language: Language, names: readonly string[], refused: Refused = new Map()): string {
+  const again = ({ english }: Text) => (refused.has(english) ? `Your last answer to this one could not be used, because ${refused.get(english)}` : undefined);
+  const asked = texts.map((text, i) => ({ number: i + 1, text: text.english, note: [noteOn(text, language.id), again(text)].filter((note) => note !== undefined).join(". ") || undefined }));
+  const entry = { type: "object", properties: { number: { type: "integer" }, english: { type: "string" }, translation: { type: "string" } }, required: ["number", "english", "translation"], additionalProperties: false };
+  const schema = { type: "object", properties: { translations: { type: "array", items: entry } }, required: ["translations"], additionalProperties: false };
   return JSON.stringify({
     model: CHAT_MODEL,
     messages: [{ role: "system", content: instructions(language, names) }, { role: "user", content: JSON.stringify(asked) }],
@@ -94,14 +102,24 @@ export function buildChatRequest(texts: readonly Text[], language: Language, nam
   });
 }
 
+// It once left a text out and put each later translation one place too early. Every one of
+// them looked fine. So a translation counts only beside a copy of its own English text.
+const plain = (text: string) => text.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, " ").trim();
 export type ChatResult = { texts: (string | null)[]; tokens: { in: number; out: number } };
-export async function translateTexts(body: string, count: number, options: CallOptions): Promise<ChatResult> {
+export async function translateTexts(body: string, texts: readonly Text[], options: CallOptions): Promise<ChatResult> {
   const json = (await post(CHAT_ENDPOINT, body, options)) as { choices?: { message?: { content?: unknown }; finish_reason?: unknown }[]; usage?: { prompt_tokens?: number; completion_tokens?: number } } | undefined;
   const choice = json?.choices?.[0];
   if (typeof choice?.message?.content !== "string") throw unreadable("there is no answer");
   if (choice.finish_reason === "length") throw unreadable("the answer was cut off");
-  const answer = parseJson(choice.message.content) as Record<string, unknown> | null | undefined;
-  if (answer === null || typeof answer !== "object") throw unreadable("the answer is not a list of translations");
-  const texts = Array.from({ length: count }, (_, i) => (typeof answer[String(i + 1)] === "string" ? (answer[String(i + 1)] as string).trim() : null));
-  return { texts, tokens: { in: json?.usage?.prompt_tokens ?? 0, out: json?.usage?.completion_tokens ?? 0 } };
+  const answer = parseJson(choice.message.content) as { translations?: unknown } | null | undefined;
+  if (!Array.isArray(answer?.translations)) throw unreadable("the answer is not a list of translations");
+  const entries = answer.translations as ({ number?: unknown; english?: unknown; translation?: unknown } | null)[];
+  const find = (english: string, i: number) => entries.filter((entry) => entry?.number === i + 1 && typeof entry.english === "string" && plain(entry.english) === plain(english));
+  return {
+    texts: texts.map(({ english }, i) => {
+      const found = find(english, i);
+      return found.length === 1 && typeof found[0]!.translation === "string" ? found[0]!.translation.trim() : null;
+    }),
+    tokens: { in: json?.usage?.prompt_tokens ?? 0, out: json?.usage?.completion_tokens ?? 0 },
+  };
 }

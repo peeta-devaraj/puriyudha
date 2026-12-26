@@ -4,7 +4,7 @@
 //   node scripts/languages.ts --live --model mayura:v1              every text that is still missing, language by language
 //   node scripts/languages.ts --live --model mayura:v1 --only hi,ta the same for some languages
 // Live needs SARVAM_API_KEY and LANGUAGES_BUDGET_INR. It sends the game's texts and nothing else.
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { parseDeck } from "../src/core/deck.ts";
@@ -15,12 +15,12 @@ import { takeLock } from "../src/runner/ledger.ts";
 import { LedgerDamaged, LimitReached } from "../src/runner/limits.ts";
 import { ProviderError, realSleep } from "../src/sarvam/transport.ts";
 import type { CallOptions } from "../src/sarvam/transport.ts";
-import { CHAT_MODEL, CHAT_PRICE_INR_PER_MILLION_TOKENS, LANGUAGES_MAX_ATTEMPTS, LANGUAGES_MAX_BUDGET_INR, LOCAL_LIMIT_NOTE, MAX_ERRORS_IN_A_ROW, MICRO_INR, RESERVE_MARGIN, STOP_STATUSES, TRANSLATE_GAP_MS, TRANSLATE_MODELS, TRANSLATE_TIMEOUT_MS } from "../src/settings.ts";
+import { CHAT_MODEL, CHAT_PRICE_INR_PER_MILLION_TOKENS, LANGUAGES_MAX_ATTEMPTS, LANGUAGES_MAX_BUDGET_INR, LOCAL_LIMIT_NOTE, MAX_ERRORS_IN_A_ROW, MICRO_INR, RESERVE_MARGIN, STOP_STATUSES, TEXTS_PER_QUESTION, TRANSLATE_GAP_MS, TRANSLATE_MODELS, TRANSLATE_TIMEOUT_MS } from "../src/settings.ts";
 import { speakMicroInr } from "../src/speech/her-voice.ts";
 import { CLIENT_FILES } from "../src/web/handler.ts";
-import { everyText, problemWith } from "../src/words/catalogue.ts";
+import { everyText, losesName, problemWith } from "../src/words/catalogue.ts";
 import type { Text } from "../src/words/catalogue.ts";
-import { readLanguage, reserveWords, spentOnWords, translations, wordPaths } from "../src/words/store.ts";
+import { countWords, readLanguage, reserveWords, spentOnWords, translations, wordPaths } from "../src/words/store.ts";
 import type { LanguageFile } from "../src/words/store.ts";
 import { buildChatRequest, buildTranslateRequest, inQuestions, mostTokensOut, translateSentence, translateTexts } from "../src/words/translate.ts";
 
@@ -35,7 +35,7 @@ export type LanguageDependencies = {
   timeoutMs?: number;
 };
 const AT_ONCE = 4; // questions to 105B that may be open together. Each takes a while
-const TRIES = 2; // for a text whose translation can't be used
+const TRIES = [TEXTS_PER_QUESTION, 5, 2, 1]; // texts in one question, the first time and each time after. One bad text spoils fewer others
 const SAMPLES = { languages: ["hi", "ta"], texts: ["No, wait. Is it {name}?", "She sounds sure, and she's wrong. Splitting a problem up is just as true of recursion. Which line would tell the two apart?"] };
 
 const rupees = (microInr: number) => `₹${(microInr / MICRO_INR).toFixed(2)}`;
@@ -67,20 +67,21 @@ export async function main(argv: readonly string[], deps: LanguageDependencies):
   const deck = parseDeck(JSON.parse(readFileSync(join(root, "src", "decks", "cs-ml.json"), "utf8")));
   const names = deck.map(({ name_en }) => name_en);
   const texts = everyText(root, deck, CLIENT_FILES);
-  const [story, rest] = [texts.filter(({ isStory }) => isStory), texts.filter(({ isStory }) => !isStory)];
+  const isForTranslate = ({ isSaid }: Text) => isSaid;
+  const [said, rest] = [texts.filter(isForTranslate), texts.filter((text) => !isForTranslate(text))];
   const missingIn = ({ id, script }: Language) => {
     const words = readLanguage(root, id)?.words ?? {};
     return texts.filter(({ english }) => !Object.hasOwn(words, english) || problemWith(english, words[english].text, script) !== null);
   };
   const setAside = (language: Language, some: readonly Text[]) =>
-    some.filter(({ isStory }) => isStory).reduce((sum, { english }) => sum + speakMicroInr(english), 0) +
-    inQuestions(some.filter(({ isStory }) => !isStory)).reduce((sum, group) => sum + chatMicroInr(buildChatRequest(group, language, names), group), 0);
+    some.filter(isForTranslate).reduce((sum, { english }) => sum + speakMicroInr(english), 0) +
+    inQuestions(some.filter((text) => !isForTranslate(text))).reduce((sum, group) => sum + chatMicroInr(buildChatRequest(group, language, names), group), 0);
 
   if (!flags.live) {
     print("DRY RUN of the translations. Nothing is sent and no key is read.");
     print(`Texts of the game: ${texts.length}, ${lengthOf(texts)} characters. Sent: these texts and the language. Never a player's words.`);
-    print(`The story, for Sarvam's translation model: ${story.length} texts, ${lengthOf(story)} characters. In ${chosen.length} languages: ${rupees(chosen.length * story.reduce((sum, { english }) => sum + speakMicroInr(english), 0))} set aside.`);
-    print(`Buttons, labels and notices, for ${CHAT_MODEL}: ${rest.length} texts, ${lengthOf(rest)} characters, ${inQuestions(rest).length} questions a language. In ${chosen.length} languages: ${rupees(chosen.reduce((sum, language) => sum + setAside(language, rest), 0))} set aside, far more than it is likely to cost.`);
+    print(`The recorded explanation, for Sarvam's translation model: ${said.length} texts, ${lengthOf(said)} characters. In ${chosen.length} languages: ${rupees(chosen.length * said.reduce((sum, { english }) => sum + speakMicroInr(english), 0))} set aside.`);
+    print(`Everything else, for ${CHAT_MODEL}: ${rest.length} texts, ${lengthOf(rest)} characters, ${inQuestions(rest).length} questions a language. In ${chosen.length} languages: ${rupees(chosen.reduce((sum, language) => sum + setAside(language, rest), 0))} set aside, until Sarvam says how many tokens it took. That will be far less.`);
     print(`The most that can be approved: ${LANGUAGES_MAX_ATTEMPTS} attempts and ${rupees(LANGUAGES_MAX_BUDGET_INR * MICRO_INR)} in total, retries included. ${LOCAL_LIMIT_NOTE}`);
     for (const language of chosen) print(`  ${language.english}: ${texts.length - missingIn(language).length} of ${texts.length} translated`);
     print(`Languages ready for the game: ${translations(root, deck, CLIENT_FILES).size} of ${LANGUAGES.length}`);
@@ -113,14 +114,16 @@ export async function main(argv: readonly string[], deps: LanguageDependencies):
     let stopped: string | null = null;
 
     // One request. Whatever goes wrong with it is counted here, and says whether to go on.
-    const ask = async (attempt: { language: string; model: string; texts: number; micro_inr: number }, send: (options: CallOptions) => Promise<void>): Promise<void> => {
+    const ask = async (attempt: { language: string; model: string; texts: number; micro_inr: number }, send: (options: CallOptions, latest: () => number) => Promise<void>): Promise<void> => {
+      if (existsSync(paths.stop)) stopped = "asked to";
       if (stopped) return;
       const start = Math.max(now(), nextStart);
       nextStart = start + TRANSLATE_GAP_MS;
       await sleep(start - now());
       if (stopped) return;
+      let latest = 0;
       try {
-        await send({ fetchImpl: deps.fetchImpl, key, timeoutMs: deps.timeoutMs ?? TRANSLATE_TIMEOUT_MS, sleep, beforeAttempt: () => reserveWords(root, limits, attempt, now()) });
+        await send({ fetchImpl: deps.fetchImpl, key, timeoutMs: deps.timeoutMs ?? TRANSLATE_TIMEOUT_MS, sleep, beforeAttempt: () => void (latest = reserveWords(root, limits, attempt, now())) }, () => latest);
         failedInARow = 0;
       } catch (error) {
         if (error instanceof LimitReached || error instanceof LedgerDamaged) stopped = error.message;
@@ -160,25 +163,31 @@ export async function main(argv: readonly string[], deps: LanguageDependencies):
     for (const language of chosen) {
       if (stopped) break;
       const kept: LanguageFile = readLanguage(root, language.id) ?? { note: "", language: language.english, source: deps.source, words: {} };
-      kept.note = "The game's own texts, translated by Sarvam's models. Made by scripts/languages.ts. Nobody who speaks the language has checked them, unless it says so here.";
+      kept.note = "The game's own texts, translated by Sarvam's models. Those marked claude were corrected by Claude. Made by scripts/languages.ts. Nobody who speaks the language has checked them, unless it says so here.";
       kept.source = deps.source;
       for (const english of Object.keys(kept.words)) if (!texts.some((text) => text.english === english)) delete kept.words[english]; // the game says it differently now
+      const refused = new Map<string, string>();
       const keep = (english: string, translated: string | null, by: string) => {
-        const problem = translated === null ? "it was left out" : problemWith(english, translated, language.script);
-        if (problem !== null) return print(`  ${language.id}: not used, ${problem}: ${english}`);
+        const problem = translated === null ? "it was left out" : by === CHAT_MODEL && losesName(english, translated) ? "a name that stays in English letters was changed" : problemWith(english, translated, language.script);
+        if (problem !== null) {
+          refused.set(english, problem);
+          return print(`  ${language.id}: not used, ${problem}: ${english}`);
+        }
         kept.words[english] = { text: translated!, by };
       };
       const save = () => { // after every answer, so nothing that was paid for is lost
         mkdirSync(paths.folder, { recursive: true });
         writeFileSync(paths.file(language.id), `${JSON.stringify(kept, null, 1)}\n`);
       };
-      await inParallel(missingIn(language).filter(({ isStory }) => isStory), (text) => sentence(language, text, flags.model!, (translated) => { keep(text.english, translated, flags.model!); save(); }));
+      await inParallel(missingIn(language).filter(isForTranslate), (text) => sentence(language, text, flags.model!, (translated) => { keep(text.english, translated, flags.model!); save(); }));
       // Then everything that is still missing, also a sentence the first model got wrong.
-      for (let turn = 0; turn < TRIES && !stopped; turn++) {
-        await inParallel(inQuestions(missingIn(language)), async (group) => {
-          const body = buildChatRequest(group, language, names);
-          await ask({ language: language.id, model: CHAT_MODEL, texts: group.length, micro_inr: chatMicroInr(body, group) }, async (options) => {
-            const answer = await translateTexts(body, group.length, options);
+      for (const most of TRIES) {
+        if (stopped) break;
+        await inParallel(inQuestions(missingIn(language), most), async (group) => {
+          const body = buildChatRequest(group, language, names, refused);
+          await ask({ language: language.id, model: CHAT_MODEL, texts: group.length, micro_inr: chatMicroInr(body, group) }, async (options, latest) => {
+            const answer = await translateTexts(body, group, options);
+            countWords(root, latest(), answer.tokens, now());
             tokens.in += answer.tokens.in;
             tokens.out += answer.tokens.out;
             group.forEach(({ english }, i) => keep(english, answer.texts[i], CHAT_MODEL));

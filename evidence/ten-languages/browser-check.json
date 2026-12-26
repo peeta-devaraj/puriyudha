@@ -394,7 +394,7 @@
     {
       "check": "only the three failed requests were logged",
       "passed": true,
-      "saw": "Failed to load resource: the server responded with a status of 502 (Bad Gateway) http://127.0.0.1:51856/api/believe,Failed to load resource: the server responded with a status of 429 (Too Many Requests) http://127.0.0.1:51856/api/believe,Failed to load resource: the server responded with a status of 502 (Bad Gateway) http://127.0.0.1:51856/api/believe"
+      "saw": "Failed to load resource: the server responded with a status of 502 (Bad Gateway) http://127.0.0.1:56572/api/believe,Failed to load resource: the server responded with a status of 429 (Too Many Requests) http://127.0.0.1:56572/api/believe,Failed to load resource: the server responded with a status of 502 (Bad Gateway) http://127.0.0.1:56572/api/believe"
     },
     {
       "check": "start over: back at the start with nothing kept",
@@ -479,7 +479,7 @@
     {
       "check": "recording says so, counts and shows how loud it is",
       "passed": true,
-      "saw": "Recording\n0 of 12 seconds\n\nStop\nCancel"
+      "saw": "Recording\n2 of 12 seconds\n\nStop\nCancel"
     },
     {
       "check": "the loudness bar follows the sound",
@@ -509,7 +509,7 @@
     {
       "check": "the clip has the whole recording, with nothing missing at the start",
       "passed": true,
-      "saw": "1320 ms, first beep at 388 ms"
+      "saw": "1800 ms, first beep at 38 ms"
     },
     {
       "check": "hearing alone tells her nothing",
@@ -569,7 +569,7 @@
     {
       "check": "only the failed clip was logged",
       "passed": true,
-      "saw": "Failed to load resource: the server responded with a status of 502 (Bad Gateway) http://127.0.0.1:51857/api/hear"
+      "saw": "Failed to load resource: the server responded with a status of 502 (Bad Gateway) http://127.0.0.1:56573/api/hear"
     },
     {
       "check": "waiting for permission is shown",
@@ -709,7 +709,7 @@
     {
       "check": "only the refused line was logged",
       "passed": true,
-      "saw": "Failed to load resource: the server responded with a status of 503 (Service Unavailable) http://127.0.0.1:51872/api/believe"
+      "saw": "Failed to load resource: the server responded with a status of 503 (Service Unavailable) http://127.0.0.1:56578/api/believe"
     },
     {
       "check": "the spending record has five lines paid for and no words in it",
@@ -739,7 +739,7 @@
     {
       "check": "only that one answer was logged",
       "passed": true,
-      "saw": "Failed to load resource: the server responded with a status of 503 (Service Unavailable) http://127.0.0.1:60959/api/believe"
+      "saw": "Failed to load resource: the server responded with a status of 503 (Service Unavailable) http://127.0.0.1:58693/api/believe"
     },
     {
       "check": "live: every request went to this computer's own page",
@@ -829,7 +829,7 @@
     {
       "check": "desktop: while she is torn she keeps looking from one idea to the other",
       "passed": true,
-      "saw": "0.366,0.544"
+      "saw": "0.544,0.466,0.366"
     },
     {
       "check": "desktop: what she could tell and what was explained are two separate answers",
@@ -1004,7 +1004,7 @@
     {
       "check": "phone: while she is torn she keeps looking from one idea to the other",
       "passed": true,
-      "saw": "0.845,0.835,0.814"
+      "saw": "0.814,0.845,0.835"
     },
     {
       "check": "phone: what she could tell and what was explained are two separate answers",
@@ -1289,7 +1289,7 @@
     {
       "check": "reduced motion: the recorded round has no pause and she stays still",
       "passed": true,
-      "saw": "47 ms, 1 poses"
+      "saw": "41 ms, 1 poses"
     },
     {
       "check": "tutorial: every request went to this computer's own page",
@@ -1414,7 +1414,7 @@
     {
       "check": "online, the limit is reached: nothing says that she is guessing or that lines are sent",
       "passed": true,
-      "saw": "RECORDED DEMO ONLY. Live play is closed. Watch a saved Sarvam Prism round.\n\nTurn her voice off\n\nபுரியுதா?\nPuriyudha? Do you get it?\n\nExplain an idea without naming it, and watch her work out which one you mean.\n\nSee her change her mind\n\nLive play is closed right now. You can still watch the recorded round.\n\nNothing is sent to Sarvam while you watch. The recorded round is made of replies that were "
+      "saw": "RECORDED DEMO ONLY. Live play is closed. Watch a saved Sarvam Prism round.\n\nTurn her voice off\n\nLanguage\nEnglish\nபுரியுதா?\nPuriyudha? Do you get it?\n\nExplain an idea without naming it, and watch her work out which one you mean.\n\nSee her change her mind\n\nLive play is closed right now. You can still watch the recorded round.\n\nNothing is sent to Sarvam while you watch. The recorded round is made of r"
     },
     {
       "check": "online, the limit is reached: no round is offered, and the page says so",
@@ -1434,7 +1434,7 @@
     {
       "check": "online, as committed, without a key: nothing says that she is guessing or that lines are sent",
       "passed": true,
-      "saw": "RECORDED DEMO ONLY. Live play is closed. Watch a saved Sarvam Prism round.\n\nTurn her voice off\n\nபுரியுதா?\nPuriyudha? Do you get it?\n\nExplain an idea without naming it, and watch her work out which one you mean.\n\nSee her change her mind\n\nLive play is closed right now. You can still watch the recorded round.\n\nNothing is sent to Sarvam while you watch. The recorded round is made of replies that were "
+      "saw": "RECORDED DEMO ONLY. Live play is closed. Watch a saved Sarvam Prism round.\n\nTurn her voice off\n\nLanguage\nEnglish\nபுரியுதா?\nPuriyudha? Do you get it?\n\nExplain an idea without naming it, and watch her work out which one you mean.\n\nSee her change her mind\n\nLive play is closed right now. You can still watch the recorded round.\n\nNothing is sent to Sarvam while you watch. The recorded round is made of r"
     },
     {
       "check": "online, as committed, without a key: no round is offered, and the page says so",
@@ -1459,7 +1459,7 @@
     {
       "check": "online, an error that claims to be open: nothing says that she is guessing or that lines are sent",
       "passed": true,
-      "saw": "RECORDED DEMO ONLY. Live play is closed. Watch a saved Sarvam Prism round.\n\nTurn her voice off\n\nபுரியுதா?\nPuriyudha? Do you get it?\n\nExplain an idea without naming it, and watch her work out which one you mean.\n\nSee her change her mind\n\nLive play is closed right now. You can still watch the recorded round.\n\nNothing is sent to Sarvam while you watch. The recorded round is made of replies that were "
+      "saw": "RECORDED DEMO ONLY. Live play is closed. Watch a saved Sarvam Prism round.\n\nTurn her voice off\n\nLanguage\nEnglish\nபுரியுதா?\nPuriyudha? Do you get it?\n\nExplain an idea without naming it, and watch her work out which one you mean.\n\nSee her change her mind\n\nLive play is closed right now. You can still watch the recorded round.\n\nNothing is sent to Sarvam while you watch. The recorded round is made of r"
     },
     {
       "check": "online, an error that claims to be open: no round is offered, and the page says so",
@@ -1479,7 +1479,7 @@
     {
       "check": "online, the server is down: nothing says that she is guessing or that lines are sent",
       "passed": true,
-      "saw": "RECORDED DEMO ONLY. Live play is closed. Watch a saved Sarvam Prism round.\n\nTurn her voice off\n\nபுரியுதா?\nPuriyudha? Do you get it?\n\nExplain an idea without naming it, and watch her work out which one you mean.\n\nSee her change her mind\n\nLive play is closed right now. You can still watch the recorded round.\n\nNothing is sent to Sarvam while you watch. The recorded round is made of replies that were "
+      "saw": "RECORDED DEMO ONLY. Live play is closed. Watch a saved Sarvam Prism round.\n\nTurn her voice off\n\nLanguage\nEnglish\nபுரியுதா?\nPuriyudha? Do you get it?\n\nExplain an idea without naming it, and watch her work out which one you mean.\n\nSee her change her mind\n\nLive play is closed right now. You can still watch the recorded round.\n\nNothing is sent to Sarvam while you watch. The recorded round is made of r"
     },
     {
       "check": "online, the server is down: no round is offered, and the page says so",
@@ -1509,7 +1509,7 @@
     {
       "check": "online, the server hung: nothing says that she is guessing or that lines are sent",
       "passed": true,
-      "saw": "RECORDED DEMO ONLY. Live play is closed. Watch a saved Sarvam Prism round.\n\nTurn her voice off\n\nபுரியுதா?\nPuriyudha? Do you get it?\n\nExplain an idea without naming it, and watch her work out which one you mean.\n\nSee her change her mind\n\nLive play is closed right now. You can still watch the recorded round.\n\nNothing is sent to Sarvam while you watch. The recorded round is made of replies that were "
+      "saw": "RECORDED DEMO ONLY. Live play is closed. Watch a saved Sarvam Prism round.\n\nTurn her voice off\n\nLanguage\nEnglish\nபுரியுதா?\nPuriyudha? Do you get it?\n\nExplain an idea without naming it, and watch her work out which one you mean.\n\nSee her change her mind\n\nLive play is closed right now. You can still watch the recorded round.\n\nNothing is sent to Sarvam while you watch. The recorded round is made of r"
     },
     {
       "check": "online, the server hung: no round is offered, and the page says so",
@@ -1534,7 +1534,7 @@
     {
       "check": "online: only the refused line and the dead server were logged",
       "passed": true,
-      "saw": "Failed to load resource: the server responded with a status of 503 (Service Unavailable) http://127.0.0.1:51860/api/believe,Failed to load resource: the server responded with a status of 503 (Service Unavailable) http://127.0.0.1:51860/api/believe,Failed to load resource: the server responded with a status of 500 (Internal Server Error) http://127.0.0.1:51860/api/open,Failed to load resource: the server responded with a status of 500 (Internal Server Error) http://127.0.0.1:51860/api/open"
+      "saw": "Failed to load resource: the server responded with a status of 503 (Service Unavailable) http://127.0.0.1:56576/api/believe,Failed to load resource: the server responded with a status of 503 (Service Unavailable) http://127.0.0.1:56576/api/believe,Failed to load resource: the server responded with a status of 500 (Internal Server Error) http://127.0.0.1:56576/api/open,Failed to load resource: the server responded with a status of 500 (Internal Server Error) http://127.0.0.1:56576/api/open"
     },
     {
       "check": "online: every request went to this computer's own page",
@@ -1694,7 +1694,7 @@
     {
       "check": "words: with the keyboard alone, the page is in Hindi, and its address says so",
       "passed": true,
-      "saw": "http://127.0.0.1:59478/?lang=hi"
+      "saw": "http://127.0.0.1:63821/?lang=hi"
     },
     {
       "check": "words: nothing is left in English on the first screen",
@@ -1777,9 +1777,19 @@
       "saw": ""
     },
     {
+      "check": "words: the date is written out in Hindi",
+      "passed": true,
+      "saw": "true"
+    },
+    {
       "check": "words: Hindi is complete and fits a phone and a laptop",
       "passed": true,
       "saw": "hi, 0,0,-15, , cut: , off the screen: "
+    },
+    {
+      "check": "words: the date is written out in Bengali",
+      "passed": true,
+      "saw": "true"
     },
     {
       "check": "words: Bengali is complete and fits a phone and a laptop",
@@ -1787,9 +1797,19 @@
       "saw": "bn, 0,0,-15, , cut: , off the screen: "
     },
     {
+      "check": "words: the date is written out in Tamil",
+      "passed": true,
+      "saw": "true"
+    },
+    {
       "check": "words: Tamil is complete and fits a phone and a laptop",
       "passed": true,
       "saw": "ta, 0,0,-15, , cut: , off the screen: "
+    },
+    {
+      "check": "words: the date is written out in Telugu",
+      "passed": true,
+      "saw": "true"
     },
     {
       "check": "words: Telugu is complete and fits a phone and a laptop",
@@ -1797,9 +1817,19 @@
       "saw": "te, 0,0,-15, , cut: , off the screen: "
     },
     {
+      "check": "words: the date is written out in Marathi",
+      "passed": true,
+      "saw": "true"
+    },
+    {
       "check": "words: Marathi is complete and fits a phone and a laptop",
       "passed": true,
       "saw": "mr, 0,0,-15, , cut: , off the screen: "
+    },
+    {
+      "check": "words: the date is written out in Gujarati",
+      "passed": true,
+      "saw": "true"
     },
     {
       "check": "words: Gujarati is complete and fits a phone and a laptop",
@@ -1807,9 +1837,19 @@
       "saw": "gu, 0,0,-15, , cut: , off the screen: "
     },
     {
+      "check": "words: the date is written out in Kannada",
+      "passed": true,
+      "saw": "true"
+    },
+    {
       "check": "words: Kannada is complete and fits a phone and a laptop",
       "passed": true,
       "saw": "kn, 0,0,-15, , cut: , off the screen: "
+    },
+    {
+      "check": "words: the date is written out in Malayalam",
+      "passed": true,
+      "saw": "true"
     },
     {
       "check": "words: Malayalam is complete and fits a phone and a laptop",
@@ -1817,9 +1857,19 @@
       "saw": "ml, 0,0,-15, , cut: , off the screen: "
     },
     {
+      "check": "words: the date is written out in Punjabi",
+      "passed": true,
+      "saw": "true"
+    },
+    {
       "check": "words: Punjabi is complete and fits a phone and a laptop",
       "passed": true,
       "saw": "pa, 0,0,-15, , cut: , off the screen: "
+    },
+    {
+      "check": "words: the date is written out in Odia",
+      "passed": true,
+      "saw": "true"
     },
     {
       "check": "words: Odia is complete and fits a phone and a laptop",
@@ -1918,6 +1968,306 @@
     },
     {
       "check": "words: no errors in the console",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "translated: the first screen is in English and offers a menu",
+      "passed": true,
+      "saw": "English"
+    },
+    {
+      "check": "translated: it lists English and ten Indian languages, each in its own letters",
+      "passed": true,
+      "saw": "English en /,हिन्दी hi /?lang=hi,বাংলা bn /?lang=bn,தமிழ் ta /?lang=ta,తెలుగు te /?lang=te,मराठी mr /?lang=mr,ગુજરાતી gu /?lang=gu,ಕನ್ನಡ kn /?lang=kn,മലയാളം ml /?lang=ml,ਪੰਜਾਬੀ pa /?lang=pa,ଓଡ଼ିଆ or /?lang=or"
+    },
+    {
+      "check": "translated: the menu is dark letters on a light ground",
+      "passed": true,
+      "saw": "rgb(244, 246, 238),rgb(10, 45, 52)"
+    },
+    {
+      "check": "translated: every language is easy to hit, and the menu fits a phone",
+      "passed": true,
+      "saw": "44 px high, inside: true"
+    },
+    {
+      "check": "translated: with the keyboard alone, the page is in Hindi, and its address says so",
+      "passed": true,
+      "saw": "http://127.0.0.1:56584/?lang=hi"
+    },
+    {
+      "check": "translated: nothing is left in English on the first screen",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "translated: she has no voice here, because she was recorded in English",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "translated: the ideas keep their English names, spelled out in Hindi letters",
+      "passed": true,
+      "saw": "hi स्टैक"
+    },
+    {
+      "check": "translated: nothing is left in English before the first line",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "translated: the date is written in Hindi, with the digits used here",
+      "passed": true,
+      "saw": "रिकॉर्डेड राउंड, 25 दिसंबर 2026. sarvam-prism से सेव की गई रिप्लाइज़, कुछ भी लाइव नहीं है। इन लाइनों को AI की मदद से लिखा गया था।"
+    },
+    {
+      "check": "translated: nothing is left in English after the first line",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "translated: a recorded line shows its translation and the English that she heard",
+      "passed": true,
+      "saw": "-:हम एक बड़ी समस्या को छोटी समस्याओं में तोड़ते हैं जिन्हें संभालना आसान होता है।,en:We break a bigger problem into smaller problems that are easier to handle."
+    },
+    {
+      "check": "translated: nothing is left in English after the wrong choice",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "translated: nothing is left in English when she changes her mind",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "translated: nothing is left in English in the look back",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "translated: nothing is left in English when a mark is missing",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "translated: nothing is left in English when a line is wanted",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "translated: nothing is left in English when a line is chosen",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "translated: nothing is left in English in the result",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "translated: nothing is left in English in the worked example, after an answer",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "translated: no recording was asked for, and nothing but this page's own files",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "translated: the date is written out in Hindi",
+      "passed": true,
+      "saw": "true"
+    },
+    {
+      "check": "translated: Hindi is complete and fits a phone and a laptop",
+      "passed": true,
+      "saw": "hi, 0,0,-15, , cut: , off the screen: "
+    },
+    {
+      "check": "translated: the date is written out in Bengali",
+      "passed": true,
+      "saw": "true"
+    },
+    {
+      "check": "translated: Bengali is complete and fits a phone and a laptop",
+      "passed": true,
+      "saw": "bn, 0,0,-15, , cut: , off the screen: "
+    },
+    {
+      "check": "translated: the date is written out in Tamil",
+      "passed": true,
+      "saw": "true"
+    },
+    {
+      "check": "translated: Tamil is complete and fits a phone and a laptop",
+      "passed": true,
+      "saw": "ta, 0,0,-15, , cut: , off the screen: "
+    },
+    {
+      "check": "translated: the date is written out in Telugu",
+      "passed": true,
+      "saw": "true"
+    },
+    {
+      "check": "translated: Telugu is complete and fits a phone and a laptop",
+      "passed": true,
+      "saw": "te, 0,0,-15, , cut: , off the screen: "
+    },
+    {
+      "check": "translated: the date is written out in Marathi",
+      "passed": true,
+      "saw": "true"
+    },
+    {
+      "check": "translated: Marathi is complete and fits a phone and a laptop",
+      "passed": true,
+      "saw": "mr, 0,0,-15, , cut: , off the screen: "
+    },
+    {
+      "check": "translated: the date is written out in Gujarati",
+      "passed": true,
+      "saw": "true"
+    },
+    {
+      "check": "translated: Gujarati is complete and fits a phone and a laptop",
+      "passed": true,
+      "saw": "gu, 0,0,-15, , cut: , off the screen: "
+    },
+    {
+      "check": "translated: the date is written out in Kannada",
+      "passed": true,
+      "saw": "true"
+    },
+    {
+      "check": "translated: Kannada is complete and fits a phone and a laptop",
+      "passed": true,
+      "saw": "kn, 0,0,-15, , cut: , off the screen: "
+    },
+    {
+      "check": "translated: the date is written out in Malayalam",
+      "passed": true,
+      "saw": "true"
+    },
+    {
+      "check": "translated: Malayalam is complete and fits a phone and a laptop",
+      "passed": true,
+      "saw": "ml, 0,0,-15, , cut: , off the screen: "
+    },
+    {
+      "check": "translated: the date is written out in Punjabi",
+      "passed": true,
+      "saw": "true"
+    },
+    {
+      "check": "translated: Punjabi is complete and fits a phone and a laptop",
+      "passed": true,
+      "saw": "pa, 0,0,-15, , cut: , off the screen: "
+    },
+    {
+      "check": "translated: the date is written out in Odia",
+      "passed": true,
+      "saw": "true"
+    },
+    {
+      "check": "translated: Odia is complete and fits a phone and a laptop",
+      "passed": true,
+      "saw": "or, 0,0,-15, , cut: , off the screen: "
+    },
+    {
+      "check": "translated: an unknown language is English",
+      "passed": true,
+      "saw": "See her change her mind"
+    },
+    {
+      "check": "translated: nothing is left in English on the first screen of live play",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "translated: nothing is left in English on the card",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "translated: nothing is left in English in the question before live play",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "translated: nothing is left in English before a line of one's own",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "translated: the form says that Hindi may be typed",
+      "passed": true,
+      "saw": "अंग्रेज़ी में, हिन्दी या दोनों में"
+    },
+    {
+      "check": "translated: the idea's name in Hindi letters is not passed on",
+      "passed": true,
+      "saw": "आपने \"स्टैक\" कहा, इसलिए उसने यह लाइन नहीं सुनी।"
+    },
+    {
+      "check": "translated: a line in Hindi reaches her exactly as it was typed, and she hears nothing else",
+      "passed": true,
+      "saw": "{\"heard_so_far\":[\"जो आखिर में रखा, वही पहले निकलेगा\"]}"
+    },
+    {
+      "check": "translated: a player's own line is never translated",
+      "passed": true,
+      "saw": "जो आखिर में रखा, वही पहले निकलेगा"
+    },
+    {
+      "check": "translated: nothing is left in English in a round of one's own",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "translated: nothing is left in English in one's own look back",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "translated: nothing is left in English in one's own result",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "translated: the focus is where a player expects it",
+      "passed": true,
+      "saw": "outcome-title"
+    },
+    {
+      "check": "translated: every request went to this computer's own page",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "translated: the page sends lines and nothing else",
+      "passed": true,
+      "saw": "1"
+    },
+    {
+      "check": "translated: no question names the card",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "translated: Prism is asked about all 13 options and told nothing else",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "translated: nothing is stored in the browser",
+      "passed": true,
+      "saw": ""
+    },
+    {
+      "check": "translated: no errors in the console",
       "passed": true,
       "saw": ""
     }

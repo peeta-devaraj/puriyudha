@@ -6,6 +6,7 @@ export type Language = {
   name: string; // in its own letters
   english: string;
   script: string; // its letters, as Unicode names them
+  months?: string; // the names of the months, where Chrome doesn't know them
 };
 export const LANGUAGES: readonly Language[] = [
   { id: "hi", code: "hi-IN", name: "हिन्दी", english: "Hindi", script: "Devanagari" },
@@ -16,6 +17,6 @@ export const LANGUAGES: readonly Language[] = [
   { id: "gu", code: "gu-IN", name: "ગુજરાતી", english: "Gujarati", script: "Gujarati" },
   { id: "kn", code: "kn-IN", name: "ಕನ್ನಡ", english: "Kannada", script: "Kannada" },
   { id: "ml", code: "ml-IN", name: "മലയാളം", english: "Malayalam", script: "Malayalam" },
-  { id: "pa", code: "pa-IN", name: "ਪੰਜਾਬੀ", english: "Punjabi", script: "Gurmukhi" },
-  { id: "or", code: "od-IN", name: "ଓଡ଼ିଆ", english: "Odia", script: "Oriya" },
+  { id: "pa", code: "pa-IN", name: "ਪੰਜਾਬੀ", english: "Punjabi", script: "Gurmukhi", months: "ਜਨਵਰੀ ਫ਼ਰਵਰੀ ਮਾਰਚ ਅਪ੍ਰੈਲ ਮਈ ਜੂਨ ਜੁਲਾਈ ਅਗਸਤ ਸਤੰਬਰ ਅਕਤੂਬਰ ਨਵੰਬਰ ਦਸੰਬਰ" },
+  { id: "or", code: "od-IN", name: "ଓଡ଼ିଆ", english: "Odia", script: "Oriya", months: "ଜାନୁଆରୀ ଫେବୃଆରୀ ମାର୍ଚ୍ଚ ଅପ୍ରେଲ ମଇ ଜୁନ ଜୁଲାଇ ଅଗଷ୍ଟ ସେପ୍ଟେମ୍ବର ଅକ୍ଟୋବର ନଭେମ୍ବର ଡିସେମ୍ବର" },
 ];
