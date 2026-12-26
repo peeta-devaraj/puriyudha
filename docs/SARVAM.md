@@ -7,6 +7,8 @@
 | **Sarvam Prism** (`sarvam-prism`) | The core of the game. Has answered live in the kickoff test and in two short rounds | `src/sarvam/prism.ts`, called for the page by `src/web/handler.ts` |
 | **Saaras** (`saaras:v4`) | Used live only in one check with computer-made voices. **Live play is typed only,** so no player's voice has been sent | `src/speech/saaras.ts`, run by `scripts/speech.ts`. The page's microphone button uses an offline stand-in |
 | **Bulbul** (`bulbul:v4-flash`) | Her voice. Her own 52 lines were spoken once, on 26 December 2026, in the voice `ishita_en_stories`, and are kept with the game. The page plays those recordings. It never calls Bulbul, and nothing a player types is sent to it | `src/speech/bulbul.ts`, run by `scripts/her-voice.ts`. See `docs/HER_VOICE.md` |
+| **Sarvam 105B** (`sarvam-105b`) | Translated the game into ten Indian languages, once, on 26 December 2026: what she says, the buttons, notices, key points and examples, 305 of the 309 texts in each language. Claude read them all and corrected more than a quarter. Nobody who speaks the languages has checked them yet | `src/words/translate.ts`, run by `scripts/languages.ts`. The results are in `public/words`, each with who made it. See `docs/LANGUAGES.md` |
+| **Sarvam Translate** (`sarvam-translate:v1`) | Translated the four spoken sentences of the recorded round into the same ten languages | The same files |
 
 ## One line, one question to Prism
 
