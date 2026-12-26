@@ -4,6 +4,10 @@
 
 **[Watch her change her mind](https://puriyudha.peetadevaraj.workers.dev).** This is a recorded round with real Sarvam Prism replies. Live play is closed there, so the site sends nothing to Sarvam.
 
+[![She has just changed her guess from Recursion to Dynamic programming, 93.6%. Press to watch the recording](docs/video/cover.jpg)](https://cdn.jsdelivr.net/gh/peeta-devaraj/puriyudha@main/docs/video/puriyudha-14-seconds.mp4)
+
+**Watch it as a video:** [14 seconds](https://cdn.jsdelivr.net/gh/peeta-devaraj/puriyudha@main/docs/video/puriyudha-14-seconds.mp4) or [the full round, 42 seconds](https://cdn.jsdelivr.net/gh/peeta-devaraj/puriyudha@main/docs/video/puriyudha-full-round.mp4). Both are screen recordings of the public site, made on 26 December 2026 without sound. The mouse pointer was drawn on for the recording. The replies are the saved ones from Sarvam Prism, as the bar at the top says.
+
 You explain a concept without naming it. A listener holds a probability for every concept in a deck, and nothing tells her which one is yours.
 
 ## What is here so far
