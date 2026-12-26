@@ -1,0 +1,3 @@
+{"seq":1,"at":"2026-12-26T14:46:08.332+05:30","event":"attempt","clip":"revised.dynamic_programming","voice":"nupur_en_kids","characters":36,"micro_inr":90000,"prev":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"seq":2,"at":"2026-12-26T14:46:09.040+05:30","event":"attempt","clip":"revised.dynamic_programming","voice":"ishita_en_stories","characters":36,"micro_inr":90000,"prev":"46409ee7cf8e9d7e7370cdbf37bc7524b15bd67428d06707ff5bbdae85419942"}
+{"seq":3,"at":"2026-12-26T14:46:09.642+05:30","event":"attempt","clip":"revised.dynamic_programming","voice":"aparna_en_companion","characters":36,"micro_inr":90000,"prev":"29c511537a5482e79a2818a6d3bdbae8b17645a00c45f220d633834b734542ea"}

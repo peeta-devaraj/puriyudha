@@ -1,6 +1,6 @@
 # Her voice
 
-She can say her lines aloud, in a voice made with Sarvam's Bulbul (`bulbul:v4-flash`). **The recordings don't exist yet.** The code is finished and tested against a stand-in. Making the recordings needs the owner's yes and key, once. Until then the game is silent and shows no button.
+She can say her lines aloud, in a voice made with Sarvam's Bulbul (`bulbul:v4-flash`). **The recordings for the game don't exist yet.** The code is finished and tested against a stand-in. On 26 December 2026 the owner approved up to ₹5 and had one line spoken in each of the three voices, to choose from: 3 requests, ₹0.27 set aside. Until a voice is chosen and recorded, the game is silent and shows no button.
 
 ## Why recordings, and not a call for each guess
 
