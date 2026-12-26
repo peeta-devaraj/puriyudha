@@ -38,6 +38,8 @@ Then open http://127.0.0.1:4180. Only this computer can reach it. It plays offli
 
 Dry runs print the plan, the limits and what is left. They send nothing and read no key.
 
+**How Sarvam Prism plays the listener, with the exact files and the measured results: `docs/SARVAM.md`.**
+
 ## The blind rule
 
 > For the same admitted lines and the same deck, the request is byte-for-byte identical whichever card is secret.

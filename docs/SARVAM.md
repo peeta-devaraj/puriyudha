@@ -1,0 +1,75 @@
+# Where Sarvam is used, and how to check it
+
+**Sarvam Prism is the listener.** Without it there is no game: every guess she makes in a live round is one Prism answer. This page shows the exact place in the code, what was measured, and what is not live.
+
+| Product | State | Where |
+|---|---|---|
+| **Sarvam Prism** (`sarvam-prism`) | The core of the game. Has answered live in the kickoff test and in two short rounds | `src/sarvam/prism.ts`, called for the page by `src/web/handler.ts` |
+| **Saaras** (`saaras:v4`) | Used live only in one check with computer-made voices. **Live play is typed only,** so no player's voice has been sent | `src/speech/saaras.ts`, run by `scripts/speech.ts`. The page's microphone button uses an offline stand-in |
+
+## One line, one question to Prism
+
+After each line, the server asks a single `choice` question at `https://api.sarvam.ai/v2/systemone`:
+
+| Part of the request | What it holds |
+|---|---|
+| `state.heard_so_far` | The player's lines so far, at most five |
+| `questions.concept.criteria` | The 12 concepts of the deck, each with a short description, plus **"not enough yet"** |
+
+Prism returns a probability for each of the 13 options. A chatbot would answer with a sentence. Here the numbers are the game:
+
+| What Prism says | What she does | Rule |
+|---|---|---|
+| One concept reaches 0.80 | Names it, right or wrong | `isLocked` in `src/core/belief.ts` |
+| Two concepts are each above 0.25 | Says which two she is stuck between | `tornPair` in the same file |
+| "Not enough yet" leads | Never names a concept | `isLocked` again |
+
+**Nothing in the request says which card is secret.** The function that builds it has no way to receive a card. `test/blind.test.ts` compares the full request for all 12 cards, byte for byte.
+
+## A real change of mind
+
+From the recorded round, card: Dynamic Programming. These are Prism's own numbers from `receipts/run-1-20261225105059198.json`, requests 26 and 27.
+
+| Line | Her top guess |
+|---|---|
+| "We break a bigger problem into smaller problems that are easier to handle." | **Recursion, 89.0%.** Sure, and wrong |
+| "When the same smaller problem comes up again, we save its answer instead of solving it all over again." | **Dynamic Programming, 93.6%** |
+
+The first line is just as true of recursion. The second says what only dynamic programming does. Finding that line is the skill the game trains.
+
+## What was measured
+
+| | Kickoff test, run 1 | First live rounds |
+|---|---|---|
+| Requests answered | 47 of 47, no retries | 6 of 6, no retries |
+| Right concept first | 12 of 12 clear explanations. A comparison without AI (TF-IDF) got 4 of 12 | 6 of 6 lines, on two cards |
+| Vague explanations | Named a concept in 0 of 4 | Not tried |
+| Speed | 95% within 644 ms | Median 166 ms from our server to Sarvam and back |
+| Cost by estimate, before GST | ₹0.075 | ₹0.013 |
+
+**AI helped to write all of these explanations.** The results show that the pipeline works. They say nothing about people, about learning, or about how often she is right with real players.
+
+## What we learned about building on Prism
+
+- **Use the probabilities, not `confidence`.** With 13 options, a probability of 0.80 comes back as a confidence of about 0.783, because it is rescaled. We record it and never use it.
+- **Give it a way out.** Without "not enough yet", all of the probability would have to go to concepts, even after a vague line.
+- **Close neighbours stay close.** In the computer-voice check, Precision came first every time but never reached 0.80, because Recall kept about a fifth of the probability. The game turns that doubt into the question "what's different?"
+- **Check every reply before showing it.** All 13 options must be there, add up to 1 and agree with the choice. Otherwise the page says that she didn't answer, and shows no guess.
+
+## Check it yourself
+
+None of these send anything or need a key.
+
+```powershell
+node --test "test/blind.test.ts"
+```
+
+```powershell
+node scripts/spike.ts
+```
+
+```powershell
+node evidence/live-trial-1/check.ts
+```
+
+The first compares the requests for all 12 cards. The second prints the plan of the kickoff test. The third checks the live rounds against their spending record.
