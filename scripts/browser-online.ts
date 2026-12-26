@@ -11,7 +11,7 @@ const SETTINGS = {
   SARVAM_API_KEY: "made-up-key-for-the-check", ONLINE_OPENING: "check", APPROVED_ONLINE_ATTEMPTS: "3", APPROVED_ONLINE_ATTEMPTS_PER_DAY: "3",
   APPROVED_ONLINE_BUDGET_INR: "1", ONLINE_DATA_SETTINGS_CHECKED: "2026-12-25",
 };
-const TYPES: Record<string, string> = { html: "text/html", svg: "image/svg+xml", css: "text/css", json: "application/json", js: "text/javascript" };
+const TYPES: Record<string, string> = { html: "text/html", svg: "image/svg+xml", css: "text/css", json: "application/json", js: "text/javascript", mp3: "audio/mpeg" };
 
 const NOT_APPROVED = { SARVAM_API_KEY: undefined, ONLINE_OPENING: "", APPROVED_ONLINE_ATTEMPTS: "", APPROVED_ONLINE_ATTEMPTS_PER_DAY: "", APPROVED_ONLINE_BUDGET_INR: "", ONLINE_DATA_SETTINGS_CHECKED: "" };
 

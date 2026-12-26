@@ -6,6 +6,7 @@
 |---|---|---|
 | **Sarvam Prism** (`sarvam-prism`) | The core of the game. Has answered live in the kickoff test and in two short rounds | `src/sarvam/prism.ts`, called for the page by `src/web/handler.ts` |
 | **Saaras** (`saaras:v4`) | Used live only in one check with computer-made voices. **Live play is typed only,** so no player's voice has been sent | `src/speech/saaras.ts`, run by `scripts/speech.ts`. The page's microphone button uses an offline stand-in |
+| **Bulbul** (`bulbul:v4-flash`) | **Not used yet.** The code that would record her own 52 lines, once, is built and tested with a stand-in. No request has been sent, so there are no recordings | `src/speech/bulbul.ts`, run by `scripts/her-voice.ts`. See `docs/HER_VOICE.md` |
 
 ## One line, one question to Prism
 

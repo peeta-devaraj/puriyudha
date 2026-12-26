@@ -131,6 +131,18 @@ export const LONGEST_ATTEMPT_MS = 30_000; // far beyond any timeout: an attempt 
 export const OPEN_CHECK_MS = 4_000; // how long the page listens for whether live play is open. After that it counts as closed
 export const OPEN_PATIENCE_MS = 400; // how long the first screen waits for that. Then it is shown, and live play is added later
 
+// Her voice. Every line she has is spoken once by Bulbul, and the recordings come with the
+// game, so playing one sends nothing. This counts every attempt ever made, retries included.
+export const SPEAK_ENDPOINT = "https://api.sarvam.ai/text-to-speech";
+export const SPEAK_MODEL = "bulbul:v4-flash";
+export const SPEAK_VOICES: readonly string[] = ["nupur_en_kids", "ishita_en_stories", "aparna_en_companion"]; // to choose from
+export const SPEAK_SAMPLE_RATE = 24_000;
+export const SPEAK_TIMEOUT_MS = 20_000;
+export const SPEAK_MAX_REPLY_BYTES = 800_000; // sound, so far larger than an answer in words
+export const PRICE_INR_PER_1000_CHARACTERS = 2; // before GST
+export const HER_VOICE_MAX_ATTEMPTS = 200; // in total
+export const HER_VOICE_MAX_BUDGET_INR = 10; // in total, see LOCAL_LIMIT_NOTE. The owner approves the real limit
+
 // Replies that are longer than any real one are not read to the end
 export const MAX_REPLY_BYTES = 64_000;
 export const TRANSCRIPT_MAX_CHARACTERS = 1_000; // for one spoken line in the game

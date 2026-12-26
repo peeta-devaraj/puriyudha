@@ -11,6 +11,7 @@ import type { Voice } from "../core/voice.ts";
 import type { Comparison } from "../learn/comparisons.ts";
 import { BEATS, DECOY, THINKING_BEAT_MS } from "../learn/tutorial.ts";
 import { CLIP_MAX_SECONDS, MODEL, NOT_ENOUGH_ID, OPEN_CHECK_MS, OPEN_PATIENCE_MS, PROVENANCE_NOTES } from "../settings.ts";
+import { hush, sayAloud, wireVoice } from "./aloud.ts";
 import { buildComparison } from "./compare.ts";
 import { $, make, say, wantsStillness } from "./dom.ts";
 import { canRecord, problemOf, startRecording } from "./microphone.ts";
@@ -21,7 +22,7 @@ import { buildStage, pose } from "./stage.ts";
 import { drawRound, drawVoice, isOver } from "./view.ts";
 
 type Replay = { card_id: string; recorded_at: string; commit: string; model: string; provenance: Provenance; steps: { line: string; probabilities: Probabilities }[] };
-type Game = { source: "test_data" | "live"; microphone: boolean; open: boolean | "ask"; deck: Card[]; replay: Replay };
+type Game = { source: "test_data" | "live"; microphone: boolean; open: boolean | "ask"; deck: Card[]; voice: string[]; replay: Replay };
 
 const WAIT_MS = 25_000; // longer than the server's own limit, for when the server itself is gone
 const loaded: Game = await (await fetch("/game.json")).json();
@@ -199,6 +200,7 @@ function begin(next: Card, replay: boolean): void {
   $<HTMLDetailsElement>("numbers").open = false;
   show("round");
   draw();
+  void sayAloud("listening");
   scrollTo(0, 0);
   $(replay ? "next" : "line").focus({ preventScroll: true });
 }
@@ -288,6 +290,7 @@ function silence(): void {
 
 async function speak(): Promise<void> {
   if (!round || voice.phase !== "off") return;
+  hush(); // or the microphone would hear her
   setVoice(askToSpeak(voice));
   const { ticket } = voice;
   const isCurrent = () => voice.ticket === ticket && voice.phase !== "off";
@@ -376,6 +379,7 @@ function end(): void {
   if (!round) return;
   pending?.abort();
   silence();
+  hush();
   round = finish(round);
   drawRound(round, nameOf, false, "", isReplay);
   const { card: played } = round;
@@ -479,6 +483,7 @@ $("same-card").addEventListener("click", () => {
 });
 $("new-card").addEventListener("click", () => showCard(drawCard(isReplay ? undefined : round?.card.id)));
 
+wireVoice(game.voice);
 wireReflection();
 buildStage(game.deck);
 buildShelf(game.deck, (chosen) => showCard(chosen));

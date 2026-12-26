@@ -8,7 +8,7 @@ import { onlineFiles } from "./build-online.ts";
 
 export type Seen = { check: string; passed: boolean; saw: string };
 
-export async function checkSite(address: string, files: Map<string, string>, fetchImpl: typeof fetch): Promise<Seen[]> {
+export async function checkSite(address: string, files: Map<string, string | Buffer>, fetchImpl: typeof fetch): Promise<Seen[]> {
   const site = new URL(address).origin;
   const results: Seen[] = [];
   const note = (check: string, passed: boolean, saw: unknown = "") => void results.push({ check, passed, saw: String(saw) });
@@ -18,7 +18,7 @@ export async function checkSite(address: string, files: Map<string, string>, fet
   const served = [...files.keys()].filter((path) => path !== "_headers");
   const pages = await Promise.all(served.map(async (path) => {
     const response = await get(path === "index.html" ? "/" : `/${path}`);
-    return { path, response, same: response.status === 200 && (await response.text()) === files.get(path) };
+    return { path, response, same: response.status === 200 && Buffer.from(await response.arrayBuffer()).equals(Buffer.from(files.get(path)!)) };
   }));
   note(`all ${served.length} files are the approved ones`, pages.every((page) => page.same), pages.filter((page) => !page.same).map((page) => `${page.path} (${page.response.status})`));
   const bare = pages.filter(({ response }) => Object.entries(headers).some(([name, value]) => response.headers.get(name) !== value));

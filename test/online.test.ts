@@ -381,8 +381,9 @@ test("the page the host serves is complete: every script and style it asks for i
   const page = files.get("index.html")!;
   for (const [, path] of page.matchAll(/(?:src|href)="\/([^"]+)"/g)) assert.ok(files.has(path), path);
   let imports = 0;
-  for (const [path, code] of files) {
+  for (const [path, content] of files) {
     if (!path.endsWith(".js")) continue;
+    const code = String(content);
     assert.doesNotMatch(code, /\.ts"/, path);
     for (const [, from] of code.matchAll(/\bfrom\s*"(\.{1,2}\/[^"]+)"/g)) {
       imports++;
@@ -402,7 +403,7 @@ test("the host sends the same protective headers, and the saved round without a 
 test("nothing private is among the files for the host", () => {
   const all = [...files.values()].join("\n");
   for (const secret of [/api-subscription-key/, /SARVAM_API_KEY/, /owner-explanations/, /C:\\\\?Users/]) assert.doesNotMatch(all, secret);
-  assert.deepEqual([...files.keys()].filter((path) => !/^(index\.html|icon\.svg|style\.css|game\.json|_headers|src\/(client|core|learn)\/\w+\.js|src\/settings\.js)$/.test(path)), []);
+  assert.deepEqual([...files.keys()].filter((path) => !/^(index\.html|icon\.svg|style\.css|game\.json|_headers|src\/(client|core|learn)\/\w+\.js|src\/settings\.js|voice\/[a-z]+(_[a-z]+)*(\.[a-z]+(_[a-z]+)*)?\.mp3)$/.test(path)), []);
 });
 
 // ---- Looking at the public site ----
@@ -432,11 +433,11 @@ test("the check of the public site passes as committed, without a key, and asks 
 test("it notices another file, missing headers and an open game, and never asks for a guess then", async (t) => {
   clock(t);
   const closed = { SARVAM_API_KEY: undefined };
-  assert.deepEqual((await visit({ settings: closed, swapped: "src/client/app.js" })).failed, ["all 27 files are the approved ones"]);
+  assert.deepEqual((await visit({ settings: closed, swapped: "src/client/app.js" })).failed, [`all ${files.size - 1} files are the approved ones`]);
   assert.deepEqual((await visit({ settings: closed, bare: true })).failed, ["every file has the protective headers"]);
   const open = await visit();
   assert.deepEqual([open.failed, open.host.sent.length, open.asked.filter((a) => a.startsWith("POST"))], [["live play is closed"], 0, []]);
 });
 test("the list of files on record is the one that is built", () => {
-  assert.equal(readFileSync(join(PROJECT, "evidence", "work-order-5", "inventory.txt"), "utf8"), inventory(files));
+  assert.equal(readFileSync(join(PROJECT, "evidence", "her-voice", "inventory.txt"), "utf8"), inventory(files));
 });

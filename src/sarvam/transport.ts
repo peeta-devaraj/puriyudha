@@ -1,4 +1,4 @@
-// Sending one request to Sarvam, shared by Prism and Saaras: a deadline, one safe
+// Sending one request to Sarvam, shared by Prism, Saaras and Bulbul: a deadline, one safe
 // error type, one retry rule. Errors carry a status and an id. They never carry the
 // key, a line of text, a transcript or the reply.
 import {
@@ -53,18 +53,18 @@ export type CallOptions = {
 };
 
 export type Reply = { status: number; text: string; retryAfter: string | null; requestIdHeader: string | null };
-type Outgoing = { url: string; headers: Record<string, string>; body: string | FormData };
+type Outgoing = { url: string; headers: Record<string, string>; body: string | FormData; maxReplyBytes?: number };
 
 export const realSleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
 // A reply past the limit is dropped, and an empty text then fails every later check.
-async function readReply(response: Response): Promise<string> {
+async function readReply(response: Response, maxBytes: number): Promise<string> {
   const decoder = new TextDecoder();
   let text = "";
   let size = 0;
   for await (const chunk of response.body ?? []) {
     size += chunk.length;
-    if (size > MAX_REPLY_BYTES) return "";
+    if (size > maxBytes) return "";
     text += decoder.decode(chunk, { stream: true });
   }
   return text + decoder.decode();
@@ -94,7 +94,7 @@ export async function sendOnce(
     });
     return {
       status: response.status,
-      text: await readReply(response),
+      text: await readReply(response, outgoing.maxReplyBytes ?? MAX_REPLY_BYTES),
       retryAfter: response.headers.get("retry-after"),
       requestIdHeader: response.headers.get("x-request-id"),
     };

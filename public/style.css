@@ -27,6 +27,16 @@ a { color: inherit; display: inline-flex; align-items: center; min-height: 2.75r
 .banner.recorded-round { background: var(--rice); color: var(--deep); }
 .banner.live { background: #06191D; color: var(--rice); }
 .banner:empty { display: none; }
+/* Turning her voice off: at the end of the bar, or under it when there is no room */
+.aloud { position: absolute; top: 0; right: .75rem; z-index: 3; margin: 0; color: #fff; }
+.aloud button { min-height: 2.5rem; padding: 0 .5rem; border-color: transparent; color: inherit; font-size: .9rem; text-decoration: underline; text-underline-offset: .2em; }
+.banner.recorded-round + .aloud { color: var(--deep); }
+@media (max-width: 80rem) {
+  .aloud { position: static; text-align: center; background: #B3142B; }
+  .aloud button { min-height: 2.75rem; }
+  .banner.recorded-round + .aloud { background: var(--rice); }
+  .banner.live + .aloud { background: #06191D; }
+}
 header { background: var(--wall); }
 .brand { max-width: 78rem; margin: 0 auto; padding: .5rem 1.25rem 0; color: var(--soft); font-size: .95rem; }
 .brand span { color: var(--turmeric); font-weight: 700; font-size: 1.15rem; }

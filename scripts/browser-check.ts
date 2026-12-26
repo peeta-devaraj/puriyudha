@@ -1,6 +1,6 @@
 // Plays the page in the installed Chrome, offline, and checks what a player sees:
 //   node scripts/browser-check.ts [folder for screenshots]
-// The seven parts run side by side, each with its own Chrome and its own server.
+// The eight parts run side by side, each with its own Chrome and its own server.
 import { spawn } from "node:child_process";
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -14,14 +14,15 @@ import type { Running } from "../src/web/listen.ts";
 import { standIn } from "../src/web/standin.ts";
 import { learning } from "./browser-learning.ts";
 import { online, serveOnline } from "./browser-online.ts";
+import { aloud, copyWithVoice } from "./browser-voice.ts";
 import { removeFolder, startBrowser, wait } from "./browser.ts";
 import type { Result } from "./browser.ts";
 import { serve } from "./serve.ts";
 
-const PARTS = ["desktop", "phone", "speech", "live", "loop", "tutorial", "online"] as const;
+const PARTS = ["desktop", "phone", "speech", "live", "loop", "tutorial", "online", "voice"] as const;
 type Part = (typeof PARTS)[number];
 const root = resolve(import.meta.dirname, "..");
-const shots = resolve(process.argv[2] ?? join(root, "evidence", "work-order-5"));
+const shots = resolve(process.argv[2] ?? join(root, "evidence", "her-voice"));
 const part = process.argv[3] as Part | undefined;
 mkdirSync(shots, { recursive: true });
 
@@ -105,8 +106,10 @@ if (part === "online") {
   const started = await startLive({ attempts: "300", rupees: "0.054" });
   [web, copy] = [started.running!, started.copy];
 } else {
+  const home = part === "voice" ? await copyWithVoice(root, deck) : root;
+  if (home !== root) copies.push(home);
   const limiter = { enter: () => (isBusy ? null : () => {}) };
-  web = await listen((origin) => createHandler({ root, deck, origin, source: "test_data", microphone: true, limiter, transport: { fetchImpl, key: "offline-stand-in" } }), 0);
+  web = await listen((origin) => createHandler({ root: home, deck, origin, source: "test_data", microphone: true, limiter, transport: { fetchImpl, key: "offline-stand-in" } }), 0);
 }
 
 const browser = await startBrowser(shots);
@@ -641,6 +644,7 @@ try {
     await trouble();
   } else if (part === "speech") await speak();
   else if (part === "loop" || part === "tutorial") await learning(part, { ...browser, deck, open, heard });
+  else if (part === "voice") await aloud({ ...browser, deck, open }, web.origin);
   else if (part === "online") await online({ ...browser, open, heard, host: host! });
   else {
     await live();

@@ -6,6 +6,7 @@ import { contenders, lean, moodOf } from "../core/gaze.ts";
 import type { Direction, Mood } from "../core/gaze.ts";
 import type { Card, Probabilities } from "../core/types.ts";
 import { NOT_ENOUGH_ID } from "../settings.ts";
+import { hush, sayAloud } from "./aloud.ts";
 import { $, make, shape, wantsStillness } from "./dom.ts";
 
 const GROUPS: Record<string, string> = {
@@ -67,6 +68,7 @@ const aim = ({ x, y }: Direction) => {
   $("doll").style.setProperty("--y", y.toFixed(3));
 };
 const rest = () => {
+  hush();
   for (const timer of timers) clearTimeout(timer);
   timers = [];
 };
@@ -91,12 +93,13 @@ function showLamps(reading: Probabilities | undefined): void {
 
 // She looks at each idea she takes seriously, weakest first, then says what she thinks.
 // While she is unsure between two or more, she keeps looking from one to the other.
-function look(reading: Probabilities, mood: Mood): void {
+function look(reading: Probabilities, mood: Mood, clip: string): void {
   const places = directions();
   const seen = contenders(reading);
   const still = wantsStillness();
   const wait = still || seen.length < 2 ? 0 : (seen.length - 1) * GLANCE_MS;
   $("stage").style.setProperty("--after", `${wait}ms`);
+  later(wait, () => void sayAloud(clip));
   if (still) return aim(lean(reading, places));
   for (const [i, id] of seen.entries()) later(i * GLANCE_MS, () => aim(places[id] ?? { x: 0, y: 0 }));
   later(wait + 500, () => aim(lean(reading, places)));
@@ -123,7 +126,7 @@ export function drawStage({ reading, reaction, isThinking, isNew, coversEars }: 
   }
   rest();
   light(reading);
-  look(reading!, mood);
+  look(reading!, mood, reaction.clip);
   for (const node of [doll, $("bubble").parentElement!, $("state")]) {
     node.classList.remove("nod", "rethink", "fresh");
     void node.getBoundingClientRect(); // lets the same movement play again

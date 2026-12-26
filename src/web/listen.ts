@@ -38,7 +38,7 @@ export async function listen(makeHandler: (origin: string) => Handler, port: num
       });
       const response = await handler!(request, incoming.socket.remoteAddress ?? "unknown");
       outgoing.writeHead(response.status, Object.fromEntries(response.headers));
-      outgoing.end(await response.text());
+      outgoing.end(Buffer.from(await response.arrayBuffer())); // as bytes, or a recording would be ruined
     } catch {
       if (!outgoing.headersSent) outgoing.writeHead(400);
       outgoing.end(); // never the error itself: it could quote a line
