@@ -62,15 +62,16 @@ Before you reopen it, compare the usage in your Sarvam account with what you app
 
 ## Step 1: online, with live play closed
 
-**The site follows the branch `online`, and nothing else.** It moves only when you approve another version. Pushing to `main` or to a work branch changes nothing on the site. So far, all on 26 December 2026 and each on the owner's yes:
+**The site follows the branch `online`, and nothing else.** It moves only when you approve another version. Pushing to `main` or to a work branch changes nothing on the site. So far, each on the owner's word, the first three on 26 December 2026 and the fourth on 27 December:
 
 | Version | What was new | List of files with their hashes |
 |---|---|---|
 | `c875dae` | The recorded round | `evidence/work-order-5/inventory.txt` |
 | `936eecf` | Her voice | `evidence/her-voice/inventory.txt` |
-| `6eff477` | Ten Indian languages | `evidence/ten-languages/inventory.txt`. A test compares it with what is built |
+| `6eff477` | Ten Indian languages | `evidence/ten-languages/inventory.txt` |
+| `c5a9eb6` | The languages in a row on the first screen | `evidence/language-row/inventory.txt`. A test compares it with what is built |
 
-After each move, every public file was compared with the approved one and matched, and live play was still closed. The independent reviewer has checked the first version, not yet the other two.
+After each move, every public file was compared with the approved one and matched, and live play was still closed. The independent reviewer has checked the first version, not yet the other three.
 
 Done on 26 December 2026. These are the steps, in case it has to be set up again. The free plan is enough.
 
