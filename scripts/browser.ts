@@ -81,7 +81,7 @@ export async function startBrowser(shots: string) {
   const focused = () => look("document.activeElement.id");
   // Moves with Tab alone until the wanted control has the focus.
   const tabTo = async (id: string) => {
-    for (let i = 0; i < 25; i++) {
+    for (let i = 0; i < 40; i++) { // more than any screen has
       if ((await focused()) === id) return;
       await press("Tab");
     }

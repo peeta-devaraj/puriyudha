@@ -379,7 +379,7 @@ test("the host's settings fit the code, hold no key, and leave live play closed"
 const files = onlineFiles(PROJECT);
 test("the page the host serves is complete: every script and style it asks for is there, as JavaScript", () => {
   const page = files.get("index.html")!;
-  for (const [, path] of page.matchAll(/(?:src|href)="\/([^"]+)"/g)) assert.ok(files.has(path), path);
+  for (const [, path] of page.matchAll(/(?:src|href)="\/([^"?][^"]*)"/g)) assert.ok(files.has(path), path);
   let imports = 0;
   for (const [path, content] of files) {
     if (!path.endsWith(".js")) continue;
@@ -439,5 +439,5 @@ test("it notices another file, missing headers and an open game, and never asks 
   assert.deepEqual([open.failed, open.host.sent.length, open.asked.filter((a) => a.startsWith("POST"))], [["live play is closed"], 0, []]);
 });
 test("the list of files on record is the one that is built", () => {
-  assert.equal(readFileSync(join(PROJECT, "evidence", "ten-languages", "inventory.txt"), "utf8"), inventory(files));
+  assert.equal(readFileSync(join(PROJECT, "evidence", "language-row", "inventory.txt"), "utf8"), inventory(files));
 });

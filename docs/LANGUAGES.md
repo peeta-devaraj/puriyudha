@@ -6,7 +6,7 @@ The languages are Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Mal
 
 ## What a player gets
 
-- A menu on the first screen, with each language in its own letters. The choice is part of the address, for example `/?lang=hi`, so a link opens the game in that language. Nothing is stored in the browser.
+- A row at the top of the first screen, with each language in its own letters. On a phone the row can be pushed sideways, and the language in use comes first. The choice is part of the address, for example `/?lang=hi`, so a link opens the game in that language. Nothing is stored in the browser.
 - Everything the page says in that language: what she says, the buttons, the recorded round, the key points and the worked examples.
 - The names of the twelve ideas stay in English, spelled out below in the letters of the language. That is how they are taught and asked for in exams.
 - In the recorded round, each line has its translation, and under it the English that Prism really got.

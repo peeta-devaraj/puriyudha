@@ -68,8 +68,12 @@ test("every text the program shows is written where the list of texts finds it",
 test("every text on the page is marked for translation, apart from the parts that are only there in English", () => {
   const html = read("public/index.html");
   const onlyInEnglish = [...html.matchAll(/<(\w+)([^>]*)>([^<]+)/g)].filter(([, , marks, words]) => /[a-z]{2}/i.test(words) && !marks.includes("data-t")).map(([, , , words]) => words.trim());
-  assert.deepEqual(onlyInEnglish.map((words) => words.slice(0, 30)), ["Puriyudha?", "Puriyudha?", "Her voice is an AI voice, reco", "Stop", "Cancel", "Is this what you said? Fix it ", "Yes, tell her this", "Throw it away", "Speak in English", "Experimental, and not tested w"]);
+  assert.deepEqual(onlyInEnglish.map((words) => words.slice(0, 30)), ["Puriyudha?", "English", "Puriyudha?", "Her voice is an AI voice, reco", "Stop", "Cancel", "Is this what you said? Fix it ", "Yes, tell her this", "Throw it away", "Speak in English", "Experimental, and not tested w"]);
   assert.match(read("src/client/app.ts"), /game\.microphone &&= inEnglish\(\)/); // so the last seven never show in another language
+});
+test("the first screen lists every language, in its own letters, before any script runs", () => {
+  const listed = [...read("public/index.html").matchAll(/<li><a href="([^"]+)" lang="(\w+)" hreflang="(\w+)">([^<]+)<\/a><\/li>/g)].map(([, ...parts]) => parts);
+  assert.deepEqual(listed, [["/", "en", "en", "English"], ...LANGUAGES.map(({ id, name }) => [`/?lang=${id}`, id, id, name])]);
 });
 test("the list holds what she says, the recorded round, the key points and the worked examples", () => {
   const list = texts.map(({ english }) => english);

@@ -62,22 +62,28 @@ export async function inLanguages({ cdp, look, until, press, text, focused, tabT
   host.world.restart(NOT_APPROVED);
   await size(390, 844, true);
   await visit("/");
-  check("words: the first screen is in English and offers a menu", (await text("language-now")) === "English" && (await seen("language")) && !(await seen("translated")) && (await look("document.documentElement.lang")) === "en", await text("language-now"));
-  await tabTo("language-menu");
-  await press("Enter");
+  const current = () => look('document.querySelector("#language-list [aria-current]").textContent');
+  check("words: the first screen is in English and shows the languages", (await current()) === "English" && (await seen("language-list")) && !(await seen("translated")) && (await look("document.documentElement.lang")) === "en", await current());
   const offered = await look('[...document.querySelectorAll("#language-list a")].map((a) => a.textContent + " " + a.lang + " " + a.getAttribute("href"))');
   check("words: it lists English and ten Indian languages, each in its own letters", offered.join() === ["English en /", ...LANGUAGES.map(({ id, name }) => `${name} ${id} /?lang=${id}`)].join(), offered);
-  await shoot("phone-menu");
-  const tall = await look('Math.min(...[...document.querySelectorAll("#language-list a")].map((a) => a.getBoundingClientRect().height))');
-  const inside = await look('(() => { const b = document.getElementById("language-list").getBoundingClientRect(); return b.left >= 0 && b.right <= innerWidth && document.scrollingElement.scrollWidth <= innerWidth; })()');
-  const colours = await look('(() => { const list = getComputedStyle(document.getElementById("language-list")).backgroundColor; const link = getComputedStyle(document.querySelector("#language-list a")).color; return [list, link]; })()');
-  check("words: the menu is dark letters on a light ground", Math.min(...colours[0].match(/\d+/g).slice(0, 3).map(Number)) > 200 && colours[0].startsWith("rgb(") && Math.max(...colours[1].match(/\d+/g).slice(0, 3).map(Number)) < 90, colours);
-  check("words: every language is easy to hit, and the menu fits a phone", tall >= 40 && inside, `${tall} px high, inside: ${inside}`);
-  await press("Tab");
-  await press("Tab");
+  await shoot("phone-languages");
+  const row = () => look(`(() => {
+    const list = document.getElementById("language-list"), links = [...list.querySelectorAll("a")].map((a) => a.getBoundingClientRect());
+    const title = document.querySelector(".sign").getBoundingClientRect();
+    return { tall: Math.min(...links.map((r) => r.height)), wide: Math.min(...links.map((r) => r.width)), seen: links.filter((r) => r.left >= 0 && r.right <= innerWidth).length, cut: links.some((r) => r.left < innerWidth && r.right > innerWidth),
+      covers: list.getBoundingClientRect().bottom > title.top, page: document.scrollingElement.scrollWidth - innerWidth };
+  })()`);
+  const phone = await row();
+  check("words: on a phone the languages are easy to hit, clear of the title, and a cut-off name shows that there are more", phone.tall >= 44 && phone.wide >= 44 && phone.seen >= 4 && phone.cut && !phone.covers && phone.page <= 0, phone);
+  await size(1024, 768);
+  const laptop = await row();
+  check("words: on a laptop all eleven are in view", laptop.seen === 11 && !laptop.covers && laptop.page <= 0, laptop);
+  await size(390, 844, true);
+  await look('document.activeElement?.blur()');
+  for (let i = 0; i < 6 && (await look("document.activeElement.lang")) !== "hi"; i++) await press("Tab");
   await press("Enter");
   await until('document.documentElement.lang === "hi" && document.body.dataset.view === "home"', "the page in Hindi");
-  check("words: with the keyboard alone, the page is in Hindi, and its address says so", (await look("location.pathname + location.search")) === "/?lang=hi" && (await text("language-now")) === "हिन्दी" && (await seen("translated")), await look("location.href"));
+  check("words: with the keyboard alone, the page is in Hindi, and its address says so", (await look("location.pathname + location.search")) === "/?lang=hi" && (await current()) === "हिन्दी" && (await seen("translated")), await look("location.href"));
 
   // ---- The whole recorded round ----
   await complete("on the first screen");

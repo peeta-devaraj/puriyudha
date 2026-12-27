@@ -15,7 +15,21 @@
 <main>
   <!-- The wall: what she can tell -->
   <div class="scene">
-    <details id="language" class="language" hidden><summary id="language-menu"><span class="unseen" data-t>Language</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M3 12h18M12 3c5 5 5 13 0 18c-5-5-5-13 0-18"/></svg> <span id="language-now"></span></summary><ul id="language-list"></ul></details>
+    <nav id="language" class="language" aria-label="Language" data-label hidden>
+      <ul id="language-list">
+        <li><a href="/" lang="en" hreflang="en">English</a></li>
+        <li><a href="/?lang=hi" lang="hi" hreflang="hi">हिन्दी</a></li>
+        <li><a href="/?lang=bn" lang="bn" hreflang="bn">বাংলা</a></li>
+        <li><a href="/?lang=ta" lang="ta" hreflang="ta">தமிழ்</a></li>
+        <li><a href="/?lang=te" lang="te" hreflang="te">తెలుగు</a></li>
+        <li><a href="/?lang=mr" lang="mr" hreflang="mr">मराठी</a></li>
+        <li><a href="/?lang=gu" lang="gu" hreflang="gu">ગુજરાતી</a></li>
+        <li><a href="/?lang=kn" lang="kn" hreflang="kn">ಕನ್ನಡ</a></li>
+        <li><a href="/?lang=ml" lang="ml" hreflang="ml">മലയാളം</a></li>
+        <li><a href="/?lang=pa" lang="pa" hreflang="pa">ਪੰਜਾਬੀ</a></li>
+        <li><a href="/?lang=or" lang="or" hreflang="or">ଓଡ଼ିଆ</a></li>
+      </ul>
+    </nav>
     <section id="intro" class="intro" hidden>
       <h1><span lang="ta" class="sign">புரியுதா?</span> <span class="sound">Puriyudha? <span data-t>Do you get it?</span></span></h1>
       <p class="lead" data-t>Explain an idea without naming it, and watch her work out which one you mean.</p>

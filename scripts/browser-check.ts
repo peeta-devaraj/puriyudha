@@ -23,19 +23,23 @@ import { serve } from "./serve.ts";
 const PARTS = ["desktop", "phone", "speech", "live", "loop", "tutorial", "online", "voice", "words", "translated"] as const;
 type Part = (typeof PARTS)[number];
 const root = resolve(import.meta.dirname, "..");
-const shots = resolve(process.argv[2] ?? join(root, "evidence", "ten-languages"));
+const shots = resolve(process.argv[2] ?? join(root, "evidence", "language-row"));
 const part = process.argv[3] as Part | undefined;
 mkdirSync(shots, { recursive: true });
 
 if (part === undefined) {
-  const outputs = await Promise.all(
-    PARTS.map((name) => new Promise<{ name: Part; output: string }>((done) => {
-      const child = spawn(process.execPath, [import.meta.filename, shots, name], { stdio: ["ignore", "pipe", "pipe"] });
-      let output = "";
-      for (const stream of [child.stdout, child.stderr]) stream.on("data", (data) => (output += data));
-      child.on("close", () => done({ name, output }));
-    })),
-  );
+  const play = (name: Part) => new Promise<string>((done) => {
+    const child = spawn(process.execPath, [import.meta.filename, shots, name], { stdio: ["ignore", "pipe", "pipe"] });
+    let output = "";
+    for (const stream of [child.stdout, child.stderr]) stream.on("data", (data) => (output += data));
+    child.on("close", () => done(output));
+  });
+  // Four at a time. With all ten at once a laptop is so busy that the checks of time fail.
+  const outputs: { name: Part; output: string }[] = PARTS.map((name) => ({ name, output: "" }));
+  const waiting = [...outputs].reverse(); // the languages take longest, so they go first
+  await Promise.all(Array.from({ length: 4 }, async () => {
+    for (let next = waiting.shift(); next; next = waiting.shift()) next.output = await play(next.name);
+  }));
   const quiet = /^RESULT|ExperimentalWarning|--trace-warnings/;
   const parts = outputs.map(({ name, output }) => {
     const saved = /^RESULT (.*)$/m.exec(output);

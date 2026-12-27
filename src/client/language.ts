@@ -58,16 +58,12 @@ export async function chooseLanguage(ready: readonly string[]): Promise<void> {
 
   $("language").hidden = ready.length === 0;
   $("translated").hidden = language === null;
-  $("language-now").textContent = language?.name ?? "English";
-  $("language-list").replaceChildren(
-    ...[{ id: "en", name: "English" }, ...LANGUAGES.filter(({ id }) => ready.includes(id))].map(({ id, name }) => {
-      const link = make("a", name) as HTMLAnchorElement;
-      link.href = id === "en" ? "/" : `/?lang=${id}`;
-      link.lang = link.hreflang = id;
-      if (id === (language?.id ?? "en")) link.setAttribute("aria-current", "true");
-      const item = make("li");
-      item.append(link);
-      return item;
-    }),
-  );
+  // The page lists all ten. One whose translation isn't complete is taken off, and the one
+  // in use goes first, so that a phone shows it.
+  for (const link of document.querySelectorAll<HTMLAnchorElement>("#language-list a")) {
+    if (link.lang !== "en" && !ready.includes(link.lang)) link.parentElement!.remove();
+    if (link.lang !== (language?.id ?? "en")) continue;
+    link.setAttribute("aria-current", "true");
+    $("language-list").prepend(link.parentElement!);
+  }
 }
