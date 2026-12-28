@@ -31,6 +31,7 @@ The rules for answering are the ones used on this computer (`src/web/answers.ts`
 | Requests in total, retries included | What you approve, at most 3,000 | `APPROVED_ONLINE_ATTEMPTS` |
 | Requests in a day, by the clock in India | What you approve | `APPROVED_ONLINE_ATTEMPTS_PER_DAY` |
 | Requests at the same moment, everybody together | 1. Others wait their turn for up to 5 seconds, then hear that she is busy | `src/online/counter.ts` |
+| How old a question may be when it starts a request, also when trying again | 12 seconds, because Cloudflare stops a question 30 seconds after its visitor has left | `src/settings.ts` |
 | Requests in a minute, everybody together | 30 | `src/settings.ts` |
 | One address | 20 a minute, 120 an hour | `src/settings.ts` |
 
@@ -79,7 +80,7 @@ Before you reopen it, compare the usage in your Sarvam account with what you app
 
 After each move, every public file was compared with the approved one and matched, and live play was still closed. An independent reviewer checked the first version. The other three have had no outside check, and since 28 December 2026 there is no reviewer.
 
-The newest code isn't online. Its list is `evidence/right-card/inventory.txt`, and a test compares that one with what is built.
+The newest code isn't online. Its list is `evidence/live-play/inventory.txt`, and a test compares that one with what is built.
 
 Done on 26 December 2026. These are the steps, in case it has to be set up again. The free plan is enough.
 
@@ -109,6 +110,8 @@ It compares every file with the approved one, checks the headers and that live p
 
 Only after your approval names a total number of requests, a number for each day and an amount.
 
+**What was checked, and by whom.** An independent reviewer found one combined fault in the spending record on 25 December 2026. Claude fixed it (`dbdc186`), and nobody outside has rechecked it. On 28 December Claude attacked the limits with a simulated host that loses messages, crashes and stops questions halfway. In 400 runs Sarvam's bill never passed the approved money, requests or requests a day. The attack found one new fault: a visitor who left at a busy moment, while Sarvam was overloaded, could close live play for everybody. That is what the 12 seconds above are for. All of it is in `test/online-attack.test.ts`.
+
 1. Look at the data settings of your Sarvam account.
 2. In Cloudflare, open the Worker's **Settings**, then **Variables and Secrets**. Add `SARVAM_API_KEY` with the type **Secret**. Type it there yourself and press **Deploy**. It must never be in a file, a chat or the build settings.
 3. The other five values go into `wrangler.jsonc`, and `online` moves to that commit, so that git shows what was approved and when. For example:
@@ -129,4 +132,4 @@ Only after your approval names a total number of requests, a number for each day
 - The number for one visitor is kept in memory and starts again when Cloudflare lets the counter rest. The totals and the day's count are on disk.
 - An age can't be checked. The page only asks.
 - Whoever has your Cloudflare or GitHub account can change the limits. Deleting or renaming the Worker or the class `SpendingCounter` starts the count at zero.
-- **It has only been tested with a stand-in for Cloudflare on this computer.** The first real run is step 1.
+- **The spending record has never run on Cloudflare.** While live play is closed, nothing asks it, so its first real run is step 2. If it doesn't work there, nothing is sent. Play one round yourself right after opening.

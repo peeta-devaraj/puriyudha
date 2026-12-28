@@ -43,7 +43,7 @@ export function createSite({ deck, fetchImpl, report = () => {}, sleep = realSle
       origin: url.origin, // the host decides which addresses lead here
       source: "live",
       transport: { fetchImpl, key: approval?.key ?? "", sleep },
-      budget: counterBudget(ask, visitorOf(request.headers.get("cf-connecting-ip")), sleep),
+      budget: counterBudget(ask, visitorOf(request.headers.get("cf-connecting-ip")), sleep, now),
       limiter: { enter: () => () => {} }, // the counter does this, for every visitor in one place
       report,
     });

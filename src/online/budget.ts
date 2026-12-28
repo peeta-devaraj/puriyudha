@@ -1,7 +1,7 @@
 // The counter as one visitor's question sees it. If the counter can't be reached, nothing
 // is sent. The amounts are estimates, and Sarvam does not enforce them.
 import { LimitReached } from "../runner/limits.ts";
-import { TURN_CHECKS, TURN_PAUSE_MS } from "../settings.ts";
+import { LAST_START_MS, TURN_CHECKS, TURN_PAUSE_MS } from "../settings.ts";
 import { BudgetUnavailable, TooBusy, Unreconciled } from "../web/spending.ts";
 import type { Budget } from "../web/spending.ts";
 import type { Ending, Message, Reply } from "./counter.ts";
@@ -9,7 +9,9 @@ import type { Ending, Message, Reply } from "./counter.ts";
 const TRIES = 3;
 const PAUSE_MS = 200;
 
-export function counterBudget(ask: (message: Message) => Promise<Reply>, visitor: string, sleep: (ms: number) => Promise<void>): Budget {
+export function counterBudget(ask: (message: Message) => Promise<Reply>, visitor: string, sleep: (ms: number) => Promise<void>, now: () => number): Budget {
+  const askedAt = now(); // there is one of these for each question
+  const isLate = () => now() - askedAt > LAST_START_MS;
   async function insist(message: Message): Promise<Reply> {
     for (let tries = 1; ; tries++) {
       try {
@@ -29,13 +31,14 @@ export function counterBudget(ask: (message: Message) => Promise<Reply>, visitor
   }
   return {
     reserve: async (call) => {
+      if (isLate()) throw new TooBusy();
       // The counter gives out each number once. If one gets lost on the way, nobody uses it.
       const ticket = await insist({ do: "number" }).catch(() => null);
       if (typeof ticket !== "number") throw new BudgetUnavailable();
       let reply: Reply;
       try {
         reply = await ask({ do: "reserve", ticket, call, visitor });
-        for (let checks = 1; reply === "wait" && checks < TURN_CHECKS; checks++) {
+        for (let checks = 1; reply === "wait" && checks < TURN_CHECKS && !isLate(); checks++) {
           await sleep(TURN_PAUSE_MS);
           reply = await ask({ do: "reserve", ticket, call, visitor });
         }

@@ -130,6 +130,9 @@ export const VISITOR_QUESTIONS_PER_HOUR = 120; // one address, which a whole off
 export const LONGEST_ATTEMPT_MS = 30_000; // far beyond any timeout: an attempt this old has lost its outcome
 export const TURN_CHECKS = 10; // one request at a time for everybody. So often a visitor asks whether it is their turn,
 export const TURN_PAUSE_MS = 500; // with this pause in between
+// Cloudflare stops a question 30 seconds after its visitor has left, and then nobody writes
+// down what it cost. So a question older than this starts no further request.
+export const LAST_START_MS = 12_000;
 export const OPEN_CHECK_MS = 4_000; // how long the page listens for whether live play is open. After that it counts as closed
 export const OPEN_PATIENCE_MS = 400; // how long the first screen waits for that. Then it is shown, and live play is added later
 
