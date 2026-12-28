@@ -4,9 +4,11 @@
 
 An entry for the **Sarvam Year-End Hackathon**, track **Learn a New Skill**. The skill is explaining.
 
-**[Open the game](https://puriyudha.peetadevaraj.workers.dev)** · [Watch 14 seconds](https://cdn.jsdelivr.net/gh/peeta-devaraj/puriyudha@main/docs/video/puriyudha-14-seconds.mp4) · [Watch a full round, 42 seconds](https://cdn.jsdelivr.net/gh/peeta-devaraj/puriyudha@main/docs/video/puriyudha-full-round.mp4) · [Run it yourself](#run-it-yourself) · [How it uses Sarvam](#how-it-uses-sarvam)
+**[Open the game](https://puriyudha.peetadevaraj.workers.dev)** · [Watch the demo, 1:42 with sound](https://cdn.jsdelivr.net/gh/peeta-devaraj/puriyudha@main/docs/video/puriyudha-demo.mp4) · [Run it yourself](#run-it-yourself) · [How it uses Sarvam](#how-it-uses-sarvam)
 
-[![She has just changed her guess from Recursion to Dynamic programming, 93.6%. Press to watch the recording](docs/video/cover.jpg)](https://cdn.jsdelivr.net/gh/peeta-devaraj/puriyudha@main/docs/video/puriyudha-14-seconds.mp4)
+[![She has just changed her guess from Queue to Stack, 94.7%. Press to watch the demo](docs/video/cover-demo.jpg)](https://cdn.jsdelivr.net/gh/peeta-devaraj/puriyudha@main/docs/video/puriyudha-demo.mp4)
+
+In a hurry? [14 seconds](https://cdn.jsdelivr.net/gh/peeta-devaraj/puriyudha@main/docs/video/puriyudha-14-seconds.mp4), without sound.
 
 On the public site you can watch a recorded round, which she speaks aloud, or take a card and explain it yourself. The real Sarvam Prism answers what you type. Everybody shares 600 questions a day and 2,000 in total. When they are used up, the recorded round still works. See [What works today](#what-works-today).
 
@@ -155,4 +157,4 @@ The download already counts the 6 requests of our own trial, so 60 leaves you 54
 
 ## Credits
 
-Concept and decisions by the owner. Code, card drafts and the draft rubric written with Claude Code. The doll is an original drawing, inspired by the bobblehead dolls of Thanjavur. Her voice is an AI voice made with Sarvam Bulbul. Both videos are screen recordings of the public site, made on 26 December 2026 without sound, with the mouse pointer drawn on.
+Concept and decisions by the owner. Code, card drafts and the draft rubric written with Claude Code. The doll is an original drawing, inspired by the bobblehead dolls of Thanjavur. Her voice is an AI voice made with Sarvam Bulbul. The demo was filmed on the public site on 28 December 2026, in English and in Hindi, with real answers from Sarvam Prism and her own voice. Some waiting is cut and two parts run faster, the mouse pointer is drawn on, and the music was made for it by a program. The two older videos, [14 seconds](https://cdn.jsdelivr.net/gh/peeta-devaraj/puriyudha@main/docs/video/puriyudha-14-seconds.mp4) and [a full recorded round](https://cdn.jsdelivr.net/gh/peeta-devaraj/puriyudha@main/docs/video/puriyudha-full-round.mp4), are recordings of the site from 26 December, without sound.
