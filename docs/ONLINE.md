@@ -110,6 +110,8 @@ It compares every file with the approved one, checks the headers and that live p
 
 Only after your approval names a total number of requests, a number for each day and an amount.
 
+**Approved by the owner on 28 December 2026:** 2,000 requests in total, 600 a day and ₹10. The owner knew that nobody outside had checked the spending record.
+
 **What was checked, and by whom.** An independent reviewer found one combined fault in the spending record on 25 December 2026. Claude fixed it (`dbdc186`), and nobody outside has rechecked it. On 28 December Claude attacked the limits with a simulated host that loses messages, crashes and stops questions halfway. In 400 runs Sarvam's bill never passed the approved money, requests or requests a day. The attack found one new fault: a visitor who left at a busy moment, while Sarvam was overloaded, could close live play for everybody. That is what the 12 seconds above are for. All of it is in `test/online-attack.test.ts`.
 
 1. Look at the data settings of your Sarvam account.

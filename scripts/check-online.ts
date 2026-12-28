@@ -1,5 +1,6 @@
 // Looks at the public game as any visitor could, and compares it with this folder:
-//   node scripts/check-online.ts https://puriyudha.<account>.workers.dev
+//   node scripts/check-online.ts https://puriyudha.<account>.workers.dev          live play has to be closed
+//   node scripts/check-online.ts https://puriyudha.<account>.workers.dev --open   it has to be open
 // Check out the approved commit first. It asks for no guess unless live play is closed,
 // and then only to see that the server refuses. So it can't cost anything.
 import { resolve } from "node:path";
@@ -8,7 +9,7 @@ import { onlineFiles } from "./build-online.ts";
 
 export type Seen = { check: string; passed: boolean; saw: string };
 
-export async function checkSite(address: string, files: Map<string, string | Buffer>, fetchImpl: typeof fetch): Promise<Seen[]> {
+export async function checkSite(address: string, files: Map<string, string | Buffer>, fetchImpl: typeof fetch, expected: "closed" | "open" = "closed"): Promise<Seen[]> {
   const site = new URL(address).origin;
   const results: Seen[] = [];
   const note = (check: string, passed: boolean, saw: unknown = "") => void results.push({ check, passed, saw: String(saw) });
@@ -33,7 +34,8 @@ export async function checkSite(address: string, files: Map<string, string | Buf
   const status = await get("/api/open");
   const says = await status.text();
   const isClosed = status.status === 200 && says === '{"open":false}';
-  note("live play is closed", isClosed, `${status.status} ${says.slice(0, 80)}`);
+  const isOpen = status.status === 200 && says === '{"open":true}';
+  note(`live play is ${expected}`, expected === "open" ? isOpen : isClosed, `${status.status} ${says.slice(0, 80)}`);
   if (isClosed) {
     const refused = await get("/api/believe", { method: "POST", headers: { origin: site, "content-type": "application/json" }, body: JSON.stringify({ lines: ["one"] }) });
     const why = await refused.text();
@@ -48,7 +50,7 @@ if (import.meta.main) {
     console.error("Give the public address, such as https://puriyudha.example.workers.dev");
     process.exit(2);
   }
-  const results = await checkSite(address, onlineFiles(resolve(import.meta.dirname, "..")), fetch);
+  const results = await checkSite(address, onlineFiles(resolve(import.meta.dirname, "..")), fetch, process.argv[3] === "--open" ? "open" : "closed");
   for (const { check, passed, saw } of results) console.log(`${passed ? "ok  " : "FAIL"} ${check}${passed ? "" : `  saw: ${saw}`}`);
   process.exitCode = results.every((result) => result.passed) ? 0 : 1;
 }

@@ -528,7 +528,7 @@ test("the Worker needs no module of Node's, and exports what the host looks for"
   assert.deepEqual(outside, []);
   assert.deepEqual(Object.keys(worker).sort(), ["SpendingCounter", "default"]);
 });
-test("the host's settings fit the code, hold no key, and leave live play closed", () => {
+test("the host's settings fit the code, hold no key, and approve exactly what the owner approved", () => {
   const text = readFileSync(join(PROJECT, "wrangler.jsonc"), "utf8");
   const settings = JSON.parse(text.replace(/^\s*\/\/.*$/gm, ""));
   assert.ok(existsSync(join(PROJECT, settings.main)));
@@ -539,7 +539,11 @@ test("the host's settings fit the code, hold no key, and leave live play closed"
   assert.ok(settings.compatibility_date >= "2026-12-22"); // from here on `redirect: "error"` works
   assert.ok(!("SARVAM_API_KEY" in settings.vars));
   assert.deepEqual(Object.keys(settings.vars).sort(), Object.keys(APPROVED).filter((name) => name !== "SARVAM_API_KEY").sort());
-  assert.ok(checkOnline({ ...settings.vars, SARVAM_API_KEY: KEY }, deck, NOON).approval === null, "the committed settings approve something");
+  assert.equal(checkOnline(settings.vars, deck, Date.now()).approval, null); // closed without the key
+  const checked = settings.vars.ONLINE_DATA_SETTINGS_CHECKED;
+  if (checked === "") assert.equal(checkOnline({ ...settings.vars, SARVAM_API_KEY: KEY }, deck, Date.now()).problems.length, 1); // and without the owner's look at the data settings
+  const { approval } = checkOnline({ ...settings.vars, SARVAM_API_KEY: KEY, ONLINE_DATA_SETTINGS_CHECKED: checked || "2026-12-25" }, deck, Date.now());
+  assert.deepEqual(approval?.approved, { opening: "2026-12-28", attempts: 2_000, perDay: 600, budgetMicroInr: 10_000_000 });
 });
 const files = onlineFiles(PROJECT);
 test("the page the host serves is complete: every script and style it asks for is there, as JavaScript", () => {
@@ -574,7 +578,7 @@ test("nothing private is among the files for the host", () => {
 // ---- Looking at the public site ----
 
 const plain = new Map(files);
-async function visit(change: { settings?: object; swapped?: string; bare?: boolean } = {}) {
+async function visit(change: { expected?: "closed" | "open"; settings?: object; swapped?: string; bare?: boolean } = {}) {
   const host = pretendHost(change.settings ?? {});
   const headers = Object.fromEntries(plain.get("_headers")!.split("\n").slice(1).filter(Boolean).map((line) => line.trim().split(/: (.*)/s).slice(0, 2)));
   const asked: string[] = [];
@@ -586,7 +590,7 @@ async function visit(change: { settings?: object; swapped?: string; bare?: boole
     if (name === "_headers" || !plain.has(name)) return host.call(new Request(url, how));
     const type = name.endsWith(".js") ? "text/javascript" : "text/plain";
     return new Response(name === change.swapped ? "something else" : plain.get(name)!, { headers: { ...(change.bare ? {} : headers), "content-type": type } });
-  }) as unknown as typeof fetch);
+  }) as unknown as typeof fetch, change.expected);
   return { host, asked, failed: results.filter((r) => !r.passed).map((r) => r.check), results };
 }
 test("the check of the public site passes as committed, without a key, and asks Sarvam nothing", async (t) => {
@@ -594,6 +598,12 @@ test("the check of the public site passes as committed, without a key, and asks 
   const { host, asked, failed, results } = await visit({ settings: Object.fromEntries(Object.keys(APPROVED).map((name) => [name, undefined])) });
   assert.deepEqual([failed, results.length, host.sent.length], [[], 6, 0]);
   assert.ok(asked.includes("POST /api/believe"));
+});
+test("once live play is approved, the same check wants it open, and still asks for no guess", async (t) => {
+  clock(t);
+  const open = await visit({ expected: "open" });
+  assert.deepEqual([open.failed, open.host.sent.length, open.asked.includes("POST /api/believe")], [[], 0, false]);
+  assert.deepEqual((await visit({ expected: "open", settings: { SARVAM_API_KEY: undefined } })).failed, ["live play is open"]);
 });
 test("it notices another file, missing headers and an open game, and never asks for a guess then", async (t) => {
   clock(t);

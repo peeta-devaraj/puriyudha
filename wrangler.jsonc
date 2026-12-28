@@ -13,13 +13,14 @@
   // Never rename or delete this class: that would start the count again at zero.
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["SpendingCounter"] }],
   "observability": { "enabled": false },
-  // Live play stays closed until the owner fills these in and stores the key as a secret
-  // called SARVAM_API_KEY. The key never goes into this file.
+  // What the owner approved on 28 December 2026. Live play stays closed until all five are
+  // filled in and the owner has stored the key as a secret called SARVAM_API_KEY. The key
+  // never goes into this file. The last one is the day the owner looked at the data settings.
   "vars": {
-    "ONLINE_OPENING": "",
-    "APPROVED_ONLINE_ATTEMPTS": "",
-    "APPROVED_ONLINE_ATTEMPTS_PER_DAY": "",
-    "APPROVED_ONLINE_BUDGET_INR": "",
+    "ONLINE_OPENING": "2026-12-28",
+    "APPROVED_ONLINE_ATTEMPTS": "2000",
+    "APPROVED_ONLINE_ATTEMPTS_PER_DAY": "600",
+    "APPROVED_ONLINE_BUDGET_INR": "10",
     "ONLINE_DATA_SETTINGS_CHECKED": ""
   }
 }
