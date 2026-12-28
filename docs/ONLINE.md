@@ -1,13 +1,13 @@
 # The game on the internet
 
-**Online since 26 December 2026, with live play closed:** https://puriyudha.peetadevaraj.workers.dev. No Sarvam key is stored there. Putting it online and opening live play are two separate decisions, and only the first has been made.
+**Online since 26 December 2026, with live play open since 28 December:** https://puriyudha.peetadevaraj.workers.dev. The owner made these two decisions separately. The Sarvam key is a secret in the owner's Cloudflare account, and is nowhere in this repository.
 
 ## What visitors get
 
 | State | What works |
 |---|---|
-| Online, live play closed | The page, the recorded round and looking back at it. Nothing goes to Sarvam, and the strip at the top says RECORDED DEMO ONLY. **This is how the committed settings leave it** |
-| Online, live play open | The same, plus rounds of their own, typed, until a limit is reached |
+| Online, live play closed | The page, the recorded round and looking back at it. Nothing goes to Sarvam, and the strip at the top says RECORDED DEMO ONLY. |
+| Online, live play open | The same, plus rounds of their own, typed, until a limit is reached. **This is how it is now** |
 
 Before the first line of their own, visitors see what happens to it. They go on with "I'm 18 or over and I agree" or watch the recorded round instead. The answer is asked again each time the page is opened, because nothing is saved in the browser. The microphone isn't offered.
 
@@ -69,7 +69,7 @@ Before you reopen it, compare the usage in your Sarvam account with what you app
 
 ## Step 1: online, with live play closed
 
-**The site follows the branch `online`, and nothing else.** It moves only when you approve another version. Pushing to `main` or to a work branch changes nothing on the site. So far, each on the owner's word, the first three on 26 December 2026 and the fourth on 27 December:
+**The site follows the branch `online`, and nothing else.** It moves only when you approve another version. Pushing to `main` or to a work branch changes nothing on the site. So far, each on the owner's word, the first three on 26 December 2026, the fourth on 27 December and the last two on 28 December:
 
 | Version | What was new | List of files with their hashes |
 |---|---|---|
@@ -77,10 +77,10 @@ Before you reopen it, compare the usage in your Sarvam account with what you app
 | `936eecf` | Her voice | `evidence/her-voice/inventory.txt` |
 | `6eff477` | Ten Indian languages | `evidence/ten-languages/inventory.txt` |
 | `c5a9eb6` | The languages in a row on the first screen | `evidence/language-row/inventory.txt` |
+| `ff410e1` | The right words for the recorded round, and the code of live play, still closed | `evidence/live-play/inventory.txt`. A test compares it with what is built |
+| `eb4a52d` | Live play open. The files are the same | The same |
 
-After each move, every public file was compared with the approved one and matched, and live play was still closed. An independent reviewer checked the first version. The other three have had no outside check, and since 28 December 2026 there is no reviewer.
-
-The newest code isn't online. Its list is `evidence/live-play/inventory.txt`, and a test compares that one with what is built.
+After each move, every public file was compared with the approved one and matched, and live play was closed until the last one. An independent reviewer checked the first version. The others have had no outside check, and since 28 December 2026 there is no reviewer.
 
 Done on 26 December 2026. These are the steps, in case it has to be set up again. The free plan is enough.
 

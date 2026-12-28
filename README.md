@@ -8,7 +8,7 @@ An entry for the **Sarvam Year-End Hackathon**, track **Learn a New Skill**. The
 
 [![She has just changed her guess from Recursion to Dynamic programming, 93.6%. Press to watch the recording](docs/video/cover.jpg)](https://cdn.jsdelivr.net/gh/peeta-devaraj/puriyudha@main/docs/video/puriyudha-14-seconds.mp4)
 
-The public site has a recorded round with real Sarvam Prism replies, and she speaks it aloud. Rounds of your own are closed there for now. They run on your computer, see [What works today](#what-works-today).
+On the public site you can watch a recorded round, which she speaks aloud, or take a card and explain it yourself. The real Sarvam Prism answers what you type. Everybody shares 600 questions a day and 2,000 in total. When they are used up, the recorded round still works. See [What works today](#what-works-today).
 
 ## Why
 
@@ -124,9 +124,9 @@ The download already counts the 6 requests of our own trial, so 60 leaves you 54
 |---|---|
 | Recorded round, with her voice | **Online.** Real Prism replies from 25 December 2026, labelled as recorded |
 | Ten Indian languages | **Online** |
-| Looking back, point by point, with a worked example of the mix-up | **Online,** after the recorded round |
-| Explaining it again with only what you missed | In rounds of your own, so on your computer for now |
-| Rounds of your own with the real Prism | Work on the owner's computer: two short rounds on 25 December 2026, one in English and one in Tamil-English, with lines written by Claude. See [the report](evidence/live-trial-1/REPORT.md). Online they are built and tested against a stand-in, and closed |
+| Looking back, point by point, with a worked example of the mix-up | **Online** |
+| Explaining it again with only what you missed | **Online,** in rounds of your own |
+| Rounds of your own with the real Prism | **Online since 28 December 2026,** typed, within the limits in [docs/ONLINE.md](docs/ONLINE.md). Before that, two short rounds on the owner's computer on 25 December, with lines written by Claude: [the report](evidence/live-trial-1/REPORT.md) |
 | Speaking a line | Experimental, English only. No person's voice has been tested with it |
 | Four pairs that are easy to mix up | A small example for each. Drafts by Claude, not reviewed, and the page says so |
 | Checking facts | Not built. She recognises ideas and doesn't grade them |
@@ -137,7 +137,7 @@ The download already counts the 6 requests of our own trial, so 60 leaves you 54
 |---|---|
 | `node --test "test/*.test.ts"` | All tests. They send nothing |
 | `node scripts/browser-check.ts` | Plays the page in the installed Chrome, offline, and saves screenshots. Takes two to four minutes |
-| `node scripts/check-online.ts <address>` | Compares every file of the public site with the approved version |
+| `node scripts/check-online.ts <address> --open` | Compares every file of the public site with the approved version and looks whether live play is open. Asks for no guess |
 | `node scripts/build-online.ts` | Writes the files for the online version to `dist/online`. Sends nothing |
 | `node scripts/spike.ts`, `speech.ts`, `her-voice.ts`, `languages.ts` | The runs that used Sarvam. Without `--live` each prints its plan and limits, sends nothing and reads no key |
 
