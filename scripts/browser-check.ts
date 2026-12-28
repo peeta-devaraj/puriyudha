@@ -23,7 +23,7 @@ import { serve } from "./serve.ts";
 const PARTS = ["desktop", "phone", "speech", "live", "loop", "tutorial", "online", "voice", "words", "translated"] as const;
 type Part = (typeof PARTS)[number];
 const root = resolve(import.meta.dirname, "..");
-const shots = resolve(process.argv[2] ?? join(root, "evidence", "right-card"));
+const shots = resolve(process.argv[2] ?? join(root, "evidence", "live-play"));
 const part = process.argv[3] as Part | undefined;
 mkdirSync(shots, { recursive: true });
 
@@ -316,7 +316,7 @@ async function trouble(): Promise<void> {
   check("no answer: trying again works", true);
   isBusy = true;
   await tell("And one more.", "failed");
-  check("too many questions: she says to wait, and the line is kept", (await text("state-text")).startsWith("Too many questions at once") && !(await look('document.getElementById("again").hidden')), await text("state-text"));
+  check("too many questions: she says to wait, and the line is kept", (await text("state-text")).startsWith("She is busy right now") && !(await look('document.getElementById("again").hidden')), await text("state-text"));
   isBusy = false;
   await click("take-back");
   behave = "nonsense";

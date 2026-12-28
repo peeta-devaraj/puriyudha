@@ -68,6 +68,19 @@ function readLines(text: string, deck: readonly Card[]): string[] | null {
   }
 }
 
+// Stops reading as soon as it is too much, whatever the request says about its size.
+async function readBody(request: Request, maxBytes: number): Promise<Buffer | null> {
+  if (Number(request.headers.get("content-length") ?? 0) > maxBytes) return null;
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  for await (const chunk of request.body ?? []) {
+    size += chunk.length;
+    if (size > maxBytes) return null; // leaving the loop tells the sender to stop
+    chunks.push(chunk);
+  }
+  return Buffer.concat(chunks);
+}
+
 export type AnswerOptions = {
   deck: readonly Card[];
   origin: string; // the only address this server answers to
@@ -103,12 +116,14 @@ export function createAnswers(options: AnswerOptions): Answers {
   // cost can't be written down is not passed on, and shuts live play here and at every start.
   async function paid<T>(cost: SpeechCall, timeoutMs: number, call: (options: CallOptions) => Promise<{ value: T; tokens: number | null }>): Promise<T> {
     let underWay: number | null = null; // the reservation of an attempt without an outcome
-    const finish = async (outcome: number | KeptBecause) => {
+    const finish = async (outcome: number | KeptBecause, isRefused = false) => {
       if (underWay === null) return;
       const reservation = underWay;
       underWay = null;
       try {
-        await (typeof outcome === "number" ? budget.settle(reservation, outcome) : budget.keep(reservation, outcome));
+        if (typeof outcome === "number") await budget.settle(reservation, outcome);
+        else if (isRefused && budget.refuse) await budget.refuse(reservation);
+        else await budget.keep(reservation, outcome);
       } catch (error) {
         isShut = true;
         report(`What attempt ${reservation} cost could not be written down${typeof outcome === "number" ? ` (${outcome} tokens)` : ""}. Live play is closed and stays closed. See docs/PLAY.md.`);
@@ -128,10 +143,10 @@ export function createAnswers(options: AnswerOptions): Answers {
       await finish(tokens ?? "answered");
       return value;
     } catch (error) {
-      if (error instanceof ProviderError && isRefusal(error)) {
+      const isRefused = error instanceof ProviderError && isRefusal(error);
+      if (isRefused) {
         isShut = true;
-        await budget.stop?.().catch(() => {}); // if this can't be recorded, the next attempt finds out again
-        report(`Sarvam refused the key or the account (status ${error.status}). Nothing more is sent until the server is started again.`);
+        report(`Sarvam refused the key or the account (status ${error.status}). ${budget.refuse ? "Live play stays closed until the owner gives a new ONLINE_OPENING" : "Nothing more is sent until the server is started again"}.`);
       } else if (error instanceof Unreconciled && !isShut) {
         isShut = true; // another copy of the server lost track of what an attempt cost
         report(error.message);
@@ -141,7 +156,7 @@ export function createAnswers(options: AnswerOptions): Answers {
       // A failed reply can still report more use than was reserved for it.
       const used = error instanceof ProviderError && cost.call === "decide" ? error.inputTokens : null;
       const ranOver = used !== null && costMicroInr(used) > speechAmount(cost);
-      await finish(ranOver ? used : error instanceof ProviderError ? error.kind : "unknown");
+      await finish(ranOver ? used : error instanceof ProviderError ? error.kind : "unknown", isRefused);
       throw error;
     }
   }
@@ -176,8 +191,8 @@ export function createAnswers(options: AnswerOptions): Answers {
     if (request.headers.get("origin") !== origin) return refuse(403);
     if ((request.headers.get("sec-fetch-site") ?? "same-origin") !== "same-origin") return refuse(403);
     if (request.headers.get("content-type") !== question.type) return refuse(415);
-    const body = Buffer.from(await request.arrayBuffer());
-    if (body.length > question.maxBytes) return refuse(413);
+    const body = await readBody(request, question.maxBytes);
+    if (body === null) return refuse(413);
     const leave = limiter.enter(player);
     if (leave === null) return json(STATUS.busy, { error: "busy" });
     try {

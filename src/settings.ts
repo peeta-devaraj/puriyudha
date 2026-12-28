@@ -128,6 +128,8 @@ export const ONLINE_MAX_ATTEMPTS = 3_000; // in total
 export const ONLINE_MAX_BUDGET_INR = 10; // in total, see LOCAL_LIMIT_NOTE
 export const VISITOR_QUESTIONS_PER_HOUR = 120; // one address, which a whole office may share
 export const LONGEST_ATTEMPT_MS = 30_000; // far beyond any timeout: an attempt this old has lost its outcome
+export const TURN_CHECKS = 10; // one request at a time for everybody. So often a visitor asks whether it is their turn,
+export const TURN_PAUSE_MS = 500; // with this pause in between
 export const OPEN_CHECK_MS = 4_000; // how long the page listens for whether live play is open. After that it counts as closed
 export const OPEN_PATIENCE_MS = 400; // how long the first screen waits for that. Then it is shown, and live play is added later
 

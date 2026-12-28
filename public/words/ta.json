@@ -1083,9 +1083,9 @@
    "text": "அவளது பதில் அர்த்தமற்றதாக இருந்ததால், அது நிராகரிக்கப்பட்டது. உங்கள் வரி இன்னும் இங்கே உள்ளது, மற்றும் எதுவும் மதிப்பிடப்படவில்லை.",
    "by": "sarvam-105b"
   },
-  "Too many questions at once. Wait a few seconds and try again. Your line is still here, and nothing was scored.": {
-   "text": "ஒரே நேரத்தில் அதிகமான கேள்விகள். சில விநாடிகள் காத்திருந்து மீண்டும் முயற்சிக்கவும். உங்கள் வரி இன்னும் இங்கே உள்ளது, மற்றும் எதுவும் மதிப்பிடப்படவில்லை.",
-   "by": "sarvam-105b"
+  "She is busy right now. Others may be asking too, perhaps on your network. Wait a few seconds and try again. Your line is still here, and nothing was scored.": {
+   "text": "அவள் இப்போது வேலையாக இருக்கிறாள். மற்றவர்களும் கேட்டுக்கொண்டிருக்கலாம், ஒருவேளை உங்கள் நெட்வொர்க்கிலிருந்தே. சில விநாடிகள் காத்திருந்து மீண்டும் முயற்சிக்கவும். உங்கள் வரி இன்னும் இங்கே உள்ளது, மற்றும் எதுவும் மதிப்பிடப்படவில்லை.",
+   "by": "claude"
   },
   "The spending limit for this game is used up, so she can't answer any more. Nothing was scored for your last line. You can still finish the round.": {
    "text": "இந்த விளையாட்டிற்கான செலவு வரம்பு முடிந்துவிட்டது, எனவே அவளால் இனி பதிலளிக்க முடியாது. உங்கள் கடைசி வரிக்கு எதுவும் மதிப்பிடப்படவில்லை. நீங்கள் இன்னும் சுற்றை முடிக்க முடியும்.",

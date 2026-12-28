@@ -15,3 +15,4 @@ export const APPROVED: OnlineSettings = {
 };
 
 export const pretendHost = (settings: OnlineSettings = {}, behave: Sarvam = () => ok(reply("stack", 0.9))) => host(SITE, deck, { ...APPROVED, ...settings }, behave);
+export const numberFrom = async (host: ReturnType<typeof pretendHost>) => (await host.tell({ do: "number" })) as number;

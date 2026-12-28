@@ -531,9 +531,9 @@
    "text": "तिच्या उत्तराचा काही अर्थ नव्हता, म्हणून ते रद्द करण्यात आले. तुमची ओळ अजूनही इथेच आहे, आणि कोणतेही गुण दिले गेले नाहीत.",
    "by": "sarvam-105b"
   },
-  "Too many questions at once. Wait a few seconds and try again. Your line is still here, and nothing was scored.": {
-   "text": "एकाच वेळी खूप प्रश्न. काही सेकंद थांबा आणि पुन्हा प्रयत्न करा. तुमची ओळ अजूनही इथेच आहे, आणि कोणतेही गुण दिले गेले नाहीत.",
-   "by": "sarvam-105b"
+  "She is busy right now. Others may be asking too, perhaps on your network. Wait a few seconds and try again. Your line is still here, and nothing was scored.": {
+   "text": "ती आत्ता व्यस्त आहे. इतर लोकही विचारत असतील, कदाचित तुमच्याच नेटवर्कवरून. काही सेकंद थांबा आणि पुन्हा प्रयत्न करा. तुमची ओळ अजूनही इथेच आहे, आणि कोणतेही गुण दिले गेले नाहीत.",
+   "by": "claude"
   },
   "The spending limit for this game is used up, so she can't answer any more. Nothing was scored for your last line. You can still finish the round.": {
    "text": "या खेळाची खर्चाची मर्यादा संपली आहे, त्यामुळे ती आता आणखी उत्तर देऊ शकत नाही. तुमच्या शेवटच्या ओळीसाठी कोणतेही गुण दिले गेले नाहीत. तरीही तुम्ही राऊंड पूर्ण करू शकता.",

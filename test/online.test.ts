@@ -16,7 +16,7 @@ import { CLIENT_FILES } from "../src/web/handler.ts";
 import { inventory, onlineFiles } from "../scripts/build-online.ts";
 import { checkSite } from "../scripts/check-online.ts";
 import { candidates, deck, failure, KEY, ok, PROJECT, readJson, reply, respond } from "./helpers.ts";
-import { APPROVED, pretendHost, SITE } from "./online-helpers.ts";
+import { APPROVED, numberFrom, pretendHost, SITE } from "./online-helpers.ts";
 
 const NOON = Date.parse("2026-12-27T12:00:00+05:30");
 function clock(t: TestContext, at = NOON) {
@@ -28,6 +28,166 @@ const errorOf = async (response: Response) => (await response.json()).error;
 const everyone = (count: number) => Array.from({ length: count }, (_, i) => `198.51.100.${i + 1}`);
 const ONE = reservationMicroInr(Buffer.byteLength(buildBeliefRequest(["one"], candidates)));
 
+// ---- Dot's four faults ----
+
+const micro = (tokens: number) => costMicroInr(tokens);
+test("a ticket that was used before is never let through again, forgotten, finished or under way", async (t) => {
+  clock(t);
+  const host = pretendHost();
+  const reserve = { do: "reserve", call: { call: "decide", body_bytes: 3_000 }, visitor: "a" } as const;
+  const [late, ticket] = [await numberFrom(host), await numberFrom(host)];
+  await host.tell({ do: "forget", ticket: late });
+  assert.equal(await host.tell({ ...reserve, ticket: late }), "closed"); // it came after it was given up
+  assert.equal(await host.tell({ ...reserve, ticket }), "ok");
+  assert.equal(await host.tell({ ...reserve, ticket }), "closed");
+  assert.equal(await host.tell({ do: "settle", ticket, tokens: 600 }), "ok");
+  assert.equal(await host.tell({ ...reserve, ticket }), "closed");
+  assert.deepEqual([host.state().attempts, host.state().microInr], [1, micro(600)]);
+});
+test("chance has no say in it: with the same draw every time, each visitor still has an attempt of their own", async (t) => {
+  clock(t);
+  t.mock.method(crypto, "getRandomValues", (numbers: Uint32Array) => numbers.fill(7));
+  const host = pretendHost();
+  assert.deepEqual([(await host.ask(["one"])).status, (await host.ask(["two"], "198.51.100.1")).status], [200, 200]);
+  const other = pretendHost({}, async () => { for (let i = 0; i < 20; i++) await new Promise((done) => setImmediate(done)); return ok(reply("stack", 0.9)); });
+  const both = await Promise.all([other.ask(["one"]), other.ask(["two"], "198.51.100.1")]);
+  assert.equal(both.some((a) => a.status === 200), true);
+  for (const { sent, state } of [host, other]) assert.deepEqual([state().attempts, state().microInr], [sent.length, sent.length * micro(600)]);
+});
+for (const lost of [["refuse"], ["refuse", "lose"], ["refuse", "lose", "keep", "settle"]]) {
+  test(`a refused key closes it for everybody even if these messages get lost: ${lost.join(", ")}`, async (t) => {
+    const time = clock(t);
+    const host = pretendHost({}, (_, n) => (n === 1 ? failure(403) : ok(reply("stack", 0.9))));
+    host.trouble = (message) => (lost.includes(message.do) ? "never arrives" : "none");
+    assert.equal(await errorOf(await host.ask()), "closed");
+    host.restart();
+    assert.notEqual((await host.ask(["one"], "198.51.100.1")).status, 200);
+    time.now += 31_000;
+    assert.deepEqual([await host.isOpen(), await errorOf(await host.ask(["one"], "198.51.100.2")), host.sent.length], [false, "closed", 1]);
+    time.now += 86_400_000;
+    assert.equal(await host.isOpen(), false);
+  });
+}
+test("a refusal and its closing are written together or not at all", async (t) => {
+  clock(t);
+  const host = pretendHost({}, () => failure(403));
+  await host.ask();
+  assert.deepEqual([host.messages.map((m) => m.do), host.state().stopped?.because, host.state().waiting], [["number", "reserve", "refuse"], "refused", {}]);
+  const broken = pretendHost({}, () => { broken.brokenDisk = true; return failure(403); });
+  await broken.ask();
+  broken.brokenDisk = false;
+  assert.deepEqual([broken.state().stopped, Object.keys(broken.state().waiting).length], [null, 1]); // still open, so it lets nobody through
+  assert.equal((await broken.ask(["one"], "198.51.100.1")).status, 429);
+  assert.equal(broken.sent.length, 1);
+});
+test("a disk that breaks between two writes leaves neither of them", async (t) => {
+  clock(t);
+  for (const behave of [() => failure(403), () => ok(reply("stack", 0.9, { tokens: 67_891 }))]) {
+    const host = pretendHost({}, () => { host.writesLeft = 1; return behave(); });
+    const before = () => [...host.saved].filter(([name]) => name.startsWith("attempt:")).map(([, attempt]) => (attempt as { outcome: string | null }).outcome);
+    assert.equal(await errorOf(await host.ask()), "closed");
+    host.writesLeft = Infinity;
+    assert.deepEqual([before(), host.state().stopped, Object.keys(host.state().waiting).length], [[null], null, 1]);
+    assert.equal(await errorOf(await host.ask(["one"], "198.51.100.1")), "busy"); // nobody gets a turn
+    assert.equal(host.sent.length, 1);
+  }
+});
+test("a lost outcome of an attempt that isn't on record, or ended otherwise, closes it too", async (t) => {
+  clock(t);
+  const host = pretendHost();
+  assert.equal(await host.tell({ do: "lose", about: { do: "settle", ticket: 77, tokens: 600 } }), "closed");
+  assert.deepEqual([await host.isOpen(), host.state().stopped?.because, host.state().attempts], [false, "lost", 1]);
+  const other = pretendHost();
+  const ticket = await numberFrom(other);
+  await other.tell({ do: "reserve", ticket, call: { call: "decide", body_bytes: 3_000 }, visitor: "a" });
+  await other.tell({ do: "settle", ticket, tokens: 600 });
+  assert.equal(await other.tell({ do: "lose", about: { do: "settle", ticket, tokens: 900 } }), "closed");
+  assert.deepEqual([await other.isOpen(), other.state().microInr], [false, micro(900)]); // the higher of the two
+});
+test("while the last attempt is under way, the others hear that the limit is reached, not that she is busy", async (t) => {
+  const time = clock(t);
+  const host = pretendHost({ APPROVED_ONLINE_ATTEMPTS: "2", APPROVED_ONLINE_ATTEMPTS_PER_DAY: "2" });
+  await host.ask();
+  time.now += 86_400_000; // so that it is the total that is reached, and not the day
+  host.messages.length = 0;
+  await host.tell({ do: "reserve", ticket: await numberFrom(host), call: { call: "decide", body_bytes: 3_000 }, visitor: "a" });
+  assert.deepEqual([await errorOf(await host.ask()), await host.isOpen()], ["used_up", false]);
+  assert.deepEqual(host.messages.map((m) => m.do), ["number", "reserve", "look"]);
+});
+for (const lost of [["settle"], ["settle", "lose"]]) {
+  test(`a cost far above its reservation that can't be told lets nobody else through. Lost: ${lost.join(", ")}`, async (t) => {
+    const time = clock(t);
+    const host = pretendHost({}, () => ok(reply("stack", 0.9, { tokens: 67_891 })));
+    host.trouble = (message) => (lost.includes(message.do) ? "never arrives" : "none");
+    assert.equal(await errorOf(await host.ask()), "closed");
+    const isTold = !lost.includes("lose");
+    assert.equal(await host.isOpen(), !isTold); // if not even the warning arrives, it shows after 30 seconds
+    host.restart();
+    assert.notEqual((await host.ask(["one"], "198.51.100.1")).status, 200);
+    assert.equal(host.sent.length, 1);
+    assert.equal(host.state().microInr, isTold ? micro(67_891) : ONE);
+    time.now += 31_000;
+    assert.deepEqual([await host.isOpen(), host.sent.length], [false, 1]);
+    host.trouble = () => "none";
+    host.restart({ ONLINE_OPENING: "second" });
+    assert.deepEqual([(await host.ask()).status, host.sent.length], [200, 2]);
+    assert.equal(host.state().attempts, 2);
+  });
+}
+test("an outcome that did arrive, though nobody heard so, closes nothing", async (t) => {
+  clock(t);
+  const host = pretendHost();
+  host.trouble = (message) => (message.do === "settle" ? "answer is lost" : "none");
+  assert.equal((await host.ask()).status, 200);
+  assert.deepEqual([await host.isOpen(), host.state().stopped, host.state().microInr], [true, null, micro(600)]);
+});
+test("too much input is refused without reading it all, whether or not it says how much it is", async (t) => {
+  clock(t);
+  const host = pretendHost();
+  const send = async (says: Record<string, string>) => {
+    let read = 0;
+    let isLetGo = false;
+    const body = new ReadableStream<Uint8Array>({
+      pull(controller) {
+        read += 1_024;
+        if (read > 1_048_576) return controller.close();
+        controller.enqueue(new Uint8Array(1_024).fill(65));
+      },
+      cancel: () => void (isLetGo = true),
+    });
+    const { status } = await host.call(new Request(`${SITE}/api/believe`, { method: "POST", headers: { origin: SITE, "content-type": "application/json", ...says }, body, duplex: "half" } as RequestInit));
+    return { status, read, isLetGo };
+  };
+  const unsaid = await send({});
+  assert.ok(unsaid.status === 413 && unsaid.read <= 8_000 + 3 * 1_024 && unsaid.isLetGo, JSON.stringify(unsaid));
+  const said = await send({ "content-length": "1048576" });
+  assert.ok(said.status === 413 && said.read <= 2_048, JSON.stringify(said));
+  const lying = await send({ "content-length": "10" });
+  assert.ok(lying.status === 413 && lying.read <= 8_000 + 3 * 1_024, JSON.stringify(lying));
+  assert.deepEqual([host.sent.length, host.messages.length], [0, 0]);
+});
+test("one request at a time for everybody: the others wait their turn", async (t) => {
+  clock(t);
+  let atOnce = 0;
+  let most = 0;
+  const host = pretendHost({}, async () => {
+    most = Math.max(most, ++atOnce);
+    await new Promise((done) => setImmediate(done));
+    atOnce--;
+    return ok(reply("stack", 0.9));
+  });
+  const answers = await Promise.all([...everyone(3), "203.0.113.7", "203.0.113.7", "203.0.113.7"].map((visitor) => host.ask(["one"], visitor)));
+  assert.deepEqual([answers.map((a) => a.status), most], [Array(6).fill(200), 1]);
+});
+test("whoever waits too long hears that she is busy, and nothing of theirs is reserved", async (t) => {
+  clock(t);
+  const host = pretendHost();
+  await host.tell({ do: "reserve", ticket: await numberFrom(host), call: { call: "decide", body_bytes: 3_000 }, visitor: "a" });
+  assert.equal(await errorOf(await host.ask()), "busy");
+  assert.deepEqual([host.state().attempts, host.sent.length], [1, 0]);
+  assert.ok(host.messages.length > 5 && host.messages.length < 15); // it asks again now and then, not all the time
+});
+
 // ---- The limit holds ----
 
 test("50 visitors at once and attempts left for 10: no more than 10 are sent", async (t) => {
@@ -36,6 +196,7 @@ test("50 visitors at once and attempts left for 10: no more than 10 are sent", a
   const answers = await Promise.all(everyone(50).map((visitor) => host.ask(["one"], visitor)));
   assert.equal(host.sent.length, 10);
   assert.deepEqual([200, 503].map((status) => answers.filter((a) => a.status === status).length), [10, 40]);
+  assert.deepEqual(host.state().waiting, {});
   assert.equal(host.state().attempts, 10);
   assert.equal(await host.isOpen(), false);
 });
@@ -64,7 +225,7 @@ test("the budget is never passed at any moment, whatever the order of messages a
     time.now += 61_000;
   }
   assert.ok(highest <= budget && host.state().microInr <= budget, `${highest} of ${budget}`);
-  assert.ok(host.sent.length > 4); // settling frees what was not used
+  assert.ok(host.sent.length > 4); // recording the real cost frees what was not used
   assert.deepEqual(host.state().waiting, {});
 });
 test("retries are attempts too", async (t) => {
@@ -98,17 +259,17 @@ test("a day in India has its own limit, and the next day starts at midnight ther
 test("everybody together gets so many a minute", async (t) => {
   const time = clock(t);
   const host = pretendHost();
-  const answers = await Promise.all(everyone(PLAY_ATTEMPTS_PER_MINUTE + 5).map((visitor) => host.ask(["one"], visitor)));
+  const answers: Response[] = [];
+  for (const visitor of everyone(PLAY_ATTEMPTS_PER_MINUTE + 5)) answers.push(await host.ask(["one"], visitor));
   assert.equal(answers.filter((a) => a.status === 429).length, 5);
   assert.equal(await host.isOpen(), true); // busy is not closed
   time.now += 60_001;
   assert.equal((await host.ask()).status, 200);
 });
-test("one visitor gets so many a minute, an hour and at once, and the others play on", async (t) => {
+test("one visitor gets so many a minute and an hour, and the others play on", async (t) => {
   const time = clock(t);
-  const host = pretendHost({}, async () => { await new Promise((done) => setImmediate(done)); return ok(reply("stack", 0.9)); });
-  assert.deepEqual((await Promise.all([1, 2, 3].map(() => host.ask()))).map((a) => a.status).sort(), [200, 200, 429]);
-  let answered = 2;
+  const host = pretendHost();
+  let answered = 0;
   while ((await host.ask()).status === 200) answered++;
   assert.equal(answered, PLAYER_QUESTIONS_PER_MINUTE);
   assert.equal((await host.ask(["one"], "198.51.100.1")).status, 200);
@@ -162,7 +323,7 @@ test("a reply that cost more than was reserved closes live play, and its real co
 test("an attempt without an outcome closes live play after half a minute, and counts in full for ever", async (t) => {
   const time = clock(t);
   const host = pretendHost();
-  assert.equal(await host.tell({ do: "reserve", ticket: 5, call: { call: "decide", body_bytes: 3_000 }, visitor: "a" }), "ok");
+  assert.equal(await host.tell({ do: "reserve", ticket: await numberFrom(host), call: { call: "decide", body_bytes: 3_000 }, visitor: "a" }), "ok");
   assert.equal(await host.isOpen(), true); // it may still be under way
   time.now += 30_000;
   assert.deepEqual([await host.isOpen(), await errorOf(await host.ask())], [false, "closed"]);
@@ -174,20 +335,20 @@ test("an attempt without an outcome closes live play after half a minute, and co
 test("an outcome that arrives late after all opens it again", async (t) => {
   const time = clock(t);
   const host = pretendHost();
-  await host.tell({ do: "reserve", ticket: 5, call: { call: "decide", body_bytes: 3_000 }, visitor: "a" });
+  const ticket = await numberFrom(host);
+  await host.tell({ do: "reserve", ticket, call: { call: "decide", body_bytes: 3_000 }, visitor: "a" });
   time.now += 40_000;
   assert.equal(await host.isOpen(), false);
-  assert.equal(await host.tell({ do: "settle", ticket: 5, tokens: 600 }), "ok");
+  assert.equal(await host.tell({ do: "settle", ticket, tokens: 600 }), "ok");
   assert.deepEqual([await host.isOpen(), host.state().microInr], [true, costMicroInr(600)]);
 });
 test("an answer whose cost can't be written down is not shown", async (t) => {
-  const time = clock(t);
+  clock(t);
   const host = pretendHost();
   host.trouble = (message) => (message.do === "settle" ? "never arrives" : "none");
   assert.equal(await errorOf(await host.ask()), "closed");
   assert.ok(host.reports.some((r) => r.includes("could not be written down (600 tokens)")));
-  time.now += 30_000;
-  assert.equal(await host.isOpen(), false);
+  assert.deepEqual([await host.isOpen(), host.state().stopped?.because, host.state().microInr], [false, "lost", ONE]); // the full reservation counts
 });
 test("a visitor who leaves while she is thinking doesn't lose the outcome", async (t) => {
   clock(t);
@@ -222,18 +383,21 @@ test("a reservation whose answer got lost is not sent. It counts, but it doesn't
 test("a reservation that arrives after it was given up counts for nothing", async (t) => {
   const time = clock(t);
   const host = pretendHost();
-  await host.tell({ do: "forget", ticket: 9 });
-  await host.tell({ do: "reserve", ticket: 9, call: { call: "decide", body_bytes: 3_000 }, visitor: "a" });
+  const ticket = await numberFrom(host);
+  await host.tell({ do: "forget", ticket });
+  await host.tell({ do: "reserve", ticket, call: { call: "decide", body_bytes: 3_000 }, visitor: "a" });
   time.now += 60_000;
   assert.equal(await host.isOpen(), true);
   assert.equal(host.state(), undefined);
 });
-test("a message that arrives twice counts once", async (t) => {
+test("an outcome that arrives twice counts once. A reservation that arrives twice counts once and isn't sent", async (t) => {
   clock(t);
   const host = pretendHost();
-  host.trouble = () => "arrives twice";
+  host.trouble = (message) => (message.do === "reserve" ? "none" : "arrives twice");
   assert.equal((await host.ask()).status, 200);
   assert.deepEqual([host.state().attempts, host.state().microInr, host.state().waiting], [1, costMicroInr(600), {}]);
+  host.trouble = () => "arrives twice"; // Cloudflare says it never does this
+  assert.deepEqual([await errorOf(await host.ask()), host.sent.length, host.state().attempts], ["closed", 1, 2]);
 });
 test("an outcome is reported again if the first try got lost, before or after it arrived", async (t) => {
   clock(t);
@@ -245,14 +409,15 @@ test("an outcome is reported again if the first try got lost, before or after it
     assert.deepEqual([host.state().microInr, host.state().waiting], [costMicroInr(600), {}]);
   }
 });
-test("one attempt can't get two different outcomes, and an unknown one gets none", async (t) => {
+test("one attempt can't get two different outcomes. A second one closes live play, and a lower amount changes nothing", async (t) => {
   clock(t);
   const host = pretendHost();
-  await host.tell({ do: "reserve", ticket: 5, call: { call: "decide", body_bytes: 3_000 }, visitor: "a" });
-  assert.equal(await host.tell({ do: "settle", ticket: 5, tokens: 600 }), "ok");
-  assert.equal(await host.tell({ do: "settle", ticket: 5, tokens: 1 }), "closed");
-  assert.equal(await host.tell({ do: "settle", ticket: 6, tokens: 1 }), "closed");
-  assert.equal(host.state().microInr, costMicroInr(600));
+  const ticket = await numberFrom(host);
+  await host.tell({ do: "reserve", ticket, call: { call: "decide", body_bytes: 3_000 }, visitor: "a" });
+  assert.equal(await host.tell({ do: "settle", ticket, tokens: 600 }), "ok");
+  assert.equal(await host.isOpen(), true);
+  assert.equal(await host.tell({ do: "settle", ticket, tokens: 1 }), "closed");
+  assert.deepEqual([host.state().microInr, host.state().attempts, await host.isOpen()], [costMicroInr(600), 1, false]);
 });
 test("if it can't write, it reserves nothing. If what it finds is not whole, it stays shut", async (t) => {
   clock(t);
@@ -294,7 +459,7 @@ for (const [what, change] of [
     clock(t);
     const host = pretendHost(change);
     assert.deepEqual([await host.isOpen(), await errorOf(await host.ask()), host.sent.length], [false, "closed", 0]);
-    assert.equal(await host.tell({ do: "reserve", ticket: 1, call: { call: "decide", body_bytes: 3_000 }, visitor: "a" }), "closed");
+    assert.equal(await host.tell({ do: "reserve", ticket: await numberFrom(host), call: { call: "decide", body_bytes: 3_000 }, visitor: "a" }), "closed");
     assert.ok(host.reports.length > 0 && !host.reports.join().includes(KEY));
   });
 }
@@ -439,5 +604,5 @@ test("it notices another file, missing headers and an open game, and never asks 
   assert.deepEqual([open.failed, open.host.sent.length, open.asked.filter((a) => a.startsWith("POST"))], [["live play is closed"], 0, []]);
 });
 test("the list of files on record is the one that is built", () => {
-  assert.equal(readFileSync(join(PROJECT, "evidence", "right-card", "inventory.txt"), "utf8"), inventory(files));
+  assert.equal(readFileSync(join(PROJECT, "evidence", "live-play", "inventory.txt"), "utf8"), inventory(files));
 });

@@ -947,9 +947,9 @@
    "text": "তার সাথে যোগাযোগ করা যায়নি। আপনার কথা এখনও এখানে আছে, এবং কোনো পয়েন্ট দেওয়া হয়নি।",
    "by": "sarvam-105b"
   },
-  "Too many questions at once. Wait a few seconds and try again. Your line is still here, and nothing was scored.": {
-   "text": "একসাথে অনেক বেশি প্রশ্ন। কয়েক সেকেন্ড অপেক্ষা করুন এবং আবার চেষ্টা করুন। আপনার কথা এখনও এখানে আছে, এবং কোনো পয়েন্ট দেওয়া হয়নি।",
-   "by": "sarvam-105b"
+  "She is busy right now. Others may be asking too, perhaps on your network. Wait a few seconds and try again. Your line is still here, and nothing was scored.": {
+   "text": "সে এখন ব্যস্ত। হয়তো অন্যরাও প্রশ্ন করছে, হতে পারে আপনার নেটওয়ার্ক থেকেই। কয়েক সেকেন্ড অপেক্ষা করুন এবং আবার চেষ্টা করুন। আপনার কথা এখনও এখানে আছে, এবং কোনো পয়েন্ট দেওয়া হয়নি।",
+   "by": "claude"
   },
   "The spending limit for this game is used up, so she can't answer any more. Nothing was scored for your last line. You can still finish the round.": {
    "text": "এই খেলার খরচের সীমা শেষ হয়ে গেছে, তাই সে আর উত্তর দিতে পারবে না। আপনার শেষ লাইনের জন্য কোনো পয়েন্ট পাওয়া যায়নি। আপনি এখনও রাউন্ড শেষ করতে পারেন।",

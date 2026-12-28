@@ -511,9 +511,9 @@
    "text": "उसके उत्तर का कोई अर्थ नहीं था, इसलिए इसे हटा दिया गया। आपकी पंक्ति अभी भी यहाँ है, और कुछ भी स्कोर नहीं किया गया।",
    "by": "sarvam-105b"
   },
-  "Too many questions at once. Wait a few seconds and try again. Your line is still here, and nothing was scored.": {
-   "text": "एक साथ बहुत सारे प्रश्न। कुछ सेकंड प्रतीक्षा करें और फिर से प्रयास करें। आपकी पंक्ति अभी भी यहाँ है, और कुछ भी स्कोर नहीं किया गया।",
-   "by": "sarvam-105b"
+  "She is busy right now. Others may be asking too, perhaps on your network. Wait a few seconds and try again. Your line is still here, and nothing was scored.": {
+   "text": "वह अभी व्यस्त है। शायद दूसरे लोग भी पूछ रहे हैं, हो सकता है आपके ही नेटवर्क से। कुछ सेकंड प्रतीक्षा करें और फिर से प्रयास करें। आपकी पंक्ति अभी भी यहाँ है, और कुछ भी स्कोर नहीं किया गया।",
+   "by": "claude"
   },
   "The spending limit for this game is used up, so she can't answer any more. Nothing was scored for your last line. You can still finish the round.": {
    "text": "इस खेल की खर्च सीमा समाप्त हो गई है, इसलिए वह अब और उत्तर नहीं दे सकती। आपकी पिछली पंक्ति के लिए कुछ भी स्कोर नहीं किया गया। आप अभी भी राउंड पूरा कर सकते हैं।",

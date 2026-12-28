@@ -539,9 +539,9 @@
    "text": "ఆమె సమాధానం అర్థం లేకుండా ఉంది, కాబట్టి అది విస్మరించబడింది. మీ వాక్యం ఇంకా ఇక్కడే ఉంది, మరియు ఏమీ స్కోర్ చేయబడలేదు.",
    "by": "sarvam-105b"
   },
-  "Too many questions at once. Wait a few seconds and try again. Your line is still here, and nothing was scored.": {
-   "text": "ఒకేసారి చాలా ప్రశ్నలు. కొన్ని సెకన్లు వేచి ఉండి మళ్లీ ప్రయత్నించండి. మీ వాక్యం ఇంకా ఇక్కడే ఉంది, మరియు ఏమీ స్కోర్ చేయబడలేదు.",
-   "by": "sarvam-105b"
+  "She is busy right now. Others may be asking too, perhaps on your network. Wait a few seconds and try again. Your line is still here, and nothing was scored.": {
+   "text": "ఆమె ఇప్పుడు బిజీగా ఉంది. ఇతరులు కూడా అడుగుతూ ఉండవచ్చు, బహుశా మీ నెట్‌వర్క్ నుండే. కొన్ని సెకన్లు వేచి ఉండి మళ్లీ ప్రయత్నించండి. మీ వాక్యం ఇంకా ఇక్కడే ఉంది, మరియు ఏమీ స్కోర్ చేయబడలేదు.",
+   "by": "claude"
   },
   "Live play is closed, so she can't answer any more. Nothing was scored for your last line. You can still finish the round.": {
    "text": "లైవ్ ప్లే మూసివేయబడింది, కాబట్టి ఆమె ఇక సమాధానం చెప్పలేరు. మీ చివరి వాక్యానికి ఏమీ స్కోర్ చేయబడలేదు. మీరు ఇంకా రౌండ్ పూర్తి చేయవచ్చు.",
