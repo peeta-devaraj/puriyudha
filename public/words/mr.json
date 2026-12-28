@@ -883,13 +883,13 @@
    "text": "तुम्ही तिन्ही मुद्दे स्पष्ट केलेले म्हणून चिन्हांकित केले",
    "by": "sarvam-105b"
   },
-  "Her guess moved most here, toward your card.": {
-   "text": "तिचे अनुमान येथे सर्वाधिक बदलले, तुमच्या कार्डकडे.",
-   "by": "sarvam-105b"
+  "Her guess moved most here, toward the right card.": {
+   "text": "तिचे अनुमान येथे सर्वाधिक बदलले, योग्य कार्डकडे.",
+   "by": "claude"
   },
-  "Her guess moved most here, away from your card.": {
-   "text": "तिचे अनुमान येथे सर्वाधिक बदलले, तुमच्या कार्डपासून दूर.",
-   "by": "sarvam-105b"
+  "Her guess moved most here, away from the right card.": {
+   "text": "तिचे अनुमान येथे सर्वाधिक बदलले, योग्य कार्डपासून दूर.",
+   "by": "claude"
   },
   "Line {number}": {
    "text": "ओळ {number}",
@@ -963,8 +963,8 @@
    "text": "तिने तुमच्या संकेताला उत्तर दिले नाही, त्यामुळे मागे वळून पाहण्यासाठी अंदाज नाही. तुमचे कार्ड {card} होते.",
    "by": "claude"
   },
-  "Yes. She ended on your card, {card}.": {
-   "text": "होय. तिचा शेवटचा अंदाज तुमचे कार्ड होते, {card}.",
+  "Yes. She ended on the right card, {card}.": {
+   "text": "होय. तिचा शेवटचा अंदाज योग्य कार्डचाच होता, {card}.",
    "by": "claude"
   },
   "She didn't get to hear anything about your card.": {
@@ -979,9 +979,9 @@
    "text": "वाटेत तिने {ideas} असे अंदाज लावले.",
    "by": "claude"
   },
-  "Nothing in this version compares your lines with these points. Compare them yourself.": {
-   "text": "या आवृत्तीत तुमचे वाक्य या मुद्द्यांशी तुलना करत नाही. तुम्ही स्वतः त्यांची तुलना करा.",
-   "by": "sarvam-105b"
+  "Nothing in this version compares the lines with these points. Compare them yourself.": {
+   "text": "या आवृत्तीत वाक्यांची या मुद्द्यांशी तुलना केली जात नाही. तुम्ही स्वतः त्यांची तुलना करा.",
+   "by": "claude"
   },
   "These points are a draft and nobody has approved them yet, so your lines were not compared with them.": {
    "text": "हे मुद्दे एक मसुदा आहेत आणि अद्याप कोणीही त्यांना मान्यता दिलेली नाही, त्यामुळे तुमच्या वाक्यांची त्यांच्याशी तुलना केली गेली नाही.",

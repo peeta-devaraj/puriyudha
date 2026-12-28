@@ -69,9 +69,11 @@ Before you reopen it, compare the usage in your Sarvam account with what you app
 | `c875dae` | The recorded round | `evidence/work-order-5/inventory.txt` |
 | `936eecf` | Her voice | `evidence/her-voice/inventory.txt` |
 | `6eff477` | Ten Indian languages | `evidence/ten-languages/inventory.txt` |
-| `c5a9eb6` | The languages in a row on the first screen | `evidence/language-row/inventory.txt`. A test compares it with what is built |
+| `c5a9eb6` | The languages in a row on the first screen | `evidence/language-row/inventory.txt` |
 
-After each move, every public file was compared with the approved one and matched, and live play was still closed. The independent reviewer has checked the first version, not yet the other three.
+After each move, every public file was compared with the approved one and matched, and live play was still closed. An independent reviewer checked the first version. The other three have had no outside check, and since 28 December 2026 there is no reviewer.
+
+The newest code isn't online. Its list is `evidence/right-card/inventory.txt`, and a test compares that one with what is built.
 
 Done on 26 December 2026. These are the steps, in case it has to be set up again. The free plan is enough.
 

@@ -439,5 +439,5 @@ test("it notices another file, missing headers and an open game, and never asks 
   assert.deepEqual([open.failed, open.host.sent.length, open.asked.filter((a) => a.startsWith("POST"))], [["live play is closed"], 0, []]);
 });
 test("the list of files on record is the one that is built", () => {
-  assert.equal(readFileSync(join(PROJECT, "evidence", "language-row", "inventory.txt"), "utf8"), inventory(files));
+  assert.equal(readFileSync(join(PROJECT, "evidence", "right-card", "inventory.txt"), "utf8"), inventory(files));
 });

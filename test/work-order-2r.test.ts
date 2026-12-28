@@ -328,10 +328,10 @@ for (const [what, round, expected] of [
 }
 test("taking the clue back, or getting an answer after all, removes the note", () => {
   const failed = unanswered(heard(DP.id, 0.976));
-  assert.equal(summaryOf(finish(takeBack(failed)), nameOf), "Yes. She ended on your card, Dynamic programming.");
+  assert.equal(summaryOf(finish(takeBack(failed)), nameOf), "Yes. She ended on the right card, Dynamic programming.");
   const answered = send(heard(DP.id, 0.976), "a clue");
-  assert.equal(summaryOf(finish(takeReading(answered, answered.turn, sure(DP.id, 0.98))), nameOf), "Yes. She ended on your card, Dynamic programming.");
+  assert.equal(summaryOf(finish(takeReading(answered, answered.turn, sure(DP.id, 0.98))), nameOf), "Yes. She ended on the right card, Dynamic programming.");
 });
 test("a struck line is not an unanswered clue", () => {
-  assert.equal(summaryOf(finish(send(heard(DP.id, 0.976), "we store it")), nameOf), "Yes. She ended on your card, Dynamic programming.");
+  assert.equal(summaryOf(finish(send(heard(DP.id, 0.976), "we store it")), nameOf), "Yes. She ended on the right card, Dynamic programming.");
 });

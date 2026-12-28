@@ -239,9 +239,9 @@
    "text": "ଆପଣ ତିନୋଟି ଯାକ ପଏଣ୍ଟକୁ ବୁଝାଯାଇଛି ବୋଲି ଚିହ୍ନିତ କଲେ",
    "by": "claude"
   },
-  "Her guess moved most here, toward your card.": {
-   "text": "ଏଠାରେ ତାଙ୍କର ଅନୁମାନ ଆପଣଙ୍କ କାର୍ଡ ଆଡକୁ ସବୁଠାରୁ ଅଧିକ ବଦଳିଛି।",
-   "by": "sarvam-105b"
+  "Her guess moved most here, toward the right card.": {
+   "text": "ଏଠାରେ ତାଙ୍କର ଅନୁମାନ ସଠିକ୍ କାର୍ଡ ଆଡକୁ ସବୁଠାରୁ ଅଧିକ ବଦଳିଛି।",
+   "by": "claude"
   },
   "Line {number}": {
    "text": "ଧାଡ଼ି {number}",
@@ -479,8 +479,8 @@
    "text": "ସେ କେବେବି ଆପଣଙ୍କ ସୁରାଗକୁ ଉତ୍ତର ଦେଇନାହାଁନ୍ତି, ତେଣୁ ପଛକୁ ଦେଖିବା ପାଇଁ କୌଣସି ଅନୁମାନ ନାହିଁ। ଆପଣଙ୍କ କାର୍ଡ {card} ଥିଲା।",
    "by": "sarvam-105b"
   },
-  "Yes. She ended on your card, {card}.": {
-   "text": "ହଁ। ତାଙ୍କର ଶେଷ ଅନୁମାନ ଆପଣଙ୍କ କାର୍ଡ ଥିଲା, {card}।",
+  "Yes. She ended on the right card, {card}.": {
+   "text": "ହଁ। ତାଙ୍କର ଶେଷ ଅନୁମାନ ସଠିକ୍ କାର୍ଡ ଥିଲା, {card}।",
    "by": "claude"
   },
   "Not this time. She ended on {guess}, and your card was {card}.": {
@@ -495,9 +495,9 @@
    "text": "ଏହା ପରେ ଆପଣ ଦେଇଥିବା ସୁରାଗକୁ ସେ କେବେବି ଉତ୍ତର ଦେଲେ ନାହିଁ, ତେଣୁ ସେ କେଉଁଠାରେ ଶେଷ କଲେ ତାହା ଆମେ କହିପାରିବୁ ନାହିଁ।",
    "by": "sarvam-105b"
   },
-  "Nothing in this version compares your lines with these points. Compare them yourself.": {
-   "text": "ଏହି ସଂସ୍କରଣରେ ଆପଣଙ୍କ ଧାଡ଼ିଗୁଡ଼ିକୁ ଏହି ବିନ୍ଦୁଗୁଡ଼ିକ ସହିତ ତୁଳନା କରାଯାଏ ନାହିଁ। ନିଜେ ତୁଳନା କରନ୍ତୁ।",
-   "by": "sarvam-105b"
+  "Nothing in this version compares the lines with these points. Compare them yourself.": {
+   "text": "ଏହି ସଂସ୍କରଣରେ ଧାଡ଼ିଗୁଡ଼ିକୁ ଏହି ବିନ୍ଦୁଗୁଡ଼ିକ ସହିତ ତୁଳନା କରାଯାଏ ନାହିଁ। ନିଜେ ତୁଳନା କରନ୍ତୁ।",
+   "by": "claude"
   },
   "These points are a draft and nobody has approved them yet, so your lines were not compared with them.": {
    "text": "ଏହି ବିନ୍ଦୁଗୁଡ଼ିକ ଏକ ଡ୍ରାଫ୍ଟ ଅଟେ ଏବଂ ଏପର୍ଯ୍ୟନ୍ତ କେହି ଏହାକୁ ଅନୁମୋଦନ କରିନାହାଁନ୍ତି, ତେଣୁ ଆପଣଙ୍କ ଧାଡ଼ିଗୁଡ଼ିକୁ ଏହା ସହିତ ତୁଳନା କରାଯାଇନଥିଲା।",
@@ -807,9 +807,9 @@
    "text": "ଆପଣଙ୍କ ଦ୍ୱାରା ଚିହ୍ନିତ: ନିଶ୍ଚିତ ନୁହେଁ।",
    "by": "sarvam-105b"
   },
-  "Her guess moved most here, away from your card.": {
-   "text": "ଏଠାରେ ତାଙ୍କର ଅନୁମାନ ସବୁଠାରୁ ଅଧିକ ବଦଳିଗଲା, ଆପଣଙ୍କ କାର୍ଡଠାରୁ ଦୂରେଇ ଗଲା।",
-   "by": "sarvam-105b"
+  "Her guess moved most here, away from the right card.": {
+   "text": "ଏଠାରେ ତାଙ୍କର ଅନୁମାନ ସବୁଠାରୁ ଅଧିକ ବଦଳିଗଲା, ସଠିକ୍ କାର୍ଡଠାରୁ ଦୂରେଇ ଗଲା।",
+   "by": "claude"
   },
   "Watch it again": {
    "text": "ଏହାକୁ ପୁଣି ଦେଖନ୍ତୁ",

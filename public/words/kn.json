@@ -315,12 +315,12 @@
    "text": "ನೀವು ಎಲ್ಲಾ ಮೂರು ಪಾಯಿಂಟ್‌ಗಳನ್ನು ವಿವರಿಸಿದ್ದೀರಿ ಎಂದು ಗುರುತಿಸಿದ್ದೀರಿ",
    "by": "sarvam-105b"
   },
-  "Her guess moved most here, toward your card.": {
-   "text": "ಅವಳ ಊಹೆ ಇಲ್ಲಿ ಅತಿ ಹೆಚ್ಚು ಬದಲಾಯಿತು, ನಿಮ್ಮ ಕಾರ್ಡಿನ ಕಡೆಗೆ.",
+  "Her guess moved most here, toward the right card.": {
+   "text": "ಅವಳ ಊಹೆ ಇಲ್ಲಿ ಅತಿ ಹೆಚ್ಚು ಬದಲಾಯಿತು, ಸರಿಯಾದ ಕಾರ್ಡಿನ ಕಡೆಗೆ.",
    "by": "claude"
   },
-  "Her guess moved most here, away from your card.": {
-   "text": "ಅವಳ ಊಹೆ ಇಲ್ಲಿ ಅತಿ ಹೆಚ್ಚು ಬದಲಾಯಿತು, ನಿಮ್ಮ ಕಾರ್ಡಿನಿಂದ ದೂರಕ್ಕೆ.",
+  "Her guess moved most here, away from the right card.": {
+   "text": "ಅವಳ ಊಹೆ ಇಲ್ಲಿ ಅತಿ ಹೆಚ್ಚು ಬದಲಾಯಿತು, ಸರಿಯಾದ ಕಾರ್ಡಿನಿಂದ ದೂರಕ್ಕೆ.",
    "by": "claude"
   },
   "They explained it": {
@@ -523,9 +523,9 @@
    "text": "ಪ್ರಯಾಣದಲ್ಲಿ ಅವಳು {ideas} ಎಂದು ಊಹಿಸಿದಳು.",
    "by": "sarvam-105b"
   },
-  "Nothing in this version compares your lines with these points. Compare them yourself.": {
-   "text": "ಈ ಆವೃತ್ತಿಯಲ್ಲಿ ನಿಮ್ಮ ಸಾಲುಗಳನ್ನು ಈ ಪಾಯಿಂಟ್‌ಗಳೊಂದಿಗೆ ಹೋಲಿಸಲಾಗುವುದಿಲ್ಲ. ನೀವೇ ಅವುಗಳನ್ನು ಹೋಲಿಸಿ.",
-   "by": "sarvam-105b"
+  "Nothing in this version compares the lines with these points. Compare them yourself.": {
+   "text": "ಈ ಆವೃತ್ತಿಯಲ್ಲಿ ಸಾಲುಗಳನ್ನು ಈ ಪಾಯಿಂಟ್‌ಗಳೊಂದಿಗೆ ಹೋಲಿಸಲಾಗುವುದಿಲ್ಲ. ನೀವೇ ಅವುಗಳನ್ನು ಹೋಲಿಸಿ.",
+   "by": "claude"
   },
   "These points are a draft and nobody has approved them yet, so your lines were not compared with them.": {
    "text": "ಈ ಪಾಯಿಂಟ್‌ಗಳು ಕರಡು ಆಗಿವೆ ಮತ್ತು ಇನ್ನೂ ಯಾರೂ ಅವುಗಳನ್ನು ಅನುಮೋದಿಸಿಲ್ಲ, ಆದ್ದರಿಂದ ನಿಮ್ಮ ಸಾಲುಗಳನ್ನು ಅವುಗಳೊಂದಿಗೆ ಹೋಲಿಸಲಾಗಿಲ್ಲ.",
@@ -891,8 +891,8 @@
    "text": "ಅವಳು ನಿಮ್ಮ ಸುಳಿವಿಗೆ ಎಂದಿಗೂ ಉತ್ತರಿಸಲಿಲ್ಲ, ಆದ್ದರಿಂದ ಹಿಂತಿರುಗಿ ನೋಡಲು ಯಾವುದೇ ಊಹೆ ಇಲ್ಲ. ನಿಮ್ಮ ಕಾರ್ಡ್ {card} ಆಗಿತ್ತು.",
    "by": "sarvam-105b"
   },
-  "Yes. She ended on your card, {card}.": {
-   "text": "ಹೌದು. ಅವಳ ಕೊನೆಯ ಊಹೆ ನಿಮ್ಮ ಕಾರ್ಡ್ ಆಗಿತ್ತು, {card}.",
+  "Yes. She ended on the right card, {card}.": {
+   "text": "ಹೌದು. ಅವಳ ಕೊನೆಯ ಊಹೆ ಸರಿಯಾದ ಕಾರ್ಡ್ ಆಗಿತ್ತು, {card}.",
    "by": "claude"
   },
   "Hear the last line": {

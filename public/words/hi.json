@@ -335,8 +335,8 @@
    "text": "आपने तीनों पॉइंट्स को समझाया हुआ मार्क किया",
    "by": "sarvam-105b"
   },
-  "Her guess moved most here, toward your card.": {
-   "text": "यहाँ उसका अनुमान सबसे ज़्यादा बदला, आपके कार्ड की ओर।",
+  "Her guess moved most here, toward the right card.": {
+   "text": "यहाँ उसका अनुमान सबसे ज़्यादा बदला, सही कार्ड की ओर।",
    "by": "claude"
   },
   "Line {number}": {
@@ -599,8 +599,8 @@
    "text": "उसने आपके सुराग का जवाब नहीं दिया, इसलिए देखने के लिए कोई अनुमान नहीं है। आपका कार्ड {card} था।",
    "by": "claude"
   },
-  "Yes. She ended on your card, {card}.": {
-   "text": "हाँ। वह आखिर में आपके कार्ड पर पहुँची, {card}।",
+  "Yes. She ended on the right card, {card}.": {
+   "text": "हाँ। वह आखिर में सही कार्ड पर पहुँची, {card}।",
    "by": "claude"
   },
   "Not this time. She ended on {guess}, and your card was {card}.": {
@@ -615,9 +615,9 @@
    "text": "इस बीच उसने {ideas} का अनुमान लगाया।",
    "by": "sarvam-105b"
   },
-  "Nothing in this version compares your lines with these points. Compare them yourself.": {
-   "text": "इस वर्ज़न में कुछ भी आपकी लाइनों की इन पॉइंट्स से तुलना नहीं करता। आप खुद उनकी तुलना करें।",
-   "by": "sarvam-105b"
+  "Nothing in this version compares the lines with these points. Compare them yourself.": {
+   "text": "इस वर्ज़न में कुछ भी लाइनों की इन पॉइंट्स से तुलना नहीं करता। आप खुद उनकी तुलना करें।",
+   "by": "claude"
   },
   "These points are a draft and nobody has approved them yet, so your lines were not compared with them.": {
    "text": "ये पॉइंट्स एक ड्राफ्ट हैं और अभी तक किसी ने इन्हें मंज़ूरी नहीं दी है, इसलिए आपकी लाइनों की इनकी तुलना नहीं की गई।",
@@ -1187,9 +1187,9 @@
    "text": "आपके द्वारा चिह्नित: समझाया गया।",
    "by": "sarvam-105b"
   },
-  "Her guess moved most here, away from your card.": {
-   "text": "यहाँ उसका अनुमान सबसे ज़्यादा बदला, आपके कार्ड से दूर।",
-   "by": "sarvam-105b"
+  "Her guess moved most here, away from the right card.": {
+   "text": "यहाँ उसका अनुमान सबसे ज़्यादा बदला, सही कार्ड से दूर।",
+   "by": "claude"
   },
   "Point {number} of {all}": {
    "text": "पॉइंट {number} / {all}",

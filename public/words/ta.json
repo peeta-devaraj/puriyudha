@@ -339,13 +339,13 @@
    "text": "மூன்று புள்ளிகளையும் நீங்கள் விளக்கினீர்கள் என குறித்துள்ளீர்கள்",
    "by": "sarvam-105b"
   },
-  "Her guess moved most here, toward your card.": {
-   "text": "இங்கு அவளது கணிப்பு உங்கள் கார்டை நோக்கி அதிகமாக மாறியது.",
-   "by": "sarvam-105b"
+  "Her guess moved most here, toward the right card.": {
+   "text": "இங்கு அவளது கணிப்பு சரியான கார்டை நோக்கி அதிகமாக மாறியது.",
+   "by": "claude"
   },
-  "Her guess moved most here, away from your card.": {
-   "text": "இங்கு அவளது கணிப்பு உங்கள் கார்டை விட்டு விலகி அதிகமாக மாறியது.",
-   "by": "sarvam-105b"
+  "Her guess moved most here, away from the right card.": {
+   "text": "இங்கு அவளது கணிப்பு சரியான கார்டை விட்டு விலகி அதிகமாக மாறியது.",
+   "by": "claude"
   },
   "Line {number}": {
    "text": "வரி {number}",
@@ -579,8 +579,8 @@
    "text": "அவள் உங்கள் குறிப்புக்குப் பதிலளிக்கவில்லை, எனவே திரும்பிப் பார்க்க எந்த யூகமும் இல்லை. உங்கள் கார்டு {card}.",
    "by": "claude"
   },
-  "Yes. She ended on your card, {card}.": {
-   "text": "ஆம். அவள் கடைசியில் உங்கள் கார்டையே சொன்னாள், {card}.",
+  "Yes. She ended on the right card, {card}.": {
+   "text": "ஆம். அவள் கடைசியில் சரியான கார்டையே சொன்னாள், {card}.",
    "by": "claude"
   },
   "Not this time. She ended on {guess}, and your card was {card}.": {
@@ -603,9 +603,9 @@
    "text": "வழியில் அவள் {ideas} என்று யூகித்தாள்.",
    "by": "sarvam-105b"
   },
-  "Nothing in this version compares your lines with these points. Compare them yourself.": {
-   "text": "இந்த பதிப்பில் உங்கள் வரிகளை இந்த புள்ளிகளுடன் ஒப்பிட எதுவும் இல்லை. நீங்களே ஒப்பிட்டுப் பாருங்கள்.",
-   "by": "sarvam-105b"
+  "Nothing in this version compares the lines with these points. Compare them yourself.": {
+   "text": "இந்த பதிப்பில் வரிகளை இந்த புள்ளிகளுடன் ஒப்பிட எதுவும் இல்லை. நீங்களே ஒப்பிட்டுப் பாருங்கள்.",
+   "by": "claude"
   },
   "These points are a draft and nobody has approved them yet, so your lines were not compared with them.": {
    "text": "இந்த புள்ளிகள் ஒரு வரைவு மற்றும் இன்னும் யாரும் அவற்றை அங்கீகரிக்கவில்லை, எனவே உங்கள் வரிகள் அவற்றுடன் ஒப்பிடப்படவில்லை.",

@@ -1,5 +1,7 @@
 # Handoff to Dot: Work Order 5, the online version
 
+**Kept as it was sent on 25 December 2026. Since 28 December there is no independent reviewer.** Dot passed the online version with live play closed (`c875dae`). Everything after it, her voice, the ten languages and the fix for live spending, has only its own tests and Claude's own checks.
+
 **Status: ready for your review. Not deployed.** Folder `puriyudha-wo5`, branch `work-order-5`. It starts from `work-order-4` with your correction in it (`da59255`). The accepted folder `puriyudha` (`main`, `5563bfc`) is untouched. No live call, purchase, installation or account. The branches are public on GitHub, at the owner's word. The 4 unused requests and Run 2 are unused.
 
 **Don't start `--live` from this folder.** It has its own copy of the spending record.

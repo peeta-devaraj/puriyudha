@@ -129,7 +129,7 @@ export async function learning(part: "loop" | "tutorial", { look, until, press, 
     await answer("explained", 0);
     await answer("unsure");
     check(`${where}: the second try is set beside the first, better and worse`, (await marks()).join("|") === "You marked: missed. Last time: explained.|Newly marked as explained.|You marked: not sure. Last time: not sure.", await marks());
-    check(`${where}: her right guess stays separate from a missed point`, (await text("recognition")).startsWith("Yes. She ended on your card") && (await text("outcome-title")) === "You marked one of the three points as explained", await text("outcome-title"));
+    check(`${where}: her right guess stays separate from a missed point`, (await text("recognition")).startsWith("Yes. She ended on the right card") && (await text("outcome-title")) === "You marked one of the three points as explained", await text("outcome-title"));
     await shoot(name("09-since-last-time"), true);
 
     // Start over
@@ -175,7 +175,7 @@ export async function learning(part: "loop" | "tutorial", { look, until, press, 
     check(`an unrelated line, ${guess}: the headline says whose marks they are`, (await text("outcome-title")) === "You marked all three points as explained" && (await text("outcome-note")) === "By your own marks. Nothing here checked whether your lines are right.", await text("outcome-title"));
     check(`an unrelated line, ${guess}: every point says so too`, (await marks()).every((mark) => mark === "You marked: explained.") && (await texts("#findings .leaf")).join() === [UNRELATED, UNRELATED, UNRELATED].join(), await marks());
     check(`an unrelated line, ${guess}: nothing on the page praises it or says it was explained`, !/\bgood\b|well done|correct|you explained|there's a line for it/i.test(await text("reflect")), await text("reflect"));
-    check(`an unrelated line, ${guess}: her guess is still told as it was`, (await text("recognition")).startsWith("Yes. She ended on your card") === (id === "precision"), await text("recognition"));
+    check(`an unrelated line, ${guess}: her guess is still told as it was`, (await text("recognition")).startsWith("Yes. She ended on the right card") === (id === "precision"), await text("recognition"));
     await shoot(`unrelated-line-${id}-2-outcome`, true);
     await click("home");
     check(`an unrelated line, ${guess}: the steps call them your marks`, (await look(`document.querySelector("#tile-${id} .unseen").textContent`)) === "Your marks: explained, explained, explained" && (await text("shelf")).includes("A closed loop is a point you marked as explained."), await text("shelf"));

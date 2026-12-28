@@ -54,7 +54,7 @@ export function summaryOf(round: Round, nameOf: (id: string) => string): string 
         nothing_heard: t("She never answered your clue, so there is no guess to look back at. Your card was {card}.", { card }),
       }[r.result]
     : {
-        recognised: t("Yes. She ended on your card, {card}.", { card }),
+        recognised: t("Yes. She ended on the right card, {card}.", { card }),
         wrong_concept: t("Not this time. She ended on {guess}, and your card was {card}.", { guess, card }),
         not_sure: t("Not quite. She ended unsure, and your card was {card}.", { card }),
         nothing_heard: t("She didn't get to hear anything about your card."),
@@ -75,7 +75,7 @@ export function factsOf(round: Round): Facts {
   return {
     points: key_points.map((text) => ({ text, status: "not_checked" })),
     why: key_points_approved
-      ? t("Nothing in this version compares your lines with these points. Compare them yourself.")
+      ? t("Nothing in this version compares the lines with these points. Compare them yourself.")
       : t("These points are a draft and nobody has approved them yet, so your lines were not compared with them."),
   };
 }

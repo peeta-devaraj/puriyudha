@@ -27,7 +27,7 @@ export function drawTold(round: Round, nameOf: Names): string {
   $("trail").replaceChildren(
     ...round.lines.map((line, i) => {
       if (line.reading) heard++;
-      const most = line.reading && heard === r.movedMostAt ? ` ${r.movedMostToward ? t("Her guess moved most here, toward your card.") : t("Her guess moved most here, away from your card.")}` : "";
+      const most = line.reading && heard === r.movedMostAt ? ` ${r.movedMostToward ? t("Her guess moved most here, toward the right card.") : t("Her guess moved most here, away from the right card.")}` : "";
       const item = make("li");
       item.append(make("b", t("Line {number}", { number: i + 1 })), ` ${line.struck ? t("She didn't hear it.") : line.reading ? `${inWords(line.reading, nameOf)}.` : t("She hasn't answered this line.")}${most}`);
       return item;

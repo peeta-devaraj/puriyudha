@@ -347,13 +347,13 @@
    "text": "മൂന്ന് പോയിന്റുകളും വിശദീകരിച്ചതായി നിങ്ങൾ അടയാളപ്പെടുത്തി",
    "by": "claude"
   },
-  "Her guess moved most here, toward your card.": {
-   "text": "അവളുടെ ഊഹം ഇവിടെ ഏറ്റവും കൂടുതൽ മാറി, നിങ്ങളുടെ കാർഡിലേക്ക് നീങ്ങി.",
-   "by": "sarvam-105b"
+  "Her guess moved most here, toward the right card.": {
+   "text": "അവളുടെ ഊഹം ഇവിടെ ഏറ്റവും കൂടുതൽ മാറി, ശരിയായ കാർഡിലേക്ക് നീങ്ങി.",
+   "by": "claude"
   },
-  "Her guess moved most here, away from your card.": {
-   "text": "അവളുടെ ഊഹം ഇവിടെ ഏറ്റവും കൂടുതൽ മാറി, നിങ്ങളുടെ കാർഡിൽ നിന്ന് അകന്നു.",
-   "by": "sarvam-105b"
+  "Her guess moved most here, away from the right card.": {
+   "text": "അവളുടെ ഊഹം ഇവിടെ ഏറ്റവും കൂടുതൽ മാറി, ശരിയായ കാർഡിൽ നിന്ന് അകന്നു.",
+   "by": "claude"
   },
   "Line {number}": {
    "text": "വരി {number}",
@@ -535,9 +535,9 @@
    "text": "ഇടയിൽ അവൾ {ideas} എന്ന് ഊഹിച്ചു.",
    "by": "sarvam-105b"
   },
-  "Nothing in this version compares your lines with these points. Compare them yourself.": {
-   "text": "ഈ പതിപ്പിൽ നിങ്ങളുടെ വരികൾ ഈ പോയിന്റുകളുമായി താരതമ്യം ചെയ്യുന്നില്ല. നിങ്ങൾ തന്നെ അത് താരതമ്യം ചെയ്യുക.",
-   "by": "sarvam-105b"
+  "Nothing in this version compares the lines with these points. Compare them yourself.": {
+   "text": "ഈ പതിപ്പിൽ വരികൾ ഈ പോയിന്റുകളുമായി താരതമ്യം ചെയ്യുന്നില്ല. നിങ്ങൾ തന്നെ അത് താരതമ്യം ചെയ്യുക.",
+   "by": "claude"
   },
   "These points are a draft and nobody has approved them yet, so your lines were not compared with them.": {
    "text": "ഈ പോയിന്റുകൾ ഒരു ഡ്രാഫ്റ്റ് ആണ്, ഇതുവരെ ആരും അത് അംഗീകരിച്ചിട്ടില്ല, അതിനാൽ നിങ്ങളുടെ വരികൾ അവയുമായി താരതമ്യം ചെയ്തിട്ടില്ല.",
@@ -911,8 +911,8 @@
    "text": "അവൾ ഒരിക്കലും നിങ്ങളുടെ സൂചനയ്ക്ക് മറുപടി നൽകിയില്ല, അതിനാൽ പിന്നോട്ട് നോക്കാൻ ഒരു ഊഹവുമില്ല. നിങ്ങളുടെ കാർഡ് {card} ആയിരുന്നു.",
    "by": "sarvam-105b"
   },
-  "Yes. She ended on your card, {card}.": {
-   "text": "അതെ. അവളുടെ അവസാന ഊഹം നിങ്ങളുടെ കാർഡ് ആയിരുന്നു, {card}.",
+  "Yes. She ended on the right card, {card}.": {
+   "text": "അതെ. അവളുടെ അവസാന ഊഹം ശരിയായ കാർഡ് ആയിരുന്നു, {card}.",
    "by": "claude"
   },
   "That's the skill: find what is true of your idea and not of the one she has in mind.": {

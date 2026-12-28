@@ -439,8 +439,8 @@
    "text": "ਉਸਨੇ ਕਦੇ ਤੁਹਾਡੇ ਸੁਰਾਗ ਦਾ ਜਵਾਬ ਨਹੀਂ ਦਿੱਤਾ, ਇਸ ਲਈ ਪਿੱਛੇ ਦੇਖਣ ਲਈ ਕੋਈ ਅੰਦਾਜ਼ਾ ਨਹੀਂ ਹੈ। ਤੁਹਾਡਾ ਕਾਰਡ {card} ਸੀ।",
    "by": "sarvam-105b"
   },
-  "Yes. She ended on your card, {card}.": {
-   "text": "ਹਾਂ। ਉਸਦਾ ਆਖਰੀ ਅੰਦਾਜ਼ਾ ਤੁਹਾਡਾ ਕਾਰਡ ਸੀ, {card}।",
+  "Yes. She ended on the right card, {card}.": {
+   "text": "ਹਾਂ। ਉਸਦਾ ਆਖਰੀ ਅੰਦਾਜ਼ਾ ਸਹੀ ਕਾਰਡ ਸੀ, {card}।",
    "by": "claude"
   },
   "Not this time. She ended on {guess}, and your card was {card}.": {
@@ -459,9 +459,9 @@
    "text": "ਰਸਤੇ ਵਿੱਚ ਉਸਨੇ {ideas} ਦਾ ਅੰਦਾਜ਼ਾ ਲਗਾਇਆ।",
    "by": "sarvam-105b"
   },
-  "Nothing in this version compares your lines with these points. Compare them yourself.": {
-   "text": "ਇਸ ਸੰਸਕਰਣ ਵਿੱਚ ਕੁਝ ਵੀ ਤੁਹਾਡੇ ਵਾਕਾਂ ਦੀ ਇਹਨਾਂ ਬਿੰਦੂਆਂ ਨਾਲ ਤੁਲਨਾ ਨਹੀਂ ਕਰਦਾ। ਖੁਦ ਉਹਨਾਂ ਦੀ ਤੁਲਨਾ ਕਰੋ।",
-   "by": "sarvam-105b"
+  "Nothing in this version compares the lines with these points. Compare them yourself.": {
+   "text": "ਇਸ ਸੰਸਕਰਣ ਵਿੱਚ ਕੁਝ ਵੀ ਵਾਕਾਂ ਦੀ ਇਹਨਾਂ ਬਿੰਦੂਆਂ ਨਾਲ ਤੁਲਨਾ ਨਹੀਂ ਕਰਦਾ। ਖੁਦ ਉਹਨਾਂ ਦੀ ਤੁਲਨਾ ਕਰੋ।",
+   "by": "claude"
   },
   "These points are a draft and nobody has approved them yet, so your lines were not compared with them.": {
    "text": "ਇਹ ਬਿੰਦੂ ਇੱਕ ਡਰਾਫਟ ਹਨ ਅਤੇ ਅਜੇ ਤੱਕ ਕਿਸੇ ਨੇ ਵੀ ਇਹਨਾਂ ਨੂੰ ਮਨਜ਼ੂਰੀ ਨਹੀਂ ਦਿੱਤੀ ਹੈ, ਇਸ ਲਈ ਤੁਹਾਡੇ ਵਾਕਾਂ ਦੀ ਉਹਨਾਂ ਨਾਲ ਤੁਲਨਾ ਨਹੀਂ ਕੀਤੀ ਗਈ।",
@@ -799,13 +799,13 @@
    "text": "ਤੁਸੀਂ ਤਿੰਨੋਂ ਪੁਆਇੰਟਾਂ 'ਤੇ ਸਮਝਾਏ ਹੋਣ ਦਾ ਨਿਸ਼ਾਨ ਲਗਾਇਆ",
    "by": "claude"
   },
-  "Her guess moved most here, toward your card.": {
-   "text": "ਉਸਦਾ ਅੰਦਾਜ਼ਾ ਇੱਥੇ ਸਭ ਤੋਂ ਵੱਧ ਬਦਲਿਆ, ਤੁਹਾਡੇ ਕਾਰਡ ਵੱਲ।",
-   "by": "sarvam-105b"
+  "Her guess moved most here, toward the right card.": {
+   "text": "ਉਸਦਾ ਅੰਦਾਜ਼ਾ ਇੱਥੇ ਸਭ ਤੋਂ ਵੱਧ ਬਦਲਿਆ, ਸਹੀ ਕਾਰਡ ਵੱਲ।",
+   "by": "claude"
   },
-  "Her guess moved most here, away from your card.": {
-   "text": "ਉਸਦਾ ਅੰਦਾਜ਼ਾ ਇੱਥੇ ਸਭ ਤੋਂ ਵੱਧ ਬਦਲਿਆ, ਤੁਹਾਡੇ ਕਾਰਡ ਤੋਂ ਦੂਰ।",
-   "by": "sarvam-105b"
+  "Her guess moved most here, away from the right card.": {
+   "text": "ਉਸਦਾ ਅੰਦਾਜ਼ਾ ਇੱਥੇ ਸਭ ਤੋਂ ਵੱਧ ਬਦਲਿਆ, ਸਹੀ ਕਾਰਡ ਤੋਂ ਦੂਰ।",
+   "by": "claude"
   },
   "Line {number}": {
    "text": "ਲਾਈਨ {number}",

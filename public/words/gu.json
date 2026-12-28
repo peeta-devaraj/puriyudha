@@ -331,8 +331,8 @@
    "text": "તમે ત્રણેય મુદ્દાઓ સમજાવ્યા તરીકે ચિહ્નિત કર્યા",
    "by": "sarvam-105b"
   },
-  "Her guess moved most here, toward your card.": {
-   "text": "તેનો અંદાજ અહીં સૌથી વધુ બદલાયો, તમારા કાર્ડ તરફ.",
+  "Her guess moved most here, toward the right card.": {
+   "text": "તેનો અંદાજ અહીં સૌથી વધુ બદલાયો, સાચા કાર્ડ તરફ.",
    "by": "claude"
   },
   "Line {number}": {
@@ -515,8 +515,8 @@
    "text": "તેણે ક્યારેય તમારા સંકેતનો જવાબ આપ્યો નથી, તેથી પાછું જોવા માટે કોઈ ધારણા નથી. તમારું કાર્ડ {card} હતું.",
    "by": "sarvam-105b"
   },
-  "Yes. She ended on your card, {card}.": {
-   "text": "હા. તેનો છેલ્લો અંદાજ તમારું કાર્ડ હતું, {card}.",
+  "Yes. She ended on the right card, {card}.": {
+   "text": "હા. તેનો છેલ્લો અંદાજ સાચું કાર્ડ હતું, {card}.",
    "by": "claude"
   },
   "Not this time. She ended on {guess}, and your card was {card}.": {
@@ -535,9 +535,9 @@
    "text": "રસ્તામાં તેણે {ideas} નો અંદાજ લગાવ્યો.",
    "by": "sarvam-105b"
   },
-  "Nothing in this version compares your lines with these points. Compare them yourself.": {
-   "text": "આ વર્ઝનમાં તમારી લાઈનો આ પોઈન્ટ્સ સાથે સરખાવવામાં આવતી નથી. તમે જાતે જ તેમની સરખામણી કરો.",
-   "by": "sarvam-105b"
+  "Nothing in this version compares the lines with these points. Compare them yourself.": {
+   "text": "આ વર્ઝનમાં લાઇનો આ પોઈન્ટ્સ સાથે સરખાવવામાં આવતી નથી. તમે જાતે જ તેમની સરખામણી કરો.",
+   "by": "claude"
   },
   "These points are a draft and nobody has approved them yet, so your lines were not compared with them.": {
    "text": "આ પોઈન્ટ્સ ડ્રાફ્ટ છે અને હજુ કોઈએ તેને મંજૂરી આપી નથી, તેથી તમારી લાઈનો તેની સાથે સરખાવવામાં આવી ન હતી.",
@@ -787,8 +787,8 @@
    "text": "જવાબો સાચવી રાખ્યા",
    "by": "sarvam-105b"
   },
-  "Her guess moved most here, away from your card.": {
-   "text": "તેનો અંદાજ અહીં સૌથી વધુ બદલાયો, તમારા કાર્ડથી દૂર.",
+  "Her guess moved most here, away from the right card.": {
+   "text": "તેનો અંદાજ અહીં સૌથી વધુ બદલાયો, સાચા કાર્ડથી દૂર.",
    "by": "claude"
   },
   "Which of their lines says it?": {

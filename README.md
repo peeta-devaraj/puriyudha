@@ -78,7 +78,45 @@ You need [Node](https://nodejs.org) 24 or newer. There is nothing to install and
 
 4. Open http://127.0.0.1:4180 and press **See her change her mind**, or take a card and explain it.
 
-Without a key, a small stand-in answers your own rounds, under a red TEST DATA banner. It only looks for a few words. The recorded round shows real Prism replies. [docs/PLAY.md](docs/PLAY.md) explains a round in detail and what playing with the real Prism needs.
+Without a key, a small stand-in answers your own rounds, under a red TEST DATA banner. It only looks for a few words. The recorded round shows real Prism replies. [docs/PLAY.md](docs/PLAY.md) explains a round in detail.
+
+### With your own Sarvam key
+
+Then the real Prism answers what you type. A line costs about ₹0.002 by our estimate, and the game stops by itself at the limits you give it. The key is typed hidden, stays in the memory of the program and is sent only to Sarvam.
+
+Do steps 1 and 2 above. Then, on Windows in PowerShell:
+
+```powershell
+$env:SARVAM_API_KEY = [Net.NetworkCredential]::new("", (Read-Host "Sarvam key" -AsSecureString)).Password
+```
+
+```powershell
+$env:APPROVED_PLAY_ATTEMPTS = "60"; $env:APPROVED_PLAY_BUDGET_INR = "1"
+```
+
+The day you looked at what your Sarvam account keeps, for example today:
+
+```powershell
+$env:PLAY_DATA_SETTINGS_CHECKED = "YYYY-MM-DD"
+```
+
+```powershell
+node scripts/serve.ts --live
+```
+
+On a Mac or Linux, the first line waits for the key and shows nothing while you paste it:
+
+```bash
+read -rs SARVAM_API_KEY && export SARVAM_API_KEY
+```
+
+```bash
+APPROVED_PLAY_ATTEMPTS=60 APPROVED_PLAY_BUDGET_INR=1 PLAY_DATA_SETTINGS_CHECKED=YYYY-MM-DD node scripts/serve.ts --live
+```
+
+Open http://127.0.0.1:4180 and press **Take a card**. The page asks once whether your lines may go to Sarvam. If something is missing, the program says what and sends nothing.
+
+The download already counts the 6 requests of our own trial, so 60 leaves you 54, enough for about ten rounds. The most it accepts is 300 requests and ₹10.
 
 ## What works today
 

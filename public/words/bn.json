@@ -351,13 +351,13 @@
    "text": "আপনি তিনটি পয়েন্টের সবগুলোকেই ব্যাখ্যা করা হয়েছে হিসেবে চিহ্নিত করেছেন",
    "by": "sarvam-105b"
   },
-  "Her guess moved most here, toward your card.": {
-   "text": "এখানে তার অনুমানটি আপনার কার্ডের দিকে সবচেয়ে বেশি সরেছে।",
-   "by": "sarvam-105b"
+  "Her guess moved most here, toward the right card.": {
+   "text": "এখানে তার অনুমানটি সঠিক কার্ডের দিকে সবচেয়ে বেশি সরেছে।",
+   "by": "claude"
   },
-  "Her guess moved most here, away from your card.": {
-   "text": "এখানে তার অনুমানটি আপনার কার্ড থেকে সবচেয়ে দূরে সরেছে।",
-   "by": "sarvam-105b"
+  "Her guess moved most here, away from the right card.": {
+   "text": "এখানে তার অনুমানটি সঠিক কার্ড থেকে সবচেয়ে দূরে সরেছে।",
+   "by": "claude"
   },
   "Now check yourself: what did you explain?": {
    "text": "এখন নিজেকে যাচাই করুন: আপনি কী ব্যাখ্যা করেছেন?",
@@ -599,8 +599,8 @@
    "text": "সে আপনার ক্লু-র উত্তর দেয়নি, তাই ফিরে দেখার মতো কোনো অনুমান নেই। আপনার কার্ডটি ছিল {card}।",
    "by": "sarvam-105b"
   },
-  "Yes. She ended on your card, {card}.": {
-   "text": "হ্যাঁ। শেষে সে আপনার কার্ডেই পৌঁছেছে, {card}।",
+  "Yes. She ended on the right card, {card}.": {
+   "text": "হ্যাঁ। শেষে সে সঠিক কার্ডেই পৌঁছেছে, {card}।",
    "by": "claude"
   },
   "Not this time. She ended on {guess}, and your card was {card}.": {
@@ -623,9 +623,9 @@
    "text": "পথে সে {ideas} অনুমান করেছিল।",
    "by": "sarvam-105b"
   },
-  "Nothing in this version compares your lines with these points. Compare them yourself.": {
-   "text": "এই ভার্সনে আপনার লাইনগুলো এই পয়েন্টগুলোর সাথে তুলনা করা হয় না। আপনি নিজেই সেগুলো তুলনা করে নিন।",
-   "by": "sarvam-105b"
+  "Nothing in this version compares the lines with these points. Compare them yourself.": {
+   "text": "এই ভার্সনে লাইনগুলো এই পয়েন্টগুলোর সাথে তুলনা করা হয় না। আপনি নিজেই সেগুলো তুলনা করে নিন।",
+   "by": "claude"
   },
   "These points are a draft and nobody has approved them yet, so your lines were not compared with them.": {
    "text": "এই পয়েন্টগুলো একটি খসড়া এবং এখনও কেউ এগুলো অনুমোদন করেনি, তাই আপনার লাইনগুলো এগুলোর সাথে তুলনা করা হয়নি।",

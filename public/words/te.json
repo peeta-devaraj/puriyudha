@@ -367,9 +367,9 @@
    "text": "మీరు మూడు పాయింట్లను వివరించబడినవిగా గుర్తించారు",
    "by": "sarvam-105b"
   },
-  "Her guess moved most here, away from your card.": {
-   "text": "ఆమె ఊహ మీ కార్డ్ నుండి దూరంగా ఎక్కువగా ఇక్కడ మారింది",
-   "by": "sarvam-105b"
+  "Her guess moved most here, away from the right card.": {
+   "text": "ఆమె ఊహ ఇక్కడ ఎక్కువగా సరైన కార్డు నుండి దూరంగా మారింది.",
+   "by": "claude"
   },
   "They explained it": {
    "text": "వారు దానిని వివరించారు",
@@ -627,8 +627,8 @@
    "text": "ఆమె మీ క్లూకు ఎప్పుడూ సమాధానం ఇవ్వలేదు, కాబట్టి వెనక్కి చూడటానికి ఎలాంటి అంచనా లేదు. మీ కార్డు {card}.",
    "by": "sarvam-105b"
   },
-  "Yes. She ended on your card, {card}.": {
-   "text": "అవును. ఆమె చివరి ఊహ మీ కార్డే, {card}.",
+  "Yes. She ended on the right card, {card}.": {
+   "text": "అవును. ఆమె చివరి ఊహ సరైన కార్డే, {card}.",
    "by": "claude"
   },
   "Not this time. She ended on {guess}, and your card was {card}.": {
@@ -651,9 +651,9 @@
    "text": "దారిలో ఆమె {ideas} అని ఊహించింది.",
    "by": "sarvam-105b"
   },
-  "Nothing in this version compares your lines with these points. Compare them yourself.": {
-   "text": "ఈ వెర్షన్‌లో మీ లైన్‌లను ఈ పాయింట్లతో పోల్చడం ఏమీ లేదు. మీరే వాటిని పోల్చుకోండి.",
-   "by": "sarvam-105b"
+  "Nothing in this version compares the lines with these points. Compare them yourself.": {
+   "text": "ఈ వెర్షన్‌లో వాక్యాలను ఈ పాయింట్లతో ఏదీ పోల్చదు. మీరే వాటిని పోల్చుకోండి.",
+   "by": "claude"
   },
   "These points are a draft and nobody has approved them yet, so your lines were not compared with them.": {
    "text": "ఈ పాయింట్లు ఒక డ్రాఫ్ట్ మాత్రమే మరియు ఇంకా ఎవరూ వాటిని ఆమోదించలేదు, కాబట్టి మీ లైన్‌లను వాటితో పోల్చలేదు.",
@@ -1019,9 +1019,9 @@
    "text": "మీరు మూడు పాయింట్లలో ఒకదాన్ని వివరించినట్లు గుర్తించారు",
    "by": "sarvam-105b"
   },
-  "Her guess moved most here, toward your card.": {
-   "text": "ఆమె ఊహ ఇక్కడ ఎక్కువగా మీ కార్డు వైపు మారింది.",
-   "by": "sarvam-105b"
+  "Her guess moved most here, toward the right card.": {
+   "text": "ఆమె ఊహ ఇక్కడ ఎక్కువగా సరైన కార్డు వైపు మారింది.",
+   "by": "claude"
   },
   "Line {number}": {
    "text": "లైన్ {number}",

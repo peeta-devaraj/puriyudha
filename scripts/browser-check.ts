@@ -23,7 +23,7 @@ import { serve } from "./serve.ts";
 const PARTS = ["desktop", "phone", "speech", "live", "loop", "tutorial", "online", "voice", "words", "translated"] as const;
 type Part = (typeof PARTS)[number];
 const root = resolve(import.meta.dirname, "..");
-const shots = resolve(process.argv[2] ?? join(root, "evidence", "language-row"));
+const shots = resolve(process.argv[2] ?? join(root, "evidence", "right-card"));
 const part = process.argv[3] as Part | undefined;
 mkdirSync(shots, { recursive: true });
 
@@ -201,8 +201,8 @@ async function playRound(where: string): Promise<void> {
   await lookBack();
   check(`${where}: finishing moves to the look back`, (await focused()) === "told-title", await focused());
   const page = `${await text("told")} ${await text("reflect")}`;
-  check(`${where}: recognition is reported`, page.includes("Yes. She ended on your card, Dynamic programming. On the way she guessed Recursion."), page.slice(0, 200));
-  check(`${where}: it says that nothing compared the lines with the facts`, page.includes("Nothing in this version compares your lines with these points."), page.slice(-300));
+  check(`${where}: recognition is reported`, page.includes("Yes. She ended on the right card, Dynamic programming. On the way she guessed Recursion."), page.slice(0, 200));
+  check(`${where}: it says that nothing compared the lines with the facts`, page.includes("Nothing in this version compares the lines with these points."), page.slice(-300));
   check(`${where}: nothing claims the facts are right`, !/correct|well done|mastered|(?<!doesn't show that )you understand/i.test(page), page);
   const smallHere = await look('[...document.querySelectorAll("button, summary, a")].filter((e) => e.checkVisibility() && e.getBoundingClientRect().height < 44).map((e) => e.id || e.tagName)');
   check(`${where}: the same is true in the look back`, smallHere.length === 0 && (await look("document.scrollingElement.scrollWidth <= innerWidth")), smallHere);
@@ -274,7 +274,7 @@ async function playByKeyboard(): Promise<void> {
   await say(THEN_RIGHT, "revised");
   await tabTo("finish");
   await press("Enter");
-  check("keyboard only: a whole round, corrected guess included", (await text("recognition")).startsWith("Yes. She ended on your card"), await text("recognition"));
+  check("keyboard only: a whole round, corrected guess included", (await text("recognition")).startsWith("Yes. She ended on the right card"), await text("recognition"));
   await tabTo("check-skip");
   await press("Enter");
   await tabTo("same-card");
@@ -574,7 +574,7 @@ async function live(): Promise<void> {
   check("live: a wrong guess is changed by the next clue", (await text("bubble")) === "No, wait. Is it Dynamic programming?", await text("bubble"));
   await click("finish");
   await lookBack();
-  check("live: facts are still not checked", (await text("reflect")).includes("Nothing in this version compares your lines with these points."));
+  check("live: facts are still not checked", (await text("reflect")).includes("Nothing in this version compares the lines with these points."));
   await sameCard();
   await tell("It is a useful idea.", "uncertain");
   await tell("More about it.", "uncertain");

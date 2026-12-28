@@ -41,6 +41,8 @@ No person's voice has been tested with it. The computer-voice check used 16 made
 
 ## Live, only after a new approval
 
+**You have your own Sarvam key?** The short way is in the [README](../README.md#with-your-own-sarvam-key). This part is about the key of the game's owner.
+
 **It ran once, on 25 December 2026:** 6 typed requests, see `evidence/live-trial-1/REPORT.md`. That approval is used up. Every further run needs its own, and it has to name the new total.
 
 The first time in a page, it asks whether you are 18 or over and agree that your lines go to Sarvam. Nothing can be typed before that.
