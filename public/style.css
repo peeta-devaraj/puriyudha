@@ -271,6 +271,7 @@ form label { font-weight: 600; }
 .caption { font: 400 1.4rem/1.4 var(--serif); text-align: center; min-height: 2.8em; text-wrap: pretty; }
 .spoken { max-width: 46rem; font-size: 1.15rem; font-weight: 600; text-align: center; animation: arrive .3s ease-out; }
 .choice { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; width: 100%; }
+.choice:has(> [hidden]) { grid-template-columns: minmax(0, 34rem); justify-content: center; }
 .film .problem { text-align: center; }
 .cinema .play > .buttons { justify-content: center; }
 .cinema .leaves li { padding-block: .35rem; }

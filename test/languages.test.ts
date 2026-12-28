@@ -59,7 +59,7 @@ const asked = ({ body }: Sent) => JSON.parse(body.messages[1].content) as { numb
 
 test("every text the program shows is written where the list of texts finds it", () => {
   // A call without a text in quotes shows a text from the data. These are on the list, see everyText.
-  const fromData = ["PROVENANCE_NOTES[provenance]", "beat.caption", "beat.next", "point", "DECOY.why", "rules[i]", "option.text", "option.why", "title", "scene", "question", "line", "point.text", "node.textContent!", 'node.getAttribute("aria-label")!'];
+  const fromData = ["PROVENANCE_NOTES[provenance]", "beat.caption", "beat.next", "point", "OTHER_LINE, { day: dayOf(game.replay.other.asked_at) }", "rules[i]", "option.text", "option.why", "title", "scene", "question", "line", "point.text", "node.textContent!", 'node.getAttribute("aria-label")!'];
   for (const path of CLIENT_FILES) {
     const calls = [...read(path).replace(/^\s*(\/\/|export const t = ).*$/gm, "").matchAll(/(?<![\w.$])t\((?!")((?:[^()]|\([^()]*\))*)\)/g)].map(([, inside]) => inside);
     for (const inside of calls) assert.ok(fromData.includes(inside), `${path}: t(${inside})`);

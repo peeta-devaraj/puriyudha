@@ -13,10 +13,8 @@ export const BEATS: readonly Beat[] = [
   { caption: "That's the skill: find what is true of your idea and not of the one she has in mind.", next: null, isChoice: false },
 ];
 
-// Something to get wrong. It was never sent to her, and the page says that too.
-export const DECOY = {
-  line: "We keep going until the small problems are easy to solve.",
-  why: "That's just as true of recursion, so it doesn't tell them apart. This line isn't in the recording, so there is no answer from her to show.",
-};
+// For the wrong choice. The recorded round doesn't have that line, so she was asked it once
+// on another day, see fixtures/other-line.json. A test holds these words to her answer.
+export const OTHER_LINE = "That's just as true of recursion, so now she's even surer of it. Try the other line. This one isn't from the recorded round: she was asked it separately, on {day}.";
 // Pacing for the recorded round only. The recording holds her answers, not her timing.
 export const THINKING_BEAT_MS = 900;

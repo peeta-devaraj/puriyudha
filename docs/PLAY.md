@@ -10,7 +10,7 @@ Open http://127.0.0.1:4180. A small stand-in on this computer answers, under a r
 
 ## One round
 
-**See her change her mind** plays the recorded round first, one press at a time. You choose the line that tells the two ideas apart. Everything she says there is a saved Prism reply, and the banner says so throughout.
+**See her change her mind** plays the recorded round first, one press at a time. You choose the line that tells the two ideas apart. If you choose the other one, you see what it does to her: she gets surer of the wrong idea. Then you try again. Everything she says there is a saved Prism reply, and the banner says so throughout. The answer to the wrong choice was asked for later, on 28 December 2026, because a player wanted to see it. The page gives that date, and [fixtures/other-line.json](../fixtures/other-line.json) holds the reply.
 
 1. **Read.** Take a random card, or choose one from the steps. She covers her eyes. "Remind me what it means" shows the three approved points, and they go away when you start.
 2. **Explain** without the three forbidden words, in English, Tamil or both. Five lines at most. Each idea is a lamp, and its flame and name grow with her belief. From 80% she names one.

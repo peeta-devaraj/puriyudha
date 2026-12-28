@@ -1223,8 +1223,8 @@
    "text": "त्याच लहान चढाया पुन्हा पुन्हा येतात. साधे recursion इथे 9 चढाया सोडवते. उत्तरे जतन केली तर फक्त 5 लागतात.",
    "by": "claude"
   },
-  "That's just as true of recursion, so it doesn't tell them apart. This line isn't in the recording, so there is no answer from her to show.": {
-   "text": "हे recursion बद्दलही तितकेच खरे आहे, त्यामुळे दोघांत फरक कळत नाही. ही ओळ रेकॉर्डिंगमध्ये नाही, म्हणून तिचे उत्तर दाखवता येत नाही.",
+  "That's just as true of recursion, so now she's even surer of it. Try the other line. This one isn't from the recorded round: she was asked it separately, on {day}.": {
+   "text": "हे recursion बद्दलही तितकेच खरे आहे, त्यामुळे आता तिला त्याची आणखी खात्री वाटते. दुसरी ओळ वापरून पाहा. ही ओळ रेकॉर्ड केलेल्या राऊंडमधील नाही: ती तिला वेगळी, {day} रोजी विचारली होती.",
    "by": "claude"
   },
   "AI-assisted development input, not owner-authored. It can show that the pipeline works. It is not evidence about human explanations or about learning in either language.": {

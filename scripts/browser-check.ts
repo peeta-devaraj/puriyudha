@@ -288,7 +288,10 @@ async function playByKeyboard(): Promise<void> {
   await press("Enter");
   let pressed = 0;
   while (["next", "decoy"].includes(await focused()) && pressed < 9) {
-    if ((await focused()) === "decoy") await tabTo("real");
+    if ((await focused()) === "decoy") { // the wrong line first. Then the focus is on the one that is left
+      await press("Enter");
+      await until('document.activeElement.id === "real"', "the line that is left has the focus");
+    }
     await press("Enter");
     await until('["next", "decoy", "your-turn"].includes(document.activeElement.id)', "the next step has the focus");
     pressed++;

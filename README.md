@@ -22,7 +22,7 @@ Most tutors explain to you. Here you explain, to a listener who doesn't know the
 
 1. **Take a card**, for example Dynamic Programming, with three words you may not use.
 2. **Explain it in your own words**, five lines at most. After each line, her belief moves between twelve ideas, and you see it: each idea is a lamp that grows as she believes in it.
-3. **See the mix-up.** From 80% she names an idea, right or wrong. In the recorded round she is 89.0% sure of Recursion. One better line later it is Dynamic Programming, with 93.6%.
+3. **See the mix-up.** From 80% she names an idea, right or wrong. In the recorded round she is 89.0% sure of Recursion, and you choose the next line. The wrong one makes her surer still, 94.2%. The right one brings her to Dynamic Programming, with 93.6%.
 4. **Look back.** You go through the three key points of the card and say which of your lines explained them. Then you explain it again, with only what you missed.
 
 The marks are yours. She can recognise an idea from a description that is wrong, so a guess never counts as proof that you know the facts.
@@ -124,7 +124,7 @@ The download already counts the 6 requests of our own trial, so 60 leaves you 54
 
 | Part | State |
 |---|---|
-| Recorded round, with her voice | **Online.** Real Prism replies from 25 December 2026, labelled as recorded |
+| Recorded round, with her voice | **Online.** Real Prism replies from 25 December 2026, labelled as recorded. Her answer to the wrong choice is from 28 December, and the page says so |
 | Ten Indian languages | **Online** |
 | Looking back, point by point, with a worked example of the mix-up | **Online** |
 | Explaining it again with only what you missed | **Online,** in rounds of your own |

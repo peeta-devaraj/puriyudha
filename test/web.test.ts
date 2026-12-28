@@ -188,14 +188,21 @@ test("the replayed lines are the ones that were sent: their requests have the le
     assert.deepEqual(entries.find((e: { card_id: string; kind: string }) => e.card_id === "dynamic_programming" && e.kind === "clear").lines, lines);
   }
 });
+test("the answer to the wrong choice is the one that was saved, from the real Prism", () => {
+  const saved = readJson(join(PROJECT, "fixtures", "other-line.json"));
+  assert.deepEqual(replay.other, { line: saved.line, probabilities: saved.probabilities, asked_at: saved.asked_at });
+  assert.deepEqual([saved.source, saved.model, saved.heard_before], ["live", replay.model, 1]); // after the first recorded line, where the choice is
+});
 test("a replay that points at the wrong result, or at a test receipt, does not load", () => {
   const good = readJson(join(PROJECT, "fixtures", "recorded-round.json"));
   const receipt = readJson(join(PROJECT, "receipts", good.receipt));
-  const load = (round: object, from: object) => {
+  const other = readJson(join(PROJECT, "fixtures", "other-line.json"));
+  const load = (round: object, from: object, wrong: object = other) => {
     const root = tempFolder();
     for (const folder of ["fixtures", "receipts"]) mkdirSync(join(root, folder));
     writeFileSync(join(root, "fixtures", "recorded-round.json"), JSON.stringify(round));
     writeFileSync(join(root, "receipts", good.receipt), JSON.stringify(from));
+    writeFileSync(join(root, "fixtures", "other-line.json"), JSON.stringify(wrong));
     return loadReplay(root, candidates);
   };
   assert.deepEqual(load(good, receipt), replay);
@@ -203,6 +210,9 @@ test("a replay that points at the wrong result, or at a test receipt, does not l
   assert.throws(() => load({ ...good, request_numbers: [26, 27] }, receipt), /without a result/);
   assert.throws(() => load(good, { ...receipt, source: "fake" }), /complete live receipt/);
   assert.throws(() => load(good, { ...receipt, status: "incomplete" }), /complete live receipt/);
+  assert.throws(() => load(good, receipt, { ...other, source: "fake" }), /real answer/);
+  assert.throws(() => load(good, receipt, { ...other, line: good.lines[1] }), /in the recorded round already/);
+  assert.throws(() => load(good, receipt, { ...other, probabilities: { ...other.probabilities, recursion: 0.5 } }), /do not add up/);
 });
 test("the replayed lines pass the same guard as typed ones", () => {
   for (const { line } of replay.steps) assert.deepEqual(findForbidden(line, card("dynamic_programming")), []);

@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Card } from "../core/types.ts";
 import { COMPARISONS } from "../learn/comparisons.ts";
-import { BEATS, DECOY } from "../learn/tutorial.ts";
+import { BEATS, OTHER_LINE } from "../learn/tutorial.ts";
 import { toCandidates } from "../sarvam/prism.ts";
 import { PROVENANCE_NOTES } from "../settings.ts";
 import { loadReplay } from "../web/replay.ts";
@@ -29,8 +29,8 @@ export function everyText(root: string, deck: readonly Card[], files: readonly s
   const read = (path: string) => readFileSync(join(root, ...path.split("/")), "utf8");
   const replay = loadReplay(root, toCandidates(deck));
   const hers = textsIn(HER_LINES, read(HER_LINES));
-  const said = [DECOY.line, ...replay.steps.map(({ line }) => line)];
-  const captions = [...BEATS.map(({ caption }) => caption), DECOY.why];
+  const said = [replay.other.line, ...replay.steps.map(({ line }) => line)];
+  const captions = [...BEATS.map(({ caption }) => caption), OTHER_LINE];
   const rest = [
     ...["public/index.html", ...files.filter((path) => path !== HER_LINES)].flatMap((path) => textsIn(path, read(path))),
     ...captions,

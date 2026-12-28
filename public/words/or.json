@@ -1091,8 +1091,8 @@
    "text": "ସମ୍ପୂର୍ଣ୍ଣ ନୁହେଁ। ଶେଷରେ ସେ ନିଶ୍ଚିତ ନଥିଲେ, ଏବଂ ଆପଣଙ୍କ କାର୍ଡ {card} ଥିଲା।",
    "by": "claude"
   },
-  "That's just as true of recursion, so it doesn't tell them apart. This line isn't in the recording, so there is no answer from her to show.": {
-   "text": "ଏହା recursion ପାଇଁ ମଧ୍ୟ ସମାନ ଭାବରେ ସତ୍ୟ, ତେଣୁ ଏଥିରୁ ଦୁଇଟିର ପାର୍ଥକ୍ୟ ଜଣାପଡ଼େ ନାହିଁ। ଏହି ଧାଡ଼ି ରେକର୍ଡିଂରେ ନାହିଁ, ତେଣୁ ଦେଖାଇବା ପାଇଁ ତାଙ୍କର କୌଣସି ଉତ୍ତର ନାହିଁ।",
+  "That's just as true of recursion, so now she's even surer of it. Try the other line. This one isn't from the recorded round: she was asked it separately, on {day}.": {
+   "text": "ଏହା recursion ପାଇଁ ମଧ୍ୟ ସମାନ ଭାବରେ ସତ୍ୟ, ତେଣୁ ସେ ଏବେ ଏଥିରେ ଆହୁରି ନିଶ୍ଚିତ। ଅନ୍ୟ ଧାଡ଼ିଟି ଚେଷ୍ଟା କରନ୍ତୁ। ଏହି ଧାଡ଼ି ରେକର୍ଡ ହୋଇଥିବା ରାଉଣ୍ଡର ନୁହେଁ: ଏହା ତାଙ୍କୁ ଅଲଗା ଭାବେ, {day} ରେ ପଚରାଯାଇଥିଲା।",
    "by": "claude"
   },
   "Breaks a problem into smaller problems that overlap": {

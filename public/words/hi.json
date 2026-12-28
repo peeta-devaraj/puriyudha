@@ -1227,8 +1227,8 @@
    "text": "Recall: {all} मछलियों में से {fish} जाल में हैं, {share}।",
    "by": "claude"
   },
-  "That's just as true of recursion, so it doesn't tell them apart. This line isn't in the recording, so there is no answer from her to show.": {
-   "text": "यह बात recursion के लिए भी उतनी ही सच है, इसलिए इससे दोनों में फ़र्क नहीं पता चलता। यह लाइन रिकॉर्डिंग में नहीं है, इसलिए दिखाने के लिए उसका कोई जवाब नहीं है।",
+  "That's just as true of recursion, so now she's even surer of it. Try the other line. This one isn't from the recorded round: she was asked it separately, on {day}.": {
+   "text": "यह बात recursion के लिए भी उतनी ही सच है, इसलिए अब उसे इस पर और भी पक्का यक़ीन है। दूसरी लाइन आज़माएँ। यह लाइन रिकॉर्डेड राउंड की नहीं है: यह उससे अलग से, {day} को पूछी गई थी।",
    "by": "claude"
   },
   "It may. A function that calls itself and keeps its answers is dynamic programming too.": {

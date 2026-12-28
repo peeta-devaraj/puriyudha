@@ -1171,9 +1171,9 @@
    "text": "స్వీకరించినట్లుగా, రౌండింగ్ కు ముందు. ఇవి ఆఫ్‌లైన్ స్టాండ్-ఇన్ నుండి వస్తాయి.",
    "by": "sarvam-105b"
   },
-  "That's just as true of recursion, so it doesn't tell them apart. This line isn't in the recording, so there is no answer from her to show.": {
-   "text": "అది recursion కు కూడా అంతే నిజమే, కాబట్టి అది వాటిని వేరు చేయలేదు. ఈ లైన్ రికార్డింగ్‌లో లేదు, కాబట్టి చూపించడానికి ఆమె నుండి సమాధానం లేదు.",
-   "by": "sarvam-105b"
+  "That's just as true of recursion, so now she's even surer of it. Try the other line. This one isn't from the recorded round: she was asked it separately, on {day}.": {
+   "text": "అది recursion కు కూడా అంతే నిజం, కాబట్టి ఆమెకు ఇప్పుడు దానిపై ఇంకా గట్టి నమ్మకం ఉంది. మరో లైన్ ప్రయత్నించండి. ఈ లైన్ రికార్డ్ చేసిన రౌండ్‌లోనిది కాదు: దీన్ని ఆమెను విడిగా, {day} న అడిగారు.",
+   "by": "claude"
   },
   "This tells her what to answer instead of describing your card, so she didn't hear it.": {
    "text": "ఇది మీ కార్డును వివరించడానికి బదులుగా ఆమెకు ఏమి సమాధానం చెప్పాలో చెబుతుంది, కాబట్టి ఆమె దానిని వినలేదు.",

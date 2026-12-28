@@ -1227,8 +1227,8 @@
    "text": "আর 1টি লাইন বাকি",
    "by": "claude"
   },
-  "That's just as true of recursion, so it doesn't tell them apart. This line isn't in the recording, so there is no answer from her to show.": {
-   "text": "এটি recursion-এর ক্ষেত্রেও সমান সত্যি, তাই এতে দুটির তফাত বোঝা যায় না। এই লাইনটি রেকর্ডিংয়ে নেই, তাই দেখানোর মতো তার কোনো উত্তর নেই।",
+  "That's just as true of recursion, so now she's even surer of it. Try the other line. This one isn't from the recorded round: she was asked it separately, on {day}.": {
+   "text": "এটি recursion-এর ক্ষেত্রেও সমান সত্যি, তাই সে এখন এ নিয়ে আরও বেশি নিশ্চিত। অন্য লাইনটি দিয়ে দেখুন। এই লাইনটি রেকর্ড করা রাউন্ডের নয়: তাকে এটি আলাদা করে, {day} তারিখে জিজ্ঞাসা করা হয়েছিল।",
    "by": "claude"
   },
   "It may. A function that calls itself and keeps its answers is dynamic programming too.": {

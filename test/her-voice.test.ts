@@ -28,7 +28,7 @@ const spoken = (text: string) => ok({ request_id: "x", audios: [mp3(text).toStri
 type Sent = { url: string; body: Record<string, unknown>; key: string };
 function studio(answer: (sent: Sent, number: number) => Response = ({ body }) => spoken(String(body.text)), env: Record<string, string> = {}) {
   const root = tempFolder();
-  for (const path of ["src/decks/cs-ml.json", "public/index.html", "public/icon.svg", "public/style.css", "fixtures/recorded-round.json", "receipts/run-1-20261225105059198.json"]) {
+  for (const path of ["src/decks/cs-ml.json", "public/index.html", "public/icon.svg", "public/style.css", "fixtures/recorded-round.json", "fixtures/other-line.json", "receipts/run-1-20261225105059198.json"]) {
     cpSync(join(PROJECT, path), join(root, path), { recursive: true });
   }
   mkdirSync(join(root, "receipts"), { recursive: true });

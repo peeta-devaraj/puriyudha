@@ -899,9 +899,9 @@
    "text": "આ રહી એ લાઇન. સાદું recursion જવાબ સાચવીને ફરી વાપરતું નથી. એ સાંભળતાં જ તેણે પોતાનો વિચાર બદલ્યો.",
    "by": "claude"
   },
-  "That's just as true of recursion, so it doesn't tell them apart. This line isn't in the recording, so there is no answer from her to show.": {
-   "text": "તે recursion માટે પણ એટલું જ સાચું છે, તેથી તે તેમને અલગ પાડતું નથી. આ લાઇન રેકોર્ડિંગમાં નથી, તેથી બતાવવા માટે તેનો કોઈ જવાબ નથી.",
-   "by": "sarvam-105b"
+  "That's just as true of recursion, so now she's even surer of it. Try the other line. This one isn't from the recorded round: she was asked it separately, on {day}.": {
+   "text": "તે recursion માટે પણ એટલું જ સાચું છે, તેથી હવે તેને એની વધુ ખાતરી છે. બીજી લાઇન અજમાવો. આ લાઇન રેકોર્ડ થયેલા રાઉન્ડની નથી: તે તેને અલગથી, {day} ના રોજ પૂછવામાં આવી હતી.",
+   "by": "claude"
   },
   "Hear the first line": {
    "text": "પહેલી લાઇન સાંભળો",

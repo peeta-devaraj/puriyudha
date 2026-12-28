@@ -20,7 +20,7 @@ A player's own lines are never translated. Prism gets them as they were typed. T
 |---|---|---|---|
 | The sentences of the recorded explanation | 4, with 309 characters | Sarvam Translate, `sarvam-translate:v1` | They mean the same anywhere. In Hindi and Tamil samples it was right and used the right alphabet, while `mayura:v1` mixed in much English and got a sentence wrong |
 | Everything else: what she says, the buttons, notices, key points and examples | 305 | Sarvam 105B, `sarvam-105b` | "Back" or "missed" means nothing alone. 105B is told what each text is for |
-| Corrections, and texts that never came back right | 904 of all 3,090 | Claude | See below. Each is marked `claude` in its file |
+| Corrections, and texts that never came back right | 907 of all 3,090 | Claude | See below. Each is marked `claude` in its file |
 
 At first Sarvam Translate got everything she says and the story too. But a translation model can't be told what a sentence is about: "recursion" came back as "recycling" in Tamil and as "repetition" in Bengali, and she was polite in one sentence and rude in the next.
 

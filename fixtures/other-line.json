@@ -1,0 +1,25 @@
+{
+  "note": "The wrong choice in the recorded round, asked for real because a player wanted to see her guess for it. The real Sarvam Prism heard the first recorded line and then this one, once, on the public site. The request was the same, byte for byte, as test run 1 would have sent. This is that answer, unchanged.",
+  "source": "live",
+  "asked_at": "2026-12-28T13:25:55.682+05:30",
+  "site": "https://puriyudha.peetadevaraj.workers.dev",
+  "site_commit": "eb4a52d",
+  "model": "sarvam-prism",
+  "heard_before": 1,
+  "line": "We keep going until the small problems are easy to solve.",
+  "probabilities": {
+    "accuracy": 0.0034131358843296766,
+    "data_leakage": 0.0037418529391288757,
+    "dynamic_programming": 0.011753581464290619,
+    "linked_list": 0.0036626544315367937,
+    "loop": 0.006751471199095249,
+    "not_enough_yet": 0.006198050919920206,
+    "overfitting": 0.0034697959199547768,
+    "precision": 0.0036728400737047195,
+    "queue": 0.003835150506347418,
+    "recall": 0.0038102436810731888,
+    "recursion": 0.9422038793563843,
+    "stack": 0.00376499118283391,
+    "underfitting": 0.003722376888617873
+  }
+}

@@ -3,7 +3,6 @@
 // itself is one part, and the tutorial, the comparisons and the keys are the other.
 import type { Card } from "../src/core/types.ts";
 import { COMPARISONS } from "../src/learn/comparisons.ts";
-import { DECOY } from "../src/learn/tutorial.ts";
 import { asks, wait } from "./browser.ts";
 import type { startBrowser } from "./browser.ts";
 
@@ -194,8 +193,15 @@ export async function learning(part: "loop" | "tutorial", { look, until, press, 
   await snap("tutorial-2-thinking");
   await untilState("wrong");
   await shoot("tutorial-3-sure-and-wrong");
+  const note = () => look('document.getElementById("numbers-note").textContent'); // it is folded shut
   await click("decoy");
-  check("tutorial: the wrong line is explained, and labelled as not in the recording", (await text("caption")) === DECOY.why && (await look('document.getElementById("real").getBoundingClientRect().bottom <= innerHeight')) && (await text("bubble")) === "Is it Recursion?" && (await texts("#lines li")).length === 1);
+  check("tutorial: she gets the wrong line too, and thinks about it", (await text("spoken")).startsWith("We keep going until") && (await look('document.getElementById("doll").dataset.mood')) === "thinking" && (await look('document.getElementById("choice").hidden')) === true, await text("spoken"));
+  await untilState("wrong");
+  const [why, told] = [await text("caption"), await texts("#lines li")];
+  check("tutorial: it makes her surer of the wrong idea, and the page says when she was asked", why.includes("even surer") && why.includes("on 28 December 2026") && (await text("bubble")) === "I still think it's Recursion." && told.length === 2 && told[0].includes("89.0%") && told[1].includes("94.2%"), [why, told]);
+  check("tutorial: one line is left to try, in view and ready for the keyboard", (await look('document.getElementById("decoy").checkVisibility()')) === false && (await focused()) === "real" && (await look('document.getElementById("real").getBoundingClientRect().bottom <= innerHeight')), await focused());
+  check("tutorial: a screen reader reads the explanation with the line that is left", (await look('document.getElementById(document.activeElement.getAttribute("aria-describedby"))?.textContent')) === why);
+  check("tutorial: the numbers of that answer are not passed off as the recorded test", (await note()) === "As received from sarvam-prism, before rounding.", await note());
   await shoot("tutorial-4-wrong-choice");
   await fits("tutorial");
   await click("real");
@@ -203,6 +209,8 @@ export async function learning(part: "loop" | "tutorial", { look, until, press, 
   check("tutorial: the recorded line is shown while she thinks", spoken.startsWith("When the same smaller problem comes up again") && (await look('document.getElementById("doll").dataset.mood')) === "thinking", spoken);
   for (const [i, ms] of [650, 250, 250, 900].entries()) await wait(ms), await snap(`tutorial-5-change-of-mind-${i + 1}`);
   await untilState("revised");
+  const kept = await texts("#lines li");
+  check("tutorial: the wrong line is gone again, so the recorded round is as it was", kept.length === 2 && kept[0].includes("89.0%") && kept[1].includes("93.6%") && !kept.join().includes("We keep going") && (await note()).includes("test run 1"), kept);
   await click("next");
   await untilState("likely");
   await shoot("tutorial-6-end");

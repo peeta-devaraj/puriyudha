@@ -12,7 +12,7 @@ import { addTry, lastTry, linesHeard, marksOf, newSelfCheck, setMark, settledMar
 import type { Mark, SelfCheck } from "../src/core/selfcheck.ts";
 import type { Probabilities } from "../src/core/types.ts";
 import { COMPARISONS, comparisonFor, exactPair } from "../src/learn/comparisons.ts";
-import { BEATS, DECOY } from "../src/learn/tutorial.ts";
+import { BEATS, OTHER_LINE } from "../src/learn/tutorial.ts";
 import { averageMiss, climbs, haul, isCaught, leavingOrder, NEW_DOTS, POND, SEEN } from "../src/learn/worked.ts";
 import { toCandidates } from "../src/sarvam/prism.ts";
 import { loadReplay } from "../src/web/replay.ts";
@@ -181,10 +181,16 @@ test("its captions say what the receipt says: sure and wrong, then changed, then
   assert.match(BEATS[1].caption, /sure, and she's wrong.*recursion/);
   assert.match(BEATS[2].caption, /changed her mind/);
 });
-test("the line to get wrong is not in the recording, and the page says so", () => {
-  assert.ok(replay.steps.every((step) => step.line !== DECOY.line));
-  assert.match(DECOY.why, /isn't in the recording/);
-  assert.deepEqual(findForbidden(DECOY.line, card("dynamic_programming")), []); // a line a player could have used
+test("the line to get wrong is not in the recorded round, and the page says so, with the day she was asked it", () => {
+  assert.ok(replay.steps.every((step) => step.line !== replay.other.line));
+  assert.match(OTHER_LINE, /isn't from the recorded round.*\{day\}/);
+  assert.deepEqual(findForbidden(replay.other.line, card("dynamic_programming")), []); // a line a player could have used
+});
+test("what the page says about the wrong line is what she answered: the same wrong idea, and surer of it", () => {
+  const { guess, revised } = react([replay.steps[0].probabilities, replay.other.probabilities], nameOf);
+  assert.deepEqual([guess, revised], ["recursion", false]);
+  assert.match(OTHER_LINE, /just as true of recursion.*even surer/);
+  assert.ok(replay.other.probabilities.recursion > replay.steps[0].probabilities.recursion + 0.01);
 });
 
 // Dot's finding in the review of Work Order 4: a line about a purple sky was called good

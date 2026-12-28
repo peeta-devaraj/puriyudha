@@ -659,9 +659,9 @@
    "text": "இதோ. சாதாரண recursion ஒரு விடையைச் சேமித்து வைத்து மீண்டும் பயன்படுத்தாது. அதைக் கேட்டதும், அவள் தன் மனதை மாற்றிக்கொண்டாள்.",
    "by": "claude"
   },
-  "That's just as true of recursion, so it doesn't tell them apart. This line isn't in the recording, so there is no answer from her to show.": {
-   "text": "அது recursion-க்கும் அதே போல உண்மைதான், அதனால் அவற்றை வேறுபடுத்திப் பார்க்க முடியாது. இந்த வரி பதிவில் இல்லை, அதனால் அவளிடமிருந்து எந்த பதிலும் காட்ட முடியாது.",
-   "by": "sarvam-105b"
+  "That's just as true of recursion, so now she's even surer of it. Try the other line. This one isn't from the recorded round: she was asked it separately, on {day}.": {
+   "text": "அது recursion-க்கும் அதே போல உண்மைதான், அதனால் அவள் இப்போது அதில் இன்னும் உறுதியாக இருக்கிறாள். மற்ற வரியை முயன்று பாருங்கள். இந்த வரி பதிவு செய்யப்பட்ட சுற்றில் இல்லை: {day} அன்று அவளிடம் இது தனியாகக் கேட்கப்பட்டது.",
+   "by": "claude"
   },
   "Hear the first line": {
    "text": "முதல் வரியைக் கேளுங்கள்",

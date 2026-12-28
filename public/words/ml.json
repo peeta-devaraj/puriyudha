@@ -555,8 +555,8 @@
    "text": "നിങ്ങളുടെ അവസാന വരിക്ക് അവൾ മറുപടി നൽകിയില്ല. വീണ്ടും ശ്രമിക്കുക അല്ലെങ്കിൽ അത് പിൻവലിക്കുക.",
    "by": "sarvam-105b"
   },
-  "That's just as true of recursion, so it doesn't tell them apart. This line isn't in the recording, so there is no answer from her to show.": {
-   "text": "ഇത് recursion-നും ഒരുപോലെ ശരിയാണ്, അതിനാൽ രണ്ടും തമ്മിലുള്ള വ്യത്യാസം ഇതിൽ നിന്ന് അറിയില്ല. ഈ വരി റെക്കോർഡിംഗിൽ ഇല്ല, അതിനാൽ കാണിക്കാൻ അവളുടെ ഉത്തരമില്ല.",
+  "That's just as true of recursion, so now she's even surer of it. Try the other line. This one isn't from the recorded round: she was asked it separately, on {day}.": {
+   "text": "ഇത് recursion-നും ഒരുപോലെ ശരിയാണ്, അതിനാൽ അവൾക്ക് ഇപ്പോൾ അതിൽ കൂടുതൽ ഉറപ്പായി. മറ്റേ വരി പരീക്ഷിച്ചുനോക്കൂ. ഈ വരി റെക്കോർഡഡ് റൗണ്ടിലേതല്ല: ഇത് അവളോട് വേറെ, {day}-ന് ചോദിച്ചതാണ്.",
    "by": "claude"
   },
   "Hear the first line": {

@@ -11,7 +11,7 @@ import { askToSpeak, microphoneIsOn, recordingEnded, SILENT, stopSpeaking, voice
 import type { Voice } from "../core/voice.ts";
 import { t } from "../core/words.ts";
 import type { Comparison } from "../learn/comparisons.ts";
-import { BEATS, DECOY, THINKING_BEAT_MS } from "../learn/tutorial.ts";
+import { BEATS, OTHER_LINE, THINKING_BEAT_MS } from "../learn/tutorial.ts";
 import { CLIP_MAX_SECONDS, MODEL, NOT_ENOUGH_ID, OPEN_CHECK_MS, OPEN_PATIENCE_MS, PROVENANCE_NOTES } from "../settings.ts";
 import { hush, sayAloud, wireVoice } from "./aloud.ts";
 import { buildComparison } from "./compare.ts";
@@ -24,7 +24,8 @@ import { buildShelf, drawShelf } from "./shelf.ts";
 import { buildStage, pose } from "./stage.ts";
 import { drawRound, drawVoice, isOver } from "./view.ts";
 
-type Replay = { card_id: string; recorded_at: string; commit: string; model: string; provenance: Provenance; steps: { line: string; probabilities: Probabilities }[] };
+type SavedAnswer = { line: string; probabilities: Probabilities };
+type Replay = { card_id: string; recorded_at: string; commit: string; model: string; provenance: Provenance; steps: SavedAnswer[]; other: SavedAnswer & { asked_at: string } };
 type Game = { source: "test_data" | "live"; microphone: boolean; open: boolean | "ask"; deck: Card[]; voice: string[]; languages: string[]; replay: Replay };
 
 const WAIT_MS = 25_000; // longer than the server's own limit, for when the server itself is gone
@@ -61,6 +62,7 @@ let voice: Voice = SILENT;
 let recording: Recording | null = null;
 let hearing: AbortController | null = null;
 let clock = 0;
+let paused: Round | null = null; // the recorded round as it was, while she answers the line that isn't in it
 let card: Card | null = null; // the one being read, before a round starts
 let tries: Tries = {}; // the player's own marks, while the page is open
 let lastCheck: SelfCheck | null = null;
@@ -110,8 +112,12 @@ function show(view: View): void {
   $("told").hidden = $("reflect").hidden = view !== "reflect";
   $("numbers").hidden = view !== "round" && view !== "reflect";
   label();
+  $("numbers-note").textContent = numbersNote();
+}
+function numbersNote(): string {
   const { commit, model, provenance } = game.replay;
-  $("numbers-note").textContent = isReplay
+  if (paused) return t("As received from {model}, before rounding.", { model });
+  return isReplay
     ? `${t("As received from {model} in test run 1 at commit {commit}. The short pause before each answer is only pacing.", { model, commit: commit.slice(0, 7) })} ${t(PROVENANCE_NOTES[provenance])}`
     : isLive
       ? t("As received from {model}, before rounding.", { model: MODEL })
@@ -137,12 +143,14 @@ function drawFilm(): void {
   const spoken = round!.lines.at(-1)?.text ?? "";
   $("spoken").replaceChildren(...quoted(spoken));
   $("spoken").hidden = spoken === "";
-  say("caption", isWaiting ? "" : t(beat.caption));
+  say("caption", isWaiting ? "" : paused ? t(OTHER_LINE, { day: dayOf(game.replay.other.asked_at) }) : t(beat.caption));
+  say("numbers-note", numbersNote());
   $("next").hidden = isWaiting || beat.next === null;
   say("next", beat.next === null ? "" : t(beat.next));
   $("choice").hidden = isWaiting || !beat.isChoice;
   if (beat.isChoice) {
-    $("decoy").replaceChildren(...quoted(DECOY.line));
+    $("decoy").replaceChildren(...quoted(game.replay.other.line));
+    $("decoy").hidden = paused !== null; // tried, so one line is left
     $("real").replaceChildren(...quoted(game.replay.steps[step].line));
   }
   const isLast = !isWaiting && step === game.replay.steps.length;
@@ -191,7 +199,7 @@ function remind(isShown: boolean): void {
 function leave(): void {
   pending?.abort();
   silence();
-  round = card = lastCheck = pair = null;
+  round = paused = card = lastCheck = pair = null;
   isReplay = false;
   closeHint();
   $<HTMLTextAreaElement>("line").value = "";
@@ -202,7 +210,6 @@ function begin(next: Card, replay: boolean): void {
   round = newRound(next, game.deck);
   isReplay = replay;
   step = 0;
-  $("decoy").removeAttribute("aria-disabled");
   $<HTMLDetailsElement>("numbers").open = false;
   show("round");
   draw();
@@ -365,20 +372,30 @@ function dropVoice(): void {
   $("speak").focus();
 }
 
+// A saved answer, after a short pause. False when the player has left in the meantime.
+async function playSaved(before: Round, { line, probabilities }: SavedAnswer): Promise<boolean> {
+  $("caption").focus({ preventScroll: true });
+  const beat = wantsStillness() ? 0 : THINKING_BEAT_MS;
+  await play(offerLine(before, { text: line, origin: "recorded" }), async () => {
+    await new Promise((done) => setTimeout(done, beat));
+    return probabilities;
+  });
+  return isReplay && round?.card === before.card && round.phase === "listening";
+}
 async function playNext(): Promise<void> {
   const next = game.replay.steps[step];
   if (!round || !isReplay || !next || round.phase !== "listening") return;
+  const before = paused ?? round; // the recorded round never has the other line in it
+  paused = null;
   step++;
-  $("caption").focus({ preventScroll: true });
-  const beat = wantsStillness() ? 0 : THINKING_BEAT_MS;
-  const playing = play(offerLine(round, { text: next.line, origin: "recorded" }), async () => {
-    await new Promise((done) => setTimeout(done, beat));
-    return next.probabilities;
-  });
-  const asked = round;
-  await playing;
-  if (!isReplay || round?.card !== asked.card || round.phase !== "listening") return; // left in the meantime
+  if (!(await playSaved(before, next))) return;
   $(BEATS[step].isChoice ? "decoy" : BEATS[step].next ? "next" : game.open ? "your-turn" : "finish").focus({ preventScroll: true });
+}
+
+async function playOther(): Promise<void> {
+  if (!round || !isReplay || paused || round.phase !== "listening") return;
+  paused = round;
+  if (await playSaved(round, game.replay.other)) $("real").focus({ preventScroll: true });
 }
 
 function end(): void {
@@ -449,11 +466,7 @@ $("voice").addEventListener("keydown", (event) => {
 addEventListener("pagehide", silence);
 $("next").addEventListener("click", () => void playNext());
 $("real").addEventListener("click", () => void playNext());
-$("decoy").addEventListener("click", () => {
-  $("decoy").setAttribute("aria-disabled", "true");
-  say("caption", t(DECOY.why)); // the question has done its work, and one line is left
-  say("live", t(DECOY.why));
-});
+$("decoy").addEventListener("click", () => void playOther());
 $("hint").addEventListener("click", () => {
   if (!pair || !round) return;
   const isOpening = $("hint-box").hidden;

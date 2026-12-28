@@ -102,7 +102,9 @@ export async function inLanguages({ cdp, look, until, press, text, focused, tabT
   check("words: a recorded line shows its translation and the English that she heard", said.length === 2 && said[0].startsWith("-:") && said[1] === "en:We break a bigger problem into smaller problems that are easier to handle.", said);
   await shoot("phone-hindi-2-wrong");
   await click("decoy");
+  await state("wrong");
   await complete("after the wrong choice");
+  await shoot("phone-hindi-2b-wrong-line");
   await click("real");
   await state("revised");
   await complete("when she changes her mind");

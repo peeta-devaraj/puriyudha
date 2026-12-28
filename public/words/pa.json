@@ -1015,8 +1015,8 @@
    "text": "ਉਸਦੇ ਜਵਾਬ ਦਾ ਕੋਈ ਮਤਲਬ ਨਹੀਂ ਸੀ, ਇਸ ਲਈ ਇਸਨੂੰ ਰੱਦ ਕਰ ਦਿੱਤਾ ਗਿਆ। ਤੁਹਾਡੀ ਲਾਈਨ ਅਜੇ ਵੀ ਇੱਥੇ ਹੈ, ਅਤੇ ਕੋਈ ਸਕੋਰ ਨਹੀਂ ਕੀਤਾ ਗਿਆ।",
    "by": "sarvam-105b"
   },
-  "That's just as true of recursion, so it doesn't tell them apart. This line isn't in the recording, so there is no answer from her to show.": {
-   "text": "ਇਹ recursion ਬਾਰੇ ਵੀ ਓਨਾ ਹੀ ਸੱਚ ਹੈ, ਇਸ ਲਈ ਇਸ ਨਾਲ ਦੋਵਾਂ ਵਿੱਚ ਫ਼ਰਕ ਨਹੀਂ ਪਤਾ ਲੱਗਦਾ। ਇਹ ਲਾਈਨ ਰਿਕਾਰਡਿੰਗ ਵਿੱਚ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ ਦਿਖਾਉਣ ਲਈ ਉਸਦਾ ਕੋਈ ਜਵਾਬ ਨਹੀਂ ਹੈ।",
+  "That's just as true of recursion, so now she's even surer of it. Try the other line. This one isn't from the recorded round: she was asked it separately, on {day}.": {
+   "text": "ਇਹ recursion ਬਾਰੇ ਵੀ ਓਨਾ ਹੀ ਸੱਚ ਹੈ, ਇਸ ਲਈ ਹੁਣ ਉਸਨੂੰ ਇਸ 'ਤੇ ਹੋਰ ਵੀ ਪੱਕਾ ਯਕੀਨ ਹੈ। ਦੂਜੀ ਲਾਈਨ ਅਜ਼ਮਾਓ। ਇਹ ਲਾਈਨ ਰਿਕਾਰਡ ਕੀਤੇ ਰਾਊਂਡ ਦੀ ਨਹੀਂ ਹੈ: ਇਹ ਉਸਨੂੰ ਵੱਖਰੇ ਤੌਰ 'ਤੇ, {day} ਨੂੰ ਪੁੱਛੀ ਗਈ ਸੀ।",
    "by": "claude"
   },
   "Each call works on a smaller version of the problem": {

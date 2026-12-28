@@ -587,8 +587,8 @@
    "text": "ಇದೇ ಕೌಶಲ್ಯ: ನಿಮ್ಮ ಐಡಿಯಾದ ಬಗ್ಗೆ ನಿಜವಾದ, ಆದರೆ ಅವಳ ಮನಸ್ಸಿನಲ್ಲಿರುವ ಐಡಿಯಾದ ಬಗ್ಗೆ ನಿಜವಲ್ಲದ ವಿಷಯವನ್ನು ಹುಡುಕಿ.",
    "by": "claude"
   },
-  "That's just as true of recursion, so it doesn't tell them apart. This line isn't in the recording, so there is no answer from her to show.": {
-   "text": "ಅದು recursion ಗೂ ಅಷ್ಟೇ ನಿಜ, ಆದ್ದರಿಂದ ಅದು ಎರಡನ್ನೂ ಬೇರ್ಪಡಿಸುವುದಿಲ್ಲ. ಈ ಸಾಲು ರೆಕಾರ್ಡಿಂಗ್‌ನಲ್ಲಿ ಇಲ್ಲ, ಆದ್ದರಿಂದ ತೋರಿಸಲು ಅವಳ ಉತ್ತರವಿಲ್ಲ.",
+  "That's just as true of recursion, so now she's even surer of it. Try the other line. This one isn't from the recorded round: she was asked it separately, on {day}.": {
+   "text": "ಅದು recursion ಗೂ ಅಷ್ಟೇ ನಿಜ, ಆದ್ದರಿಂದ ಅವಳಿಗೆ ಈಗ ಅದರ ಬಗ್ಗೆ ಇನ್ನೂ ಹೆಚ್ಚು ಖಚಿತವಾಗಿದೆ. ಇನ್ನೊಂದು ಸಾಲನ್ನು ಪ್ರಯತ್ನಿಸಿ. ಈ ಸಾಲು ರೆಕಾರ್ಡ್ ಮಾಡಿದ ರೌಂಡ್‌ನದ್ದಲ್ಲ: ಇದನ್ನು ಅವಳಿಗೆ ಪ್ರತ್ಯೇಕವಾಗಿ, {day} ರಂದು ಕೇಳಲಾಯಿತು.",
    "by": "claude"
   },
   "Hear the first line": {
