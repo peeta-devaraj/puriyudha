@@ -126,7 +126,7 @@ The download already counts the 6 requests of our own trial, so 60 leaves you 54
 | Ten Indian languages | **Online** |
 | Looking back, point by point, with a worked example of the mix-up | **Online** |
 | Explaining it again with only what you missed | **Online,** in rounds of your own |
-| Rounds of your own with the real Prism | **Online since 28 December 2026,** typed, within the limits in [docs/ONLINE.md](docs/ONLINE.md). Before that, two short rounds on the owner's computer on 25 December, with lines written by Claude: [the report](evidence/live-trial-1/REPORT.md) |
+| Rounds of your own with the real Prism | **Online since 28 December 2026,** typed, within the limits in [docs/ONLINE.md](docs/ONLINE.md). Tested with about 75 real questions, with lines written by Claude: [the report](evidence/live-online-1/REPORT.md) |
 | Speaking a line | Experimental, English only. No person's voice has been tested with it |
 | Four pairs that are easy to mix up | A small example for each. Drafts by Claude, not reviewed, and the page says so |
 | Checking facts | Not built. She recognises ideas and doesn't grade them |

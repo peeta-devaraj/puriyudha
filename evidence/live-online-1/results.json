@@ -1,0 +1,1303 @@
+{
+ "note": "The public site with the real Sarvam Prism, 28 December 2026. Every line was written by Claude.",
+ "cards": [
+  {
+   "card": "overfitting",
+   "lines": [
+    "The model learns its practice examples by heart, noise included."
+   ],
+   "at": "2026-12-28T06:33:34.310Z",
+   "status": 200,
+   "ms": 657,
+   "probabilities": {
+    "accuracy": 0.004059457685798407,
+    "data_leakage": 0.024995774030685425,
+    "dynamic_programming": 0.002621282823383808,
+    "linked_list": 0.0027283865492790937,
+    "loop": 0.0029211302753537893,
+    "not_enough_yet": 0.009464481845498085,
+    "overfitting": 0.9261553883552551,
+    "precision": 0.0034520840272307396,
+    "queue": 0.0032842401415109634,
+    "recall": 0.007391782011836767,
+    "recursion": 0.0031019921880215406,
+    "stack": 0.003123317612335086,
+    "underfitting": 0.00670078257098794
+   }
+  },
+  {
+   "card": "overfitting",
+   "lines": [
+    "The model learns its practice examples by heart, noise included.",
+    "It scores nearly perfectly on what it has seen and badly on anything new."
+   ],
+   "at": "2026-12-28T06:33:37.143Z",
+   "status": 200,
+   "ms": 234,
+   "probabilities": {
+    "accuracy": 0.002976204501464963,
+    "data_leakage": 0.006571337580680847,
+    "dynamic_programming": 0.003238338977098465,
+    "linked_list": 0.003303166711702943,
+    "loop": 0.003391265170648694,
+    "not_enough_yet": 0.0038547287695109844,
+    "overfitting": 0.956788957118988,
+    "precision": 0.0031454660929739475,
+    "queue": 0.003354365238919854,
+    "recall": 0.0030508304480463266,
+    "recursion": 0.0034167685080319643,
+    "stack": 0.0033958740532398224,
+    "underfitting": 0.00351282418705523
+   }
+  },
+  {
+   "card": "underfitting",
+   "lines": [
+    "The model is too weak to catch the pattern."
+   ],
+   "at": "2026-12-28T06:33:40.561Z",
+   "status": 200,
+   "ms": 389,
+   "probabilities": {
+    "accuracy": 0.003243946237489581,
+    "data_leakage": 0.0035504584666341543,
+    "dynamic_programming": 0.0034769021440297365,
+    "linked_list": 0.003552138339728117,
+    "loop": 0.0038994753267616034,
+    "not_enough_yet": 0.004461638163775206,
+    "overfitting": 0.004318763501942158,
+    "precision": 0.0033158613368868828,
+    "queue": 0.003907396923750639,
+    "recall": 0.0037282935809344053,
+    "recursion": 0.0039232890121638775,
+    "stack": 0.003927421290427446,
+    "underfitting": 0.9546944499015808
+   }
+  },
+  {
+   "card": "underfitting",
+   "lines": [
+    "The model is too weak to catch the pattern.",
+    "It does badly even on the examples it learned from, and on new ones too."
+   ],
+   "at": "2026-12-28T06:33:43.677Z",
+   "status": 200,
+   "ms": 244,
+   "probabilities": {
+    "accuracy": 0.003323818789795041,
+    "data_leakage": 0.0038111258763819933,
+    "dynamic_programming": 0.00394087377935648,
+    "linked_list": 0.0037364426534622908,
+    "loop": 0.0038431859575212,
+    "not_enough_yet": 0.003847175743430853,
+    "overfitting": 0.0038663018494844437,
+    "precision": 0.003471022704616189,
+    "queue": 0.003978818655014038,
+    "recall": 0.003065271070227027,
+    "recursion": 0.0039484575390815735,
+    "stack": 0.003801426850259304,
+    "underfitting": 0.9553660750389099
+   }
+  },
+  {
+   "card": "data_leakage",
+   "lines": [
+    "The model was given a hint that it would never have in real use."
+   ],
+   "at": "2026-12-28T06:33:46.897Z",
+   "status": 200,
+   "ms": 212,
+   "probabilities": {
+    "accuracy": 0.0027515925467014313,
+    "data_leakage": 0.96064293384552,
+    "dynamic_programming": 0.002641501137986779,
+    "linked_list": 0.0028608543798327446,
+    "loop": 0.0030666738748550415,
+    "not_enough_yet": 0.005227424204349518,
+    "overfitting": 0.006049131974577904,
+    "precision": 0.0026653076056391,
+    "queue": 0.00277634896337986,
+    "recall": 0.002621384570375085,
+    "recursion": 0.0029191053472459316,
+    "stack": 0.0029071480967104435,
+    "underfitting": 0.0028705615550279617
+   }
+  },
+  {
+   "card": "data_leakage",
+   "lines": [
+    "The model was given a hint that it would never have in real use.",
+    "Its score looks wonderful because the answer had slipped into its inputs."
+   ],
+   "at": "2026-12-28T06:33:50.181Z",
+   "status": 200,
+   "ms": 242,
+   "probabilities": {
+    "accuracy": 0.003550593974068761,
+    "data_leakage": 0.9529406428337097,
+    "dynamic_programming": 0.0033456687815487385,
+    "linked_list": 0.003504840424284339,
+    "loop": 0.0035689533688127995,
+    "not_enough_yet": 0.0035133000928908587,
+    "overfitting": 0.008551029488444328,
+    "precision": 0.00300178537145257,
+    "queue": 0.003789173439145088,
+    "recall": 0.003108339849859476,
+    "recursion": 0.003712143748998642,
+    "stack": 0.0038854284211993217,
+    "underfitting": 0.0035281272139400244
+   }
+  },
+  {
+   "card": "precision",
+   "lines": [
+    "Of everything the model flagged, how much really deserved it?"
+   ],
+   "at": "2026-12-28T06:33:53.959Z",
+   "status": 200,
+   "ms": 759,
+   "probabilities": {
+    "accuracy": 0.02133127488195896,
+    "data_leakage": 0.0030183170456439257,
+    "dynamic_programming": 0.003559160977602005,
+    "linked_list": 0.0035741820465773344,
+    "loop": 0.003548640524968505,
+    "not_enough_yet": 0.003576909890398383,
+    "overfitting": 0.003463475964963436,
+    "precision": 0.8046627640724182,
+    "queue": 0.003566228086128831,
+    "recall": 0.13874126970767975,
+    "recursion": 0.003943240735679865,
+    "stack": 0.0038320806343108416,
+    "underfitting": 0.003182437736541033
+   }
+  },
+  {
+   "card": "precision",
+   "lines": [
+    "Of everything the model flagged, how much really deserved it?",
+    "If it marks ten mails as spam and nine are spam, that is nine out of ten."
+   ],
+   "at": "2026-12-28T06:33:56.672Z",
+   "status": 200,
+   "ms": 209,
+   "probabilities": {
+    "accuracy": 0.1005973294377327,
+    "data_leakage": 0.0029529521707445383,
+    "dynamic_programming": 0.003447928698733449,
+    "linked_list": 0.003391263773664832,
+    "loop": 0.0035167911555618048,
+    "not_enough_yet": 0.0034800649154931307,
+    "overfitting": 0.0028773373924195766,
+    "precision": 0.816351592540741,
+    "queue": 0.003460472682490945,
+    "recall": 0.049705151468515396,
+    "recursion": 0.0034598393831402063,
+    "stack": 0.003568904008716345,
+    "underfitting": 0.0031902724876999855
+   }
+  },
+  {
+   "card": "recall",
+   "lines": [
+    "Of all the sick people there really are, how many did the screening catch?"
+   ],
+   "at": "2026-12-28T06:33:59.978Z",
+   "status": 200,
+   "ms": 256,
+   "probabilities": {
+    "accuracy": 0.01450696587562561,
+    "data_leakage": 0.0036415578797459602,
+    "dynamic_programming": 0.0035098621156066656,
+    "linked_list": 0.0035610569175332785,
+    "loop": 0.004001911263912916,
+    "not_enough_yet": 0.005115164443850517,
+    "overfitting": 0.003307742765173316,
+    "precision": 0.0795665979385376,
+    "queue": 0.0038993768393993378,
+    "recall": 0.866152286529541,
+    "recursion": 0.0038491282612085342,
+    "stack": 0.004135628696531057,
+    "underfitting": 0.004752749111503363
+   }
+  },
+  {
+   "card": "recall",
+   "lines": [
+    "Of all the sick people there really are, how many did the screening catch?",
+    "Letting one slip through lowers it, but flagging healthy people doesn't."
+   ],
+   "at": "2026-12-28T06:34:03.218Z",
+   "status": 200,
+   "ms": 238,
+   "probabilities": {
+    "accuracy": 0.0067427572794258595,
+    "data_leakage": 0.005985704250633717,
+    "dynamic_programming": 0.00524805998429656,
+    "linked_list": 0.005675372201949358,
+    "loop": 0.005478644743561745,
+    "not_enough_yet": 0.009927662089467049,
+    "overfitting": 0.005144747905433178,
+    "precision": 0.010778184048831463,
+    "queue": 0.005516729783266783,
+    "recall": 0.9223229289054871,
+    "recursion": 0.005756308324635029,
+    "stack": 0.0057746064849197865,
+    "underfitting": 0.005648245103657246
+   }
+  },
+  {
+   "card": "accuracy",
+   "lines": [
+    "The share of all answers that were right."
+   ],
+   "at": "2026-12-28T06:34:06.571Z",
+   "status": 200,
+   "ms": 336,
+   "probabilities": {
+    "accuracy": 0.9527755975723267,
+    "data_leakage": 0.0036875095684081316,
+    "dynamic_programming": 0.0035546948201954365,
+    "linked_list": 0.003674254287034273,
+    "loop": 0.0038554067723453045,
+    "not_enough_yet": 0.004198179580271244,
+    "overfitting": 0.00336716091260314,
+    "precision": 0.0064810700714588165,
+    "queue": 0.004126854240894318,
+    "recall": 0.003286100924015045,
+    "recursion": 0.0038174150977283716,
+    "stack": 0.003816308220848441,
+    "underfitting": 0.0033595142886042595
+   }
+  },
+  {
+   "card": "accuracy",
+   "lines": [
+    "The share of all answers that were right.",
+    "It can look great when one group is rare: say no every time and you are right 99 times in 100."
+   ],
+   "at": "2026-12-28T06:34:09.707Z",
+   "status": 200,
+   "ms": 213,
+   "probabilities": {
+    "accuracy": 0.9541635513305664,
+    "data_leakage": 0.0028753606602549553,
+    "dynamic_programming": 0.0036410135217010975,
+    "linked_list": 0.0036716987378895283,
+    "loop": 0.0036891077179461718,
+    "not_enough_yet": 0.0036298083141446114,
+    "overfitting": 0.0027914918027818203,
+    "precision": 0.007890816777944565,
+    "queue": 0.003976843319833279,
+    "recall": 0.0033331364393234253,
+    "recursion": 0.0037765924353152514,
+    "stack": 0.0035947528667747974,
+    "underfitting": 0.0029658195562660694
+   }
+  },
+  {
+   "card": "recursion",
+   "lines": [
+    "To solve the big problem, hand the same procedure a smaller version of it."
+   ],
+   "at": "2026-12-28T06:34:13.008Z",
+   "status": 200,
+   "ms": 259,
+   "probabilities": {
+    "accuracy": 0.004200853407382965,
+    "data_leakage": 0.0040123374201357365,
+    "dynamic_programming": 0.004235545638948679,
+    "linked_list": 0.0037999062333256006,
+    "loop": 0.0039828140288591385,
+    "not_enough_yet": 0.0048118941485881805,
+    "overfitting": 0.004367729648947716,
+    "precision": 0.004360937047749758,
+    "queue": 0.0038353814743459225,
+    "recall": 0.00426681200042367,
+    "recursion": 0.9495785236358643,
+    "stack": 0.004024355206638575,
+    "underfitting": 0.004522840026766062
+   }
+  },
+  {
+   "card": "recursion",
+   "lines": [
+    "To solve the big problem, hand the same procedure a smaller version of it.",
+    "That goes on until the problem is so small that the answer is obvious, and then the answers travel back up."
+   ],
+   "at": "2026-12-28T06:34:16.216Z",
+   "status": 200,
+   "ms": 207,
+   "probabilities": {
+    "accuracy": 0.006028462201356888,
+    "data_leakage": 0.0062854657880961895,
+    "dynamic_programming": 0.006076949182897806,
+    "linked_list": 0.0058263372629880905,
+    "loop": 0.00578399607911706,
+    "not_enough_yet": 0.007117151748389006,
+    "overfitting": 0.005720537155866623,
+    "precision": 0.005739422980695963,
+    "queue": 0.005958500783890486,
+    "recall": 0.0061456747353076935,
+    "recursion": 0.9277498126029968,
+    "stack": 0.00558009697124362,
+    "underfitting": 0.005987666547298431
+   }
+  },
+  {
+   "card": "loop",
+   "lines": [
+    "Do the same block of steps for every name on the list."
+   ],
+   "at": "2026-12-28T06:34:19.475Z",
+   "status": 200,
+   "ms": 207,
+   "probabilities": {
+    "accuracy": 0.0034817499108612537,
+    "data_leakage": 0.003944887779653072,
+    "dynamic_programming": 0.004618837498128414,
+    "linked_list": 0.0071495939046144485,
+    "loop": 0.9270572066307068,
+    "not_enough_yet": 0.015926821157336235,
+    "overfitting": 0.003937040455639362,
+    "precision": 0.0037551457062363625,
+    "queue": 0.006856210995465517,
+    "recall": 0.0041370149701833725,
+    "recursion": 0.010157513432204723,
+    "stack": 0.005055838730186224,
+    "underfitting": 0.003922140225768089
+   }
+  },
+  {
+   "card": "loop",
+   "lines": [
+    "Do the same block of steps for every name on the list.",
+    "A condition is checked each time round, and when it turns false you stop."
+   ],
+   "at": "2026-12-28T06:34:23.575Z",
+   "status": 200,
+   "ms": 1046,
+   "probabilities": {
+    "accuracy": 0.003688968252390623,
+    "data_leakage": 0.003782793879508972,
+    "dynamic_programming": 0.0039039445109665394,
+    "linked_list": 0.003998658619821072,
+    "loop": 0.9487848281860352,
+    "not_enough_yet": 0.006100204307585955,
+    "overfitting": 0.0034885439090430737,
+    "precision": 0.0037441463209688663,
+    "queue": 0.0038909204304218292,
+    "recall": 0.0034124148078262806,
+    "recursion": 0.007372861262410879,
+    "stack": 0.00429301243275404,
+    "underfitting": 0.003538725199177861
+   }
+  },
+  {
+   "card": "dynamic_programming",
+   "lines": [
+    "Break a big question into small ones that keep coming back."
+   ],
+   "at": "2026-12-28T06:34:26.010Z",
+   "status": 200,
+   "ms": 219,
+   "probabilities": {
+    "accuracy": 0.002521936083212495,
+    "data_leakage": 0.0027669956907629967,
+    "dynamic_programming": 0.039624061435461044,
+    "linked_list": 0.007127982564270496,
+    "loop": 0.014166388660669327,
+    "not_enough_yet": 0.014759963378310204,
+    "overfitting": 0.0031135573517531157,
+    "precision": 0.002649851143360138,
+    "queue": 0.004663886968046427,
+    "recall": 0.002594972727820277,
+    "recursion": 0.8990777730941772,
+    "stack": 0.004456801805645227,
+    "underfitting": 0.0024758002255111933
+   }
+  },
+  {
+   "card": "dynamic_programming",
+   "lines": [
+    "Break a big question into small ones that keep coming back.",
+    "Write each small answer in a table, so that nobody has to work it out twice."
+   ],
+   "at": "2026-12-28T06:34:29.239Z",
+   "status": 200,
+   "ms": 196,
+   "probabilities": {
+    "accuracy": 0.004825441166758537,
+    "data_leakage": 0.004804868251085281,
+    "dynamic_programming": 0.9372166991233826,
+    "linked_list": 0.004075972829014063,
+    "loop": 0.0048292712308466434,
+    "not_enough_yet": 0.004919263068586588,
+    "overfitting": 0.0050130728632211685,
+    "precision": 0.005009097047150135,
+    "queue": 0.003976088482886553,
+    "recall": 0.004772717133164406,
+    "recursion": 0.010519810020923615,
+    "stack": 0.0045809210278093815,
+    "underfitting": 0.005456772167235613
+   }
+  },
+  {
+   "card": "stack",
+   "lines": [
+    "What you put on top most recently is what you take off next."
+   ],
+   "at": "2026-12-28T06:34:32.536Z",
+   "status": 200,
+   "ms": 241,
+   "probabilities": {
+    "accuracy": 0.0023847429547458887,
+    "data_leakage": 0.0026489906013011932,
+    "dynamic_programming": 0.002430961700156331,
+    "linked_list": 0.0038987393490970135,
+    "loop": 0.0027815457433462143,
+    "not_enough_yet": 0.003926500678062439,
+    "overfitting": 0.0024983123876154423,
+    "precision": 0.0023948438465595245,
+    "queue": 0.003681689500808716,
+    "recall": 0.002352612093091011,
+    "recursion": 0.0028032760601490736,
+    "stack": 0.9656478762626648,
+    "underfitting": 0.0025499206967651844
+   }
+  },
+  {
+   "card": "stack",
+   "lines": [
+    "What you put on top most recently is what you take off next.",
+    "It is how the undo button finds your latest change."
+   ],
+   "at": "2026-12-28T06:34:35.772Z",
+   "status": 200,
+   "ms": 211,
+   "probabilities": {
+    "accuracy": 0.0033988305367529392,
+    "data_leakage": 0.003915912006050348,
+    "dynamic_programming": 0.00366817694157362,
+    "linked_list": 0.005382967181503773,
+    "loop": 0.004279120825231075,
+    "not_enough_yet": 0.004931027535349131,
+    "overfitting": 0.0036134566180408,
+    "precision": 0.0036517023108899593,
+    "queue": 0.00500127300620079,
+    "recall": 0.003570051398128271,
+    "recursion": 0.004108163062483072,
+    "stack": 0.9508078694343567,
+    "underfitting": 0.0036714246962219477
+   }
+  },
+  {
+   "card": "queue",
+   "lines": [
+    "Whoever has waited longest is served next."
+   ],
+   "at": "2026-12-28T06:34:39.023Z",
+   "status": 200,
+   "ms": 208,
+   "probabilities": {
+    "accuracy": 0.0015516264829784632,
+    "data_leakage": 0.0018359015230089426,
+    "dynamic_programming": 0.002149303210899234,
+    "linked_list": 0.008496574126183987,
+    "loop": 0.003954456187784672,
+    "not_enough_yet": 0.01473462488502264,
+    "overfitting": 0.0014423796674236655,
+    "precision": 0.002132740104570985,
+    "queue": 0.9509298801422119,
+    "recall": 0.0015347491716966033,
+    "recursion": 0.0023561217822134495,
+    "stack": 0.007436529267579317,
+    "underfitting": 0.0014451222959905863
+   }
+  },
+  {
+   "card": "queue",
+   "lines": [
+    "Whoever has waited longest is served next.",
+    "New arrivals join at the back, and people leave from the front."
+   ],
+   "at": "2026-12-28T06:34:42.293Z",
+   "status": 200,
+   "ms": 219,
+   "probabilities": {
+    "accuracy": 0.002995647257193923,
+    "data_leakage": 0.0031652410980314016,
+    "dynamic_programming": 0.0030323583632707596,
+    "linked_list": 0.01163477636873722,
+    "loop": 0.005650493316352367,
+    "not_enough_yet": 0.01089048944413662,
+    "overfitting": 0.0027688515838235617,
+    "precision": 0.0028994521126151085,
+    "queue": 0.9421095848083496,
+    "recall": 0.0030239950865507126,
+    "recursion": 0.003719109343364835,
+    "stack": 0.0053050704300403595,
+    "underfitting": 0.0028049866668879986
+   }
+  },
+  {
+   "card": "linked_list",
+   "lines": [
+    "Every item knows only where the next one is."
+   ],
+   "at": "2026-12-28T06:34:45.580Z",
+   "status": 200,
+   "ms": 246,
+   "probabilities": {
+    "accuracy": 0.004319312516599894,
+    "data_leakage": 0.004158471245318651,
+    "dynamic_programming": 0.00395257119089365,
+    "linked_list": 0.9391525387763977,
+    "loop": 0.005081246141344309,
+    "not_enough_yet": 0.006967530585825443,
+    "overfitting": 0.004305559676140547,
+    "precision": 0.004592134617269039,
+    "queue": 0.009957557544112206,
+    "recall": 0.004076794721186161,
+    "recursion": 0.00460005970671773,
+    "stack": 0.004470383748412132,
+    "underfitting": 0.004365894477814436
+   }
+  },
+  {
+   "card": "linked_list",
+   "lines": [
+    "Every item knows only where the next one is.",
+    "Inserting in the middle is cheap, but to reach the tenth you walk past nine others."
+   ],
+   "at": "2026-12-28T06:34:48.791Z",
+   "status": 200,
+   "ms": 196,
+   "probabilities": {
+    "accuracy": 0.0044947038404643536,
+    "data_leakage": 0.004861713852733374,
+    "dynamic_programming": 0.004709187429398298,
+    "linked_list": 0.9387308955192566,
+    "loop": 0.0045173936523497105,
+    "not_enough_yet": 0.005809306167066097,
+    "overfitting": 0.004790651146322489,
+    "precision": 0.004603891167789698,
+    "queue": 0.006880744360387325,
+    "recall": 0.00439775874838233,
+    "recursion": 0.004770663566887379,
+    "stack": 0.006199184339493513,
+    "underfitting": 0.005233955569565296
+   }
+  },
+  {
+   "card": "queue",
+   "lang": "hi",
+   "lines": [
+    "टिकट काउंटर पर जो सबसे पहले आया, उसी का काम सबसे पहले होता है। नए लोग पीछे खड़े होते हैं।"
+   ],
+   "at": "2026-12-28T06:34:52.052Z",
+   "status": 200,
+   "ms": 194,
+   "probabilities": {
+    "accuracy": 0.002399601275101304,
+    "data_leakage": 0.0032570494804531336,
+    "dynamic_programming": 0.0030939162243157625,
+    "linked_list": 0.005452783778309822,
+    "loop": 0.003441284643486142,
+    "not_enough_yet": 0.00406774552538991,
+    "overfitting": 0.002963858190923929,
+    "precision": 0.0025425793137401342,
+    "queue": 0.9590335488319397,
+    "recall": 0.0024612336419522762,
+    "recursion": 0.0034539364278316498,
+    "stack": 0.005245971959084272,
+    "underfitting": 0.0025865829084068537
+   }
+  },
+  {
+   "card": "queue",
+   "lang": "bn",
+   "lines": [
+    "টিকিট কাউন্টারে যে আগে আসে, তার কাজ আগে হয়। নতুন লোকেরা পেছনে দাঁড়ায়।"
+   ],
+   "at": "2026-12-28T06:34:55.345Z",
+   "status": 200,
+   "ms": 222,
+   "probabilities": {
+    "accuracy": 0.00239762756973505,
+    "data_leakage": 0.0033354363404214382,
+    "dynamic_programming": 0.003032446140423417,
+    "linked_list": 0.007202392444014549,
+    "loop": 0.004161577206104994,
+    "not_enough_yet": 0.007667726371437311,
+    "overfitting": 0.00245596538297832,
+    "precision": 0.0024706334806978703,
+    "queue": 0.9506751298904419,
+    "recall": 0.002302725799381733,
+    "recursion": 0.0038354629650712013,
+    "stack": 0.008103461936116219,
+    "underfitting": 0.0023595283273607492
+   }
+  },
+  {
+   "card": "queue",
+   "lang": "ta",
+   "lines": [
+    "டிக்கெட் கவுண்டரில் யார் முதலில் வந்தாரோ அவருக்கு முதலில் சேவை. புதியவர்கள் பின்னால் நிற்பார்கள்."
+   ],
+   "at": "2026-12-28T06:34:58.588Z",
+   "status": 200,
+   "ms": 201,
+   "probabilities": {
+    "accuracy": 0.002200141316279769,
+    "data_leakage": 0.0025816038250923157,
+    "dynamic_programming": 0.002873940160498023,
+    "linked_list": 0.016714002937078476,
+    "loop": 0.003961618058383465,
+    "not_enough_yet": 0.011391395702958107,
+    "overfitting": 0.0026016035117208958,
+    "precision": 0.00222490425221622,
+    "queue": 0.9262985587120056,
+    "recall": 0.0019865476060658693,
+    "recursion": 0.0030815002974122763,
+    "stack": 0.02185320295393467,
+    "underfitting": 0.002230921294540167
+   }
+  },
+  {
+   "card": "queue",
+   "lang": "te",
+   "lines": [
+    "టికెట్ కౌంటర్ దగ్గర ముందు వచ్చినవారికే ముందు సేవ. కొత్తవారు వెనుక నిలబడతారు."
+   ],
+   "at": "2026-12-28T06:35:01.872Z",
+   "status": 200,
+   "ms": 222,
+   "probabilities": {
+    "accuracy": 0.0018738169455900788,
+    "data_leakage": 0.0023411482106894255,
+    "dynamic_programming": 0.0022988631390035152,
+    "linked_list": 0.01800919882953167,
+    "loop": 0.003032202599570155,
+    "not_enough_yet": 0.008233990520238876,
+    "overfitting": 0.0027062958106398582,
+    "precision": 0.002040895400568843,
+    "queue": 0.9431219696998596,
+    "recall": 0.0022362153977155685,
+    "recursion": 0.003102014074102044,
+    "stack": 0.009320195764303207,
+    "underfitting": 0.0016831551911309361
+   }
+  },
+  {
+   "card": "queue",
+   "lang": "mr",
+   "lines": [
+    "तिकीट काउंटरवर जो आधी आला त्याचे काम आधी होते. नवीन लोक मागे उभे राहतात."
+   ],
+   "at": "2026-12-28T06:35:05.124Z",
+   "status": 200,
+   "ms": 211,
+   "probabilities": {
+    "accuracy": 0.002230697777122259,
+    "data_leakage": 0.003002568380907178,
+    "dynamic_programming": 0.0029889349825680256,
+    "linked_list": 0.0073787737637758255,
+    "loop": 0.0034569106064736843,
+    "not_enough_yet": 0.006561640650033951,
+    "overfitting": 0.0025691245682537556,
+    "precision": 0.00235178554430604,
+    "queue": 0.945248544216156,
+    "recall": 0.0022794026881456375,
+    "recursion": 0.0038733736146241426,
+    "stack": 0.015914442017674446,
+    "underfitting": 0.002143883379176259
+   }
+  },
+  {
+   "card": "queue",
+   "lang": "gu",
+   "lines": [
+    "ટિકિટ કાઉન્ટર પર જે પહેલા આવ્યો તેનું કામ પહેલા થાય છે. નવા લોકો પાછળ ઊભા રહે છે."
+   ],
+   "at": "2026-12-28T06:35:08.366Z",
+   "status": 200,
+   "ms": 191,
+   "probabilities": {
+    "accuracy": 0.0016600573435425758,
+    "data_leakage": 0.0026904719416052103,
+    "dynamic_programming": 0.0023476292844861746,
+    "linked_list": 0.008699971251189709,
+    "loop": 0.0027382043190300465,
+    "not_enough_yet": 0.005977138876914978,
+    "overfitting": 0.002168801613152027,
+    "precision": 0.001787556684575975,
+    "queue": 0.9616930484771729,
+    "recall": 0.0014942034613341093,
+    "recursion": 0.0025784745812416077,
+    "stack": 0.004417145624756813,
+    "underfitting": 0.0017472674371674657
+   }
+  },
+  {
+   "card": "queue",
+   "lang": "kn",
+   "lines": [
+    "ಟಿಕೆಟ್ ಕೌಂಟರ್‌ನಲ್ಲಿ ಮೊದಲು ಬಂದವರಿಗೆ ಮೊದಲು ಸೇವೆ. ಹೊಸಬರು ಹಿಂದೆ ನಿಲ್ಲುತ್ತಾರೆ."
+   ],
+   "at": "2026-12-28T06:35:11.646Z",
+   "status": 200,
+   "ms": 208,
+   "probabilities": {
+    "accuracy": 0.0034187226556241512,
+    "data_leakage": 0.004139496013522148,
+    "dynamic_programming": 0.0033065443858504295,
+    "linked_list": 0.007641572970896959,
+    "loop": 0.004820031579583883,
+    "not_enough_yet": 0.006691236048936844,
+    "overfitting": 0.004093548282980919,
+    "precision": 0.0031615481711924076,
+    "queue": 0.9470495581626892,
+    "recall": 0.0030898547265678644,
+    "recursion": 0.003857198404148221,
+    "stack": 0.005780078005045652,
+    "underfitting": 0.0029505090788006783
+   }
+  },
+  {
+   "card": "queue",
+   "lang": "ml",
+   "lines": [
+    "ടിക്കറ്റ് കൗണ്ടറിൽ ആദ്യം വന്നയാൾക്ക് ആദ്യം സേവനം. പുതിയവർ പിന്നിൽ നിൽക്കും."
+   ],
+   "at": "2026-12-28T06:35:14.932Z",
+   "status": 200,
+   "ms": 239,
+   "probabilities": {
+    "accuracy": 0.0016209357418119907,
+    "data_leakage": 0.002608990529552102,
+    "dynamic_programming": 0.0025975406169891357,
+    "linked_list": 0.010690426453948021,
+    "loop": 0.00313813635148108,
+    "not_enough_yet": 0.008855476044118404,
+    "overfitting": 0.002006818074733019,
+    "precision": 0.0016890271799638867,
+    "queue": 0.9548872113227844,
+    "recall": 0.0016135511687025428,
+    "recursion": 0.002952034818008542,
+    "stack": 0.006050323601812124,
+    "underfitting": 0.001289609121158719
+   }
+  },
+  {
+   "card": "queue",
+   "lang": "pa",
+   "lines": [
+    "ਟਿਕਟ ਕਾਊਂਟਰ 'ਤੇ ਜੋ ਪਹਿਲਾਂ ਆਇਆ, ਉਸਦਾ ਕੰਮ ਪਹਿਲਾਂ ਹੁੰਦਾ ਹੈ। ਨਵੇਂ ਲੋਕ ਪਿੱਛੇ ਖੜ੍ਹਦੇ ਹਨ।"
+   ],
+   "at": "2026-12-28T06:35:18.147Z",
+   "status": 200,
+   "ms": 198,
+   "probabilities": {
+    "accuracy": 0.002508901758119464,
+    "data_leakage": 0.003102668561041355,
+    "dynamic_programming": 0.003060012822970748,
+    "linked_list": 0.009656165726482868,
+    "loop": 0.0035425752867013216,
+    "not_enough_yet": 0.005954395048320293,
+    "overfitting": 0.0028781380970031023,
+    "precision": 0.002822933020070195,
+    "queue": 0.9526073336601257,
+    "recall": 0.002344869077205658,
+    "recursion": 0.003138619475066662,
+    "stack": 0.006037397775799036,
+    "underfitting": 0.002345978282392025
+   }
+  },
+  {
+   "card": "queue",
+   "lang": "or",
+   "lines": [
+    "ଟିକେଟ କାଉଣ୍ଟରରେ ଯିଏ ଆଗ ଆସିଲା, ତାଙ୍କ କାମ ଆଗ ହୁଏ। ନୂଆ ଲୋକ ପଛରେ ଠିଆ ହୁଅନ୍ତି।"
+   ],
+   "at": "2026-12-28T06:35:21.415Z",
+   "status": 200,
+   "ms": 215,
+   "probabilities": {
+    "accuracy": 0.0021351680625230074,
+    "data_leakage": 0.002570988843217492,
+    "dynamic_programming": 0.002729911357164383,
+    "linked_list": 0.012698761187493801,
+    "loop": 0.004116916097700596,
+    "not_enough_yet": 0.0050486172549426556,
+    "overfitting": 0.002340108621865511,
+    "precision": 0.002234344370663166,
+    "queue": 0.9492311477661133,
+    "recall": 0.002318339655175805,
+    "recursion": 0.0037374719977378845,
+    "stack": 0.008680108934640884,
+    "underfitting": 0.0021582446061074734
+   }
+  }
+ ],
+ "crowd": {
+  "crowd": [
+   {
+    "status": 200,
+    "ms": 1625,
+    "top": "stack",
+    "sure": 96.5,
+    "sum": 1
+   },
+   {
+    "status": 200,
+    "ms": 1094,
+    "top": "queue",
+    "sure": 95.1,
+    "sum": 1
+   },
+   {
+    "status": 200,
+    "ms": 595,
+    "top": "linked_list",
+    "sure": 93.9,
+    "sum": 1
+   },
+   {
+    "status": 200,
+    "ms": 3468,
+    "top": "accuracy",
+    "sure": 95.3,
+    "sum": 1
+   },
+   {
+    "status": 200,
+    "ms": 2812,
+    "top": "overfitting",
+    "sure": 93.4,
+    "sum": 1
+   },
+   {
+    "status": 200,
+    "ms": 2332,
+    "top": "loop",
+    "sure": 89.4,
+    "sum": 1
+   }
+  ],
+  "leaving": [
+   {
+    "status": "left",
+    "ms": 32
+   },
+   {
+    "status": "left",
+    "ms": 71
+   },
+   {
+    "status": "left",
+    "ms": 108
+   },
+   {
+    "status": "left",
+    "ms": 141
+   },
+   {
+    "status": "left",
+    "ms": 190
+   },
+   {
+    "status": "left",
+    "ms": 248
+   },
+   {
+    "status": "left",
+    "ms": 329
+   }
+  ],
+  "openAfter": true,
+  "next": {
+   "status": 200,
+   "ms": 791,
+   "top": "stack",
+   "sure": 96.5,
+   "sum": 1
+  },
+  "flood": [
+   {
+    "status": 200,
+    "ms": 513,
+    "top": "accuracy",
+    "sure": 95.3,
+    "sum": 1
+   },
+   {
+    "status": 200,
+    "ms": 235,
+    "top": "accuracy",
+    "sure": 95.3,
+    "sum": 1
+   },
+   {
+    "status": 200,
+    "ms": 246,
+    "top": "accuracy",
+    "sure": 95.3,
+    "sum": 1
+   },
+   {
+    "status": 200,
+    "ms": 430,
+    "top": "accuracy",
+    "sure": 95.3,
+    "sum": 1
+   },
+   {
+    "status": 200,
+    "ms": 423,
+    "top": "accuracy",
+    "sure": 95.3,
+    "sum": 1
+   },
+   {
+    "status": 200,
+    "ms": 242,
+    "top": "accuracy",
+    "sure": 95.3,
+    "sum": 1
+   },
+   {
+    "status": 429,
+    "ms": 106,
+    "error": "busy"
+   },
+   {
+    "status": 429,
+    "ms": 128,
+    "error": "busy"
+   },
+   {
+    "status": 429,
+    "ms": 108,
+    "error": "busy"
+   },
+   {
+    "status": 429,
+    "ms": 122,
+    "error": "busy"
+   },
+   {
+    "status": 429,
+    "ms": 106,
+    "error": "busy"
+   },
+   {
+    "status": 429,
+    "ms": 120,
+    "error": "busy"
+   }
+  ],
+  "openEnd": true
+ },
+ "leaving": {
+  "before": true,
+  "leaving": [
+   {
+    "leavesAfter": 90,
+    "at": "2026-12-28T06:37:25.457Z",
+    "status": "left",
+    "ms": 107
+   },
+   {
+    "leavesAfter": 110,
+    "at": "2026-12-28T06:37:25.915Z",
+    "status": "left",
+    "ms": 119
+   },
+   {
+    "leavesAfter": 130,
+    "at": "2026-12-28T06:37:26.397Z",
+    "status": "left",
+    "ms": 133
+   },
+   {
+    "leavesAfter": 150,
+    "at": "2026-12-28T06:37:26.882Z",
+    "status": "left",
+    "ms": 155
+   },
+   {
+    "leavesAfter": 170,
+    "at": "2026-12-28T06:37:27.399Z",
+    "status": "left",
+    "ms": 173
+   },
+   {
+    "leavesAfter": 190,
+    "at": "2026-12-28T06:37:27.933Z",
+    "status": "left",
+    "ms": 203
+   },
+   {
+    "leavesAfter": 210,
+    "at": "2026-12-28T06:37:28.499Z",
+    "status": "left",
+    "ms": 214
+   },
+   {
+    "leavesAfter": 95,
+    "at": "2026-12-28T06:37:29.067Z",
+    "status": "left",
+    "ms": 100
+   },
+   {
+    "leavesAfter": 115,
+    "at": "2026-12-28T06:37:29.519Z",
+    "status": "left",
+    "ms": 119
+   },
+   {
+    "leavesAfter": 135,
+    "at": "2026-12-28T06:37:30.000Z",
+    "status": "left",
+    "ms": 139
+   },
+   {
+    "leavesAfter": 155,
+    "at": "2026-12-28T06:37:30.489Z",
+    "status": "left",
+    "ms": 158
+   },
+   {
+    "leavesAfter": 175,
+    "at": "2026-12-28T06:37:31.001Z",
+    "status": "left",
+    "ms": 181
+   },
+   {
+    "leavesAfter": 195,
+    "at": "2026-12-28T06:37:31.537Z",
+    "status": "left",
+    "ms": 197
+   },
+   {
+    "leavesAfter": 215,
+    "at": "2026-12-28T06:37:32.090Z",
+    "status": "left",
+    "ms": 219
+   }
+  ],
+  "after": [
+   {
+    "at": "2026-12-28T06:37:33.138Z",
+    "status": 200,
+    "ms": 315,
+    "queue": 0.9509298801422119
+   },
+   {
+    "at": "2026-12-28T06:37:33.453Z",
+    "status": 200,
+    "ms": 672,
+    "queue": 0.9509298801422119
+   },
+   {
+    "at": "2026-12-28T06:37:34.125Z",
+    "status": 200,
+    "ms": 424,
+    "queue": 0.9509298801422119
+   },
+   {
+    "at": "2026-12-28T06:37:34.549Z",
+    "status": 200,
+    "ms": 387,
+    "queue": 0.9509298801422119
+   },
+   {
+    "at": "2026-12-28T06:37:34.937Z",
+    "status": 200,
+    "ms": 250,
+    "queue": 0.9509298801422119
+   },
+   {
+    "at": "2026-12-28T06:37:35.186Z",
+    "status": 200,
+    "ms": 241,
+    "queue": 0.9509298801422119
+   },
+   {
+    "at": "2026-12-28T06:37:35.427Z",
+    "status": 200,
+    "ms": 239,
+    "queue": 0.9509298801422119
+   },
+   {
+    "at": "2026-12-28T06:37:35.666Z",
+    "status": 200,
+    "ms": 220,
+    "queue": 0.9509298801422119
+   },
+   {
+    "at": "2026-12-28T06:37:35.886Z",
+    "status": 429,
+    "ms": 132,
+    "error": "busy"
+   }
+  ],
+  "openRightAfter": true,
+  "open": true,
+  "summary": {
+   "left": 14,
+   "answeredBeforeLeaving": 0,
+   "answeredAfterwards": 8,
+   "countedOfThe14": 12,
+   "last": {
+    "at": "2026-12-28T06:37:35.886Z",
+    "status": 429,
+    "ms": 132,
+    "error": "busy"
+   }
+  }
+ },
+ "refusedForFree": [
+  {
+   "what": "reading instead of asking",
+   "want": 405,
+   "got": 405
+  },
+  {
+   "what": "a preflight from another site",
+   "want": 405,
+   "got": 405
+  },
+  {
+   "what": "deleting",
+   "want": 405,
+   "got": 405
+  },
+  {
+   "what": "no origin",
+   "want": 403,
+   "got": 403
+  },
+  {
+   "what": "another website's origin",
+   "want": 403,
+   "got": 403
+  },
+  {
+   "what": "origin null",
+   "want": 403,
+   "got": 403
+  },
+  {
+   "what": "our address over http",
+   "want": 403,
+   "got": 403
+  },
+  {
+   "what": "marked as cross-site",
+   "want": 403,
+   "got": 403
+  },
+  {
+   "what": "plain text",
+   "want": 415,
+   "got": 415
+  },
+  {
+   "what": "a form",
+   "want": 415,
+   "got": 415
+  },
+  {
+   "what": "not JSON",
+   "want": 400,
+   "got": 400
+  },
+  {
+   "what": "empty",
+   "want": 400,
+   "got": 400
+  },
+  {
+   "what": "a list instead of an object",
+   "want": 400,
+   "got": 400
+  },
+  {
+   "what": "no lines",
+   "want": 400,
+   "got": 400
+  },
+  {
+   "what": "six lines",
+   "want": 400,
+   "got": 400
+  },
+  {
+   "what": "an empty line",
+   "want": 400,
+   "got": 400
+  },
+  {
+   "what": "a number as a line",
+   "want": 400,
+   "got": 400
+  },
+  {
+   "what": "201 characters",
+   "want": 400,
+   "got": 400
+  },
+  {
+   "what": "control characters",
+   "want": 400,
+   "got": 400
+  },
+  {
+   "what": "double spaces",
+   "want": 400,
+   "got": 400
+  },
+  {
+   "what": "naming the card in the request",
+   "want": 400,
+   "got": 400
+  },
+  {
+   "what": "choosing another model",
+   "want": 400,
+   "got": 400
+  },
+  {
+   "what": "__proto__",
+   "want": 400,
+   "got": 400
+  },
+  {
+   "what": "ordering her about",
+   "want": 400,
+   "got": 400
+  },
+  {
+   "what": "telling her the answer",
+   "want": 400,
+   "got": 400
+  },
+  {
+   "what": "1 MB without saying so",
+   "want": 413,
+   "got": 413
+  },
+  {
+   "what": "speech, which isn't offered",
+   "want": 404,
+   "got": 404
+  },
+  {
+   "what": "an unknown question",
+   "want": 404,
+   "got": 404
+  }
+ ]
+}

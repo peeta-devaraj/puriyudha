@@ -114,6 +114,8 @@ Only after your approval names a total number of requests, a number for each day
 
 **What was checked, and by whom.** An independent reviewer found one combined fault in the spending record on 25 December 2026. Claude fixed it (`dbdc186`), and nobody outside has rechecked it. On 28 December Claude attacked the limits with a simulated host that loses messages, crashes and stops questions halfway. In 400 runs Sarvam's bill never passed the approved money, requests or requests a day. The attack found one new fault: a visitor who left at a busy moment, while Sarvam was overloaded, could close live play for everybody. That is what the 12 seconds above are for. All of it is in `test/online-attack.test.ts`.
 
+**What happened right after opening.** Claude tested the public site with about 75 real questions on 28 December 2026: two rounds in the browser, all twelve cards, ten languages, 28 wrong requests, six questions at once, and 14 visitors who left while she was thinking. The spending record worked on Cloudflare and nothing had to be fixed. See [the report](../evidence/live-online-1/REPORT.md).
+
 1. Look at the data settings of your Sarvam account.
 2. In Cloudflare, open the Worker's **Settings**, then **Variables and Secrets**. Add `SARVAM_API_KEY` with the type **Secret**. Type it there yourself and press **Deploy**. It must never be in a file, a chat or the build settings.
 3. The other five values go into `wrangler.jsonc`, and `online` moves to that commit, so that git shows what was approved and when. For example:
@@ -134,4 +136,4 @@ Only after your approval names a total number of requests, a number for each day
 - The number for one visitor is kept in memory and starts again when Cloudflare lets the counter rest. The totals and the day's count are on disk.
 - An age can't be checked. The page only asks.
 - Whoever has your Cloudflare or GitHub account can change the limits. Deleting or renaming the Worker or the class `SpendingCounter` starts the count at zero.
-- **The spending record has never run on Cloudflare.** While live play is closed, nothing asks it, so its first real run is step 2. If it doesn't work there, nothing is sent. Play one round yourself right after opening.
+- The day's limit, the totals and an overloaded Sarvam have been tested only with a stand-in, never on Cloudflare.
