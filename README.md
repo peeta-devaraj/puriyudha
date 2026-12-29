@@ -116,12 +116,16 @@ It asks for three things: your key, whether you have looked at the data settings
 No dependencies: TypeScript that Node runs as it is, a page without a framework, and a Cloudflare Worker with one Durable Object that counts for all visitors.
 
 ```mermaid
-flowchart LR
-  page["The page<br/>card, rules, doll"] -- "your lines, never the card" --> server["Worker, or your computer<br/>checks, asks, checks again"]
-  server -- "lines + 12 descriptions" --> prism["Sarvam Prism"]
-  prism -- "13 probabilities" --> server
+flowchart TB
+  page["The page: your card, the rules, the doll"]
+  server["A Cloudflare Worker, or your own computer"]
+  prism["Sarvam Prism"]
+  record["Spending record"]
+  page -- "your lines, never the card" --> server
   server -- "13 probabilities" --> page
-  server <-- "set aside, then settle" --> record["Spending record"]
+  server -- "lines + 12 descriptions" --> prism
+  prism -- "13 probabilities" --> server
+  server -- "set aside, then settle" --> record
 ```
 
 [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md) follows one line from the keyboard to her face and explains the decisions behind it. [docs/HISTORY.md](docs/HISTORY.md) tells how it was made in five days, and what went wrong.

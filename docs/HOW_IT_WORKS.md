@@ -7,12 +7,12 @@ There are no dependencies. The code is TypeScript that Node 24 runs as it is, an
 ## The parts
 
 ```mermaid
-flowchart LR
+flowchart TB
   subgraph Browser["The page, in the browser"]
-    card["The card<br/>stays here"]
+    saved["Recorded round, her voice, ten languages<br/>public, fixtures"]
+    card["Your card<br/>never leaves the page"]
     round["One round<br/>src/core"]
     doll["The doll and the lamps<br/>src/client"]
-    saved["Recorded round, her voice,<br/>ten languages<br/>public, fixtures"]
   end
   subgraph Host["Cloudflare, or your own computer"]
     answers["Checks the lines, asks, checks the reply<br/>src/web/answers.ts"]
@@ -20,13 +20,13 @@ flowchart LR
   end
   prism["Sarvam Prism"]
   card --> round
+  saved --> doll
+  round --> doll
   round -- "the lines, nothing else" --> answers
+  answers -- "13 probabilities" --> round
   answers -- "may I send one?" --> record
   answers -- "lines + 12 descriptions" --> prism
   prism -- "13 probabilities" --> answers
-  answers -- "13 probabilities" --> round
-  round --> doll
-  saved --> doll
 ```
 
 | Part | Files | Job |
