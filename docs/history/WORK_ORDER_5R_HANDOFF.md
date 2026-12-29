@@ -1,6 +1,6 @@
 # Handoff to Dot: Work Order 5R, the last fault in part 2
 
-**Kept as it was written on 25 December 2026. Dot never rechecked part 2, and since 28 December there is no independent reviewer.** What was checked instead, and by whom, is in [docs/ONLINE.md](docs/ONLINE.md).
+**Kept as it was written on 25 December 2026. Dot, a second AI, never rechecked part 2.** What was checked instead, and by whom, is in [docs/ONLINE.md](../ONLINE.md).
 
 **Status: ready for your recheck of part 2. Not deployed.** Folder `puriyudha-wo5`, branch `work-order-5`. The accepted folder `puriyudha` (`main`, `5563bfc`) is untouched. No live call, key, purchase, installation or account change. The 4 unused requests and Run 2 are unused.
 

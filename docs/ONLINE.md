@@ -69,7 +69,7 @@ Before you reopen it, compare the usage in your Sarvam account with what you app
 
 ## Step 1: online, with live play closed
 
-**The site follows the branch `online`, and nothing else.** It moves only when you approve another version. Pushing to `main` or to a work branch changes nothing on the site. So far, each on the owner's word, the first three on 26 December 2026, the fourth on 27 December and the last two on 28 December:
+**The site follows the branch `online`, and nothing else.** It moves only when you approve another version. Pushing to `main` or to a work branch changes nothing on the site. So far, each on the owner's word, the first three on 26 December 2026, the fourth on 27 December and the last three on 28 December:
 
 | Version | What was new | List of files with their hashes |
 |---|---|---|
@@ -77,10 +77,11 @@ Before you reopen it, compare the usage in your Sarvam account with what you app
 | `936eecf` | Her voice | `evidence/her-voice/inventory.txt` |
 | `6eff477` | Ten Indian languages | `evidence/ten-languages/inventory.txt` |
 | `c5a9eb6` | The languages in a row on the first screen | `evidence/language-row/inventory.txt` |
-| `ff410e1` | The right words for the recorded round, and the code of live play, still closed | `evidence/live-play/inventory.txt`. A test compares it with what is built |
+| `ff410e1` | The right words for the recorded round, and the code of live play, still closed | `evidence/live-play/inventory.txt` |
 | `eb4a52d` | Live play open. The files are the same | The same |
+| `f7499c2` | The recorded round answers the wrong choice too. **This is the version online now** | `evidence/wrong-line/inventory.txt`. A test compares it with what is built |
 
-After each move, every public file was compared with the approved one and matched, and live play was closed until the last one. An independent reviewer checked the first version. The others have had no outside check, and since 28 December 2026 there is no reviewer.
+After each move, every public file was compared with the approved one and matched, and live play was closed until `eb4a52d`. Dot, a second AI that didn't write the code, checked the first version. The others have been checked only by Claude, who wrote them.
 
 Done on 26 December 2026. These are the steps, in case it has to be set up again. The free plan is enough.
 
@@ -108,11 +109,11 @@ It compares every file with the approved one, checks the headers and that live p
 
 ## Step 2: open live play
 
-Only after your approval names a total number of requests, a number for each day and an amount.
+It is open now. This is how it was done, and how to do it again. Only after your approval names a total number of requests, a number for each day and an amount.
 
 **Approved by the owner on 28 December 2026:** 2,000 requests in total, 600 a day and ₹10. The owner knew that nobody outside had checked the spending record.
 
-**What was checked, and by whom.** An independent reviewer found one combined fault in the spending record on 25 December 2026. Claude fixed it (`dbdc186`), and nobody outside has rechecked it. On 28 December Claude attacked the limits with a simulated host that loses messages, crashes and stops questions halfway. In 400 runs Sarvam's bill never passed the approved money, requests or requests a day. The attack found one new fault: a visitor who left at a busy moment, while Sarvam was overloaded, could close live play for everybody. That is what the 12 seconds above are for. All of it is in `test/online-attack.test.ts`.
+**What was checked, and by whom.** Dot found one combined fault in the spending record on 25 December 2026. Claude fixed it (`dbdc186`), and nobody else has rechecked it. On 28 December Claude attacked the limits with a simulated host that loses messages, crashes and stops questions halfway. In 400 runs Sarvam's bill never passed the approved money, requests or requests a day. The attack found one new fault: a visitor who left at a busy moment, while Sarvam was overloaded, could close live play for everybody. That is what the 12 seconds above are for. All of it is in `test/online-attack.test.ts`.
 
 **What happened right after opening.** Claude tested the public site with about 75 real questions on 28 December 2026: two rounds in the browser, all twelve cards, ten languages, 28 wrong requests, six questions at once, and 14 visitors who left while she was thinking. The spending record worked on Cloudflare and nothing had to be fixed. See [the report](../evidence/live-online-1/REPORT.md).
 

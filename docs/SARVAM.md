@@ -4,8 +4,8 @@
 
 | Product | State | Where |
 |---|---|---|
-| **Sarvam Prism** (`sarvam-prism`) | The core of the game. Has answered live in the kickoff test and in two short rounds | `src/sarvam/prism.ts`, called for the page by `src/web/handler.ts` |
-| **Saaras** (`saaras:v4`) | Used live only in one check with computer-made voices. **Live play is typed only,** so no player's voice has been sent | `src/speech/saaras.ts`, run by `scripts/speech.ts`. The page's microphone button uses an offline stand-in |
+| **Sarvam Prism** (`sarvam-prism`) | The core of the game. **Answers players live on the public site since 28 December 2026** | `src/sarvam/prism.ts`, called for the page by `src/web/answers.ts` |
+| **Saaras** (`saaras:v4`) | Used only in one check with computer-made voices. **Live play is typed only,** so no player's voice has been sent | `src/speech/saaras.ts`, run by `scripts/speech.ts`. The page's microphone button uses an offline stand-in |
 | **Bulbul** (`bulbul:v4-flash`) | Her voice. Her own 52 lines were spoken once, on 26 December 2026, in the voice `ishita_en_stories`, and are kept with the game. The page plays those recordings. It never calls Bulbul, and nothing a player types is sent to it | `src/speech/bulbul.ts`, run by `scripts/her-voice.ts`. See `docs/HER_VOICE.md` |
 | **Sarvam 105B** (`sarvam-105b`) | Translated the game into ten Indian languages, once, on 26 December 2026: what she says, the buttons, notices, key points and examples, 305 of the 309 texts in each language. Claude read them all and corrected more than a quarter. Nobody who speaks the languages has checked them yet | `src/words/translate.ts`, run by `scripts/languages.ts`. The results are in `public/words`, each with who made it. See `docs/LANGUAGES.md` |
 | **Sarvam Translate** (`sarvam-translate:v1`) | Translated the four spoken sentences of the recorded round into the same ten languages | The same files |
@@ -40,15 +40,20 @@ From the recorded round, card: Dynamic Programming. These are Prism's own number
 
 The first line is just as true of recursion. The second says what only dynamic programming does. Finding that line is the skill the game trains.
 
+The recorded round also lets you choose the line that doesn't help: "We keep going until the small problems are easy to solve." We asked Prism about that one too, on 28 December, and she got surer of the wrong idea: Recursion, 94.2%. The reply is in `fixtures/other-line.json`.
+
 ## What was measured
 
-| | Kickoff test, run 1 | First live rounds |
-|---|---|---|
-| Requests answered | 47 of 47, no retries | 6 of 6, no retries |
-| Right concept first | 12 of 12 clear explanations. A comparison without AI (TF-IDF) got 4 of 12 | 6 of 6 lines, on two cards |
-| Vague explanations | Named a concept in 0 of 4 | Not tried |
-| Speed | 95% within 644 ms | Median 166 ms from our server to Sarvam and back |
-| Cost by estimate, before GST | ₹0.075 | ₹0.013 |
+| | Kickoff test, 25 December | First live rounds, 25 December | Open public site, 28 December |
+|---|---|---|---|
+| Requests answered | 47 of 47, no retries | 6 of 6, no retries | 34 of 34 timed questions |
+| Right concept first | 12 of 12 clear explanations. A comparison without AI (TF-IDF) got 4 of 12 | 6 of 6 lines, on two cards | 23 of 24 readings on all twelve cards, each with 80% or more |
+| Vague explanations | Named a concept in 0 of 4 | Not tried | Not tried |
+| Indian languages | Six ideas in Tamil-English and again in English: right, with 80% or more, in both for 6 of 6 | One round in Tamil-English | The card Queue in ten languages: right in 10 of 10, with 92.6% to 96.2% |
+| Speed | 95% within 644 ms | Median 166 ms from our server to Sarvam and back | Median 219 ms, 95% within 759 ms, from a home in India to the site, Sarvam and back |
+| Cost by estimate, before GST | ₹0.075 | ₹0.013 | Not worked out for each question |
+
+The reports: [kickoff test](KICKOFF_TEST.md), [first live rounds](../evidence/live-trial-1/REPORT.md), [public site](../evidence/live-online-1/REPORT.md).
 
 **AI helped to write all of these explanations.** The results show that the pipeline works. They say nothing about people, about learning, or about how often she is right with real players.
 
@@ -56,6 +61,8 @@ The first line is just as true of recursion. The second says what only dynamic p
 
 - **Use the probabilities, not `confidence`.** With 13 options, a probability of 0.80 comes back as a confidence of about 0.783, because it is rescaled. We record it and never use it.
 - **Give it a way out.** Without "not enough yet", all of the probability would have to go to concepts, even after a vague line.
+- **She can be led astray, and that is the point.** For the card Loop, a second line about "a smaller copy of the same job" moved her from Loop, 81.8%, to Recursion, 94.3%. A listener who could not be misled would teach nobody to be clear.
+- **Short questions keep it fast and cheap.** One line uses about 400 to 500 tokens, by estimate ₹0.002.
 - **Close neighbours stay close.** In the computer-voice check, Precision came first every time but never reached 0.80, because Recall kept about a fifth of the probability. The game turns that doubt into the question "what's different?"
 - **Check every reply before showing it.** All 13 options must be there, add up to 1 and agree with the choice. Otherwise the page says that she didn't answer, and shows no guess.
 

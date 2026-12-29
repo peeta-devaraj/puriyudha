@@ -84,41 +84,19 @@ Without a key, a small stand-in answers your own rounds, under a red TEST DATA b
 
 ### With your own Sarvam key
 
-Then the real Prism answers what you type. A line costs about ₹0.002 by our estimate, and the game stops by itself at the limits you give it. The key is typed hidden, stays in the memory of the program and is sent only to Sarvam.
-
-Do steps 1 and 2 above. Then, on Windows in PowerShell:
+Then the real Prism answers what you type. In the same folder:
 
 ```powershell
-$env:SARVAM_API_KEY = [Net.NetworkCredential]::new("", (Read-Host "Sarvam key" -AsSecureString)).Password
+npm run live
 ```
 
-```powershell
-$env:APPROVED_PLAY_ATTEMPTS = "60"; $env:APPROVED_PLAY_BUDGET_INR = "1"
-```
+It asks for three things: your key, whether you have looked at the data settings of your Sarvam account, and how many questions it may send. Then open http://127.0.0.1:4180 and press **Take a card**. The page asks once whether your lines may go to Sarvam.
 
-The day you looked at what your Sarvam account keeps, for example today:
+- **The key** is typed hidden, stays in the memory of the program and is sent only to Sarvam.
+- **A line** costs about ₹0.002 by our estimate. The game stops by itself after the number of questions you gave it, at most 300 and ₹10.
+- The download already counts the 6 questions of our own trial, so the usual 60 leave you 54, enough for about ten rounds.
 
-```powershell
-$env:PLAY_DATA_SETTINGS_CHECKED = "YYYY-MM-DD"
-```
-
-```powershell
-node scripts/serve.ts --live
-```
-
-On a Mac or Linux, the first line waits for the key and shows nothing while you paste it:
-
-```bash
-read -rs SARVAM_API_KEY && export SARVAM_API_KEY
-```
-
-```bash
-APPROVED_PLAY_ATTEMPTS=60 APPROVED_PLAY_BUDGET_INR=1 PLAY_DATA_SETTINGS_CHECKED=YYYY-MM-DD node scripts/serve.ts --live
-```
-
-Open http://127.0.0.1:4180 and press **Take a card**. The page asks once whether your lines may go to Sarvam. If something is missing, the program says what and sends nothing.
-
-The download already counts the 6 requests of our own trial, so 60 leaves you 54, enough for about ten rounds. The most it accepts is 300 requests and ₹10.
+[docs/PLAY.md](docs/PLAY.md#with-your-own-sarvam-key) has the details, and how to start it from a script.
 
 ## What works today
 
@@ -133,20 +111,44 @@ The download already counts the 6 requests of our own trial, so 60 leaves you 54
 | Four pairs that are easy to mix up | A small example for each. Drafts by Claude, not reviewed, and the page says so |
 | Checking facts | Not built. She recognises ideas and doesn't grade them |
 
+## How it is built
+
+No dependencies: TypeScript that Node runs as it is, a page without a framework, and a Cloudflare Worker with one Durable Object that counts for all visitors.
+
+```mermaid
+flowchart LR
+  page["The page<br/>card, rules, doll"] -- "your lines, never the card" --> server["Worker, or your computer<br/>checks, asks, checks again"]
+  server -- "lines + 12 descriptions" --> prism["Sarvam Prism"]
+  prism -- "13 probabilities" --> server
+  server -- "13 probabilities" --> page
+  server <-- "set aside, then settle" --> record["Spending record"]
+```
+
+[docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md) follows one line from the keyboard to her face and explains the decisions behind it. [docs/HISTORY.md](docs/HISTORY.md) tells how it was made in five days, and what went wrong.
+
 ## Checks
 
 | Command | What it does |
 |---|---|
-| `node --test "test/*.test.ts"` | All tests. They send nothing |
-| `node scripts/browser-check.ts` | Plays the page in the installed Chrome, offline, and saves screenshots. Takes two to four minutes |
+| `npm test` | All 905 tests, in about a minute. They send nothing |
+| `npm run check-page` | Plays the page in the installed Chrome, offline, with 459 checks, and saves screenshots. Takes two to four minutes |
 | `node scripts/check-online.ts <address> --open` | Compares every file of the public site with the approved version and looks whether live play is open. Asks for no guess |
 | `node scripts/build-online.ts` | Writes the files for the online version to `dist/online`. Sends nothing |
 | `node scripts/spike.ts`, `speech.ts`, `her-voice.ts`, `languages.ts` | The runs that used Sarvam. Without `--live` each prints its plan and limits, sends nothing and reads no key |
+
+## What we don't know
+
+- **Whether people learn from it.** Nobody has measured that. AI wrote or helped to write every explanation in our tests.
+- **How often she is right with real players.** In our own test on the open site she named the right card in 23 of 24 readings, with clear lines written by an AI that knew the cards.
+- **Whether the ten languages read well.** No speaker has checked them.
 
 ## Read more
 
 | Page | About |
 |---|---|
+| [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md) | The parts, one line step by step, and the decisions |
+| [docs/HISTORY.md](docs/HISTORY.md) | The five days, who did what, and the mistakes |
+| [evidence/README.md](evidence/README.md) | What was checked, with reports and screenshots |
 | [docs/SARVAM.md](docs/SARVAM.md) | Each Sarvam product, where it is in the code and what was measured |
 | [docs/PLAY.md](docs/PLAY.md) | A round step by step |
 | [docs/LANGUAGES.md](docs/LANGUAGES.md) | How the ten languages were made |
@@ -157,4 +159,4 @@ The download already counts the 6 requests of our own trial, so 60 leaves you 54
 
 ## Credits
 
-Concept and decisions by the owner. Code, card drafts and the draft rubric written with Claude Code. The doll is an original drawing, inspired by the bobblehead dolls of Thanjavur. Her voice is an AI voice made with Sarvam Bulbul. The demo was filmed on the public site on 28 December 2026, in English and in Hindi, with real answers from Sarvam Prism and her own voice. Some waiting is cut and two parts run faster, the mouse pointer is drawn on, and the music was made for it by a program. The two older videos, [14 seconds](https://cdn.jsdelivr.net/gh/peeta-devaraj/puriyudha@main/docs/video/puriyudha-14-seconds.mp4) and [a full recorded round](https://cdn.jsdelivr.net/gh/peeta-devaraj/puriyudha@main/docs/video/puriyudha-full-round.mp4), are recordings of the site from 26 December, without sound.
+Concept and decisions by the owner, [peeta-devaraj](https://github.com/peeta-devaraj). Code, card drafts, the draft rubric and the documents were written by Claude Code, an AI. The doll is an original drawing, inspired by the bobblehead dolls of Thanjavur. Her voice is an AI voice made with Sarvam Bulbul. The demo was filmed on the public site on 28 December 2026, in English and in Hindi, with real answers from Sarvam Prism and her own voice. Some waiting is cut and two parts run faster, the mouse pointer is drawn on, and the music was made for it by a program. The two older videos, [14 seconds](https://cdn.jsdelivr.net/gh/peeta-devaraj/puriyudha@main/docs/video/puriyudha-14-seconds.mp4) and [a full recorded round](https://cdn.jsdelivr.net/gh/peeta-devaraj/puriyudha@main/docs/video/puriyudha-full-round.mp4), are recordings of the site from 26 December, without sound.
