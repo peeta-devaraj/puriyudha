@@ -1,17 +1,19 @@
 {
   "name": "puriyudha",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
-  "description": "A blind classification test: can a listener tell which concept a person is describing?",
+  "description": "Explain an idea without naming it, and watch a listener who doesn't know the answer work out which one you mean.",
   "type": "module",
   "engines": {
     "node": ">=24"
   },
   "scripts": {
     "start": "node scripts/serve.ts",
+    "live": "node scripts/play-live.ts",
     "test": "node --test \"test/*.test.ts\"",
     "build-online": "node scripts/build-online.ts",
     "check-online": "node scripts/check-online.ts",
+    "check-page": "node scripts/browser-check.ts",
     "dry-run": "node scripts/spike.ts",
     "speech-plan": "node scripts/speech.ts"
   }
